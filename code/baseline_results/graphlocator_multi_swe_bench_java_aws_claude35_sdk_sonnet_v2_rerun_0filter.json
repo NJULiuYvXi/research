@@ -1,0 +1,145 @@
+{
+  "fasterxml__jackson-databind-4615": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedClassResolver.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/PotentialCreator.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jdk14/JDK14Util.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/DefaultAccessorNamingStrategy.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedCreatorCollector.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/CollectorBase.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/BaseSettings.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/CreatorCandidate.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/MapperConfig.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedClassResolver.java::AnnotatedClassResolver",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/PotentialCreator.java::PotentialCreator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jdk14/JDK14Util.java::CreatorLocator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java::AnnotationIntrospectorPair",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/DefaultAccessorNamingStrategy.java::RecordNaming",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/DefaultAccessorNamingStrategy.java::Provider",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedCreatorCollector.java::AnnotatedCreatorCollector",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/CollectorBase.java::CollectorBase",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java::BasicBeanDescription",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/BaseSettings.java::BaseSettings",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/CreatorCandidate.java::CreatorCandidate",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/MapperConfig.java::MapperConfig"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findAndAddVirtualProperties",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector._findAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findCreatorAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.pair",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findTypeResolver",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findPropertyAccess",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java::BasicBeanDescription.findFactoryMethodMetadata",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java::BasicBeanDescription.isFactoryMethod",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.createEnumDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory._createEnumKeyDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findValueInstantiator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findTypeName",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.hasAnySetter",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findEnumNamingStrategy",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/BasicBeanDescription.java::BasicBeanDescription.getConstructorsWithMode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector._collectCreators",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory._hasCreatorAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java::AnnotationIntrospectorPair.findCreatorAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findPropertyTypeResolver",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector._hasAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findNameForSerialization",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.findPOJOBuilderConfig",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector.hasAnyGetterAnnotation"
+    ]
+  },
+  "mockito__mockito-3133": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/ArgumentCaptor.java",
+      "mockito/src/main/java/org/mockito/Captor.java",
+      "mockito/src/main/java/org/mockito/internal/configuration/CaptorAnnotationProcessor.java",
+      "mockito/src/test/java/org/mockitousage/junitrunner/JUnit45RunnerTest.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/ArgumentCaptor.java::ArgumentCaptor",
+      "mockito/src/main/java/org/mockito/internal/configuration/CaptorAnnotationProcessor.java::CaptorAnnotationProcessor"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/ArgumentCaptor.java::ArgumentCaptor.capture",
+      "mockito/src/main/java/org/mockito/internal/configuration/CaptorAnnotationProcessor.java::CaptorAnnotationProcessor.process",
+      "mockito/src/main/java/org/mockito/ArgumentCaptor.java::ArgumentCaptor.ArgumentCaptor",
+      "mockito/src/main/java/org/mockito/ArgumentCaptor.java::ArgumentCaptor.forClass"
+    ]
+  },
+  "elastic__logstash-15000": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOReader.java",
+      "logstash/logstash-core/src/main/java/org/logstash/execution/AbstractPipelineExt.java",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueUtils.java",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOReader.java::RecordIOReader",
+      "logstash/logstash-core/src/main/java/org/logstash/execution/AbstractPipelineExt.java::AbstractPipelineExt",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueUtils.java::DeadLetterQueueUtils",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOWriter.java::RecordIOWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.close",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.finalizeSegment",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.open",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.isOpen",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.isOpen",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.doWrite",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.innerWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.initialize",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOReader.java::RecordIOReader.readEvent",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.readTimestampOfLastEventInSegment",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.innerWriteEntry",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.isOldestSegmentExpired",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.DeadLetterQueueWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/execution/AbstractPipelineExt.java::AbstractPipelineExt.dlqEnabled",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueUtils.java::DeadLetterQueueUtils.listSegmentPaths",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.deleteExpiredSegments",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.executeAgeRetentionPolicy",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.executeStoragePolicy",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.doClose",
+      "logstash/logstash-core/src/main/java/org/logstash/execution/AbstractPipelineExt.java::AbstractPipelineExt.close",
+      "logstash/logstash-core/src/main/java/org/logstash/common/AbstractDeadLetterQueueWriterExt.java::AbstractDeadLetterQueueWriterExt.hasOpenWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/execution/AbstractPipelineExt.java::AbstractPipelineExt.closeDlqWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.releaseFileLock",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/RecordIOWriter.java::RecordIOWriter.writeEvent",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.deleteTailSegment",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.updateOldestSegmentReference"
+    ]
+  },
+  "fasterxml__jackson-databind-3621": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/DeserializationConfig.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java::StdDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/DeserializationConfig.java::DeserializationConfig"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers.handleNonArray",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers.PrimitiveArrayDeserializers",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers.createContextual",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java::StdDeserializer._parseIntPrimitive",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java::StdDeserializer._deserializeWrappedValue"
+    ]
+  }
+}

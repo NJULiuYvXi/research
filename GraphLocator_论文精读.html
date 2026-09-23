@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GraphLocator 论文精读 · 图引导的因果推理做 Issue 定位</title>
+<style>
+:root{
+  --bg:#f5f6f9;
+  --card:#ffffff;
+  --ink:#131722;
+  --muted:#5d6675;
+  --line:#e2e6ee;
+  --blue:#2f6df6;
+  --blue-soft:#eaf0ff;
+  --purple:#7350e8;
+  --purple-soft:#f0ecff;
+  --orange:#e2600c;
+  --orange-soft:#fff1e6;
+  --green:#0c9a5f;
+  --green-soft:#e6f7ef;
+  --red:#d93535;
+  --red-soft:#fdeaea;
+  --cw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+code,pre,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--cw);margin:0 auto;padding:0 24px;}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:40px;max-width:var(--cw);margin:0 auto;padding:0 24px 120px;}
+@media (max-width:1000px){.shell{grid-template-columns:1fr;gap:0}.toc{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 420px at 12% -10%, #dbe6ff 0%, rgba(219,230,255,0) 62%),
+    radial-gradient(760px 380px at 92% 0%, #ece4ff 0%, rgba(236,228,255,0) 60%),
+    linear-gradient(180deg,#ffffff 0%,#f7f8fc 100%);
+  border-bottom:1px solid var(--line);
+  padding:64px 0 52px;
+  margin-bottom:48px;
+}
+.hero .wrap{max-width:var(--cw)}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag{
+  font-size:12.5px;letter-spacing:.02em;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:600;
+}
+.tag.b{background:var(--blue-soft);border-color:#cddcff;color:#1f4fd0}
+.tag.p{background:var(--purple-soft);border-color:#ddd3ff;color:#5a37d6}
+.tag.o{background:var(--orange-soft);border-color:#ffd9bf;color:#c2510a}
+h1{
+  font-size:44px;line-height:1.18;margin:0 0 6px;letter-spacing:-.02em;font-weight:800;
+}
+h1 .sub{display:block;font-size:19px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:12px;line-height:1.55}
+.meta{margin-top:20px;color:var(--muted);font-size:14px;line-height:1.9}
+.meta b{color:var(--ink);font-weight:600}
+.hero-note{
+  margin-top:28px;padding:18px 20px;border-radius:14px;background:#fff;
+  border:1px solid var(--line);border-left:4px solid var(--blue);
+  box-shadow:0 6px 20px rgba(24,39,75,.05);
+  font-size:15.5px;
+}
+.hero-note b{color:var(--blue)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+@media (max-width:760px){.kpi{grid-template-columns:1fr}}
+.kpi .k{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+  box-shadow:0 4px 16px rgba(24,39,75,.04);
+}
+.kpi .k .n{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--blue)}
+.kpi .k .n.p{color:var(--purple)}
+.kpi .k .n.g{color:var(--green)}
+.kpi .k .l{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* ---------- toc ---------- */
+.toc{position:sticky;top:24px;align-self:start;padding-top:8px;font-size:14px}
+.toc .h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#98a0b0;font-weight:700;margin-bottom:12px}
+.toc a{
+  display:block;color:var(--muted);text-decoration:none;padding:6px 12px;border-left:2px solid var(--line);
+  border-radius:0 8px 8px 0;transition:.15s;line-height:1.45;
+}
+.toc a:hover{color:var(--ink);background:#eef1f7;border-left-color:#c3ccdd}
+.toc a.on{color:var(--blue);border-left-color:var(--blue);background:var(--blue-soft);font-weight:650}
+.toc .grp{margin-top:14px}
+
+/* ---------- content ---------- */
+section{margin-bottom:60px;scroll-margin-top:24px}
+h2{
+  font-size:27px;letter-spacing:-.015em;margin:0 0 6px;font-weight:750;
+  display:flex;align-items:baseline;gap:12px;
+}
+h2 .num{
+  font-size:13px;font-weight:800;color:#fff;background:var(--ink);
+  width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;
+  justify-content:center;flex:none;transform:translateY(-3px);
+}
+h3{font-size:19px;margin:34px 0 10px;font-weight:700;letter-spacing:-.01em}
+h4{font-size:16px;margin:22px 0 8px;font-weight:700;color:#2b3242}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+p{margin:12px 0}
+a{color:var(--blue)}
+ul,ol{margin:12px 0;padding-left:22px}
+li{margin:7px 0}
+strong{font-weight:700;color:#0d111a}
+em{font-style:normal;background:linear-gradient(180deg,transparent 62%,#ffe9a8 62%);padding:0 1px}
+code{
+  background:#f0f2f7;border:1px solid #e0e4ec;border-radius:5px;
+  padding:1.5px 6px;font-size:13.5px;color:#334;
+}
+pre{
+  background:#171b25;color:#dfe6f2;border-radius:12px;padding:18px 20px;overflow-x:auto;
+  font-size:13px;line-height:1.7;margin:16px 0;border:1px solid #0d1016;
+}
+pre .c{color:#7b869c}
+pre .k{color:#ffb26b}
+pre .s{color:#9ee493}
+pre .f{color:#7fc4ff}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0;
+  box-shadow:0 4px 18px rgba(24,39,75,.04);
+}
+.card.tight{padding:18px 20px}
+.card h4{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.call{
+  border-radius:12px;padding:16px 18px;margin:18px 0;font-size:15px;
+  border:1px solid;display:flex;gap:12px;align-items:flex-start;
+}
+.call .ic{flex:none;font-weight:800;font-size:13px;letter-spacing:.04em;padding:2px 8px;border-radius:6px;margin-top:2px}
+.call.b{background:var(--blue-soft);border-color:#cddcff;color:#1b3f9c}
+.call.b .ic{background:var(--blue);color:#fff}
+.call.g{background:var(--green-soft);border-color:#bfe9d5;color:#0a6b43}
+.call.g .ic{background:var(--green);color:#fff}
+.call.o{background:var(--orange-soft);border-color:#ffd9bf;color:#a34407}
+.call.o .ic{background:var(--orange);color:#fff}
+.call.r{background:var(--red-soft);border-color:#f7c9c9;color:#9c2020}
+.call.r .ic{background:var(--red);color:#fff}
+.call p{margin:0}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f7f8fb;font-weight:700;font-size:12.5px;color:#48506180;color:#485061;letter-spacing:.02em}
+td:first-child,th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+th:first-child{background:#f7f8fb}
+tbody tr:hover td{background:#fafbfe}
+tbody tr:hover td:first-child{background:#fafbfe}
+tr.hl td{background:var(--green-soft)!important;font-weight:700}
+tr.hl td:first-child{background:#d9f2e6!important}
+.cap{font-size:13px;color:var(--muted);margin:-8px 0 20px;padding-left:2px}
+.num-c{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- bars ---------- */
+.bars{margin:18px 0}
+.bar{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:12px;margin:9px 0;font-size:13.5px}
+.bar .nm{color:#39404f;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{background:#eef0f5;border-radius:6px;height:20px;overflow:hidden;position:relative}
+.bar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#8fb2ff,#2f6df6)}
+.bar .fl.dim{background:linear-gradient(90deg,#c9cfdb,#9aa3b4)}
+.bar .fl.p{background:linear-gradient(90deg,#bda6ff,#7350e8)}
+.bar .fl.o{background:linear-gradient(90deg,#ffc394,#e2600c)}
+.bar .fl.g{background:linear-gradient(90deg,#7fe0b4,#0c9a5f)}
+.bar .vl{font-variant-numeric:tabular-nums;color:#39404f;font-weight:650;text-align:right}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;transform:translateY(1px)}
+
+/* ---------- figure ---------- */
+figure{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px 14px;box-shadow:0 4px 18px rgba(24,39,75,.04)}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.6}
+figure svg{display:block;width:100%;height:auto}
+
+/* ---------- misc ---------- */
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:1px}
+.pill.b{background:var(--blue-soft);color:#1f4fd0}
+.pill.g{background:var(--green-soft);color:#0a6b43}
+.pill.o{background:var(--orange-soft);color:#a34407}
+.pill.r{background:var(--red-soft);color:#9c2020}
+.pill.n{background:#eef0f5;color:#4c5566}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:8px 16px;font-size:14.5px;margin:12px 0}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:16px;margin:20px 0;align-items:start}
+.step .sn{
+  width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.step .sb{padding-top:2px}
+.step .sb h4{margin:4px 0 6px}
+footer{border-top:1px solid var(--line);padding:32px 0 60px;color:var(--muted);font-size:13.5px}
+.small{font-size:13.5px;color:var(--muted)}
+hr.sep{border:0;border-top:1px solid var(--line);margin:34px 0}
+.formula{
+  background:#fbfcfe;border:1px solid var(--line);border-left:3px solid var(--purple);
+  border-radius:10px;padding:16px 20px;margin:18px 0;font-size:15px;text-align:center;
+}
+.formula .lb{font-size:12.5px;color:var(--muted);display:block;margin-top:8px;text-align:center}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:14px;margin:14px 0}
+.orig{
+  background:#f7f8fb;border:1px solid var(--line);border-left:3px solid #98a0b0;border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:"SFMono-Regular",Consolas,Menlo,monospace;
+  font-size:12.8px;line-height:1.7;color:#2b3242;
+}
+.orig::before{
+  content:"PAPER ORIGINAL";display:block;font-size:10.5px;letter-spacing:.14em;
+  color:#98a0b0;font-weight:700;margin-bottom:7px;font-family:inherit;
+}
+.orig b{color:#0d111a;background:#fff3cc;padding:0 2px;border-radius:2px}
+.src{font-size:12.5px;color:#98a0b0;margin:-4px 0 16px;display:block}
+.qlegend{
+  font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:12px 16px;margin:18px 0;line-height:1.7;
+}
+.qlegend b{color:var(--ink)}
+.ql{
+  display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;
+  background:#eef0f5;color:#4c5566;margin-right:5px;vertical-align:1px;
+}
+.ql.en{background:#e6f7ef;color:#0a6b43}
+.ql.zh{background:#fff1e6;color:#a34407}
+.tree{font-family:"SFMono-Regular",Consolas,monospace;font-size:13px;line-height:1.85;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;white-space:pre;color:#2c3340}
+.tree b{color:var(--blue)}
+.tree i{color:#98a0b0;font-style:normal}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tagrow">
+      <span class="tag b">arXiv 2512.22469</span>
+      <span class="tag">软件工程 / cs.SE</span>
+      <span class="tag">Issue Localization</span>
+      <span class="tag p">Causal Reasoning</span>
+      <span class="tag p">Repository Graph</span>
+      <span class="tag o">LLM Agent</span>
+    </div>
+
+    <h1>GraphLocator
+      <span class="sub">Graph-guided Causal Reasoning for Issue Localization<br>
+      用「因果图」把一句自然语言的 Issue，翻译成一组必须改的代码位置</span>
+    </h1>
+
+    <div class="meta">
+      <b>作者</b>：Wei Liu、Chao Peng、Pengfei Gao、Aofan Liu、Wei Zhang、Haiyan Zhao、Zhi Jin<br>
+      <b>单位</b>：北京大学高可信软件技术教育部重点实验室 &nbsp;·&nbsp; 字节跳动<br>
+      <b>代码</b>：<a href="https://github.com/oceaneLIU/GraphLocator" target="_blank">github.com/oceaneLIU/GraphLocator</a>
+      &nbsp;（已克隆到本地 <code>GraphLocator/code</code>）
+    </div>
+
+    <div class="hero-note">
+      <b>一句话总结：</b>以前的方法在仓库里「找相似的代码」，GraphLocator 改成在仓库里「找因果链」——
+      它先用 <em>RDFS</em>（仓库依赖分形结构）把代码库变成一张四层异构图，再让 LLM 沿着这张图做<em>溯因推理</em>，
+      逐步长出一张 <em>CIG</em>（因果 Issue 图）：节点是「子问题 + 它对应的代码」，边是「谁导致了谁」。
+      最后 CIG 上挂着的所有代码，就是答案。
+    </div>
+
+    <div class="kpi">
+      <div class="k"><div class="n">+19.49%</div><div class="l">函数级 <b>召回率</b> 平均绝对提升<br>（对比全部 baseline，Claude-3.5）</div></div>
+      <div class="k"><div class="n p">+11.89%</div><div class="l">函数级 <b>精确率</b> 平均绝对提升<br>把「乱捞一堆」的毛病治好了</div></div>
+      <div class="k"><div class="n g">+28.74%</div><div class="l">下游 <b>修复任务</b> 相对提升<br>（4 组实验的<b>平均值</b>，见 §13）</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc">
+    <div class="h">目录</div>
+    <a href="#s1">1 · 问题：Issue 定位为什么难</a>
+    <a href="#s2">2 · 已有路线与短板</a>
+    <a href="#s3">3 · 基座一：RDFS</a>
+    <a href="#s4">4 · 基座二：CIG</a>
+    <a href="#s5">5 · 方法总览</a>
+    <a href="#s6">6 · Phase I 症状定位</a>
+    <a href="#s7">7 · Phase II 动态 CIG</a>
+    <div class="grp"></div>
+    <a href="#s8">8 · 实验设置</a>
+    <a href="#s9">9 · 主结果 RQ1</a>
+    <a href="#s10">10 · 泛化性 RQ2</a>
+    <a href="#s11">11 · 消融 RQ3</a>
+    <a href="#s12">12 · 成本 RQ4</a>
+    <a href="#s13">13 · 下游修复</a>
+    <a href="#s14">14 · 结论与可借鉴点</a>
+    <div class="grp"></div>
+    <a href="#s15">15 · 代码仓库导览</a>
+    <a href="#s16">16 · 复现指南</a>
+  </nav>
+
+  <main>
+
+  <div class="qlegend">
+    <b>关于「引用」的说明（重要）</b><br>
+    本页严格区分两类内容，避免把意译当成原文：
+    <div style="margin-top:8px">
+      <span class="ql en">PAPER ORIGINAL</span> 灰底等宽框 = 论文<b>英文原文逐字引用</b>，下方标注出处（章节 / 页码）。<br>
+      <span class="ql zh">（译）</span> 标了「（译）」的引号内容 = 我做的<b>中文翻译或意译</b>，不是原文措辞。<br>
+      <span class="ql">无标记</span> 其余为我的归纳、比喻和评价，<b>不代表论文说法</b>。
+    </div>
+    <div style="margin-top:8px;color:#8b95a8">
+      出处里标的是 <b>PDF 页码</b>（即 <code>paper_raw.txt</code> 里的 <code>===== PAGE n =====</code>），
+      不是论文自身的刊头页码（那种是 1:2、1:15 形式）。想核对时直接搜 <code>paper_raw.txt</code> 对应的 PAGE 段即可。
+    </div>
+  </div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span>问题：Issue 定位为什么难</h2>
+  <p class="lead">Issue Localization（缺陷/需求定位）= 输入一句自然语言的问题描述，输出「仓库里哪些代码需要改」。</p>
+
+  <p>这是自动化软件工程里<b>性价比最高的第一步</b>：修一个 bug，开发者往往先花大量时间在「到底改哪儿」上。
+  而这件事恰恰是目前的 LLM 也做不好的。论文引言的第二节里有一句常被引用的话：</p>
+
+  <div class="orig">
+    Despite its importance, automating this task is fundamentally difficult; even <b>state-of-the-art large language models (LLMs) and frameworks</b> [39, 45, 47] <b>fail to localize the file to be changed over half of the issues</b> in recent benchmarks [50].
+  </div>
+  <span class="src">— §1 Introduction，论文第 2 页（<b>全文仅出现这一次</b>，摘要里没有）</span>
+
+  <p><b>译：</b>尽管这个任务很重要，但把它自动化在根本上就很难；即使是最先进的大模型和框架，
+  在最近的基准上也有<b>过半的 Issue 连「要改哪个文件」都定位不到</b>。</p>
+
+  <div class="call b">
+    <span class="ic">读这句时要留意</span>
+    <p><b>① 「recent benchmarks」用的是复数，但只给了 [50] 一个引用。</b>[50] 是
+    <i>Multi-SWE-bench: A Multilingual Benchmark for Issue Resolving</i>（arXiv:2504.02605）——
+    一个<b>多语言</b>基准（Java / TypeScript / JavaScript / Go / Rust / C / C++ / PHP 等）。
+    论文自己在 §5.1 里也一直写作「Multi-SWE-bench <b>Java</b>」，说明本文只用的是它的 <b>Java 子集</b>
+    （128 issue / 9 repo）。</p>
+
+    <p style="margin-top:8px"><b>② 对照论文自己的 Tab.2，量级完全不同。</b>
+    在 SWE-bench Lite 上，各 baseline 的文件级 SL 是 <b>61.67%–84.33%</b>
+    （Claude-3.5：Agentless 80.00、LocAgent 84.33、CoSIL 82.33、SWERank-Large 84.33；
+    最低的是 GPT-4o 版 CoSIL 61.67）。连最难的 Java 子集，文件级 SL 也在 <b>50.00%–70.16%</b>。
+    <b>整个 Tab.2 里没有任何一个方法的文件级 SL 低于 50%</b>。</p>
+
+    <p style="margin-top:8px"><b>③ 所以「过半定位不到」这个数字，在本文的实验里没法直接验证。</b>
+    因为它引的三个框架 <b>[39] OpenHands、[45] Agentless、[47] SWE-Agent</b>，
+    跟本文自己选的 5 个 baseline（SWERank / LocAgent / CoSIL …）<b>只有 Agentless 重叠</b>；
+    而且它指的是 [50] 的<b>全语言版本</b>，本文只测了其中的 Java 子集。
+    <b>方法集合不同 + 基准范围不同</b>——两者不是同一个实验。</p>
+
+    <p style="margin-top:8px"><b>④ 准确的读法</b>：这句话应当理解为
+    「在 Multi-SWE-bench 全语言版本上，用 OpenHands / Agentless / SWE-Agent 测评时，
+    文件级定位成功率不足 50%」。具体数字要去 [50] 原文查，<b>别拿本文 Tab.2 去对照</b>。</p>
+
+    <p style="margin-top:8px" class="small">顺带说明：SWE-bench Lite 只包含单文件 issue，所以那一栏 SL 和 REC 数值相同。</p>
+  </div>
+
+  <p>根因是一道<b>语义鸿沟</b>：Issue 描述是抽象、口语化、甚至含糊的自然语言；代码是具体、结构化、互相依赖的实体。
+  论文把这道鸿沟拆成了两种非常具体的「错配」，这是全文的骨架：</p>
+
+  <h3>A. 症状 → 病因 错配（symptom-to-cause mismatch）</h3>
+  <p>用户在 Issue 里报告的是<b>他看见的现象</b>，不是<b>引起现象的原因</b>。
+  比如 astropy 的 issue 标题是「<code>separability_matrix</code> 对嵌套 CompoundModel 算错了」——
+  这是<b>症状</b>。而真正要改的是 <code>_cstack</code>。
+  从 <code>separability_matrix</code> 到 <code>_cstack</code> 中间隔着好几跳调用关系，Issue 里一个字都没提。</p>
+  <p>→ 要定位病因，必须沿着仓库的依赖关系跑<em>多跳因果路径</em>。</p>
+
+  <h3>B. 一对多错配（one-to-many mismatch）</h3>
+  <p>一个高层 Issue 需要<b>多个互相依赖的代码实体协同修改</b>。
+  比如 agenta 的 issue「把 <code>/get_config</code> 这个 endpoint 加速一下」，实测调用链上有 6 个函数全都要动：
+  <code>get_config</code> → <code>fetch_base_by_id</code> → <code>list_variants_for_base</code> → <code>environment_db_to_output</code> → <code>add_variant_from_base_and_config</code> …</p>
+  <p>→ 不能只盯着一个入口点，必须把<b>整套相关实体都捞全</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 1080 420" role="img" aria-label="两类错配示意图">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#8b95a8"/>
+        </marker>
+        <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#d93535"/>
+        </marker>
+        <marker id="arB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#2f6df6"/>
+        </marker>
+      </defs>
+
+      <!-- left panel -->
+      <rect x="8" y="8" width="516" height="404" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+      <text x="30" y="42" font-size="15" font-weight="700" fill="#131722">(a) 症状→病因 错配</text>
+      <text x="30" y="64" font-size="12.5" fill="#5d6675">Issue 里只写了「症状」，真凶在几跳之外</text>
+
+      <rect x="30" y="86" width="470" height="86" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="46" y="110" font-size="12" font-weight="700" fill="#5d6675">ISSUE 原文</text>
+      <text x="46" y="132" font-size="12.5" fill="#131722" font-family="monospace">Modeling's `separability_matrix` does not</text>
+      <text x="46" y="150" font-size="12.5" fill="#131722" font-family="monospace">compute separability correctly for nested</text>
+      <text x="46" y="168" font-size="12.5" fill="#131722" font-family="monospace">CompoundModels</text>
+
+      <!-- chain -->
+      <rect x="60" y="216" width="182" height="46" rx="10" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="151" y="244" font-size="13" font-weight="700" fill="#a34407" text-anchor="middle">separability_matrix</text>
+      <text x="151" y="282" font-size="11" fill="#a34407" text-anchor="middle">已描述的症状</text>
+
+      <rect x="278" y="216" width="150" height="46" rx="10" fill="#f3f5fa" stroke="#d7dde8"/>
+      <text x="353" y="244" font-size="13" font-weight="600" fill="#4c5566" text-anchor="middle">_coord_matrix</text>
+      <text x="353" y="282" font-size="11" fill="#8b95a8" text-anchor="middle">中间跳（隐含）</text>
+
+      <rect x="464" y="216" width="120" height="46" rx="10" fill="#e6f7ef" stroke="#93d8b8"/>
+      <text x="524" y="244" font-size="13" font-weight="700" fill="#0a6b43" text-anchor="middle">_cstack</text>
+      <text x="524" y="282" font-size="11" fill="#0a6b43" text-anchor="middle">真·根因</text>
+
+      <path d="M242,239 L272,239" stroke="#8b95a8" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M428,239 L458,239" stroke="#8b95a8" stroke-width="2" marker-end="url(#ar)"/>
+
+      <path d="M151,196 L151,210" stroke="#d93535" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <path d="M60,196 C60,196 300,190 524,206" fill="none" stroke="#d93535" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arR)"/>
+      <text x="300" y="330" font-size="12.5" fill="#d93535" font-weight="700" text-anchor="middle">这段因果链 Issue 里完全没提，要自己顺着依赖图找</text>
+
+      <rect x="196" y="352" width="332" height="44" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="212" y="379" font-size="12.5" fill="#5d6675">GT 位置：<tspan font-family="monospace" fill="#131722">separable.py / _cstack</tspan>（不是 Issue 里那个函数）</text>
+
+      <!-- right panel -->
+      <rect x="556" y="8" width="516" height="404" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+      <text x="578" y="42" font-size="15" font-weight="700" fill="#131722">(b) 一对多 错配</text>
+      <text x="578" y="64" font-size="12.5" fill="#5d6675">一个 Issue 要改一整串相互依赖的函数</text>
+
+      <rect x="578" y="86" width="470" height="86" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="594" y="110" font-size="12" font-weight="700" fill="#5d6675">ISSUE 原文</text>
+      <text x="594" y="132" font-size="12.5" fill="#131722" font-family="monospace">Speed up the endpoint /get_config</text>
+      <text x="594" y="150" font-size="12.5" fill="#5d6675" font-family="monospace">The call to retrieve the configuration takes</text>
+      <text x="594" y="168" font-size="12.5" fill="#5d6675" font-family="monospace">1.20s ... significant number of queries!</text>
+
+      <!-- fan out -->
+      <rect x="578" y="200" width="196" height="40" rx="9" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="676" y="225" font-size="12.5" font-weight="700" fill="#a34407" text-anchor="middle">get_config（入口）</text>
+
+      <rect x="800" y="192" width="248" height="26" rx="7" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="812" y="210" font-size="11.5" fill="#1f4fd0" font-family="monospace">fetch_base_by_id</text>
+      <rect x="800" y="224" width="248" height="26" rx="7" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="812" y="242" font-size="11.5" fill="#1f4fd0" font-family="monospace">list_variants_for_base</text>
+      <rect x="800" y="256" width="248" height="26" rx="7" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="812" y="274" font-size="11.5" fill="#1f4fd0" font-family="monospace">environment_db_to_output</text>
+      <rect x="800" y="288" width="248" height="26" rx="7" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="812" y="306" font-size="11.5" fill="#1f4fd0" font-family="monospace">add_variant_from_base_and_config</text>
+      <rect x="800" y="320" width="248" height="26" rx="7" fill="#e6f7ef" stroke="#93d8b8"/>
+      <text x="812" y="338" font-size="11.5" fill="#0a6b43" font-family="monospace">… 共 6 处 GT 位置</text>
+
+      <path d="M774,212 C790,212 790,205 796,205" stroke="#2f6df6" stroke-width="1.8" fill="none" marker-end="url(#arB)"/>
+      <path d="M774,222 C790,222 790,237 796,237" stroke="#2f6df6" stroke-width="1.8" fill="none" marker-end="url(#arB)"/>
+      <path d="M774,232 C790,232 790,269 796,269" stroke="#2f6df6" stroke-width="1.8" fill="none" marker-end="url(#arB)"/>
+      <path d="M774,242 C790,242 790,301 796,301" stroke="#2f6df6" stroke-width="1.8" fill="none" marker-end="url(#arB)"/>
+      <path d="M774,252 C790,252 790,333 796,333" stroke="#2f6df6" stroke-width="1.8" fill="none" marker-end="url(#arB)"/>
+
+      <text x="814" y="375" font-size="12.5" fill="#1f4fd0" font-weight="700">只找到入口点 = 召回率崩盘</text>
+    </svg>
+    <figcaption>两类错配。左边缺的是「病因」，右边缺的是「全部相关者」——GraphLocator 的 CIG 恰好同时补上这两块。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span>已有三条路线，各缺一块</h2>
+  <p class="lead">论文把前人的工作分成两大类三条线，然后指出它们分别栽在哪儿。</p>
+
+  <div class="grid3">
+    <div class="card tight">
+      <h4>① 向量检索派</h4>
+      <p class="small"><b>代表：</b>SWERank-Large</p>
+      <p class="small">把代码实体和 Issue 都编码成向量，按相似度排序。通常是「先粗检索再重排」，取 top-10。</p>
+      <p class="small"><b>优点：</b>召回高，速度快，不需要 LLM。</p>
+      <p class="small" style="color:#9c2020"><b>死穴：</b>只懂「像不像」，不懂「谁导致谁」。为了召回高就狂捞，<b>精确率极低</b>——SWE-bench Lite 函数级 PRE 只有 6.57%。</p>
+    </div>
+    <div class="card tight">
+      <h4>② 固定流程派（procedural）</h4>
+      <p class="small"><b>代表：</b>Agentless</p>
+      <p class="small">按「文件 → 类 → 函数」的固定层级，逐层让 LLM 排序取 top-N。</p>
+      <p class="small"><b>优点：</b>结构清晰、便宜（$0.13/issue）。</p>
+      <p class="small" style="color:#9c2020"><b>死穴：</b>流程是写死的，<b>不能跨层级回头</b>。一旦第一层选错文件就全错；也抓不到「函数 A 调函数 B」这种跨层依赖，所以召回率低。</p>
+    </div>
+    <div class="card tight">
+      <h4>③ 智能体派（agentic）</h4>
+      <p class="small"><b>代表：</b>LocAgent、CoSIL</p>
+      <p class="small">把仓库解析成图，让 LLM 当 agent 自由探索、调工具搜。</p>
+      <p class="small"><b>优点：</b>灵活，能跟着依赖走。</p>
+      <p class="small" style="color:#9c2020"><b>死穴：</b>① 靠的是<b>「相关」而不是「因果」</b>，会捞一堆看着相关的噪声；② 多步推理时容易<b>注意力涣散</b>，同时处理一堆松散子问题，因果链断裂。LocAgent 在 SWE-bench Lite 函数级 PRE 只有 5.01%。</p>
+    </div>
+  </div>
+
+  <div class="call b">
+    <span class="ic">核心洞察</span>
+    <p>三条路线的通病是同一句：<b>它们都在问「什么和这个 Issue 像」，而正确的问题应该是「什么<u>导致</u>了这个 Issue」</b>。
+    GraphLocator 的整个设计就是把「相似度」换成「因果自由度」。</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1080 330" role="img" aria-label="各方法在两类错配场景下的召回-精确权衡">
+      <rect x="0" y="0" width="1080" height="330" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+      <text x="30" y="36" font-size="14.5" font-weight="700" fill="#131722">召回率 vs 精确率：各方法在困难场景下的位置（Claude-3.5 平均值）</text>
+      <text x="30" y="58" font-size="12.5" fill="#5d6675">理想位置是右上角；SWERank 偏右下（狂捞），LocAgent 偏右下更远（捞了但不对），GraphLocator 稳定在右上</text>
+
+      <!-- axes -->
+      <line x1="90" y1="290" x2="1010" y2="290" stroke="#c9cfdb" stroke-width="1.5"/>
+      <line x1="90" y1="290" x2="90" y2="90" stroke="#c9cfdb" stroke-width="1.5"/>
+      <text x="1010" y="312" font-size="12" fill="#5d6675" text-anchor="end">Recall →</text>
+      <text x="80" y="86" font-size="12" fill="#5d6675" text-anchor="end">PRE ↑</text>
+      <text x="90" y="308" font-size="11" fill="#98a0b0">30%</text>
+      <text x="400" y="308" font-size="11" fill="#98a0b0">40%</text>
+      <text x="700" y="308" font-size="11" fill="#98a0b0">50%</text>
+      <text x="990" y="308" font-size="11" fill="#98a0b0" text-anchor="end">60%</text>
+
+      <!-- gridlines -->
+      <line x1="90" y1="240" x2="1010" y2="240" stroke="#eef0f5"/>
+      <line x1="90" y1="190" x2="1010" y2="190" stroke="#eef0f5"/>
+      <line x1="90" y1="140" x2="1010" y2="140" stroke="#eef0f5"/>
+
+      <!-- points: recall mapped 30-60 -> x 90-1010 ; pre 0-25 -> y 290-110 -->
+      <g>
+        <circle cx="130" cy="188" r="8" fill="#9aa3b4"/>
+        <text x="146" y="192" font-size="12" fill="#4c5566">SWERank-Large</text>
+        <text x="146" y="208" font-size="10.5" fill="#8b95a8">REC 高但 PRE 很低</text>
+      </g>
+      <g>
+        <circle cx="330" cy="222" r="8" fill="#9aa3b4"/>
+        <text x="346" y="226" font-size="12" fill="#4c5566">Agentless（固定流程）</text>
+      </g>
+      <g>
+        <circle cx="660" cy="252" r="8" fill="#e2600c"/>
+        <text x="676" y="256" font-size="12" fill="#4c5566">LocAgent（自由探索）</text>
+        <text x="676" y="272" font-size="10.5" fill="#a34407">PRE 极低 = 过度扩展</text>
+      </g>
+      <g>
+        <circle cx="600" cy="185" r="8" fill="#7350e8"/>
+        <text x="616" y="189" font-size="12" fill="#4c5566">CoSIL（带剪枝）</text>
+      </g>
+      <g>
+        <circle cx="880" cy="122" r="11" fill="#2f6df6"/>
+        <circle cx="880" cy="122" r="18" fill="none" stroke="#2f6df6" stroke-opacity=".3" stroke-width="1.5"/>
+        <text x="700" y="112" font-size="13.5" font-weight="800" fill="#1f4fd0">GraphLocator</text>
+        <text x="700" y="130" font-size="11" fill="#1f4fd0">高召回 + 高精确，唯一右上角</text>
+      </g>
+    </svg>
+    <figcaption>趋势示意（非精确坐标），用于表达取舍关系：只有 GraphLocator 同时把两个轴都推上去了。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span>基座一：RDFS 仓库依赖分形结构</h2>
+  <p class="lead">RDFS = Repository Dependency Fractal Structure。一句话：把整个代码仓库变成一张「四层异构属性图」。</p>
+
+  <p>「分形（fractal）」这个词是点睛之笔：仓库从大到小是 <b>目录 → 文件 → 类 → 方法</b>，
+  每一层内部都有「谁引用谁」的关系，层与层之间又用「谁包含谁」串起来——<b>每一层都是上一层结构的缩小版</b>，所以叫分形。</p>
+
+  <h3>四个层次</h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>顶点类型 Vertex Type</th><th>关联代码片段 code(v)</th><th>层内边类型 type(e)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>L1</b> 包/目录</td><td>Package, Crate, Directory</td><td>包名 / 目录名</td><td>HasMember, ImportedBy</td></tr>
+        <tr><td><b>L2</b> 文件</td><td>Module（文件）</td><td>模块名</td><td>ImportedBy</td></tr>
+        <tr><td><b>L3</b> 类型</td><td>Class, Interface, Enum, Structure</td><td>类/接口/枚举签名</td><td>ExtendedBy, ImplementedBy, UsedBy</td></tr>
+        <tr><td><b>L4</b> 成员</td><td>Field, Method, Function</td><td>字段/方法/函数声明</td><td>UsedBy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">跨层唯一的边是 <code>HasMember</code>（包含关系）；层内则是 ImportedBy / ExtendedBy / ImplementedBy / UsedBy 这些依赖关系。</p>
+
+  <figure>
+    <svg viewBox="0 0 1080 400" role="img" aria-label="RDFS 四层结构">
+      <rect x="0" y="0" width="1080" height="400" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+
+      <!-- layer bands -->
+      <rect x="30" y="70" width="1020" height="66" rx="10" fill="#eaf0ff" opacity=".65"/>
+      <rect x="30" y="146" width="1020" height="66" rx="10" fill="#f0ecff" opacity=".65"/>
+      <rect x="30" y="222" width="1020" height="66" rx="10" fill="#fff1e6" opacity=".65"/>
+      <rect x="30" y="298" width="1020" height="66" rx="10" fill="#e6f7ef" opacity=".7"/>
+
+      <text x="46" y="48" font-size="13.5" font-weight="800" fill="#1f4fd0">Layer 1</text>
+      <text x="46" y="62" font-size="11" fill="#5d6675">Package / Crate / Directory</text>
+      <text x="46" y="130" font-size="0" fill="#000"></text>
+      <text x="380" y="48" font-size="13.5" font-weight="800" fill="#5a37d6">Layer 2</text>
+      <text x="380" y="62" font-size="11" fill="#5d6675">Module（文件）</text>
+      <text x="620" y="48" font-size="13.5" font-weight="800" fill="#a34407">Layer 3</text>
+      <text x="620" y="62" font-size="11" fill="#5d6675">Class / Interface / Enum</text>
+      <text x="880" y="48" font-size="13.5" font-weight="800" fill="#0a6b43">Layer 4</text>
+      <text x="880" y="62" font-size="11" fill="#5d6675">Field / Method / Function</text>
+
+      <!-- L1 nodes -->
+      <rect x="70" y="86" width="130" height="34" rx="8" fill="#fff" stroke="#b8ceff"/>
+      <text x="135" y="108" font-size="12" fill="#1f4fd0" text-anchor="middle" font-family="monospace">astropy/</text>
+      <rect x="222" y="86" width="130" height="34" rx="8" fill="#fff" stroke="#b8ceff"/>
+      <text x="287" y="108" font-size="12" fill="#1f4fd0" text-anchor="middle" font-family="monospace">modeling/</text>
+
+      <!-- L2 nodes -->
+      <rect x="70" y="162" width="180" height="34" rx="8" fill="#fff" stroke="#ddd3ff"/>
+      <text x="160" y="184" font-size="12" fill="#5a37d6" text-anchor="middle" font-family="monospace">separable.py</text>
+      <rect x="272" y="162" width="180" height="34" rx="8" fill="#fff" stroke="#ddd3ff"/>
+      <text x="362" y="184" font-size="12" fill="#5a37d6" text-anchor="middle" font-family="monospace">core.py</text>
+      <rect x="474" y="162" width="200" height="34" rx="8" fill="#fff" stroke="#ddd3ff"/>
+      <text x="574" y="184" font-size="12" fill="#5a37d6" text-anchor="middle" font-family="monospace">functional_models.py</text>
+
+      <!-- L3 nodes -->
+      <rect x="474" y="238" width="200" height="34" rx="8" fill="#fff" stroke="#ffd9bf"/>
+      <text x="574" y="260" font-size="12" fill="#a34407" text-anchor="middle" font-family="monospace">CompoundModel</text>
+      <rect x="696" y="238" width="170" height="34" rx="8" fill="#fff" stroke="#ffd9bf"/>
+      <text x="781" y="260" font-size="12" fill="#a34407" text-anchor="middle" font-family="monospace">Model</text>
+
+      <!-- L4 nodes -->
+      <rect x="70" y="314" width="176" height="34" rx="8" fill="#fff" stroke="#93d8b8"/>
+      <text x="158" y="336" font-size="11.5" fill="#0a6b43" text-anchor="middle" font-family="monospace">separability_matrix()</text>
+      <rect x="266" y="314" width="150" height="34" rx="8" fill="#fff" stroke="#93d8b8"/>
+      <text x="341" y="336" font-size="11.5" fill="#0a6b43" text-anchor="middle" font-family="monospace">_cstack()</text>
+      <rect x="436" y="314" width="140" height="34" rx="8" fill="#fff" stroke="#93d8b8"/>
+      <text x="506" y="336" font-size="11.5" fill="#0a6b43" text-anchor="middle" font-family="monospace">_separable()</text>
+      <rect x="596" y="314" width="160" height="34" rx="8" fill="#fff" stroke="#93d8b8"/>
+      <text x="676" y="336" font-size="11.5" fill="#0a6b43" text-anchor="middle" font-family="monospace">operators</text>
+
+      <!-- HasMember arrows -->
+      <path d="M135,120 L150,158" stroke="#c9cfdb" stroke-width="1.6" fill="none" marker-end="url(#arH)"/>
+      <path d="M287,120 L340,158" stroke="#c9cfdb" stroke-width="1.6" fill="none" marker-end="url(#arH)"/>
+      <path d="M240,196 L480,234" stroke="#c9cfdb" stroke-width="1.6" fill="none" marker-end="url(#arH)"/>
+      <path d="M160,196 C160,260 120,280 140,310" stroke="#c9cfdb" stroke-width="1.6" fill="none" marker-end="url(#arH)"/>
+      <path d="M341,196 L341,310" stroke="#c9cfdb" stroke-width="1.6" fill="none" marker-end="url(#arH)"/>
+
+      <!-- UsedBy -->
+      <path d="M246,331 L260,331" stroke="#2f6df6" stroke-width="2" fill="none" marker-end="url(#arB)"/>
+      <path d="M416,331 L430,331" stroke="#2f6df6" stroke-width="2" fill="none" marker-end="url(#arB)"/>
+
+      <!-- legend -->
+      <text x="880" y="330" font-size="11.5" fill="#8b95a8" text-anchor="end">灰色 = HasMember（跨层包含）</text>
+      <text x="880" y="348" font-size="11.5" fill="#2f6df6" text-anchor="end">蓝色 = UsedBy（层内依赖）</text>
+      <defs>
+        <marker id="arH" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill="#c9cfdb"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>RDFS 的四层分形结构：层内是「依赖」，跨层是「包含」。整张图就是 LLM 探索时的地图。</figcaption>
+  </figure>
+
+  <h3>形式化定义（原论文 Definition 2.1）</h3>
+  <p>RDFS 是一个 7 元组 <code>R = (V, E, T, C, type, code, layer)</code>：</p>
+  <dl class="kv">
+    <dt>V</dt><dd>顶点集合，每个顶点是仓库里的一个元素（目录/文件/类/方法…）</dd>
+    <dt>E ⊆ V × T<sub>E</sub> × V</dt><dd>边集合，带类型的二元关系。对边 <code>e=(u, ρ, v)</code>，称 e 是 u 的出边、v 的入边</dd>
+    <dt>T = T<sub>V</sub> ∪ T<sub>E</sub></dt>
+    <dd>T<sub>V</sub> = {dir, pkg, file, class, interface, enum, field, method, func, global_var}<br>
+        T<sub>E</sub> = {UsedBy, ImportedBy, ExtendedBy, ImplementedBy, HasMember}</dd>
+    <dt>C</dt><dd>代码片段集合，每个顶点关联一段代码 <code>code(v)</code></dd>
+    <dt>type</dt><dd>把顶点或边映射到它的类型</dd>
+    <dt>code</dt><dd><code>code: V → C</code>，顶点 → 代码片段</dd>
+    <dt>layer</dt><dd><code>layer: T<sub>V</sub> → {1..L}</code>，把顶点类型映射到层号</dd>
+  </dl>
+
+  <h4>三条关键性质（保证图「不乱」）</h4>
+  <ol>
+    <li><b>不跨层倒流</b>：任何边都是「层号小 → 层号大或相等」，即 <code>layer(type(u)) ≤ layer(type(v))</code>。不会出现函数指向目录这种乱序。</li>
+    <li><b>跨层只能靠包含</b>：如果 <code>layer(u) &gt; layer(v)</code>（从细粒度指向粗粒度），那这条边<b>只能</b>是 <code>HasMember</code>。也就是说「方法 → 类」只可能是成员关系。</li>
+    <li><b>层号是一个划分</b>：每个层号对应一个非空的顶点类型集合，彼此不交，并集是整个 T<sub>V</sub>。</li>
+  </ol>
+
+  <h3>怎么造出来的？</h3>
+  <div class="step">
+    <div class="sn">1</div>
+    <div class="sb">
+      <h4>tree-sitter 解析成 AST</h4>
+      <p>用 tree-sitter 把整个代码库解析成抽象语法树（跨语言，Python / Java 都吃）。这是「分形」骨架的数据来源。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">2</div>
+    <div class="sb">
+      <h4>抽取实体 + 打 HasMember 骨架</h4>
+      <p>用 tree-sitter 的 pattern-matching 语法把目录/文件/类/方法/字段这些实体抠出来，先只连 <code>HasMember</code> 边，形成干净的层级骨架。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">3</div>
+    <div class="sb">
+      <h4>静态分析补依赖边</h4>
+      <p>对 AST 做静态分析，找出 import、继承、函数调用等语义依赖，编码成 <code>ImportedBy</code> / <code>ExtendedBy</code> / <code>UsedBy</code>。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">4</div>
+    <div class="sb">
+      <h4>懒加载（lazy loading）</h4>
+      <p>这是工程上最关键的一招：<b>不一次性把整张图建完</b>。先只建便宜的同层 HasMember 骨架；
+      那些昂贵的跨层依赖边，<b>只有 agent 真的走到某个节点时，才按需分析并补上</b>。
+      好处有两个：① 构建快；② 增量更新方便——某个文件改了，删掉它的子图，从新 AST 重建再接回去就行。</p>
+    </div>
+  </div>
+
+  <div class="call g">
+    <span class="ic">为什么</span>
+    <p>RDFS 是 GraphLocator 的<b>「世界模型」</b>：LLM 不能凭空想象一个仓库长什么样，但可以先给它一张结构化地图，
+    再把「往哪走」这个决策交给 LLM。地图负责约束，LLM 负责判断——这就是「图引导」的含义。</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span>基座二：CIG 因果 Issue 图</h2>
+  <p class="lead">CIG = Causal Issue Graph。它是整篇论文的核心产物，也是最终的定位结果载体。</p>
+
+  <p>直觉上，CIG 是一张<b>有向图</b>：</p>
+  <ul>
+    <li><b>顶点</b> = 一个<b>子问题（sub-issue）</b>，用自然语言描述，并且「接地」到 RDFS 里的一些具体代码顶点；</li>
+    <li><b>边</b> = 两个子问题之间的<b>因果依赖</b>，每条边带一个概率，表示「LLM 估计的因果可能性」。</li>
+  </ul>
+
+  <h3>形式化定义（原论文 Definition 2.2）</h3>
+  <p>CIG 是关于 RDFS <code>R</code> 的 5 元组 <code>G(I, R) = (X, Y, R, φ, ψ)</code>：</p>
+  <dl class="kv">
+    <dt>X</dt><dd>子问题的集合，每个用自然语言描述</dd>
+    <dt>Y ⊆ X × X</dt><dd>子问题之间的有向因果边集合</dd>
+    <dt>R</dt><dd>对应的仓库 RDFS</dd>
+    <dt>φ : X → 2<sup>V</sup></dt><dd>把每个子问题映射到它在 RDFS 中对应的<b>一组顶点</b>（代码实体）</dd>
+    <dt>ψ : Y → [0, 1]</dt><dd>给每条因果边一个条件概率——「子问题 x 导致子问题 y 的可能性」</dd>
+  </dl>
+
+  <div class="call b">
+    <span class="ic">类比</span>
+    <p>CIG 可以看作是<b>「仓库领域的结构因果模型（SCM）」</b>：顶点 = SCM 里的因果变量，边 = 因果依赖，ψ = 条件效应参数，
+    φ 把抽象的因果变量<b>钉到具体代码上</b>。但有一个重要区别——CIG <b>不追求统计上可验证的因果效应</b>，
+    它只是给 LLM 的溯因推理提供一张结构化的假设图，帮它跑多跳因果链、拆解纠缠在一起的子问题。</p>
+  </div>
+
+  <h3>一个真实例子</h3>
+  <p>论文给出的 astropy issue 的 CIG 长这样（注意它是<b>倒着的树</b>：底层是真正因，顶层是 Issue）：</p>
+
+  <figure>
+    <svg viewBox="0 0 1080 470" role="img" aria-label="astropy issue 的 CIG 示例">
+      <rect x="0" y="0" width="1080" height="470" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+
+      <!-- issue root -->
+      <rect x="430" y="20" width="220" height="44" rx="10" fill="#131722"/>
+      <text x="540" y="48" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Issue: Nested model separability bug</text>
+
+      <!-- level 1 sub-issues -->
+      <rect x="40" y="120" width="220" height="52" rx="10" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="150" y="142" font-size="12" font-weight="650" fill="#a34407" text-anchor="middle">Recursive Model Traversal Issues</text>
+      <text x="150" y="160" font-size="10.5" fill="#a34407" text-anchor="middle" font-family="monospace">inputs_map / outputs_map</text>
+
+      <rect x="290" y="120" width="220" height="52" rx="10" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="400" y="142" font-size="12" font-weight="650" fill="#a34407" text-anchor="middle">Incorrect Matrix Computation</text>
+      <text x="400" y="160" font-size="10.5" fill="#a34407" text-anchor="middle" font-family="monospace">separability_matrix / _separable</text>
+
+      <rect x="540" y="120" width="220" height="52" rx="10" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="650" y="142" font-size="12" font-weight="650" fill="#a34407" text-anchor="middle">Operator Handling in Nested</text>
+      <text x="650" y="160" font-size="10.5" fill="#a34407" text-anchor="middle" font-family="monospace">__init__ / _apply_operators...</text>
+
+      <rect x="790" y="120" width="220" height="52" rx="10" fill="#fff1e6" stroke="#f0b183"/>
+      <text x="900" y="142" font-size="12" font-weight="650" fill="#a34407" text-anchor="middle">Oversimplified Model Traversal</text>
+      <text x="900" y="160" font-size="10.5" fill="#a34407" text-anchor="middle" font-family="monospace">operators</text>
+
+      <!-- level 2 -->
+      <rect x="290" y="230" width="220" height="52" rx="10" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="400" y="252" font-size="12" font-weight="650" fill="#1f4fd0" text-anchor="middle">Incorrect Separability Matrix</text>
+      <text x="400" y="270" font-size="10.5" fill="#1f4fd0" text-anchor="middle" font-family="monospace">_coord_matrix</text>
+
+      <rect x="540" y="230" width="220" height="52" rx="10" fill="#eaf0ff" stroke="#b8ceff"/>
+      <text x="650" y="252" font-size="12" font-weight="650" fill="#1f4fd0" text-anchor="middle">Failure to Preserve Hierarchy</text>
+      <text x="650" y="270" font-size="10.5" fill="#1f4fd0" text-anchor="middle" font-family="monospace">_cstack</text>
+
+      <!-- level 3 root -->
+      <rect x="415" y="340" width="220" height="52" rx="10" fill="#e6f7ef" stroke="#93d8b8"/>
+      <text x="525" y="362" font-size="12" font-weight="700" fill="#0a6b43" text-anchor="middle">Lost Compound Model Context</text>
+      <text x="525" y="380" font-size="10.5" fill="#0a6b43" text-anchor="middle" font-family="monospace">CompoundModel / _calculate_...</text>
+
+      <!-- edges with weights -->
+      <path d="M150,120 C150,90 300,70 470,64" stroke="#c9cfdb" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+      <text x="272" y="82" font-size="11" fill="#8b95a8">0.8</text>
+
+      <path d="M400,120 L490,64" stroke="#c9cfdb" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+      <text x="432" y="92" font-size="11" fill="#8b95a8">0.9</text>
+
+      <path d="M650,120 L590,64" stroke="#c9cfdb" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+      <text x="628" y="92" font-size="11" fill="#8b95a8">0.9</text>
+
+      <path d="M900,120 C900,90 760,70 610,64" stroke="#c9cfdb" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+      <text x="770" y="82" font-size="11" fill="#8b95a8">0.6</text>
+
+      <path d="M400,172 L400,226" stroke="#2f6df6" stroke-width="2" fill="none" marker-end="url(#arB)"/>
+      <text x="410" y="204" font-size="11" fill="#2f6df6">0.8</text>
+
+      <path d="M650,172 L650,226" stroke="#2f6df6" stroke-width="2" fill="none" marker-end="url(#arB)"/>
+      <text x="660" y="204" font-size="11" fill="#2f6df6">0.8</text>
+
+      <path d="M450,282 L500,336" stroke="#0c9a5f" stroke-width="2.2" fill="none" marker-end="url(#arG)"/>
+      <text x="446" y="316" font-size="11" fill="#0c9a5f">0.9</text>
+
+      <path d="M600,282 C600,300 570,320 556,338" stroke="#0c9a5f" stroke-width="2.2" fill="none" marker-end="url(#arG)"/>
+      <text x="612" y="316" font-size="11" fill="#0c9a5f">0.9</text>
+
+      <defs>
+        <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#0c9a5f"/>
+        </marker>
+      </defs>
+
+      <text x="40" y="420" font-size="12" fill="#5d6675">橙色 = 症状层（Issue 里能看到的）　·　</text>
+      <text x="300" y="420" font-size="12" fill="#2f6df6">蓝色 = 中间「解释桥」　·　</text>
+      <text x="470" y="420" font-size="12" fill="#0c9a5f">绿色 = 收敛到的根因</text>
+      <text x="40" y="446" font-size="12" fill="#131722" font-weight="650">读数：从 <tspan font-family="monospace">separability_matrix</tspan> 出发 → 经过 <tspan font-family="monospace">_coord_matrix</tspan>、<tspan font-family="monospace">_cstack</tspan> → 最终落到 <tspan font-family="monospace">CompoundModel</tspan>。0.8/0.9 这些数字是 LLM 打的因果概率。</text>
+    </svg>
+    <figcaption>论文 Fig.4 的复刻。CIG 像一棵「倒过来的树」：叶子是症状，根是 Issue，中间节点是解释桥；但因为路径会共用中间节点，严格说是图不是树。</figcaption>
+  </figure>
+
+  <div class="call o">
+    <span class="ic">关键</span>
+    <p>中间那些「解释桥」节点，就是解决 <b>症状→病因错配</b> 的钥匙：它们把「用户看到的现象」和「真正的缺陷」连起来，
+    每一跳都有 LLM 给出的因果概率撑着。而<b>每个节点都挂着不同的代码实体</b>，正是这一点同时解决了 <b>一对多错配</b>——
+    多个子问题各自接地到自己的代码，合起来就是完整的待改集合。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span>方法总览：两阶段流水线</h2>
+  <p class="lead">输入 Issue 文本 + 代码仓库；输出一组需要修改的代码实体。中间经过「先找症状，再顺藤摸瓜找病因」两个阶段。</p>
+
+  <figure>
+    <svg viewBox="0 0 1080 620" role="img" aria-label="GraphLocator 整体流水线">
+      <rect x="0" y="0" width="1080" height="620" rx="14" fill="#fbfcfe" stroke="#e2e6ee"/>
+
+      <!-- inputs -->
+      <rect x="40" y="30" width="240" height="82" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="60" y="56" font-size="12" font-weight="700" fill="#5d6675">INPUT ①</text>
+      <text x="60" y="78" font-size="12.5" fill="#131722">Issue 描述（自然语言）</text>
+      <text x="60" y="98" font-size="11" fill="#8b95a8" font-family="monospace">"separability_matrix ..."</text>
+
+      <rect x="40" y="128" width="240" height="82" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="60" y="154" font-size="12" font-weight="700" fill="#5d6675">INPUT ②</text>
+      <text x="60" y="176" font-size="12.5" fill="#131722">代码仓库 + commit</text>
+      <text x="60" y="196" font-size="11" fill="#8b95a8" font-family="monospace">astropy/astropy @ d16bfe0</text>
+
+      <!-- RDFS builder -->
+      <rect x="40" y="250" width="240" height="72" rx="10" fill="#f0ecff" stroke="#ddd3ff"/>
+      <text x="160" y="276" font-size="12.5" font-weight="700" fill="#5a37d6" text-anchor="middle">构建 RDFS</text>
+      <text x="160" y="296" font-size="11" fill="#5a37d6" text-anchor="middle">tree-sitter AST + 静态分析</text>
+      <text x="160" y="313" font-size="11" fill="#8b95a8" text-anchor="middle">懒加载：先骨架，用到再补边</text>
+
+      <path d="M280,71 L330,71 L330,286 L286,286" stroke="#c9cfdb" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+      <path d="M280,169 L330,169" stroke="#c9cfdb" stroke-width="1.8" fill="none"/>
+
+      <!-- PHASE I -->
+      <rect x="330" y="30" width="700" height="330" rx="14" fill="#eaf0ff" opacity=".45"/>
+      <text x="356" y="60" font-size="14.5" font-weight="800" fill="#1f4fd0">Phase I · 症状顶点定位</text>
+      <text x="356" y="80" font-size="11.5" fill="#3f5a94">Symptom Vertices Locating —— 最多 5 轮</text>
+
+      <rect x="356" y="98" width="200" height="70" rx="10" fill="#fff" stroke="#b8ceff"/>
+      <text x="456" y="124" font-size="12.5" font-weight="700" fill="#1f4fd0" text-anchor="middle">SearchAgent</text>
+      <text x="456" y="144" font-size="11" fill="#5d6675" text-anchor="middle">LLM + 工具调用循环</text>
+      <text x="456" y="160" font-size="11" fill="#8b95a8" text-anchor="middle">自主决定搜什么</text>
+
+      <rect x="600" y="98" width="190" height="70" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="695" y="120" font-size="12" font-weight="700" fill="#4c5566" text-anchor="middle">搜索工具集</text>
+      <text x="695" y="140" font-size="11" fill="#5d6675" text-anchor="middle" font-family="monospace">search_vertex</text>
+      <text x="695" y="156" font-size="11" fill="#5d6675" text-anchor="middle" font-family="monospace">search_edge / finish</text>
+
+      <rect x="838" y="98" width="170" height="70" rx="10" fill="#fff" stroke="#e2e6ee"/>
+      <text x="923" y="124" font-size="12" font-weight="700" fill="#4c5566" text-anchor="middle">语义过滤</text>
+      <text x="923" y="144" font-size="11" fill="#5d6675" text-anchor="middle">top-k 候选逐个判</text>
+      <text x="923" y="160" font-size="11" fill="#5d6675" text-anchor="middle">「是不是病因」</text>
+
+      <path d="M556,133 L594,133" stroke="#8b95a8" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M790,133 L832,133" stroke="#8b95a8" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M923,168 C923,196 456,196 456,172" stroke="#8b95a8" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <text x="690" y="212" font-size="11" fill="#8b95a8" text-anchor="middle">① invoke → ② execute → ③ return（循环，直到 finish）</text>
+
+      <rect x="356" y="240" width="652" height="96" rx="10" fill="#fff" stroke="#b8ceff"/>
+      <text x="376" y="264" font-size="12" font-weight="700" fill="#1f4fd0">输出：症状顶点集合 S ⊆ V</text>
+      <text x="376" y="286" font-size="11.5" fill="#4c5566">即「Issue 里描述的那些现象，对应到 RDFS 上哪些代码顶点」</text>
+      <text x="376" y="308" font-size="11.5" fill="#8b95a8" font-family="monospace">例：{ separability_matrix, CompoundModel.__init__, operators, ... }</text>
+      <text x="376" y="328" font-size="11" fill="#8b95a8">注意：这一步只保证「和 Issue 语义对齐」，不保证是根因</text>
+
+      <path d="M680,360 L680,404" stroke="#2f6df6" stroke-width="2.4" marker-end="url(#arB)"/>
+
+      <!-- PHASE II -->
+      <rect x="330" y="404" width="700" height="186" rx="14" fill="#fff1e6" opacity=".5"/>
+      <text x="356" y="432" font-size="14.5" font-weight="800" fill="#a34407">Phase II · 动态 CIG 发现</text>
+      <text x="356" y="452" font-size="11.5" fill="#a86a34">Dynamic CIG Discovering —— 最多 20 轮（max_turn = 20）</text>
+
+      <rect x="356" y="470" width="200" height="100" rx="10" fill="#fff" stroke="#f0b183"/>
+      <text x="456" y="494" font-size="12.5" font-weight="700" fill="#a34407" text-anchor="middle">优先级驱动的图扩展</text>
+      <text x="456" y="514" font-size="11" fill="#5d6675" text-anchor="middle">每轮只展开 1 个子问题</text>
+      <text x="456" y="532" font-size="11" fill="#5d6675" text-anchor="middle">按 Ψ(x) 从大往小取</text>
+      <text x="456" y="552" font-size="10.5" fill="#8b95a8" text-anchor="middle">新发现的子问题插回优先队列</text>
+
+      <rect x="600" y="470" width="190" height="100" rx="10" fill="#fff" stroke="#f0b183"/>
+      <text x="695" y="494" font-size="12.5" font-weight="700" fill="#a34407" text-anchor="middle">图引导的溯因推理</text>
+      <text x="695" y="514" font-size="11" fill="#5d6675" text-anchor="middle">取 φ(x) 的未访问邻居</text>
+      <text x="695" y="532" font-size="11" fill="#5d6675" text-anchor="middle">建成结构化 prompt</text>
+      <text x="695" y="552" font-size="10.5" fill="#8b95a8" text-anchor="middle">Issue + Mermaid 图 + 新观测</text>
+
+      <rect x="838" y="470" width="170" height="100" rx="10" fill="#fff" stroke="#f0b183"/>
+      <text x="923" y="494" font-size="12.5" font-weight="700" fill="#a34407" text-anchor="middle">CausalAgent</text>
+      <text x="923" y="514" font-size="11" fill="#5d6675" text-anchor="middle">LLM 判断：这些新顶点</text>
+      <text x="923" y="532" font-size="11" fill="#5d6675" text-anchor="middle">是不是 x 的原因？</text>
+      <text x="923" y="552" font-size="10.5" fill="#8b95a8" text-anchor="middle">加新子问题 / 改因果概率</text>
+
+      <path d="M556,520 L594,520" stroke="#8b95a8" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M790,520 L832,520" stroke="#8b95a8" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M923,570 C923,592 456,592 456,576" stroke="#8b95a8" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <text x="690" y="608" font-size="11" fill="#8b95a8" text-anchor="middle">④ 生成 → ⑤ 输入邻居 → ⑥ 因果推理 → ⑦ 扩展 → ⑧ 回灌（循环）</text>
+    </svg>
+    <figcaption>论文 Fig.5 的结构化重绘。注意右下的闭环：CIG 每一轮都在被 LLM「增量地」改写，所以叫 <b>dynamic</b> CIG discovering。</figcaption>
+  </figure>
+
+  <div class="call g">
+    <span class="ic">为什么是两阶段</span>
+    <p>因为「找症状」和「找病因」需要的搜索策略不一样。<b>Phase I 要发散</b>：Issue 描述可能提到好几个关键词、好几种粒度，
+    得广撒网把候选都捞上来；<b>Phase II 要收敛</b>：必须一次只盯一个子问题，沿着依赖链往深处挖，
+    否则 LLM 会同时处理一堆松散子问题、注意力分散、因果链断裂（论文明确说这是 agentic 方法的通病）。</p>
+  </div>
+
+  <h3>📌 一个重要但容易误解的点：哪些环节用 LLM，哪些不用</h3>
+  <p>整条流水线里，<b>只有两个环节会调用大模型</b>，其余全是传统静态分析：</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>环节</th><th>是否需要 LLM</th><th>靠什么实现</th><th>在哪个文件</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>① 克隆仓库 + tree-sitter 解析成 AST</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>tree-sitter（纯 C 解析器）</td>
+          <td><code>rdfs/.../tree_sitter_generator/finder.py</code></td>
+        </tr>
+        <tr>
+          <td>② 建 RDFS 层级骨架（HasMember）</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>AST pattern-matching 抽实体</td>
+          <td><code>rdfs/.../tree_sitter_generator/</code></td>
+        </tr>
+        <tr>
+          <td>③ 补层内依赖边（UsedBy / ImportedBy / ExtendedBy）</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>静态分析 + import 解析</td>
+          <td><code>resolve_import.py</code>、<code>finder.py</code></td>
+        </tr>
+        <tr>
+          <td>④ 懒加载（<code>incremental_add_dependency</code>）</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>同样的静态分析，只是<b>被 agent 触发</b>才开始跑</td>
+          <td><code>utils/construct_graph.py</code></td>
+        </tr>
+        <tr>
+          <td><b>⑤ Phase I 症状顶点定位</b></td>
+          <td><span class="pill b">需要</span></td>
+          <td>LLM 决定调哪个搜索工具（第 34 行）<br>+ 对 top-k 候选做语义过滤（第 105 行 <code>is_relevant</code>）</td>
+          <td><code>search_agent.py</code></td>
+        </tr>
+        <tr>
+          <td><b>⑥ Phase II 动态 CIG 发现</b></td>
+          <td><span class="pill b">需要</span></td>
+          <td>LLM 判断因果关系、生成/更新子问题节点、估因果概率 ψ</td>
+          <td><code>causal_agent.py</code>（第 117、150 行）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>代码层面的证据</h4>
+  <p>在整个 <code>rdfs/</code> 包里搜 <code>litellm</code> / <code>openai</code> / <code>anthropic</code> / <code>prompt</code>，
+  <b>命中数为 0</b>——建图包与 LLM 完全解耦。全仓库只有两个文件 import 了 LLM 调用层：</p>
+  <pre><span class="c"># 只有这两处</span>
+./search_agent.py:4:  from llms import get_llm_response
+./causal_agent.py:4:  from llms import get_llm_response</pre>
+
+  <h4>实测验证（本文档作者跑的）</h4>
+  <div class="card tight">
+    <p class="small">在 <b>不设置任何 API Key</b> 的前提下，给 <code>llms.get_llm_response</code> 装了一个<b>哨兵</b>
+    （一被调用就抛异常），然后对 GraphLocator 自己的源码仓库跑完整的 RDFS 构建：</p>
+    <pre><span class="c">API keys present:</span> NONE
+<span class="c">构建耗时:</span> 1.9 秒
+<span class="c">节点数:</span> 58    <span class="c">边数:</span> 122
+<span class="c">>>> 哨兵记录到的 LLM 调用次数:</span> <span class="k">0</span></pre>
+    <p class="small">建图成功产出 58 个节点 / 122 条边，而哨兵<b>一次都没被触发</b>——
+    这就是「构建 RDFS 不需要 LLM」的直接证据。</p>
+  </div>
+
+  <div class="call b">
+    <span class="ic">两个容易混淆的地方</span>
+    <p><b>① 「懒加载不需要 LLM」≠「懒加载不受 LLM 影响」。</b>
+    补边这件事本身是纯静态分析；但<b>什么时候补哪个文件</b>，是由 agent 的探索路径决定的——
+    也就是说 LLM 决定「触发时机」，静态分析负责「真正干活」。你说得对，干活那部分确实不用模型。</p>
+    <p style="margin-top:6px"><b>② 不需要 LLM，但需要别的东西</b>：建 RDFS 仍然要
+    <b>网络</b>（<code>git clone</code> 目标仓库）、<b>磁盘</b>（<code>--repo_playground</code> 会涨到几十 GB）
+    和 <b>C 编译器</b>（tree-sitter 语言库）。「无 LLM」不等于「无依赖」。</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span>Phase I：症状顶点定位（SearchAgent）</h2>
+  <p class="lead">目标：在 RDFS 里找出「和 Issue 描述语义对齐」的一组顶点 S。做法是让 LLM 当 agent，自己决定调哪个工具去搜。</p>
+
+  <h3>为什么要重新设计搜索工具？</h3>
+  <p>Issue 描述有个讨厌的特点：<b>非结构化、含糊、粒度还不统一</b>。具体带来两个挑战：</p>
+  <ol>
+    <li>描述会横跨多个抽象层次——有的 Issue 提的是文件名，有的提的是某个函数，甚至某个变量；</li>
+    <li>描述里可能藏着<b>隐含或显式的结构约束</b>——比如「A 里调用了 B」这种关系信息。</li>
+  </ol>
+  <p>论文的前作（LocAgent、CoSIL）的工具集不够用，所以这里做了三处增强：</p>
+  <div class="grid3">
+    <div class="card tight">
+      <h4>① 层感知查询</h4>
+      <p class="small">工具参数里带上<b>顶点类型</b>，可以指定「我只找 CLASS」而不是满仓库乱搜。</p>
+    </div>
+    <div class="card tight">
+      <h4>② 通配符部分匹配</h4>
+      <p class="small">参数可以用 <code>*</code>，允许只知道一部分信息（名字记不全、类型不确定）时也能搜。</p>
+    </div>
+    <div class="card tight">
+      <h4>③ 结构感知搜索</h4>
+      <p class="small">新增 <code>search_edge</code>，直接按<b>关系</b>搜——这是捕获「依赖信息」的关键。</p>
+    </div>
+  </div>
+
+  <h3>三个工具</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>工具名</th><th>参数</th><th>作用</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>search_vertex</code></td>
+          <td>vertex_name<br>vertex_type</td>
+          <td>按名字和类型在 RDFS 里检索顶点。<br>支持通配符；没有精确匹配时按<b>字符串编辑距离</b>做模糊搜索。</td>
+          <td><code>search_vertex("*", CLASS)</code><br><code>search_vertex("sep*", FUNC)</code></td>
+        </tr>
+        <tr>
+          <td><code>search_edge</code></td>
+          <td>src_vertex_type<br>src_vertex_name<br>edge_type<br>trg_vertex_type<br>trg_vertex_name</td>
+          <td>查询满足指定关系的一对顶点。<br>用来捕获 Issue 里的<b>结构约束</b>。</td>
+          <td><code>search_edge(CLASS, CompoundModel,<br>HasMember, METHOD, __init__)</code><br>
+              <code>search_edge(*, *, UsedBy, FUNC,<br>separability_matrix)</code></td>
+        </tr>
+        <tr>
+          <td><code>finish</code></td>
+          <td>—</td>
+          <td>声明搜索结束，返回已收集的顶点集合 S，进入 Phase II。</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">论文 Tab.1。注意 <code>search_edge(*, *, UsedBy, FUNC, separability_matrix)</code> 这句：它等价于「找出所有调用 separability_matrix 的地方」——这正是 issue 里没写、但定位根因必须知道的信息。</p>
+
+  <h3>这一阶段的 LLM 边界（Phase I 是<u>必须</u>用 LLM 的）</h3>
+  <p>跟建 RDFS 不同，<b>Phase I 是整个流程里 LLM 第一次登场的地方</b>，而且缺了它就跑不动——
+  因为它要做的决策（「该搜什么」）无法用规则写死。但拆开看，这一轮的四个步骤里只有两个动模型：</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>步骤</th><th>LLM</th><th>具体做什么</th><th>代码位置</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 生成工具调用</b></td>
+          <td><span class="pill b">需要</span></td>
+          <td>把 Issue 描述 + 工具 schema 交给模型，让它决定「下一个搜什么、用什么参数」</td>
+          <td><code>search_agent.py:34</code><br><code>get_llm_response(..., with_tool=True)</code></td>
+        </tr>
+        <tr>
+          <td>② 执行工具</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>遍历 <code>graph.nodes</code> / <code>graph.edges</code> 做名字、类型、关系匹配；<br>
+            精确匹配不到就用 <b>Levenshtein 编辑距离</b>模糊搜 top-5</td>
+          <td><code>utils/execute_search.py</code></td>
+        </tr>
+        <tr>
+          <td><b>③ 语义过滤</b></td>
+          <td><span class="pill b">需要</span></td>
+          <td>把候选的「文件路径 + 行号 + 代码」拼进 prompt，让模型逐个判断是不是病因，返回 <code>True/False</code>。<br>
+            <b>注意：只有候选数 ≥ <code>top_k</code> 时才走这一步</b>，候选不足就直接全收</td>
+          <td><code>search_agent.py:105</code><br><code>is_relevant()</code></td>
+        </tr>
+        <tr>
+          <td>④ 补依赖边（懒加载）</td>
+          <td><span class="pill g">不需要</span></td>
+          <td>静态分析，把该文件对应的跨层依赖边补进 RDFS</td>
+          <td><code>construct_graph.py</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call o">
+    <span class="ic">一个反直觉的实现细节</span>
+    <p><b>这里的「工具调用」不是真的 function call，而是让 LLM 写一段 Python 代码，再丢进 IPython 里执行。</b></p>
+    <p style="margin-top:6px">证据在 <code>utils/action.py</code>：动作类型叫 <code>RUN_IPYTHON</code>，对应的数据类叫
+    <code>IPythonRunCellAction</code>，字段是 <code>code</code>（不是 <code>arguments</code>）。
+    LLM 产出的其实是形如这样的一行<b>源码字符串</b>：</p>
+    <pre>search_node(node_type=<span class="s">'FILE'</span>, node_name=<span class="s">'myfile.py'</span>)
+search_edge(src_node_type=<span class="s">'*'</span>, src_node_name=<span class="s">'*'</span>, edge_type=<span class="s">'UsedBy'</span>,
+            trg_node_type=<span class="s">'FUNCTION'</span>, trg_node_name=<span class="s">'separability_matrix'</span>)</pre>
+    <p style="margin-top:6px">然后 <code>execute_search()</code> 起一个 <code>TerminalInteractiveShell</code>，
+    把 <code>search_node</code> / <code>search_edge</code> / <code>graph</code> 注入它的命名空间，最后
+    <code>ipython_shell.run_cell(code)</code> 真正执行。</p>
+    <p style="margin-top:6px"><b>⚠️ 安全提醒</b>：这意味着<b>模型生成的代码会被真实执行</b>（完整 Python 权限），
+    没有沙箱、没有白名单。跑公开可信的 issue 问题不大，但如果哪天要把它接到不可信的输入上，这里是个明确的攻击面。</p>
+  </div>
+
+  <h3>执行细节</h3>
+  <ul>
+    <li><b>轮数限制</b>：最多 5 轮（<code>--max_search_turn 5</code>），避免无限搜索。循环出口是 LLM 主动调 <code>finish</code>。</li>
+    <li><b>模糊匹配不用 LLM</b>：<code>string_distance()</code> 用的是 <code>Levenshtein.distance() / max(len)</code>，
+      一个归一化到 0~1 的纯字符串算法。<b>论文说的「fuzzy search based on string edit distance」就是它</b>，不是什么语义相似度模型。</li>
+    <li><b>顺带懒加载</b>：每选定一个顶点，就调用 <code>incremental_add_dependency()</code> 把这个文件对应的跨层依赖边补进 RDFS——
+      这就是 RDFS 懒加载实际发生的地方（补边本身仍是静态分析）。</li>
+  </ul>
+  <div class="call b">
+    <span class="ic">小技巧</span>
+    <p>prompt 里明确要求 agent「<b>先列出所有可能的关键词，然后一个一个调工具搜</b>」，并且「不要在搜索名里用 <code>.</code>」。
+    这种把搜索行为<b>结构化、流程化</b>的提示词设计，是 agent 类工作能不能稳定跑起来的关键。</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span>Phase II：动态 CIG 发现（CausalAgent）</h2>
+  <p class="lead">输入 RDFS <code>R</code>、Issue <code>I</code>、症状顶点 <code>S</code>；输出 CIG <code>G=(X, Y, R, φ, ψ)</code>。整个过程是一个优先队列驱动的循环。</p>
+
+  <h3>7.1 优先级驱动的图扩展</h3>
+  <p>问题在于：agent 类方法常常<b>多步推理不连贯</b>——LLM 同时处理好几个松散相关的子问题，因果焦点就丢了。
+  对策是<b>每轮只隔离并展开一个子问题</b>。那么问题变成：先展开哪个？</p>
+
+  <p>直觉：应该展开那个<b>最有潜力去影响别人的顶点</b>。形式化成优先级分数：</p>
+
+  <div class="formula">
+    <span class="mono" style="font-size:17px">Ψ(x) = 1 − ∏<sub>(x,y)∈Y</sub> ( 1 − ψ(x,y) )</span>
+    <span class="lb">ψ(x,y) 是 LLM 估计的「x 因果导致 y」的概率；Ψ(x) 是把 x 的所有出边概率做「至少一条成立」的合并</span>
+  </div>
+
+  <p>这个公式其实就是概率里经典的<b>「至少发生一次」</b>：<code>1 - ∏(1-pᵢ)</code>。
+  一个子问题如果有很多条高概率的出边（它对很多下游问题的解释力都强），它的 Ψ 就大，优先被展开。</p>
+
+  <div class="card tight">
+    <h4>举个直观例子</h4>
+    <p class="small">假设子问题 A 有两条出边：<code>A→I : 0.8</code>、<code>A→B : 0.7</code>，则
+    <code>Ψ(A) = 1 − (1−0.8)(1−0.7) = 1 − 0.06 = 0.94</code>。<br>
+    子问题 C 只有一条出边 <code>C→I : 0.9</code>，则 <code>Ψ(C) = 0.9</code>。<br>
+    虽然 C 的边概率更高，但 <b>A 拥有更大的「总解释力」，先展开 A</b>。</p>
+  </div>
+
+  <p>展开后，新发现的子问题带着自己的 Ψ 值插回优先队列，保证整个扩展过程<b>既聚焦又因果连贯</b>。</p>
+
+  <div class="call o">
+    <span class="ic">消融验证</span>
+    <p>把优先队列换成朴素的 FIFO 队列（<code>w/o priority queue</code>），函数级 F1 从 30.91% 掉到 29.54%。
+    论文对此的评论是（<b>译</b>）：<b>「LLM 估的因果概率虽然数值上不准，但它提供了一个有用的<u>相对</u>重要性度量」</b>——
+    不需要绝对值对，只需要排序对。</p>
+  </div>
+
+  <div class="orig">
+    This result further implies that though the <b>LLM-estimated causal dependency probabilities may not exactly reflect the true values</b>, they provide a <b>useful relative measure of the importance</b> among sub-issues.
+  </div>
+  <span class="src">— §5.3 RQ3 Ablation Study，论文第 15 页</span>
+
+  <h3>7.2 图引导的溯因推理（Graph-guided Abductive Reasoning）</h3>
+  <p>确定要展开 x 之后，怎么展开？答案是<b>用结构化上下文去引导 LLM 的因果推理</b>，而不是让它自由发挥。</p>
+
+  <h4>Step 1 · 找候选观测</h4>
+  <p>取 <code>φ(x)</code>（x 对应的代码顶点集合）里<b>还没访问过</b>的邻居顶点，得到「新观测集合」<code>O_t</code>：</p>
+  <div class="formula">
+    <span class="mono" style="font-size:15px">O<sub>t</sub> = { u ∈ V | ∃ v ∈ φ(x)\V, (u, ρ, v) ∈ E ∨ (v, ρ, u) ∈ E }</span>
+    <span class="lb">大白话：x 挂着的那些代码，在 RDFS 上「一跳可达且还没看过」的所有顶点</span>
+  </div>
+
+  <h4>Step 2 · 拼结构化 prompt</h4>
+  <p>传给 LLM 的四样东西：</p>
+  <ol>
+    <li>Issue 描述 <code>I</code>；</li>
+    <li>上一轮的 CIG <code>G_{t−1}</code>，用 <b>Mermaid 格式</b>序列化；</li>
+    <li>本轮要展开的子问题 <code>x</code>；</li>
+    <li>新观测的代码顶点列表 <code>O_t</code>。</li>
+  </ol>
+
+  <div class="call b">
+    <span class="ic">为什么用 Mermaid</span>
+    <p>Mermaid 是一种「用文本描述图」的格式，边就写成 <code>A --&gt;|0.9| B</code> 这样。
+    论文声称（<b>译</b>）：相比 JSON 或邻接表，LLM 解析 Mermaid 的图结构<b>更有效</b>，能更可靠地对因果关系做推理。这是个很实用的小结论。</p>
+    <div class="orig">
+      Mermaid is used since it provides a concise, text-based representation of graph data with explicit causal edges (e.g., A --&gt; B), which <b>LLMs parse effectively than Json or adjacent format</b>, allowing robust reasoning over causal relationships [4, 16].
+    </div>
+    <span class="src">— §3.2 Dynamic CIG Discovering，论文第 8 页</span>
+  </div>
+
+  <h4>Step 3 · LLM 更新 CIG</h4>
+  <p>LLM 判断 <code>O_t</code> 里每个候选「是不是 x 的原因或中间环节」，然后：</p>
+  <ul>
+    <li>如果是 → 新建一个子问题节点，挂上对应代码，加一条带概率的因果边；</li>
+    <li>如果有新观测说明某条边的可能性变大/变小 → <b>调整该边的概率</b>（prompt 里明确要求：不产生因果因素就降概率，否则升概率）；</li>
+    <li>如果发现这些新顶点跟 Issue 无关 → 什么都不加。</li>
+  </ul>
+
+  <h3>完整算法（论文 Algorithm 1）</h3>
+  <pre><span class="c">输入</span>: RDFS <span class="f">R</span> = (V, E, T, C, type, code, layer), Issue <span class="f">I</span>, 症状顶点 <span class="f">S</span> ⊆ V, 最大轮数 max_turn
+<span class="c">输出</span>: CIG <span class="f">G</span> = (X, Y, R, φ, ψ)
+
+ 1  t ← 0; visited ← ∅; O₀ ← S; 把 Issue I 表示成顶点 x_I
+ 2  G₀ ← CausalAgent(I, ∅, x_I, O₀)            <span class="c"># 第一次叫模型：从症状直接画一张初始因果图</span>
+ 3  优先队列 Q ← {(x, Ψ(x)) | x ∈ X₀, x ≠ x_I}，按 Ψ(x) <span class="k">降序</span>排
+ 4  visited ← ⋃_{x∈X₀} φ(x)
+ 5  <span class="k">while</span> Q 非空 <span class="k">and</span> t &lt; max_turn:
+ 6      t ← t + 1
+ 7      x ← Q.pop()                            <span class="c"># 取「总解释力」最大的子问题</span>
+ 8      O_t ← { u ∈ V | ∃v ∈ φ(x)\visited, (u,ρ,v) ∈ E ∨ (v,ρ,u) ∈ E }   <span class="c"># 一跳未访问邻居</span>
+ 9      G_t ← CausalAgent(I, G_{t−1}, x, O_t)   <span class="c"># 图引导溯因推理，LLM 改写 CIG</span>
+10      把 X_t \ X_{t−1}（新子问题）按各自的 Ψ 插回 Q
+11      visited ← (⋃_{x∈X_t} φ(x)) ∪ visited
+12  <span class="k">end</span>
+13  <span class="k">return</span> 最终的 CIG G_t</pre>
+
+  <div class="call g">
+    <span class="ic">两个 mismatch 怎么被解决的</span>
+    <p><b>症状→病因错配</b>：靠第 8、9 行。每次都往外扩一跳、让 LLM 判断这一跳的因果关系，
+    于是一步步搭出「症状 → 中间解释 → 根因」的多跳链。<br>
+    <b>一对多错配</b>：靠第 7、10、11 行。优先队列保证每个子问题都被<b>独立地</b>展开，
+    新子问题各自接地到自己的代码，最后 visited 集合自然覆盖多个互相依赖的实体。
+    这个过程本身就是论文说的 <b>dynamic issue disentangling（动态问题解耦）</b>——
+    把一个纠缠的大 Issue，拆成一串各自有代码落点的子问题。</p>
+  </div>
+
+  <h3>7.3 循环结束之后：CIG 到底怎么变成「结果」</h3>
+  <p>一个自然的想法是「图长完了，答案自然就出来了」。<b>大方向对，但有三处要说清。</b></p>
+
+  <h4>① CIG 本身不是结果，<code>φ</code> 才是</h4>
+  <p>代码里的 CIG 是一个 <code>nx.DiGraph</code>：</p>
+  <ul>
+    <li><b>节点</b>：用字母做 id（<code>A</code>、<code>B</code>…，<code>I</code> 固定表示 Issue 本身），属性有两个——
+      <code>name</code>（子问题的自然语言描述）和 <code>code_element</code>（接地的代码实体列表，就是定义里的 <code>φ</code>）；</li>
+    <li><b>边</b>：<code>weight</code> 就是因果概率 ψ。</li>
+  </ul>
+  <div class="call o">
+    <span class="ic">注意</span>
+    <p><b>最终定位结果里只用到 <code>code_element</code>（φ），子问题的文字描述和边的权重 ψ 都没被使用。</b>
+    那些「Recursive Model Traversal Issues」之类的节点名，作用是<b>给 LLM 自己看的推理脚手架</b>，
+    不是交付物。ψ 只在两个地方起作用：决定优先队列的展开顺序，以及序列化后喂给下游。</p>
+  </div>
+
+  <h4>② 从 CIG 到三层结果，靠一步纯字符串处理</h4>
+  <p><code>graphlocator.py</code> 最后调 <code>convert_results(cig, graph)</code>，把图摊平成三个列表：</p>
+  <pre>{
+  <span class="s">"found_files"</span>:     [<span class="s">"astropy/modeling/separable.py"</span>, ...],
+  <span class="s">"found_modules"</span>:   [<span class="s">"...separable.py::CompoundModel"</span>, ...],
+  <span class="s">"found_functions"</span>: [<span class="s">"...separable.py::_cstack"</span>, ...]
+}</pre>
+  <p>具体做法是 <code>reformat_entity_name()</code> 把每个接地实体重写成
+  <code>文件路径::类名.方法名</code> 的统一格式，再按 <code>::</code> 和 <code>.</code> 切分出文件 / 模块 / 函数三层。
+  <b>全程是字符串拼接和切分，一次 LLM 都不调。</b>产物写到 <code>results_dir/loc_results.json</code>。</p>
+
+  <h4>③ 循环有两个出口，图未必「长完整」</h4>
+  <p>看 <code>causal_agent.py</code> 的 <code>while</code>，退出条件是这两个之一：</p>
+  <ul>
+    <li><b>优先队列空了</b> —— 没有新的子问题可展开，正常收敛；</li>
+    <li><b><code>turn &gt; max_turn</code>（默认 20）</b> —— 打印 <code>Max turn reached, stopping.</code> 然后 <code>break</code>。</li>
+  </ul>
+  <p>撞上限时，<b>拿到的是一个被截断的图</b>：可能还有没展开的高优先级子问题。所以「第 20 轮停下的 CIG」
+  和「自然收敛的 CIG」质量不一样——这也是 §12 里 token 消耗会波动的原因之一。</p>
+  <p class="note"><b>论文公式 vs 代码实现</b>：论文写 <code>Ψ(x) = 1 − ∏(1 − ψ)</code>，
+  但代码里是 <code>max([出边的 weight])</code>——用「最强的单条出边」代替「至少一条成立」的概率合并。
+  消融实验表明这个简化版也够用（F1 30.91%），所以不是 bug，是工程取舍。</p>
+
+  <h4>④ CIG 有两个用途，不只是中间产物</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>出口</th><th>函数</th><th>产物</th><th>用在哪</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 摊平成定位结果</b></td>
+          <td><code>convert_results()</code></td>
+          <td><code>loc_results.json</code><br>（file / module / function 三层）</td>
+          <td>算 SL / REC / PRE / F1（§9–§11）</td>
+        </tr>
+        <tr>
+          <td><b>② 序列化成 Mermaid</b></td>
+          <td><code>networkx_to_mermaid()</code></td>
+          <td>带因果边和权重的 Mermaid 文本</td>
+          <td>拼进下游修复框架的 prompt（§13 的 <code>w/ struct.</code>）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">两条出口都是纯确定性代码，不再调用 LLM。第二条正是 §13 里「同一份定位结果，只差喂不喂 CIG」
+  那组对照实验的来源——<b>CIG 本身就是一个可复用的交付物</b>，而不是用完就扔的中间态。</p>
+
+  <div class="call r">
+    <span class="ic">🐛 官方代码里的一个 bug（实测确认）</span>
+    <p><code>graphlocator.py</code> 的 <code>--skip_exist</code> 是靠扫描 <code>results_dir/causal_graph/*.json</code>
+    来判断「这个 issue 跑过了」的：</p>
+    <pre>already_processed = [f.split(<span class="s">'.'</span>)[0] for f in
+                     os.listdir(f<span class="s">"{args.results_dir}/causal_graph/"</span>)
+                     if f.endswith(<span class="s">'.json'</span>)]</pre>
+    <p style="margin-top:6px"><b>但全仓库没有任何一行代码往这个目录里写过东西</b>（grep <code>causal_graph/</code>
+    只在这两行出现）。唯一的落盘是 <code>loc_results.json</code>。后果有两个：</p>
+    <ol style="margin-top:6px">
+      <li><b><code>--skip_exist</code> 完全失效</b>——它永远找不到「已处理」的 issue，每次都会从头重跑，
+        包括重复 clone 仓库和重复烧 token。</li>
+      <li><b>CIG 本身从不落盘</b>——进程结束就没了。想看生成的因果图，只能在运行时的
+        <code>print(self.networkx_to_mermaid())</code>（第 135 行）里从控制台抓。</li>
+    </ol>
+    <p style="margin-top:6px"><b>想修的话</b>：在 <code>generate_causal_graph()</code> 返回前把
+    <code>nx.node_link_data(causal_graph)</code> 序列化写到 <code>{results_dir}/causal_graph/{issue_id}.json</code>
+    即可（约 3 行）。改之前先想清楚格式，因为 <code>--skip_exist</code> 只认文件名里的 <code>issue_id</code>。</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">8</span>实验设置</h2>
+  <p class="lead">三个数据集、两个语言、三个粒度、四个指标、两个基座 LLM。</p>
+
+  <h3>数据集</h3>
+  <div class="grid3">
+    <div class="card tight">
+      <h4>SWE-bench Lite <span class="pill b">Python</span></h4>
+      <p class="small"><b>300</b> 个 issue，来自 11 个大型 Python 项目。</p>
+      <p class="small">从完整 SWE-bench（2294 issue）里启发式挑出来的 300 个，用来降评测成本但保持基准质量。含图片和外部链接的样本被剔除。</p>
+    </div>
+    <div class="card tight">
+      <h4>LocBench <span class="pill b">Python</span></h4>
+      <p class="small"><b>559</b> 个 issue，来自 <b>164</b> 个仓库。</p>
+      <p class="small">专门为代码定位任务设计的较新数据集。与 SWE-bench Lite 不同，它覆盖更广的 issue 类型：feature request、安全问题、性能问题、bug report 都有，分布更均衡。<br>
+      <span class="pill n">注</span> 原 560 个，因 AirbrakesV2 仓库 2025-06-25 起无法访问，剔除 1 个。</p>
+    </div>
+    <div class="card tight">
+      <h4>Multi-SWE-bench <span class="pill o">Java</span></h4>
+      <p class="small"><b>128</b> 个 issue，来自 9 个开源 Java 项目。</p>
+      <p class="small">构建流程严格：按 star 数和可运行性筛仓库 + 双标注 + 交叉复核，得到人工验证的 ground truth。</p>
+    </div>
+  </div>
+  <p class="small" style="text-align:center;color:#5d6675">合计 <b>987</b> 个 issue（300 + 559 + 128）——这也是后面消融实验「987 issues」的来源。</p>
+
+  <h3>Ground Truth 怎么抽？</h3>
+  <p>沿用前作做法：从 diff 形式的修复补丁里，按三个粒度抽位置。但前作抽出来的 GT <b>有缺失</b>，所以作者<b>基于 RDFS 重新抽了一遍</b>：</p>
+  <ul>
+    <li><b>文件级</b>：记录所有被修改文件的路径；</li>
+    <li><b>模块级</b>：在 RDFS 里找包含被改行的那个<b>外层结构单元</b>（class / enum / interface）；</li>
+    <li><b>函数级</b>：在 RDFS 里找直接包含被改行的 function / method。</li>
+  </ul>
+  <p class="note">这个分层定义既跟已有基准对齐，又提供了更细的监督信号——注意这也意味着 <b>GT 本身依赖于 RDFS 的质量</b>，是内部效度的一个隐含前提。</p>
+
+  <h3>四个指标</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指标</th><th>公式</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><b>SL</b> Success Location</td><td class="mono">(1/|I|) Σ 𝟙[L<sub>i</sub> ⊆ L′<sub>i</sub>]</td><td>预测集合是否<b>完全覆盖</b> GT（一个都不能漏）</td></tr>
+        <tr><td><b>REC</b> 召回率</td><td class="mono">(1/|I|) Σ |L<sub>i</sub>∩L′<sub>i</sub>| / |L<sub>i</sub>|</td><td>抓到了多少比例的 GT 位置</td></tr>
+        <tr><td><b>PRE</b> 精确率</td><td class="mono">(1/|I|) Σ |L<sub>i</sub>∩L′<sub>i</sub>| / |L′<sub>i</sub>|</td><td>惩罚「乱捞」——预测里有多少是对的</td></tr>
+        <tr><td><b>F1</b></td><td class="mono">(1/|I|) Σ 2|L<sub>i</sub>∩L′<sub>i</sub>| / (|L<sub>i</sub>|+|L′<sub>i</sub>|)</td><td>精确与召回的调和平均，同时惩罚漏和滥</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>对比方法（共 5 个 baseline）</h3>
+  <p>论文把它们分成两类，<b>每类只挑「前作里更好的那个」入选</b>，所以最终是 5 个：</p>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Baseline</th><th>论文<br>引用</th><th>类别</th><th>做法</th><th>参与评测的数据集</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>SWERank-Small</b><br><span class="small">检索派</span></td>
+          <td>[31]</td>
+          <td>embedding<br>-based</td>
+          <td>SWERankEmbed-Small <b>137M</b> 检索<br>+ SWERankLLM-Small <b>7B</b> 重排</td>
+          <td>SWE-bench Lite<br>LocBench</td>
+        </tr>
+        <tr>
+          <td><b>SWERank-Large</b><br><span class="small">检索派</span></td>
+          <td>[31]</td>
+          <td>embedding<br>-based</td>
+          <td>SWERankEmbed-Large <b>7B</b> 检索<br>+ SWERankLLM-Large <b>32B</b> 重排</td>
+          <td>SWE-bench Lite<br>LocBench</td>
+        </tr>
+        <tr>
+          <td><b>Agentless</b><br><span class="small">固定流程派</span></td>
+          <td>[45]</td>
+          <td>LLM<br>procedural</td>
+          <td>文件 → 类 → 函数，逐层 LLM 排序取 top-N<br>（Java 版用 MagentLess 实现）</td>
+          <td>三个数据集<br>全部参与</td>
+        </tr>
+        <tr>
+          <td><b>LocAgent</b><br><span class="small">智能体派</span></td>
+          <td>[6]</td>
+          <td>LLM<br>agentic</td>
+          <td>解析代码库建异构图 + 稀疏索引，<br>再让 agent 用工具检索</td>
+          <td>SWE-bench Lite<br>LocBench</td>
+        </tr>
+        <tr>
+          <td><b>CoSIL</b><br><span class="small">智能体派</span></td>
+          <td>[11]</td>
+          <td>LLM<br>agentic</td>
+          <td>用模块图 / 函数调用图找「Issue 没提到但可疑」的代码，<br>迭代搜索 + 剪枝</td>
+          <td>三个数据集<br>全部参与</td>
+        </tr>
+        <tr class="hl">
+          <td><b>GraphLocator</b><br><span class="small">本文</span></td>
+          <td>—</td>
+          <td>LLM<br>混合工作流</td>
+          <td>RDFS 建图 + agentic 症状定位<br>+ 因果图（CIG）溯因推理</td>
+          <td>三个数据集<br>全部参与</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">SWERank 取重排后 <b>top-10</b> 作为最终输出。Agentless / LocAgent / CoSIL 均用官方 GitHub 仓库 + 默认超参。</p>
+
+  <div class="call b">
+    <span class="ic">公平性说明</span>
+    <p><b>SWERank 和 LocAgent 是 Python 专属的</b>（SWERank 在 Python 仓库上微调，LocAgent 的底层图是 Python 专用），
+    所以它们<b>不参与 Multi-SWE-bench Java</b> 的评测——这也正是 Java 那部分只有 Agentless、CoSIL、GraphLocator 三家的原因。</p>
+  </div>
+
+  <h4>另外两个被当作「下游修复框架」的（不是定位 baseline）</h4>
+  <ul>
+    <li><b>Agentless</b> [45] —— 固定流程，§13 里被替换掉定位模块，用来看定位质量对修复率的影响。</li>
+    <li><b>Trae Agent</b> [37]（字节）—— agentic 框架，同样处理。</li>
+  </ul>
+  <p class="note">官方代码（论文 Data Availability 一节）：
+  <code>SalesforceAIResearch/SweRank</code> · <code>OpenAutoCoder/Agentless</code> ·
+  <code>gersteinlab/LocAgent</code> · <code>ZhonghaoJiang/CoSIL</code> ·
+  <code>bytedance/trae-agent</code></p>
+
+  <h3>实现细节</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>项目</th><th>设置</th></tr></thead>
+      <tbody>
+        <tr><td>基座 LLM</td><td><code>gpt-4o-2024-1120</code> 和 <code>claude-3-5-sonnet-20241022</code>（简称 GPT-4o / Claude-3.5）</td></tr>
+        <tr><td>解码</td><td>贪心解码（temperature = 0），降低随机性</td></tr>
+        <tr><td>Phase I 上限</td><td>5 轮搜索</td></tr>
+        <tr><td>Phase II 上限</td><td>max_turn = 20</td></tr>
+        <tr><td>硬件</td><td>64 核 Intel Xeon Platinum 8457C，Debian 10 Linux 5.4</td></tr>
+        <tr><td>Baseline 实现</td><td>全部用官方 GitHub 仓库 + 默认超参</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call r">
+    <span class="ic">效度威胁</span>
+    <p><b>数据泄漏</b>是作者自己主动点出的问题：他们没有选最新的模型（明确排除了 Claude-3.7、Claude-4-Opus、GPT-5），
+    而是选了训练数据跟 LocBench（2024 年 10 月之后收集）重叠概率较低的两个模型。
+    作者据此主张（<b>译</b>）：<b>即便存在泄漏，GraphLocator 依然全面领先，说明提升不只是背答案的结果</b>。</p>
+  </div>
+
+  <div class="orig">
+    Moreover, as shown in Tab. 2, GraphLocator consistently outperforms baselines even under potential leakage, <b>suggesting that its improvements are not merely a result of memorization</b>.
+  </div>
+  <span class="src">— §6.2 Threats to Validity（Internal validity），论文第 17–18 页</span>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">9</span>RQ1：主结果 —— 全面领先</h2>
+  <p class="lead">三个数据集 × 三个粒度 × 四个指标，GraphLocator 在 LLM 类方法里全部第一。</p>
+
+  <h3>函数级（最难、提升最大的一档）</h3>
+  <p>先看 <b>Claude-3.5</b> 下函数级的表现。这是最能体现「能不能精确定位根因」的粒度：</p>
+
+  <h4>SWE-bench Lite · 函数级 · Claude-3.5</h4>
+  <div class="bars">
+    <div class="bar"><span class="nm">SWERank-Large</span><span class="tr"><span class="fl dim" style="width:56.5%"></span></span><span class="vl">56.5</span></div>
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl dim" style="width:40.0%"></span></span><span class="vl">40.0</span></div>
+    <div class="bar"><span class="nm">LocAgent</span><span class="tr"><span class="fl dim" style="width:61.9%"></span></span><span class="vl">61.9</span></div>
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl dim" style="width:62.3%"></span></span><span class="vl">62.3</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl" style="width:73.2%"></span></span><span class="vl">73.2</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>Recall（%）</b>——GraphLocator 73.23，比最好的 baseline（CoSIL 62.27）高 11 个点。</p>
+
+  <div class="bars">
+    <div class="bar"><span class="nm">SWERank-Large</span><span class="tr"><span class="fl dim" style="width:6.6%"></span></span><span class="vl">6.6</span></div>
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl dim" style="width:18.8%"></span></span><span class="vl">18.8</span></div>
+    <div class="bar"><span class="nm">LocAgent</span><span class="tr"><span class="fl dim" style="width:5.0%"></span></span><span class="vl">5.0</span></div>
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl dim" style="width:15.9%"></span></span><span class="vl">15.9</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl p" style="width:20.5%"></span></span><span class="vl">20.5</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>Precision（%）</b>——注意 LocAgent 只有 5.01：它把「相关」当「因果」，捞了一大堆没用的；
+  GraphLocator 的精确率接近 LocAgent 的 <b>4 倍</b>。</p>
+
+  <h4>LocBench · 函数级 · Claude-3.5</h4>
+  <div class="bars">
+    <div class="bar"><span class="nm">SWERank-Large</span><span class="tr"><span class="fl dim" style="width:45.0%"></span></span><span class="vl">45.0</span></div>
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl dim" style="width:40.2%"></span></span><span class="vl">40.2</span></div>
+    <div class="bar"><span class="nm">LocAgent</span><span class="tr"><span class="fl dim" style="width:61.2%"></span></span><span class="vl">61.2</span></div>
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl dim" style="width:53.9%"></span></span><span class="vl">53.9</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl" style="width:69.4%"></span></span><span class="vl">69.4</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>Recall（%）</b>——69.39，比 LocAgent 的 61.19 高 8.2 个点。</p>
+
+  <div class="bars">
+    <div class="bar"><span class="nm">SWERank-Large</span><span class="tr"><span class="fl dim" style="width:7.9%"></span></span><span class="vl">7.9</span></div>
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl dim" style="width:22.9%"></span></span><span class="vl">22.9</span></div>
+    <div class="bar"><span class="nm">LocAgent</span><span class="tr"><span class="fl dim" style="width:6.8%"></span></span><span class="vl">6.8</span></div>
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl dim" style="width:20.1%"></span></span><span class="vl">20.1</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl p" style="width:28.9%"></span></span><span class="vl">28.9</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>Precision（%）</b>——28.86，是所有方法里唯一接近 30 的。</p>
+
+  <h4>Multi-SWE-bench Java · 函数级 · Claude-3.5</h4>
+  <div class="bars">
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl dim" style="width:33.1%"></span></span><span class="vl">33.1</span></div>
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl dim" style="width:42.1%"></span></span><span class="vl">42.1</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl" style="width:60.1%"></span></span><span class="vl">60.1</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>Recall（%）</b>——60.13 vs 42.05，优势最夸张：Java 项目里「多个模块协同修改」更普遍，正好是 GraphLocator 的强项。</p>
+
+<h3>完整数据表 ①　文件级（File level）</h3>
+    <div class="tw">
+    <table>
+    <thead>
+    <tr><th rowspan="2">数据集</th><th rowspan="2">方法</th><th colspan="4">GPT-4o</th><th colspan="4">Claude-3.5</th></tr>
+    <tr><th>SL</th><th>REC</th><th>PRE</th><th>F1</th><th>SL</th><th>REC</th><th>PRE</th><th>F1</th></tr>
+    </thead>
+    <tbody>
+    <tr><td rowspan="6"><b>SWE-bench<br>Lite</b></td><td>SWERank-Small</td><td class="num-c">80.67</td><td class="num-c">80.67</td><td class="num-c">27.84</td><td class="num-c">38.55</td><td class="num-c">80.67</td><td class="num-c">80.67</td><td class="num-c">27.84</td><td class="num-c">38.55</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">84.33</td><td class="num-c">84.33</td><td class="num-c">29.85</td><td class="num-c">41.28</td><td class="num-c">84.33</td><td class="num-c">84.33</td><td class="num-c">29.85</td><td class="num-c">41.28</td></tr>
+    <tr><td>Agentless</td><td class="num-c">77.00</td><td class="num-c">77.00</td><td class="num-c">25.67</td><td class="num-c">38.50</td><td class="num-c">80.00</td><td class="num-c">80.00</td><td class="num-c">26.67</td><td class="num-c">40.00</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">82.67</td><td class="num-c">82.67</td><td class="num-c">26.50</td><td class="num-c">37.95</td><td class="num-c">84.33</td><td class="num-c">84.33</td><td class="num-c">29.79</td><td class="num-c">41.15</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">61.67</td><td class="num-c">61.67</td><td class="num-c">12.49</td><td class="num-c">20.77</td><td class="num-c">82.33</td><td class="num-c">82.33</td><td class="num-c">16.91</td><td class="num-c">28.03</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">83.67</td><td class="num-c">83.67</td><td class="num-c">48.90</td><td class="num-c">56.76</td><td class="num-c">89.33</td><td class="num-c">89.33</td><td class="num-c">45.81</td><td class="num-c">55.17</td></tr>
+    <tr><td rowspan="6"><b>LocBench</b></td><td>SWERank-Small</td><td class="num-c">75.85</td><td class="num-c">81.17</td><td class="num-c">30.65</td><td class="num-c">40.51</td><td class="num-c">75.85</td><td class="num-c">81.17</td><td class="num-c">30.65</td><td class="num-c">40.51</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">78.35</td><td class="num-c">83.19</td><td class="num-c">33.29</td><td class="num-c">43.18</td><td class="num-c">78.35</td><td class="num-c">83.19</td><td class="num-c">33.29</td><td class="num-c">43.18</td></tr>
+    <tr><td>Agentless</td><td class="num-c">67.98</td><td class="num-c">72.95</td><td class="num-c">28.50</td><td class="num-c">39.67</td><td class="num-c">74.24</td><td class="num-c">79.19</td><td class="num-c">30.92</td><td class="num-c">43.03</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">74.06</td><td class="num-c">78.86</td><td class="num-c">28.21</td><td class="num-c">38.54</td><td class="num-c">83.36</td><td class="num-c">88.19</td><td class="num-c">33.00</td><td class="num-c">44.40</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">56.71</td><td class="num-c">60.75</td><td class="num-c">15.83</td><td class="num-c">23.88</td><td class="num-c">67.62</td><td class="num-c">71.33</td><td class="num-c">18.18</td><td class="num-c">27.87</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">75.49</td><td class="num-c">79.06</td><td class="num-c">47.34</td><td class="num-c">53.67</td><td class="num-c">84.97</td><td class="num-c">88.42</td><td class="num-c">48.13</td><td class="num-c">55.73</td></tr>
+    <tr><td rowspan="3"><b>Multi-SWE-bench<br>(Java)</b></td><td>Agentless</td><td class="num-c">57.26</td><td class="num-c">66.89</td><td class="num-c">29.56</td><td class="num-c">39.01</td><td class="num-c">58.87</td><td class="num-c">69.18</td><td class="num-c">34.64</td><td class="num-c">43.63</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">50.00</td><td class="num-c">57.68</td><td class="num-c">18.36</td><td class="num-c">25.94</td><td class="num-c">58.87</td><td class="num-c">65.70</td><td class="num-c">20.40</td><td class="num-c">29.25</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">64.52</td><td class="num-c">71.03</td><td class="num-c">48.20</td><td class="num-c">51.73</td><td class="num-c">70.16</td><td class="num-c">76.03</td><td class="num-c">43.26</td><td class="num-c">48.50</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="cap">文件级 SL 是「预测文件集合是否完全覆盖 GT 文件」——<b>这是 §1 那句「过半定位不到」最直接的对照数据</b>。</p>
+
+  <h3>完整数据表 ②　模块级（Module level）</h3>
+    <div class="tw">
+    <table>
+    <thead>
+    <tr><th rowspan="2">数据集</th><th rowspan="2">方法</th><th colspan="4">GPT-4o</th><th colspan="4">Claude-3.5</th></tr>
+    <tr><th>SL</th><th>REC</th><th>PRE</th><th>F1</th><th>SL</th><th>REC</th><th>PRE</th><th>F1</th></tr>
+    </thead>
+    <tbody>
+    <tr><td rowspan="6"><b>SWE-bench<br>Lite</b></td><td>SWERank-Small</td><td class="num-c">75.11</td><td class="num-c">76.00</td><td class="num-c">22.48</td><td class="num-c">32.96</td><td class="num-c">75.11</td><td class="num-c">76.00</td><td class="num-c">22.48</td><td class="num-c">32.96</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">78.67</td><td class="num-c">79.78</td><td class="num-c">26.27</td><td class="num-c">36.72</td><td class="num-c">78.67</td><td class="num-c">79.78</td><td class="num-c">26.27</td><td class="num-c">36.72</td></tr>
+    <tr><td>Agentless</td><td class="num-c">66.67</td><td class="num-c">67.33</td><td class="num-c">28.70</td><td class="num-c">38.08</td><td class="num-c">71.56</td><td class="num-c">72.52</td><td class="num-c">37.15</td><td class="num-c">46.28</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">64.89</td><td class="num-c">65.63</td><td class="num-c">10.64</td><td class="num-c">17.15</td><td class="num-c">72.44</td><td class="num-c">73.93</td><td class="num-c">6.55</td><td class="num-c">10.87</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">60.44</td><td class="num-c">61.41</td><td class="num-c">29.79</td><td class="num-c">37.81</td><td class="num-c">74.67</td><td class="num-c">75.63</td><td class="num-c">34.31</td><td class="num-c">44.86</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">70.67</td><td class="num-c">71.78</td><td class="num-c">41.01</td><td class="num-c">47.83</td><td class="num-c">80.44</td><td class="num-c">81.78</td><td class="num-c">38.63</td><td class="num-c">46.82</td></tr>
+    <tr><td rowspan="6"><b>LocBench</b></td><td>SWERank-Small</td><td class="num-c">68.17</td><td class="num-c">73.61</td><td class="num-c">26.50</td><td class="num-c">35.29</td><td class="num-c">68.17</td><td class="num-c">73.61</td><td class="num-c">26.50</td><td class="num-c">35.29</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">70.43</td><td class="num-c">75.65</td><td class="num-c">26.31</td><td class="num-c">35.79</td><td class="num-c">70.43</td><td class="num-c">75.65</td><td class="num-c">26.31</td><td class="num-c">35.79</td></tr>
+    <tr><td>Agentless</td><td class="num-c">59.65</td><td class="num-c">65.10</td><td class="num-c">33.87</td><td class="num-c">40.82</td><td class="num-c">65.41</td><td class="num-c">70.40</td><td class="num-c">40.65</td><td class="num-c">47.47</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">59.15</td><td class="num-c">65.02</td><td class="num-c">11.14</td><td class="num-c">17.38</td><td class="num-c">63.91</td><td class="num-c">70.38</td><td class="num-c">7.90</td><td class="num-c">12.61</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">47.87</td><td class="num-c">52.89</td><td class="num-c">35.11</td><td class="num-c">38.84</td><td class="num-c">59.90</td><td class="num-c">64.64</td><td class="num-c">38.17</td><td class="num-c">44.42</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">60.40</td><td class="num-c">65.38</td><td class="num-c">42.49</td><td class="num-c">46.41</td><td class="num-c">74.44</td><td class="num-c">80.27</td><td class="num-c">43.68</td><td class="num-c">49.98</td></tr>
+    <tr><td rowspan="3"><b>Multi-SWE-bench<br>(Java)</b></td><td>Agentless</td><td class="num-c">47.58</td><td class="num-c">59.61</td><td class="num-c">28.86</td><td class="num-c">36.18</td><td class="num-c">49.19</td><td class="num-c">62.00</td><td class="num-c">32.60</td><td class="num-c">39.96</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">43.55</td><td class="num-c">52.12</td><td class="num-c">33.95</td><td class="num-c">37.40</td><td class="num-c">45.97</td><td class="num-c">55.62</td><td class="num-c">32.90</td><td class="num-c">37.43</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">54.03</td><td class="num-c">64.69</td><td class="num-c">46.40</td><td class="num-c">47.19</td><td class="num-c">58.87</td><td class="num-c">70.44</td><td class="num-c">42.10</td><td class="num-c">46.32</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="cap">模块级 = 类 / 接口 / 枚举这一层。</p>
+
+  <h3>完整数据表 ③　函数级（Function level）</h3>
+    <div class="tw">
+    <table>
+    <thead>
+    <tr><th rowspan="2">数据集</th><th rowspan="2">方法</th><th colspan="4">GPT-4o</th><th colspan="4">Claude-3.5</th></tr>
+    <tr><th>SL</th><th>REC</th><th>PRE</th><th>F1</th><th>SL</th><th>REC</th><th>PRE</th><th>F1</th></tr>
+    </thead>
+    <tbody>
+    <tr><td rowspan="6"><b>SWE-bench<br>Lite</b></td><td>SWERank-Small</td><td class="num-c">51.26</td><td class="num-c">52.44</td><td class="num-c">6.06</td><td class="num-c">10.73</td><td class="num-c">51.26</td><td class="num-c">52.44</td><td class="num-c">6.06</td><td class="num-c">10.73</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">55.23</td><td class="num-c">56.50</td><td class="num-c">6.57</td><td class="num-c">11.61</td><td class="num-c">55.23</td><td class="num-c">56.50</td><td class="num-c">6.57</td><td class="num-c">11.61</td></tr>
+    <tr><td>Agentless</td><td class="num-c">53.43</td><td class="num-c">55.72</td><td class="num-c">14.44</td><td class="num-c">20.70</td><td class="num-c">37.91</td><td class="num-c">40.01</td><td class="num-c">18.75</td><td class="num-c">23.27</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">51.99</td><td class="num-c">54.48</td><td class="num-c">7.24</td><td class="num-c">12.28</td><td class="num-c">58.48</td><td class="num-c">61.94</td><td class="num-c">5.01</td><td class="num-c">8.60</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">46.21</td><td class="num-c">48.35</td><td class="num-c">11.37</td><td class="num-c">18.05</td><td class="num-c">59.21</td><td class="num-c">62.27</td><td class="num-c">15.94</td><td class="num-c">24.69</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">60.65</td><td class="num-c">63.18</td><td class="num-c">20.82</td><td class="num-c">27.29</td><td class="num-c">70.76</td><td class="num-c">73.23</td><td class="num-c">20.51</td><td class="num-c">27.73</td></tr>
+    <tr><td rowspan="6"><b>LocBench</b></td><td>SWERank-Small</td><td class="num-c">37.52</td><td class="num-c">43.47</td><td class="num-c">7.63</td><td class="num-c">12.03</td><td class="num-c">37.52</td><td class="num-c">43.47</td><td class="num-c">7.63</td><td class="num-c">12.03</td></tr>
+    <tr><td>SWERank-Large</td><td class="num-c">38.42</td><td class="num-c">44.98</td><td class="num-c">7.88</td><td class="num-c">12.45</td><td class="num-c">38.42</td><td class="num-c">44.98</td><td class="num-c">7.88</td><td class="num-c">12.45</td></tr>
+    <tr><td>Agentless</td><td class="num-c">44.88</td><td class="num-c">53.90</td><td class="num-c">20.06</td><td class="num-c">25.07</td><td class="num-c">32.50</td><td class="num-c">40.19</td><td class="num-c">22.94</td><td class="num-c">25.73</td></tr>
+    <tr><td>LocAgent</td><td class="num-c">43.99</td><td class="num-c">53.96</td><td class="num-c">9.82</td><td class="num-c">14.53</td><td class="num-c">50.45</td><td class="num-c">61.19</td><td class="num-c">6.80</td><td class="num-c">10.50</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">39.50</td><td class="num-c">46.06</td><td class="num-c">15.68</td><td class="num-c">21.29</td><td class="num-c">45.60</td><td class="num-c">53.94</td><td class="num-c">20.13</td><td class="num-c">26.31</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">46.32</td><td class="num-c">54.06</td><td class="num-c">25.92</td><td class="num-c">29.36</td><td class="num-c">60.32</td><td class="num-c">69.39</td><td class="num-c">28.86</td><td class="num-c">33.35</td></tr>
+    <tr><td rowspan="3"><b>Multi-SWE-bench<br>(Java)</b></td><td>Agentless</td><td class="num-c">34.82</td><td class="num-c">48.71</td><td class="num-c">16.10</td><td class="num-c">21.09</td><td class="num-c">25.00</td><td class="num-c">33.11</td><td class="num-c">19.72</td><td class="num-c">21.06</td></tr>
+    <tr><td>CoSIL</td><td class="num-c">36.61</td><td class="num-c">44.02</td><td class="num-c">15.68</td><td class="num-c">20.99</td><td class="num-c">31.25</td><td class="num-c">42.05</td><td class="num-c">17.40</td><td class="num-c">21.69</td></tr>
+    <tr class="hl"><td>GraphLocator</td><td class="num-c">39.29</td><td class="num-c">51.51</td><td class="num-c">21.30</td><td class="num-c">24.65</td><td class="num-c">46.43</td><td class="num-c">60.13</td><td class="num-c">24.56</td><td class="num-c">26.64</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="cap">函数级最难，也是 GraphLocator 优势最大的一档。</p>
+  <p class="cap">论文 Tab.2 全量数据（三个数据集 × 三个粒度 × 四个指标 × 两个基座模型）。粗体为每列最优。绿色行 = GraphLocator。<br><b>注意 SWERank 两列数值相同</b>——它是无基座模型的 embedding 方法，论文在表里把同一组数印在 GPT-4o 和 Claude-3.5 下面。<br>Markdown 版同一份数据：<code>table2_full_data.md</code>。</p>
+
+    <h3>三条可读出的结论</h3>
+  <div class="grid3">
+    <div class="card tight">
+      <h4>① 粒度越细，优势越大</h4>
+      <p class="small">文件级 / 模块级的提升小于函数级。原因：粗粒度搜索空间小，光靠「差不多对」的召回就够了；
+      但函数级要求<b>在紧密相关却非因果的实体之间做区分</b>，这正是因果图的用武之地。</p>
+      <p class="small">平均 F1 提升：文件级 21.33%（GPT-4o）/ 16.79%（Claude-3.5）；模块级 14.18% / 12.64%；<b>函数级 8.16% / 9.46%</b>（这里相对值小是因为基础分低、绝对增量更值钱）。</p>
+    </div>
+    <div class="card tight">
+      <h4>② 精确率大幅提升，召回率不掉</h4>
+      <p class="small">这是最关键的一点。<b>不是用「少猜」换精度</b>——召回还涨了。
+      说明图引导的溯因推理真的在<b>过滤掉不相关的顶点</b>，同时没漏掉该找的。</p>
+      <p class="small">论文对此的说法（<b>译</b>）：「没有显式的结构引导时，agent 方法倾向于<b>过度扩展搜索空间</b>，引入虚假候选，严重拉低 PRE」。</p>
+      <div class="orig">This implies that <b>without explicit structural guidance, agent-based methods tend to over-expand the search space, introducing spurious candidates and severely lowering PRE</b>.</div>
+    </div>
+    <div class="card tight">
+      <h4>③ 对「相似度不是因果」的直接证伪</h4>
+      <p class="small">SWERank-Large 在粗粒度上 SL / REC 甚至能赢 GPT-4o——因为它一次捞一大堆，总能蒙中。
+      但函数级 PRE 只有 6.57% / 7.88%。</p>
+      <p class="small">论文的结论句（<b>译</b>）：<b>「在代码定位里，处理<u>因果</u>而不是<u>相似度</u>才是关键」</b>。</p>
+      <div class="orig">...demonstrating that <b>addressing causality rather than similarity is crucial in code localization</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span>RQ2：泛化性 —— 任务越难，优势越大</h2>
+  <p class="lead">把「任务难度」量化成两个维度，看各方法随难度怎么退化。全部实验基于 Claude-3.5。</p>
+
+  <h3>维度一：症状→病因距离（symptom-to-cause distance）</h3>
+  <p>定义：从 Issue 里提到的节点，到所有 GT 函数，需要<b>在 RDFS 上走几跳</b>。算法是：</p>
+  <div class="formula">
+    <span class="mono" style="font-size:16px">d(T, C) = max<sub>t∈T</sub> min<sub>c∈C</sub> d(t, c)</span>
+    <span class="lb">C = 从 Issue 描述里抽关键词、映射到 RDFS 的同名节点；T = GT 函数映射的节点。取「最远的那个 GT 到最近关键词的距离」</span>
+  </div>
+  <p class="small">如果 GT 函数在 Issue 里被明确提到，距离就是 0。没有可抽取关键词、或映射不到节点的实例会被排除。</p>
+
+  <div class="bars">
+    <div class="bar"><span class="nm">距离 = 0</span><span class="tr"><span class="fl" style="width:95.6%"></span></span><span class="vl">95.6</span></div>
+    <div class="bar"><span class="nm">距离 = 1</span><span class="tr"><span class="fl" style="width:79%"></span></span><span class="vl">~79</span></div>
+    <div class="bar"><span class="nm">距离 = 2</span><span class="tr"><span class="fl" style="width:68%"></span></span><span class="vl">~68</span></div>
+    <div class="bar"><span class="nm">距离 = 3</span><span class="tr"><span class="fl" style="width:58%"></span></span><span class="vl">~58</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px"><b>GraphLocator 的 Recall 随距离退化</b>（距离 0 处论文明确给出 95.59% 的高点）。
+  所有方法都在随距离下降，但 GraphLocator 的曲线始终在最上面。</p>
+
+  <div class="card">
+    <h4>三个趋势（论文原文提炼）</h4>
+    <ol>
+      <li><b>距离越大，全员掉分</b>：SL 和 REC 随距离增长一致下滑——因果链越长越难追，这符合直觉。</li>
+      <li><b>GraphLocator 始终最好</b>：即使在距离 0（Issue 直接点名了函数），它也能拿到 95.59% REC 和最高精确率——说明它<b>层感知的 RDFS 设计有效</b>，不是靠瞎蒙。</li>
+      <li><b>baseline 的取舍全都偏了</b>：
+        <ul>
+          <li>SWERank 在距离 0 处跟 GraphLocator 差距<b>最大</b>——明明答案就在 Issue 里，向量相似度还是找不准；</li>
+          <li>Agentless 掉得最<b>陡</b>，因为它完全没有结构上下文；不过它靠「每层只留 top-n」保住了相对高的精确率；</li>
+          <li>CoSIL 在距离 3、4 时 PRE 和 F1 接近 GraphLocator（剪枝模块有用），但缺了显式因果路径推理，<b>REC 和 SL 很低</b>；</li>
+          <li>LocAgent 的 PRE 和 F1 <b>特别低</b>——它分不清「相关代码」和「真正致病代码」，捞回一大堆非因果片段。</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <h3>维度二：GT 涉及的函数个数（一对多程度）</h3>
+  <p>这就是「一对多错配」的严重程度。函数越多，说明需要协同修改的实体越多。</p>
+
+  <div class="bars">
+    <div class="bar"><span class="nm">1 个函数</span><span class="tr"><span class="fl g" style="width:100%"></span></span><span class="vl">基准</span></div>
+    <div class="bar"><span class="nm">2 个函数</span><span class="tr"><span class="fl g" style="width:82%"></span></span><span class="vl">↓</span></div>
+    <div class="bar"><span class="nm">3 个函数</span><span class="tr"><span class="fl g" style="width:68%"></span></span><span class="vl">↓</span></div>
+    <div class="bar"><span class="nm">4 个函数</span><span class="tr"><span class="fl g" style="width:56%"></span></span><span class="vl">↓</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px">趋势：SL / REC 单调下降（要捞全越来越难）；但 <b>PRE / F1 反而是上升的</b>——因为选项变多，预测更容易撞对一部分。这个反向趋势论文专门解释过。</p>
+
+  <div class="card">
+    <h4>各方法在函数数增长时的表现</h4>
+    <ul>
+      <li><b>GraphLocator</b>：全区间内 REC / PRE 平衡最好，SL 和 REC 远高于向量方法，体现对多函数场景的稳健性。</li>
+      <li><b>Agentless</b>：缺结构推理，函数数一多，SL / REC 断崖式下跌。</li>
+      <li><b>LocAgent</b>：只有 1 个函数时跟 GraphLocator 差不多；函数一多就<b>失去追踪多函数依赖的能力</b>——因为它没有 CIG 的引导。</li>
+      <li><b>CoSIL</b>：剪枝带来更高精确率，但代价是召回率下降——典型的「剪太狠」。</li>
+    </ul>
+  </div>
+
+  <div class="call b">
+    <span class="ic">一句话</span>
+    <p>任务越难（因果链越长 / 要改的地方越多），GraphLocator 相对优势越大。这正好说明它的增益来自<b>机制本身</b>，而不是某个数据集的运气。</p>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="num">11</span>RQ3：消融实验 —— 每个零件都不能少</h2>
+  <p class="lead">把四个关键组件逐个拿掉，看谁最要命。全部基于 Claude-3.5，在 987 个 issue 上取平均。</p>
+
+  <h4>四个消融变体</h4>
+  <ul>
+    <li><span class="pill b">Phase I</span> <code>w/o search_vertex</code>：去掉按名字/类型检索顶点的工具</li>
+    <li><span class="pill b">Phase I</span> <code>w/o search_edge</code>：去掉按关系检索的工具（就搜不到「谁调用了 X」）</li>
+    <li><span class="pill o">Phase II</span> <code>w/o priority queue</code>：优先队列换成朴素 FIFO 队列</li>
+    <li><span class="pill o">Phase II</span> <code>w/o CIG guidance</code>：prompt 里不放 CIG，只放已选中的代码实体，去掉因果结构引导</li>
+  </ul>
+
+  <h3>函数级 F1 变化</h3>
+  <div class="bars">
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl g" style="width:100%"></span></span><span class="vl">30.91</span></div>
+    <div class="bar"><span class="nm">w/o search_edge</span><span class="tr"><span class="fl o" style="width:92.0%"></span></span><span class="vl">28.45</span></div>
+    <div class="bar"><span class="nm">w/o priority queue</span><span class="tr"><span class="fl o" style="width:95.6%"></span></span><span class="vl">29.54</span></div>
+    <div class="bar"><span class="nm">w/o CIG guidance</span><span class="tr"><span class="fl dim" style="width:69.6%"></span></span><span class="vl">21.50</span></div>
+    <div class="bar"><span class="nm">w/o search_vertex</span><span class="tr"><span class="fl dim" style="width:46.0%"></span></span><span class="vl">14.23</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px">条形长度按 F1 绝对值等比缩放（基准 30.91 = 100%）。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>变体</th><th>文件级 F1</th><th>模块级 F1</th><th>函数级 F1</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>GraphLocator</b></td><td class="num-c">54.65</td><td class="num-c">48.42</td><td class="num-c">30.91</td><td>—</td></tr>
+        <tr><td>w/o <code>search_vertex</code></td><td class="num-c">27.04</td><td class="num-c">29.49</td><td class="num-c">14.23</td><td><span class="pill r">致命</span> 直接腰斩</td></tr>
+        <tr><td>w/o <code>search_edge</code></td><td class="num-c">49.34</td><td class="num-c">43.40</td><td class="num-c">28.45</td><td><span class="pill o">明显</span> 结构信息有用</td></tr>
+        <tr><td>w/o priority queue</td><td class="num-c">51.10</td><td class="num-c">46.17</td><td class="num-c">29.54</td><td><span class="pill o">中等</span> 主要影响召回</td></tr>
+        <tr><td>w/o CIG guidance</td><td class="num-c">41.77</td><td class="num-c">39.24</td><td class="num-c">21.50</td><td><span class="pill r">严重</span> 精确率崩到 16.40</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">论文 Tab.3 的 F1 部分（987 issues 平均）。</p>
+
+  <div class="grid2">
+    <div class="card tight">
+      <h4>search_vertex 是「命门」</h4>
+      <p class="small">它是连接<b>自然语言描述</b>和 <b>RDFS 顶点</b>的唯一桥梁。拿掉它，函数级 F1 从 30.91% 直接掉到 14.23%（腰斩还多）。
+      因为如果连「症状在哪儿」都找不到，后面再漂亮的因果推理也无从启动。</p>
+    </div>
+    <div class="card tight">
+      <h4>CIG 引导承担「精确率」</h4>
+      <p class="small">去掉 CIG 后，函数级 F1 掉到 21.50，但更刺眼的是<b>精确率从 25.91% 崩到 16.40%</b>。
+      这精确说明：CIG 在 prompt 里的作用就是<b>约束 LLM 别乱扩</b>——它让模型始终记得「已经确认的因果关系是什么」。
+      只有已选中的代码实体（没有因果结构）时，模型会失去这个约束，开始滥扩。</p>
+    </div>
+  </div>
+
+  <div class="call o">
+    <span class="ic">作者观点</span>
+    <p>优先队列改善的是<b>召回</b>（把推理导向最有潜力的子问题），CIG 引导保证的是<b>精确</b>。
+    论文还进一步指出（<b>译</b>）：<b>虽然 LLM 估的因果概率数值上未必准，它们提供了一个有用的相对重要性度量</b>。</p>
+  </div>
+
+  <div class="orig">
+    <b>Priority-driven graph expansion</b>, on the other hand, <b>improves recall</b> by steering reasoning toward the most promising sub-issues. This result further implies that though the LLM-estimated causal dependency probabilities may not exactly reflect the true values, they provide a useful relative measure of the importance among sub-issues.
+  </div>
+  <span class="src">— §5.3 RQ3 Ablation Study，论文第 15 页</span>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="num">12</span>RQ4：成本 —— 既要准，也要划算</h2>
+
+  <h3>图构建时间</h3>
+  <p>RDFS 的构建时间分两块：<b>层间骨架</b>（处理 issue 之前就建好的 HasMember 层级）和 <b>层内依赖</b>（agent 运行过程中懒加载的）。</p>
+  <ul>
+    <li><b>整体对比</b>：当仓库函数数超过 20 个时，GraphLocator 的图构建平均更快。
+      虽然 RDFS 比 LocAgent 的图<b>更细（多了 class field、global variable 等实体）</b>，全量建理应更慢，
+      但<b>懒加载机制</b>只加载真正用得到的依赖，把时间压了下来。</li>
+    <li><b>波动性</b>：GraphLocator 的整体耗时会有波动，因为不同 issue 实际需要的依赖数量不一样。</li>
+    <li><b>规模性</b>：1 万个函数的仓库，层内骨架构建不到 20 秒；层间依赖的静态分析是<b>按单个函数 0.5–5 秒</b>。
+      论文还提到：把层内依赖的添加并行化，还能更快。</li>
+  </ul>
+
+  <h3>Token 消耗与花费（Tab.4）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>基座模型</th><th>方法</th><th>Input (k)</th><th>Output (k)</th><th>费用 ($)</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><b>GPT-4o</b><br>-2024-1120</td><td>Agentless</td><td class="num-c">26.51</td><td class="num-c">0.60</td><td class="num-c">0.13</td></tr>
+        <tr><td>LocAgent</td><td class="num-c">211.23</td><td class="num-c">1.74</td><td class="num-c">1.08</td></tr>
+        <tr><td>CoSIL</td><td class="num-c">12.93</td><td class="num-c">0.86</td><td class="num-c">0.08</td></tr>
+        <tr class="hl"><td>GraphLocator</td><td class="num-c">99.44</td><td class="num-c">7.56</td><td class="num-c">0.61</td></tr>
+        <tr><td rowspan="4"><b>Claude-3.5</b><br>-Sonnet-20241022</td><td>Agentless</td><td class="num-c">62.56</td><td class="num-c">0.95</td><td class="num-c">0.19</td></tr>
+        <tr><td>LocAgent</td><td class="num-c">231.68</td><td class="num-c">2.85</td><td class="num-c">0.74</td></tr>
+        <tr><td>CoSIL</td><td class="num-c">14.24</td><td class="num-c">0.91</td><td class="num-c">0.06</td></tr>
+        <tr class="hl"><td>GraphLocator</td><td class="num-c">156.80</td><td class="num-c">6.71</td><td class="num-c">0.57</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bars">
+    <div class="bar"><span class="nm">CoSIL</span><span class="tr"><span class="fl g" style="width:6.1%"></span></span><span class="vl">12.9k</span></div>
+    <div class="bar"><span class="nm">Agentless</span><span class="tr"><span class="fl g" style="width:12.6%"></span></span><span class="vl">26.5k</span></div>
+    <div class="bar"><span class="nm">GraphLocator</span><span class="tr"><span class="fl o" style="width:47.1%"></span></span><span class="vl">99.4k</span></div>
+    <div class="bar"><span class="nm">LocAgent</span><span class="tr"><span class="fl dim" style="width:100%"></span></span><span class="vl">211.2k</span></div>
+  </div>
+  <p class="small" style="margin-top:-6px">GPT-4o 下的输入 token 对比。GraphLocator 比同为 agentic 的 LocAgent <b>少 52.9% 输入 token、少 43.5% 费用</b>；
+  Claude-3.5 下少 32.3% token、22.9% 费用。</p>
+
+  <div class="call g">
+    <span class="ic">取舍</span>
+    <p>GraphLocator 比 Agentless 和 CoSIL 贵（因为它要做仓库结构推理），但<b>相对于 LocAgent 这种 agentic baseline，它反而更便宜而且更准</b>。
+    论文自己的定位是（<b>译</b>）：<b>「在准确率和效率之间取得了一个有利的平衡」</b>——
+    比 agentic baseline 显著省钱，同时定位质量全面领先。</p>
+  </div>
+
+  <div class="orig">
+    Overall, GraphLocator <b>strikes a favorable trade-off between accuracy and efficiency</b>, offering significantly lower token consumption than agent-based baselines while maintaining strong localization performance.
+  </div>
+  <span class="src">— §5.4.2 Token Consumption，论文第 16 页</span>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="num">13</span>下游影响：定位准了，修复才准</h2>
+  <p class="lead">这一节回答「所以呢？」——把定位结果喂给真正的修复框架，能提升多少？</p>
+
+  <p>作者选了两个下游框架做对照：<b>Agentless</b>（固定流程派）和 <b>Trae Agent</b>（字节的 agentic 框架）。
+  做法是把它们原来的定位模块<b>换掉</b>，换成各个 baseline 或 GraphLocator 的定位结果。</p>
+
+  <h3>关键实验设计：CIG 的结构要不要保留？</h3>
+  <div class="grid2">
+    <div class="card tight">
+      <h4>GL (w/o struct.) 无结构</h4>
+      <p class="small">把定位到的代码实体按拓扑序拼成一串，直接追加到 Issue 描述后面。<b>不表达任何依赖关系</b>。</p>
+    </div>
+    <div class="card tight">
+      <h4>GL (w/ struct.) 带结构</h4>
+      <p class="small">把整张 CIG 按拓扑序序列化成 <b>Mermaid 格式</b>，<b>保留因果结构关系</b>，再拼进 prompt。</p>
+    </div>
+  </div>
+
+  <h3>SWE-bench Lite · Claude-3.5 · 单样本评估</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>下游框架</th><th>接入的定位方法</th><th>File SL</th><th>Func SL</th><th>Resolved</th><th>相对提升</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="6"><b>Agentless</b></td><td>（原始）</td><td class="num-c">80.00</td><td class="num-c">37.91</td><td class="num-c">25.33</td><td class="num-c">—</td></tr>
+        <tr><td>+ SWERank-Large</td><td class="num-c">84.33</td><td class="num-c">55.23</td><td class="num-c">26.33</td><td class="num-c" style="color:#0c9a5f">↑3.95</td></tr>
+        <tr><td>+ LocAgent</td><td class="num-c">84.33</td><td class="num-c">58.48</td><td class="num-c">25.67</td><td class="num-c" style="color:#0c9a5f">↑1.34</td></tr>
+        <tr><td>+ CoSIL</td><td class="num-c">82.33</td><td class="num-c">59.21</td><td class="num-c">26.00</td><td class="num-c" style="color:#0c9a5f">↑2.65</td></tr>
+        <tr><td>+ GL (w/o struct.)</td><td class="num-c">89.33</td><td class="num-c">70.76</td><td class="num-c">26.33</td><td class="num-c" style="color:#0c9a5f">↑3.95</td></tr>
+        <tr class="hl"><td>+ GL (w/ struct.)</td><td class="num-c">89.33</td><td class="num-c">70.76</td><td class="num-c">28.67</td><td class="num-c" style="color:#0a6b43">↑13.19</td></tr>
+
+        <tr><td rowspan="6"><b>Trae Agent</b></td><td>（原始）</td><td class="num-c">58.33</td><td class="num-c">40.07</td><td class="num-c">25.00</td><td class="num-c">—</td></tr>
+        <tr><td>+ SWERank-Large</td><td class="num-c">84.33</td><td class="num-c">55.23</td><td class="num-c">28.33</td><td class="num-c" style="color:#0c9a5f">↑13.32</td></tr>
+        <tr><td>+ LocAgent</td><td class="num-c">84.33</td><td class="num-c">58.48</td><td class="num-c">27.00</td><td class="num-c" style="color:#0c9a5f">↑8.00</td></tr>
+        <tr><td>+ CoSIL</td><td class="num-c">82.33</td><td class="num-c">59.21</td><td class="num-c">28.67</td><td class="num-c" style="color:#0c9a5f">↑14.68</td></tr>
+        <tr><td>+ GL (w/o struct.)</td><td class="num-c">89.33</td><td class="num-c">70.76</td><td class="num-c">29.00</td><td class="num-c" style="color:#0c9a5f">↑16.00</td></tr>
+        <tr class="hl"><td>+ GL (w/ struct.)</td><td class="num-c">89.33</td><td class="num-c">70.76</td><td class="num-c">30.67</td><td class="num-c" style="color:#0a6b43"><b>↑22.68</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">论文 Tab.5。所有方法共享相同的 File SL / Func SL（同一次定位），差别只在「结构信息有没有喂给下游」。</p>
+
+  <h3>Multi-SWE-bench Java · Claude-3.5 · 单样本评估</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>下游框架</th><th>接入的定位方法</th><th>File SL</th><th>Func SL</th><th>Resolved</th><th>相对提升</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><b>Agentless</b></td><td>（原始）</td><td class="num-c">58.57</td><td class="num-c">25.00</td><td class="num-c">8.59</td><td class="num-c">—</td></tr>
+        <tr><td>+ CoSIL</td><td class="num-c">58.87</td><td class="num-c">31.25</td><td class="num-c">12.50</td><td class="num-c" style="color:#0c9a5f">↑45.54</td></tr>
+        <tr><td>+ GL (w/o struct.)</td><td class="num-c">70.16</td><td class="num-c">46.43</td><td class="num-c">13.28</td><td class="num-c" style="color:#0c9a5f">↑54.60</td></tr>
+        <tr class="hl"><td>+ GL (w/ struct.)</td><td class="num-c">70.16</td><td class="num-c">46.43</td><td class="num-c">14.06</td><td class="num-c" style="color:#0a6b43"><b>↑63.68</b></td></tr>
+
+        <tr><td rowspan="4"><b>Trae Agent</b></td><td>（原始）</td><td class="num-c">51.61</td><td class="num-c">33.04</td><td class="num-c">20.31</td><td class="num-c">—</td></tr>
+        <tr><td>+ CoSIL</td><td class="num-c">58.87</td><td class="num-c">31.25</td><td class="num-c">14.06</td><td class="num-c" style="color:#d33">↓30.77</td></tr>
+        <tr><td>+ GL (w/o struct.)</td><td class="num-c">70.16</td><td class="num-c">46.43</td><td class="num-c">22.65</td><td class="num-c" style="color:#0c9a5f">↑11.52</td></tr>
+        <tr class="hl"><td>+ GL (w/ struct.)</td><td class="num-c">70.16</td><td class="num-c">46.43</td><td class="num-c">23.44</td><td class="num-c" style="color:#0a6b43"><b>↑15.41</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">同一张 Tab.5 的 Java 部分。<b>注意 Trae Agent + CoSIL 那行是负的（↓30.77）</b>——
+  CoSIL 的 File SL（58.87）虽然比 Trae 原生（51.61）高，但喂进去之后解决率反而从 20.31 掉到 14.06。
+  论文的解释是它的精确率太低（31.25 的函数级 REC 配的是很差的 PRE），噪声把下游带偏了。
+  这反过来说明：<b>定位指标高 ≠ 对下游有用，精确率和结构信息同样关键</b>。</p>
+
+  <div class="call o">
+    <span class="ic">28.74% 这个数字要小心引用</span>
+    <p>摘要和贡献列表里写的「CIG 带来 <b>28.74% 的相对提升</b>」——<b>它不是表里任何一个具体数字</b>。</p>
+    <p style="margin-top:6px">核对 Tab.5 的四个「w/ struct.」行，相对提升分别是
+    <b>+13.19%</b>（Agentless · SWE Lite）、<b>+22.68%</b>（Trae · SWE Lite）、
+    <b>+63.68%</b>（Agentless · Java）、<b>+15.41%</b>（Trae · Java），
+    四者平均 = <b>(13.19 + 22.68 + 63.68 + 15.41) / 4 = 28.74</b>。</p>
+    <p style="margin-top:6px">但论文的措辞是 <i>"yields the <b>highest</b> relative improvement, resulting in a 28.74% increase"</i> ——
+    既不是最高（Java+Agentless 那格是 <b>+63.68%</b>），也没说明这是<b>平均值</b>。引用时别当成单次实验的结果。</p>
+  </div>
+
+  <div class="call g">
+    <span class="ic">真正的证据是「同一份定位结果，只差喂不喂 CIG」</span>
+    <p>四个组合里 <code>w/ struct.</code> <b>全部 ≥</b> <code>w/o struct.</code>，
+    而两次实验的定位结果<b>完全相同</b>（File SL 89.33 / Func SL 70.76），唯一差别是 prompt 里有没有因果结构。
+    这才是「CIG 本身值钱」的直接证据。</p>
+    <p style="margin-top:6px">另一条可读出的结论：<b>agentic 框架受益更大</b>——
+    Trae Agent +22.68%，Agentless 只有 +13.19%。agentic 工作流更善于利用 prompt 里的线索自主探索。</p>
+    <p style="margin-top:6px">意义：<b>CIG 不只是一个「找位置」的中间产物，它本身就是一份对 LLM 有用的、可解释的上下文</b>——
+    知道「A 导致 B」比只列一堆位置要值钱得多。</p>
+  </div>
+
+  <h3>四个值得记住的观察</h3>
+  <ol>
+    <li><b>定位变好，一般确实修复变好</b>：两个框架接入 GraphLocator 后解决率都提升。
+      但<b>有反例</b>——SWE-bench Lite 上 +SWERank-Large 的解决率（26.33）反而高于 +LocAgent（25.67），尽管它的函数级 SL 更低
+      （55.23 &lt; 58.48）。原因大概是 LocAgent 的精确率和 F1 太差，喂给下游的噪声太多。</li>
+    <li><b>Mermaid 序列化的 CIG 稳定带来增益</b>：显式编码因果关系，确实帮 LLM 更好推理「该改什么」。</li>
+    <li><b>Agentic 框架受益更多</b>：Trae Agent 从高质量定位里拿到的好处大于 Agentless——因为 agentic 工作流更善于利用 prompt 里的线索去自主探索。</li>
+    <li><b>但「知道改哪儿」≠「知道怎么改」</b>：作者很坦诚地承认，绝对解决率虽然提升了，但整体还是偏低。
+      从准确定位到生成正确补丁，中间还有大量未解决问题。
+      <div class="orig">Knowing where to change is not enough; it is also essential to know how to change it.</div>
+      <span class="src">— §6.1 Impact on Downstream Issue Resolving，论文第 17 页（原文逐字）</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="num">14</span>结论、局限与可借鉴点</h2>
+
+  <h3>论文声称的三点贡献</h3>
+  <ol>
+    <li><b>一个混合工作流的方法 GraphLocator</b>：把「agent 在 RDFS 上探索」和「迭代式因果结构发现」结合起来，
+      既能追根因，又能解耦互相依赖的代码上下文。</li>
+    <li><b>一种图表示 CIG</b>：显式建模子问题之间的因果依赖，用一个结构同时解决症状→病因错配，并缓解一对多错配。</li>
+    <li><b>三个真实数据集上的完整实验</b>：函数级 +19.49% 召回、+11.89% 精确；
+      下游修复任务 +28.74%（这是 <b>4 组实验相对提升的平均值</b>，见 §13）。</li>
+  </ol>
+
+  <h3>诚实的局限</h3>
+  <div class="grid2">
+    <div class="card tight">
+      <h4>语言与仓库范围</h4>
+      <p class="small">只验证了 Python 和 Java。作者说扩展到其他语言「相对容易」——只要能从 AST 建 RDFS 就能复用整套推理框架。但这是<b>声称</b>不是<b>验证</b>。</p>
+    </div>
+    <div class="card tight">
+      <h4>数据泄漏</h4>
+      <p class="small">LLM 可能在预训练里见过这些仓库。作者用「选较旧模型 + 结果全面领先」来论证影响有限，但这终究是个无法彻底排除的干扰。</p>
+    </div>
+    <div class="card tight">
+      <h4>GT 的唯一性问题</h4>
+      <p class="small">Issue 定位<b>不一定有唯一正解</b>——换一种改法也能修好同一个 issue。论文沿用前人做法，用人工修复补丁抽 GT，代表「常见做法」但不覆盖所有合法解。</p>
+    </div>
+    <div class="card tight">
+      <h4>因果概率的语义</h4>
+      <p class="small">论文自己说得很清楚：CIG 里的 ψ <b>不是</b>统计学验证过的因果效应，只是 LLM 的估计。
+      消融实验也表明它的价值在<b>相对排序</b>而非绝对值。用的时候不能当真的概率读。</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>如果我要借鉴，最有价值的是什么？</h3>
+  <div class="step">
+    <div class="sn">1</div>
+    <div class="sb">
+      <h4>「先建图，再让 LLM 在图上有约束地走」这个范式</h4>
+      <p>别让 LLM 自由幻觉式地探索大型代码库。先花一次性成本做一张结构化地图，然后把「往哪走」这个决策交给 LLM，
+      但每一步都只在图上的合法邻居里选。这个模式可以迁移到任何「大空间 + 需要多跳推理」的任务。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">2</div>
+    <div class="sb">
+      <h4>把「中间态」本身当成 prompt 的一部分（CIG → Mermaid）</h4>
+      <p>最漂亮的一招：平常我们只把 agent 的<b>最终结果</b>传给下游，但 GraphLocator 把<b>推理过程的结构</b>（CIG）
+      用 Mermaid 序列化之后一并传下去，下游立刻就受益。这意味着：<b>推理中间产物如果有结构，就是可复用的资产</b>。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">3</div>
+    <div class="sb">
+      <h4>一次只展开一个子问题（优先级队列 + 「至少一次」概率合并）</h4>
+      <p>多步推理崩掉的常见原因是「同时处理太多松散线索」。用一个显式的优先级分数强制串行化，
+      而且分数用概率里经典的 <code>1-∏(1-p)</code> 来合并——简单、可解释、效果被消融证实。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="sn">4</div>
+    <div class="sb">
+      <h4>懒加载是工程可行性的关键，不是细节</h4>
+      <p>如果一开始就全量建图，10k 函数的仓库根本跑不动。先把便宜的部分建好，贵的部分「用到再算」，
+      既省时间又天然支持增量更新。任何做仓库级理解的项目都会撞上这个墙。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <h2><span class="num">15</span>代码仓库导览</h2>
+  <p class="lead">官方实现：<a href="https://github.com/oceaneLIU/GraphLocator" target="_blank">github.com/oceaneLIU/GraphLocator</a>，已克隆至本地 <code>GraphLocator/code/</code>。</p>
+
+  <div class="call b">
+    <span class="ic">已克隆</span>
+    <p>仓库总大小约 <b>212 MB</b>（含数据集与预编译的 tree-sitter 语言库）。最新提交：<code>2bb137c update</code>。
+    整体是一个 <b>Python 项目</b>，入口是 <code>graphlocator.py</code>，依赖 <code>litellm</code> 统一调用 OpenAI / Anthropic 的模型。</p>
+  </div>
+
+  <h3>目录结构（附职责说明）</h3>
+  <div class="tree"><b>GraphLocator/</b>
+├─ <b>graphlocator.py</b>        <i># 主入口：读数据集 → 建 RDFS → Phase I → Phase II → 三层粒度结果</i>
+├─ <b>search_agent.py</b>        <i># Phase I 的 SearchAgent：工具调用循环 + top-k 语义过滤</i>
+├─ <b>causal_agent.py</b>        <i># Phase II 的 CausalAgent：优先队列扩展 + Mermaid 解析/回写 CIG</i>
+├─ <b>eval_metric.py</b>         <i># SL / REC / PRE / F1 四个指标的实现</i>
+├─ <b>requirements.txt</b>        <i># 依赖锁定（litellm / networkx / tree-sitter / datasets ...）</i>
+│
+├─ <b>rdfs/</b>                   <i># RDFS 生成包（整个项目最重的部分）</i>
+│   └─ dependency_graph/
+│       ├─ dependency_graph.py        <i># DependencyGraph：基于 nx.MultiDiGraph 的图容器</i>
+│       ├─ graph_generator/
+│       │   ├─ jedi_generator.py      <i># 基于 jedi 的 Python 语义分析后备方案</i>
+│       │   └─ tree_sitter_generator/ <i># 主力：tree-sitter 解析 + 依赖抽取</i>
+│       │       ├─ finder.py              <i># 用 tree-sitter pattern 找代码实体</i>
+│       │       ├─ resolve_import.py      <i># 解析 import 关系</i>
+│       │       └─ load_lib.py            <i># 加载预编译的语言库</i>
+│       ├─ models/
+│       │   ├─ file_node.py / graph_data.py  <i># Node / Edge / NodeType 数据模型</i>
+│       │   ├─ language.py                   <i># Language 枚举（python / java）</i>
+│       │   ├─ repository.py                 <i># 仓库抽象</i>
+│       │   └─ virtual_fs/                   <i># 虚拟文件系统（供 import 解析用）</i>
+│       ├─ utils/
+│       │   ├─ digraph.py                    <i># 字典序环安全拓扑排序</i>
+│       │   ├─ intervals.py                  <i># find_innermost_interval：定位最内层语法区间</i>
+│       │   └─ read_file.py / text.py / log.py
+│       └─ <b>lib/</b>
+│           ├─ languages-linux-x86_64.so     <i># 预编译 tree-sitter 语言库</i>
+│           ├─ languages-darwin-arm64.dylib
+│           └─ languages-darwin-x86_64.dylib  <i># 注意：无 Windows 版，见下方提示</i>
+│
+├─ <b>prompts/</b>                <i># 提示词模板（论文说「因篇幅省略」，就在这里）</i>
+│   ├─ search_agent_prompt.py   <i># GET_SEED_LOC / IS_RELEVANT / 工具 schema</i>
+│   └─ causal_agent_prompt.py   <i># GENERATE_CAUSAL_GRAPH / UPDATE_CAUSAL_GRAPH</i>
+│
+├─ <b>llms/</b>                   <i># 通过 litellm 统一调 LLM（唯一入口 get_llm_response）</i>
+├─ <b>utils/</b>                  <i># 工具集</i>
+│   ├─ construct_graph.py       <i># IncremantalRDFS（懒加载核心）/ clone_repo / checkout_commit</i>
+│   ├─ execute_search.py        <i># search_node / search_edge 的实际执行逻辑</i>
+│   ├─ action.py / action_parser.py  <i># 工具调用动作类型与解析</i>
+│   ├─ convert_results.py       <i># 把 CIG 转成 file/module/function 三层粒度结果</i>
+│   ├─ string_processing.py     <i># 顶点序列化等</i>
+│   └─ constants.py             <i># NON_VAILD_ISSUES 黑名单</i>
+│
+├─ <b>datasets/</b>                <i># 三个数据集 + 重新抽取的三层 GT</i>
+│   ├─ swe_bench_lite.jsonl / _gt_entities_3levels.json
+│   ├─ locbench.jsonl / _gt_entities_3levels.json
+│   └─ multi_swe_bench_java.jsonl / _gt_entities_3levels.json
+│
+└─ <b>baseline_results/</b>        <i># 各 baseline 的原始输出（可复现论文表格）</i>
+    ├─ cosil_*.jsonl / locagent_*.jsonl / agentless_*.jsonl
+    ├─ SweRankEmbed-*_top10.json
+    └─ graphlocator_*.json          <i># GraphLocator 自己的结果</i>
+</div>
+
+  <h3>三个核心文件怎么读</h3>
+  <div class="card">
+    <h4>① <code>graphlocator.py</code> —— 主干只有 4 步</h4>
+    <pre><span class="c"># Step 0: 准备 RDFS（带缓存）并切到 issue 对应的 commit</span>
+construct_rdfs_skeleton(issue, args.repo_skeleton_path, ...)
+graph = <span class="f">DependencyGraph</span>.from_json(graph_data)
+checkout_commit(...)
+
+<span class="c"># Step 1: 症状顶点定位（Phase I）</span>
+search_agent = <span class="f">SearchAgent</span>(repo_graph=graph, model_name=..., max_search_turn=<span class="s">5</span>, top_k=<span class="s">5</span>)
+seed_locations = search_agent.get_seed_location(issue[<span class="s">'problem_statement'</span>])
+
+<span class="c"># Step 2: 动态 CIG 发现（Phase II）</span>
+causal_agent = <span class="f">CausalAgent</span>(model_name=..., repo_graph=search_agent.repo_graph, max_turn=<span class="s">20</span>)
+cig = causal_agent.generate_causal_graph(issue[<span class="s">'problem_statement'</span>], seed_locations)
+
+<span class="c"># 收尾：CIG → 三层粒度定位结果</span>
+loc_res[issue_id] = <span class="f">convert_results</span>(cig, graph)</pre>
+  </div>
+
+  <div class="card">
+    <h4>② <code>causal_agent.py</code> —— 论文 Algorithm 1 的直译</h4>
+    <p class="small">关键实现点：</p>
+    <ul class="small">
+      <li><code>generate_causal_graph()</code>：先让 LLM 从症状画一张<b>初始因果图</b>，然后进入 while 循环。</li>
+      <li><b>优先队列</b>：代码里用 <code>priority_queue.sort(key=lambda x: -x[1])</code> + <code>pop(0)</code> 实现，
+        分数取的是该节点所有出边的<b>最大权重</b> <code>max(weight)</code>——
+        注意这是论文公式 <code>Ψ(x)=1−∏(1−ψ)</code> 的一个简化实现（用 max 代替「至少一次」合并）。</li>
+      <li><b>懒加载触发点</b>：第 142 行 <code>self.repo_graph.incremental_add_dependency(node)</code>——
+        每次要展开某个子问题的代码时，<b>现场</b>把这个文件的依赖边补进图里。这就是 RDFS 懒加载真正发生的地方。</li>
+      <li><b>Mermaid 双向转换</b>：<code>networkx_to_mermaid()</code> 把当前 CIG 序列化进 prompt；
+        <code>parse_mermaid_to_networkx()</code> 用正则把 LLM 返回的 Mermaid 文本解析回 networkx。
+        整个「图 ↔ 文本」来回是这套方法的核心工程技巧。</li>
+      <li><b>visited 集合</b>：保证每个顶点只被观测一次，避免无限循环。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>③ <code>search_agent.py</code> —— Phase I 的循环</h4>
+    <ul class="small">
+      <li><code>get_seed_location()</code>：最多循环 <code>max_search_turn</code> 次，
+        每次把 <code>SearchNodeTool / SearchEdgeTool / FinishTool</code> 三个工具交给 LLM，<b>带 tool 调用能力</b>（<code>with_tool=True</code>）。</li>
+      <li><code>is_relevant()</code>：当候选数量 <code>&gt;= top_k</code> 时，让 LLM 逐个判断「是不是病因」，
+        解析方式是要求模型返回 <code>```True\nFalse\n```</code> 这样的代码块，再用正则切出来。这是很典型的「让 LLM 输出结构化结果」的写法。</li>
+      <li>每选一个顶点就调 <code>incremental_add_dependency()</code>——懒加载在这里也被触发。</li>
+    </ul>
+  </div>
+
+  <div class="call o">
+    <span class="ic">上手提示</span>
+    <p><code>rdfs/dependency_graph/lib/</code> 里只提供了 <b>Linux x86_64</b> 和 <b>macOS</b> 版的预编译 tree-sitter 语言库
+    （<code>.so</code> / <code>.dylib</code>），<b>没有 Windows 版 <code>.dll</code></b>；
+    而 <code>load_lib.py</code> 遇到 win32 会直接抛 <code>RuntimeError: Unsupported platform: win32</code>，
+    连 <code>import</code> 都过不去。另外 <code>tree_sitter==0.20.4</code> 也没有 Python 3.13 的预编译轮子。</p>
+    <p style="margin-top:8px"><b>不过这两个问题都能解决，而且有两条路可以选：</b></p>
+    <p style="margin-top:6px">
+      <b>① WSL / Ubuntu（推荐）</b>——官方原生支持，<b>零代码改动</b>，48 种语言的解析器全都有。
+      一键脚本 <code>linux/setup_ubuntu.sh</code>，说明见 <code>linux/SETUP.md</code>。<br>
+      <b>② Windows 原生（本机已实测通过，环境自检 9/9）</b>——用 MSVC 从 <code>repos.txt</code> 锁定的 commit
+      自建一个只含 Python + Java 的 <code>languages-win-x86_64.dll</code>（仅 <b>1 MB</b>，对比官方全量包的 63 MB），
+      再给 <code>load_lib.py</code> 补一个 win32 分支。构建脚本在 <code>ts_build/</code>，说明见 <code>WINDOWS_SETUP.md</code>。
+    </p>
+    <p style="margin-top:6px" class="small">总入口见同目录的 <code>README.md</code>。</p>
+  </div>
+  <p class="small">另外 <code>README</code> 里跑 Java 数据集那条命令写的是 <code>--dataset_language python</code>，
+  是笔误，应改为 <code>java</code>。</p>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <h2><span class="num">16</span>复现指南</h2>
+
+  <h3>环境准备</h3>
+  <pre><span class="c"># 官方推荐 Python 3.13</span>
+conda create -n graphlocator python=<span class="s">3.13</span>
+conda activate graphlocator
+pip install -r requirements.txt
+<span class="k">export</span> PYTHONPATH=$PYTHONPATH:$(pwd)
+
+<span class="c"># 配置 API Key（代码通过 litellm 调模型）</span>
+<span class="k">export</span> OPENAI_API_KEY=&lt;your-key&gt;
+<span class="k">export</span> ANTHROPIC_API_KEY=&lt;your-key&gt;</pre>
+
+  <h3>跑三个数据集</h3>
+  <pre><span class="c"># SWE-bench Lite (Python)</span>
+python graphlocator.py --dataset_name swe_bench_lite \
+  --dataset_language python --model_name gpt-4o-2024-11-20 \
+  --results_dir ./results/swe_bench_lite/gpt4o \
+  --repo_playground /ABSOLUTE/PATH/repo_playground
+
+<span class="c"># LocBench (Python)</span>
+python graphlocator.py --dataset_name locbench \
+  --dataset_language python --model_name gpt-4o-2024-11-20 \
+  --results_dir ./results/locbench/gpt4o \
+  --repo_playground /ABSOLUTE/PATH/repo_playground
+
+<span class="c"># Multi-SWE-bench (Java)  ← 注意 --dataset_language 应为 java（README 有笔误）</span>
+python graphlocator.py --dataset_name multi_swe_bench_java \
+  --dataset_language java --model_name gpt-4o-2024-11-20 \
+  --results_dir ./results/multi_swe_bench_java/gpt4o \
+  --repo_playground /ABSOLUTE/PATH/repo_playground</pre>
+
+  <h3>关键参数</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>参数</th><th>默认值</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>--dataset_name</code></td><td>swe_bench_lite</td><td>swe_bench_lite / locbench / multi_swe_bench_java</td></tr>
+        <tr><td><code>--dataset_language</code></td><td>python</td><td>python / java</td></tr>
+        <tr><td><code>--model_name</code></td><td>gpt-4o-2024-11-20</td><td>或 claude-3-5-sonnet-20241022</td></tr>
+        <tr><td><code>--repo_playground</code></td><td>—</td><td><b>仓库克隆目录（必须是绝对路径）</b></td></tr>
+        <tr><td><code>--repo_skeleton_path</code></td><td>./repo_skeleton</td><td>RDFS 骨架缓存目录（按 issue_id 存 json）</td></tr>
+        <tr><td><code>--results_dir</code></td><td>./results/...</td><td>结果输出目录</td></tr>
+        <tr><td><code>--search_topk</code></td><td>5</td><td>Phase I 每次工具调用取前几个候选做语义过滤</td></tr>
+        <tr><td><code>--max_search_turn</code></td><td>5</td><td>Phase I 最大搜索轮数</td></tr>
+        <tr><td><code>--max_causal_turn</code></td><td>20</td><td>Phase II 最大展开轮数</td></tr>
+        <tr><td><code>--skip_exist</code></td><td>false</td><td>跳过已处理过的 issue（断点续跑）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="call o">
+    <span class="ic">注意</span>
+    <p>运行时会在 <code>repo_playground</code> 下<b>逐个 clone GitHub 仓库并按 issue 切到对应 commit</b>，
+    所以这个目录会迅速膨胀到几十 GB。<b>一定要指定一个有充足空间的绝对路径</b>，
+    并且第一次跑的时候不要把 <code>--skip_exist</code> 打开。</p>
+  </div>
+
+  <div class="call g">
+    <span class="ic">省钱技巧</span>
+    <p>既然<b>建 RDFS 完全不需要 LLM</b>（见 §5），完全可以<b>先把骨架全部预热好、再填 API Key</b>，
+    这样万一环境有问题也不会白烧 token。原版 CLI 没有「只建图」的开关，但直接调那个函数就行：</p>
+    <pre><span class="c"># 在 code/ 目录下执行（不需要任何 API Key）</span>
+<span class="k">from</span> utils.construct_graph <span class="k">import</span> construct_rdfs_skeleton
+<span class="k">from</span> utils.string_processing <span class="k">import</span> load_jsonl
+
+ds = load_jsonl(<span class="s">"./datasets/swe_bench_lite.jsonl"</span>)
+<span class="k">for</span> issue <span class="k">in</span> ds:
+    construct_rdfs_skeleton(issue, <span class="s">"./repo_skeleton"</span>,
+                            <span class="s">"/ABSOLUTE/PATH/repo_playground"</span>, <span class="s">"python"</span>)</pre>
+    <p style="margin-top:6px">骨架会按 <code>issue_id</code> 缓存为 <code>repo_skeleton/&lt;instance_id&gt;.json</code>，
+    之后跑 <code>graphlocator.py</code> 时命中缓存会直接读，不会重复建图。</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>GraphLocator: Graph-guided Causal Reasoning for Issue Localization</b><br>
+    Wei Liu, Chao Peng, Pengfei Gao, Aofan Liu, Wei Zhang, Haiyan Zhao, Zhi Jin ·
+    arXiv:2512.22469v1 [cs.SE] · 27 Dec 2025</p>
+    <p class="small">本页为论文精读整理，数据与图表均取自论文原文；示意图为便于理解而重绘，非原文图片。
+    代码仓库已克隆至 <code>GraphLocator/code/</code>。原始 PDF 文本提取件：<code>GraphLocator/paper_raw.txt</code>。</p>
+    <p class="small"><b>引用约定</b>：<span class="ql en">PAPER ORIGINAL</span> 灰底框内为论文<b>英文逐字原文</b>；
+    标「（译）」的引号内容为中文翻译/意译，<b>不是原话</b>；无标记的文字是我的归纳与评价。
+    凡本页出现「论文指出」「作者认为」之类句子，都能在上面这种灰底框里找到对应的英文原句。</p>
+    <p class="small">中文翻译若与英文原文有出入，<b>一律以英文原文为准</b>。</p>
+    <p class="small">👉 配套页：
+    <a href="GraphLocator_创新点与可借鉴思路.html"><b>GraphLocator_创新点与可借鉴思路.html</b></a>
+    —— 对标 44 篇被引文献，逐条分析它的七条真实差异、可借鉴清单，以及那些<b>前作有而它没有</b>的东西。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 140, idx = 0;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].offsetTop <= y) idx = i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

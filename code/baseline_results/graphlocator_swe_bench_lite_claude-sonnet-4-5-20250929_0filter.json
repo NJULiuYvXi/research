@@ -1,0 +1,4315 @@
+{
+  "django__django-15996": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::EnumSerializer",
+      "django/django/db/migrations/serializer.py::IterableSerializer",
+      "django/django/db/migrations/serializer.py::BaseSequenceSerializer",
+      "django/django/db/migrations/serializer.py::ChoicesSerializer"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/serializer.py::EnumSerializer.serialize",
+      "django/django/db/migrations/serializer.py::IterableSerializer.serialize",
+      "django/django/db/migrations/serializer.py::serializer_factory",
+      "django/django/db/migrations/serializer.py::BaseSequenceSerializer._format",
+      "django/django/db/migrations/serializer.py::ChoicesSerializer.serialize",
+      "django/django/db/migrations/serializer.py::BaseSequenceSerializer.serialize"
+    ]
+  },
+  "django__django-13964": {
+    "found_files": [
+      "django/django/db/models/fields/related.py",
+      "django/django/db/models/fields/related_descriptors.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ForeignKey",
+      "django/django/db/models/fields/related.py::ForeignObject",
+      "django/django/db/models/fields/related_descriptors.py::ForwardManyToOneDescriptor"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::ForeignKey.get_db_prep_save",
+      "django/django/db/models/fields/related.py::ForeignKey.get_db_converters",
+      "django/django/db/models/fields/related.py::ForeignObject.get_joining_columns",
+      "django/django/db/models/fields/related.py::ForeignObject.get_instance_value_for_fields",
+      "django/django/db/models/fields/related.py::ForeignObject.get_foreign_related_value",
+      "django/django/db/models/fields/related.py::ForeignObject.__init__",
+      "django/django/db/models/fields/related_descriptors.py::ForwardManyToOneDescriptor.__set__"
+    ]
+  },
+  "django__django-13033": {
+    "found_files": [
+      "django/django/db/models/fields/related.py",
+      "django/django/db/models/sql/query.py",
+      "django/tests/ordering/models.py",
+      "django/django/db/models/query.py",
+      "django/django/db/models/query_utils.py",
+      "django/tests/m2o_recursive/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ForeignKey",
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/query.py::QuerySet",
+      "django/django/db/models/query_utils.py::PathInfo"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.add_ordering",
+      "django/django/db/models/query.py::QuerySet.order_by",
+      "django/django/db/models/sql/query.py::Query.clear_ordering",
+      "django/django/db/models/fields/related.py::ForeignKey.get_reverse_path_info"
+    ]
+  },
+  "django__django-15213": {
+    "found_files": [
+      "django/django/db/models/expressions.py",
+      "django/django/db/models/query_utils.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::ExpressionWrapper",
+      "django/django/db/models/query_utils.py::Q"
+    ],
+    "found_functions": [
+      "django/django/db/models/expressions.py::ExpressionWrapper.as_sql",
+      "django/django/db/models/expressions.py::ExpressionWrapper.__init__",
+      "django/django/db/models/expressions.py::ExpressionWrapper.get_source_expressions",
+      "django/django/db/models/query_utils.py::Q.__invert__",
+      "django/django/db/models/expressions.py::ExpressionWrapper.set_source_expressions",
+      "django/django/db/models/expressions.py::ExpressionWrapper.get_group_by_cols"
+    ]
+  },
+  "sympy__sympy-24066": {
+    "found_files": [
+      "sympy/sympy/physics/units/unitsystem.py",
+      "sympy/sympy/physics/units/dimensions.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem",
+      "sympy/sympy/physics/units/dimensions.py::DimensionSystem"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+      "sympy/sympy/physics/units/dimensions.py::DimensionSystem.is_dimensionless"
+    ]
+  },
+  "django__django-11179": {
+    "found_files": [
+      "django/django/db/models/base.py",
+      "django/django/db/models/deletion.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model",
+      "django/django/db/models/deletion.py::Collector"
+    ],
+    "found_functions": [
+      "django/django/db/models/base.py::Model.delete",
+      "django/django/db/models/deletion.py::Collector.delete"
+    ]
+  },
+  "sphinx-doc__sphinx-8282": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/__init__.py",
+      "sphinx/sphinx/util/inspect.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::ClassDocumenter",
+      "sphinx/sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin",
+      "sphinx/sphinx/ext/autodoc/__init__.py::DocstringStripSignatureMixin"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::ClassDocumenter.get_overloaded_signatures",
+      "sphinx/sphinx/util/inspect.py::stringify_signature",
+      "sphinx/sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin._find_signature",
+      "sphinx/sphinx/ext/autodoc/__init__.py::DocstringStripSignatureMixin.format_signature",
+      "sphinx/sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin.format_signature",
+      "sphinx/sphinx/ext/autodoc/__init__.py::ClassDocumenter.format_signature"
+    ]
+  },
+  "matplotlib__matplotlib-25442": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/offsetbox.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableOffsetBox",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableAnnotation"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.update_offset",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.on_motion",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase._check_still_parented",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.on_release",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.save_offset",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.on_pick",
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.disconnect"
+    ]
+  },
+  "astropy__astropy-14365": {
+    "found_files": [
+      "astropy/astropy/io/ascii/qdp.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "astropy/astropy/io/ascii/qdp.py::_line_type",
+      "astropy/astropy/io/ascii/qdp.py::_get_tables_from_qdp_file",
+      "astropy/astropy/io/ascii/qdp.py::_get_type_from_list_of_lines"
+    ]
+  },
+  "django__django-14580": {
+    "found_files": [
+      "django/django/db/migrations/writer.py",
+      "django/django/db/migrations/serializer.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/writer.py::OperationWriter",
+      "django/django/db/migrations/serializer.py::TypeSerializer",
+      "django/django/db/migrations/writer.py::MigrationWriter"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/writer.py::OperationWriter.serialize",
+      "django/django/db/migrations/serializer.py::TypeSerializer.serialize",
+      "django/django/db/migrations/writer.py::MigrationWriter.as_string",
+      "django/django/db/migrations/writer.py::OperationWriter._write"
+    ]
+  },
+  "django__django-11964": {
+    "found_files": [
+      "django/django/db/models/enums.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/enums.py::TextChoices",
+      "django/django/db/models/enums.py::Choices",
+      "django/django/db/models/enums.py::IntegerChoices"
+    ],
+    "found_functions": []
+  },
+  "django__django-11564": {
+    "found_files": [
+      "django/django/core/files/storage.py",
+      "django/django/contrib/staticfiles/storage.py",
+      "django/django/templatetags/static.py"
+    ],
+    "found_modules": [
+      "django/django/core/files/storage.py::FileSystemStorage",
+      "django/django/contrib/staticfiles/storage.py::StaticFilesStorage",
+      "django/django/contrib/staticfiles/storage.py::ManifestStaticFilesStorage",
+      "django/django/templatetags/static.py::PrefixNode",
+      "django/django/templatetags/static.py::StaticNode"
+    ],
+    "found_functions": [
+      "django/django/templatetags/static.py::static",
+      "django/django/templatetags/static.py::PrefixNode.handle_simple",
+      "django/django/templatetags/static.py::StaticNode.handle_simple",
+      "django/django/templatetags/static.py::PrefixNode.render",
+      "django/django/templatetags/static.py::StaticNode.url"
+    ]
+  },
+  "sphinx-doc__sphinx-8474": {
+    "found_files": [
+      "sphinx/sphinx/domains/std.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/domains/std.py::StandardDomain"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/domains/std.py::StandardDomain._resolve_numref_xref",
+      "sphinx/sphinx/domains/std.py::StandardDomain.get_fignumber",
+      "sphinx/sphinx/domains/std.py::StandardDomain.get_enumerable_node_type"
+    ]
+  },
+  "django__django-13660": {
+    "found_files": [
+      "django/django/core/management/commands/shell.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/shell.py::Command"
+    ],
+    "found_functions": [
+      "django/django/core/management/commands/shell.py::Command.handle"
+    ]
+  },
+  "sympy__sympy-13971": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_SeqFormula"
+    ]
+  },
+  "sympy__sympy-14817": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py",
+      "sympy/sympy/printing/latex.py",
+      "sympy/sympy/matrices/expressions/matadd.py",
+      "sympy/sympy/printing/printer.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter",
+      "sympy/sympy/printing/latex.py::LatexPrinter",
+      "sympy/sympy/matrices/expressions/matadd.py::MatAdd",
+      "sympy/sympy/printing/printer.py::Printer"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_MatAdd",
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_MatAdd",
+      "sympy/sympy/matrices/expressions/matadd.py::MatAdd.__new__",
+      "sympy/sympy/printing/printer.py::Printer._print"
+    ]
+  },
+  "django__django-14608": {
+    "found_files": [
+      "django/django/forms/forms.py",
+      "django/django/forms/formsets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/forms.py::BaseForm",
+      "django/django/forms/formsets.py::BaseFormSet"
+    ],
+    "found_functions": [
+      "django/django/forms/forms.py::BaseForm.non_field_errors",
+      "django/django/forms/forms.py::BaseForm._html_output",
+      "django/django/forms/formsets.py::BaseFormSet.full_clean",
+      "django/django/forms/formsets.py::BaseFormSet.is_valid",
+      "django/django/forms/formsets.py::BaseFormSet.non_form_errors",
+      "django/django/forms/formsets.py::BaseFormSet.__str__",
+      "django/django/forms/formsets.py::BaseFormSet.as_p"
+    ]
+  },
+  "django__django-14752": {
+    "found_files": [
+      "django/django/contrib/admin/views/autocomplete.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/views/autocomplete.py::AutocompleteJsonView"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/views/autocomplete.py::AutocompleteJsonView.get",
+      "django/django/contrib/admin/views/autocomplete.py::AutocompleteJsonView.process_request"
+    ]
+  },
+  "django__django-13230": {
+    "found_files": [
+      "django/django/utils/feedgenerator.py",
+      "django/django/contrib/syndication/views.py"
+    ],
+    "found_modules": [
+      "django/django/utils/feedgenerator.py::SyndicationFeed",
+      "django/django/contrib/syndication/views.py::Feed"
+    ],
+    "found_functions": [
+      "django/django/utils/feedgenerator.py::SyndicationFeed.add_item"
+    ]
+  },
+  "django__django-11039": {
+    "found_files": [
+      "django/django/core/management/commands/sqlmigrate.py",
+      "django/tests/migrations/test_commands.py",
+      "django/django/db/migrations/executor.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/sqlmigrate.py::Command",
+      "django/django/db/migrations/executor.py::MigrationExecutor"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/executor.py::MigrationExecutor.apply_migration",
+      "django/django/core/management/commands/sqlmigrate.py::Command.handle"
+    ]
+  },
+  "pallets__flask-4045": {
+    "found_files": [
+      "flask/src/flask/app.py",
+      "flask/src/flask/blueprints.py"
+    ],
+    "found_modules": [
+      "flask/src/flask/app.py::Flask",
+      "flask/src/flask/blueprints.py::Blueprint"
+    ],
+    "found_functions": [
+      "flask/src/flask/app.py::Flask.__init__",
+      "flask/src/flask/blueprints.py::Blueprint.add_url_rule",
+      "flask/src/flask/app.py::Flask.add_url_rule"
+    ]
+  },
+  "pytest-dev__pytest-5221": {
+    "found_files": [
+      "pytest/src/_pytest/python.py",
+      "pytest/src/_pytest/fixtures.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/fixtures.py::FixtureRequest",
+      "pytest/src/_pytest/fixtures.py::scope2props[\"module\"]",
+      "pytest/src/_pytest/fixtures.py::scopes",
+      "pytest/src/_pytest/fixtures.py::scope2props[\"package\"]",
+      "pytest/src/_pytest/fixtures.py::scopename2class",
+      "pytest/src/_pytest/fixtures.py::FixtureDef"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/python.py::showfixtures",
+      "pytest/src/_pytest/fixtures.py::getfixturemarker",
+      "pytest/src/_pytest/fixtures.py::scopemismatch",
+      "pytest/src/_pytest/fixtures.py::fix_cache_order",
+      "pytest/src/_pytest/fixtures.py::FixtureRequest.session",
+      "pytest/src/_pytest/fixtures.py::scopeproperty",
+      "pytest/src/_pytest/fixtures.py::add_funcarg_pseudo_fixture_def",
+      "pytest/src/_pytest/python.py::pytest_addoption",
+      "pytest/src/_pytest/fixtures.py::resolve_fixture_function",
+      "pytest/src/_pytest/fixtures.py::get_parametrized_fixture_keys"
+    ]
+  },
+  "sympy__sympy-14317": {
+    "found_files": [
+      "sympy/sympy/polys/polytools.py",
+      "sympy/sympy/printing/str.py",
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/polys/polytools.py::Poly",
+      "sympy/sympy/printing/str.py::StrPrinter",
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/str.py::StrPrinter._print_Poly",
+      "sympy/sympy/polys/polytools.py::poly",
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Poly"
+    ]
+  },
+  "psf__requests-863": {
+    "found_files": [
+      "requests/requests/models.py",
+      "requests/requests/hooks.py",
+      "requests/requests/utils.py",
+      "requests/requests/sessions.py"
+    ],
+    "found_modules": [
+      "requests/requests/models.py::Request",
+      "requests/requests/sessions.py::Session"
+    ],
+    "found_functions": [
+      "requests/requests/models.py::Request.register_hook",
+      "requests/requests/hooks.py::dispatch_hook",
+      "requests/requests/utils.py::from_key_val_list",
+      "requests/requests/sessions.py::Session.request",
+      "requests/requests/models.py::Request.__init__"
+    ]
+  },
+  "django__django-11905": {
+    "found_files": [
+      "django/django/db/models/lookups.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/lookups.py::IsNull",
+      "django/django/db/models/lookups.py::Lookup"
+    ],
+    "found_functions": [
+      "django/django/db/models/lookups.py::IsNull.as_sql",
+      "django/django/db/models/lookups.py::Lookup.get_prep_lookup",
+      "django/django/db/models/lookups.py::Lookup.__init__"
+    ]
+  },
+  "scikit-learn__scikit-learn-14983": {
+    "found_files": [
+      "scikit-learn/sklearn/model_selection/_split.py",
+      "scikit-learn/sklearn/base.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/model_selection/_split.py::BaseShuffleSplit",
+      "scikit-learn/sklearn/model_selection/_split.py::BaseCrossValidator"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/model_selection/_split.py::BaseShuffleSplit.__repr__",
+      "scikit-learn/sklearn/model_selection/_split.py::_build_repr",
+      "scikit-learn/sklearn/base.py::_pprint",
+      "scikit-learn/sklearn/model_selection/_split.py::BaseCrossValidator.__repr__"
+    ]
+  },
+  "sphinx-doc__sphinx-10451": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/typehints.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/typehints.py::modify_field_list",
+      "sphinx/sphinx/ext/autodoc/typehints.py::record_typehints",
+      "sphinx/sphinx/ext/autodoc/typehints.py::insert_field_list",
+      "sphinx/sphinx/ext/autodoc/typehints.py::merge_typehints",
+      "sphinx/sphinx/ext/autodoc/typehints.py::augment_descriptions_with_types"
+    ]
+  },
+  "django__django-14997": {
+    "found_files": [
+      "django/django/db/backends/sqlite3/schema.py",
+      "django/django/db/models/constraints.py",
+      "django/django/db/backends/base/schema.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor",
+      "django/django/db/models/constraints.py::UniqueConstraint",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor"
+    ],
+    "found_functions": [
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.add_field",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.remove_field",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor._remake_table",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.add_constraint",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor.delete_model",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor.create_model",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.alter_field",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.delete_model",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.alter_db_table",
+      "django/django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor._alter_field"
+    ]
+  },
+  "django__django-15819": {
+    "found_files": [
+      "django/django/db/models/fields/related.py",
+      "django/django/core/management/commands/inspectdb.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::RelatedField",
+      "django/django/db/models/fields/related.py::ManyToManyField",
+      "django/django/core/management/commands/inspectdb.py::Command"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::RelatedField._check_clashes",
+      "django/django/db/models/fields/related.py::ManyToManyField.contribute_to_class",
+      "django/django/core/management/commands/inspectdb.py::Command.handle_inspection",
+      "django/django/core/management/commands/inspectdb.py::Command.table2model",
+      "django/django/core/management/commands/inspectdb.py::Command.normalize_col_name",
+      "django/django/db/models/fields/related.py::RelatedField.contribute_to_class"
+    ]
+  },
+  "matplotlib__matplotlib-25433": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/widgets.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/widgets.py::RangeSlider"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/widgets.py::RangeSlider.on_changed",
+      "matplotlib/lib/matplotlib/widgets.py::RangeSlider._update"
+    ]
+  },
+  "django__django-12470": {
+    "found_files": [
+      "django/django/db/models/query.py",
+      "django/django/contrib/admin/views/main.py",
+      "django/django/contrib/admin/options.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query.py::QuerySet",
+      "django/django/contrib/admin/views/main.py::ChangeList",
+      "django/django/contrib/admin/options.py::ModelAdmin"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::QuerySet.order_by",
+      "django/django/contrib/admin/views/main.py::ChangeList._get_default_ordering",
+      "django/django/db/models/query.py::QuerySet.get",
+      "django/django/db/models/query.py::QuerySet.latest",
+      "django/django/db/models/query.py::QuerySet._earliest",
+      "django/django/contrib/admin/views/main.py::ChangeList._get_deterministic_ordering",
+      "django/django/db/models/query.py::QuerySet.earliest",
+      "django/django/contrib/admin/views/main.py::ChangeList.get_ordering",
+      "django/django/contrib/admin/views/main.py::ChangeList.get_queryset",
+      "django/django/db/models/query.py::QuerySet.in_bulk",
+      "django/django/contrib/admin/views/main.py::ChangeList.has_related_field_in_list_display"
+    ]
+  },
+  "django__django-14667": {
+    "found_files": [
+      "django/django/db/models/sql/query.py",
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.add_immediate_loading",
+      "django/django/db/models/query.py::QuerySet.only",
+      "django/django/db/models/sql/query.py::Query.add_deferred_loading",
+      "django/django/db/models/sql/query.py::Query.deferred_to_data"
+    ]
+  },
+  "django__django-16820": {
+    "found_files": [
+      "django/django/core/management/commands/squashmigrations.py",
+      "django/django/db/migrations/operations/models.py",
+      "django/django/db/migrations/writer.py",
+      "django/tests/migrations/test_migrations_squashed_complex/3_squashed_5.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::AlterIndexTogether",
+      "django/django/db/migrations/writer.py::MigrationWriter"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/writer.py::MigrationWriter.as_string"
+    ]
+  },
+  "sympy__sympy-13437": {
+    "found_files": [
+      "sympy/sympy/functions/combinatorial/numbers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/combinatorial/numbers.py::bell",
+      "sympy/sympy/functions/combinatorial/numbers.py::lucas"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/combinatorial/numbers.py::bell.eval",
+      "sympy/sympy/functions/combinatorial/numbers.py::lucas.eval"
+    ]
+  },
+  "sphinx-doc__sphinx-7738": {
+    "found_files": [
+      "sphinx/sphinx/roles.py",
+      "sphinx/sphinx/domains/std.py",
+      "sphinx/sphinx/domains/python.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/roles.py::XRefRole",
+      "sphinx/sphinx/roles.py::_litvar_re",
+      "sphinx/sphinx/roles.py::_abbr_re",
+      "sphinx/sphinx/roles.py::parens_re",
+      "sphinx/sphinx/roles.py::AnyXRefRole"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/roles.py::indexmarkup_role",
+      "sphinx/sphinx/roles.py::emph_literal_role"
+    ]
+  },
+  "sympy__sympy-14308": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py",
+      "sympy/sympy/physics/vector/vector.py",
+      "sympy/sympy/physics/vector/printing.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter",
+      "sympy/sympy/physics/vector/vector.py::Vector"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Mul",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Pow",
+      "sympy/sympy/printing/pretty/pretty.py::pretty",
+      "sympy/sympy/physics/vector/printing.py::vpprint",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_set",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_hyper",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._hprint_vec"
+    ]
+  },
+  "django__django-14382": {
+    "found_files": [
+      "django/django/core/management/templates.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/templates.py::TemplateCommand"
+    ],
+    "found_functions": [
+      "django/django/core/management/templates.py::TemplateCommand.validate_name",
+      "django/django/core/management/templates.py::TemplateCommand.handle"
+    ]
+  },
+  "django__django-12589": {
+    "found_files": [
+      "django/django/db/models/expressions.py",
+      "django/django/db/models/query.py",
+      "django/django/db/models/sql/compiler.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::Subquery",
+      "django/django/db/models/query.py::QuerySet",
+      "django/django/db/models/sql/compiler.py::SQLCompiler"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::QuerySet.annotate",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_group_by"
+    ]
+  },
+  "django__django-11910": {
+    "found_files": [
+      "django/django/db/migrations/autodetector.py",
+      "django/django/db/migrations/operations/fields.py",
+      "django/django/db/models/fields/related.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector",
+      "django/django/db/migrations/operations/fields.py::AlterField",
+      "django/django/db/models/fields/related.py::ForeignKey",
+      "django/django/db/migrations/operations/fields.py::RenameField"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_renamed_fields",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_altered_fields",
+      "django/django/db/migrations/operations/fields.py::RenameField.references_field"
+    ]
+  },
+  "django__django-16046": {
+    "found_files": [
+      "django/django/utils/numberformat.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/numberformat.py::format"
+    ]
+  },
+  "django__django-16910": {
+    "found_files": [
+      "django/django/db/models/sql/query.py",
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.add_select_related",
+      "django/django/db/models/query.py::QuerySet.only",
+      "django/django/db/models/query.py::QuerySet.select_related"
+    ]
+  },
+  "sphinx-doc__sphinx-7975": {
+    "found_files": [
+      "sphinx/sphinx/domains/index.py",
+      "sphinx/sphinx/environment/adapters/indexentries.py",
+      "sphinx/sphinx/util/rst.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/util/rst.py::symbols_re"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/util/rst.py::escape"
+    ]
+  },
+  "django__django-13925": {
+    "found_files": [
+      "django/django/db/models/base.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model"
+    ],
+    "found_functions": [
+      "django/django/db/models/base.py::Model._check_default_pk",
+      "django/django/db/models/base.py::Model.check"
+    ]
+  },
+  "django__django-11019": {
+    "found_files": [
+      "django/django/forms/widgets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/widgets.py::Media"
+    ],
+    "found_functions": [
+      "django/django/forms/widgets.py::Media.merge",
+      "django/django/forms/widgets.py::Media._js",
+      "django/django/forms/widgets.py::Media.__add__",
+      "django/django/forms/widgets.py::Media.__init__"
+    ]
+  },
+  "sympy__sympy-18087": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11630": {
+    "found_files": [
+      "django/django/db/migrations/loader.py",
+      "django/django/db/migrations/recorder.py",
+      "django/django/db/migrations/graph.py",
+      "django/django/core/checks/model_checks.py",
+      "django/django/db/migrations/exceptions.py",
+      "django/django/core/management/commands/makemigrations.py",
+      "django/django/db/migrations/executor.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/loader.py::MigrationLoader",
+      "django/django/db/migrations/recorder.py::MigrationRecorder",
+      "django/django/db/migrations/graph.py::MigrationGraph",
+      "django/django/db/migrations/exceptions.py::NodeNotFoundError",
+      "django/django/core/management/commands/makemigrations.py::Command",
+      "django/django/db/migrations/executor.py::MigrationExecutor"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/loader.py::MigrationLoader.add_internal_dependencies",
+      "django/django/db/migrations/loader.py::MigrationLoader.build_graph",
+      "django/django/db/migrations/loader.py::MigrationLoader.__init__",
+      "django/django/db/migrations/loader.py::MigrationLoader.load_disk",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.applied_migrations",
+      "django/django/db/migrations/graph.py::MigrationGraph.leaf_nodes",
+      "django/django/db/migrations/loader.py::MigrationLoader.add_external_dependencies",
+      "django/django/core/checks/model_checks.py::check_all_models",
+      "django/django/db/migrations/graph.py::MigrationGraph.ensure_not_cyclic",
+      "django/django/db/migrations/graph.py::MigrationGraph.validate_consistency",
+      "django/django/db/migrations/loader.py::MigrationLoader.detect_conflicts",
+      "django/django/core/management/commands/makemigrations.py::Command.handle",
+      "django/django/db/migrations/executor.py::MigrationExecutor.check_replacements",
+      "django/django/core/management/commands/makemigrations.py::Command.handle_merge",
+      "django/django/db/migrations/graph.py::MigrationGraph.remove_replacement_node",
+      "django/django/db/migrations/graph.py::MigrationGraph.remove_replaced_nodes"
+    ]
+  },
+  "sphinx-doc__sphinx-8273": {
+    "found_files": [
+      "sphinx/sphinx/builders/manpage.py",
+      "sphinx/sphinx/builders/__init__.py",
+      "sphinx/sphinx/builders/latex/__init__.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder",
+      "sphinx/sphinx/builders/__init__.py::Builder",
+      "sphinx/sphinx/builders/latex/__init__.py::LaTeXBuilder"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder.write",
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder.get_target_uri",
+      "sphinx/sphinx/builders/__init__.py::Builder.write",
+      "sphinx/sphinx/builders/latex/__init__.py::LaTeXBuilder.write"
+    ]
+  },
+  "django__django-15400": {
+    "found_files": [
+      "django/django/utils/functional.py"
+    ],
+    "found_modules": [
+      "django/django/utils/functional.py::SimpleLazyObject",
+      "django/django/utils/functional.py::__proxy__"
+    ],
+    "found_functions": [
+      "django/django/utils/functional.py::new_method_proxy",
+      "django/django/utils/functional.py::SimpleLazyObject._setup",
+      "django/django/utils/functional.py::SimpleLazyObject.__init__",
+      "django/django/utils/functional.py::__proxy__.__radd__"
+    ]
+  },
+  "sympy__sympy-24102": {
+    "found_files": [
+      "sympy/sympy/parsing/mathematica.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser"
+    ],
+    "found_functions": [
+      "sympy/sympy/parsing/mathematica.py::mathematica",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser.parse",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._from_mathematica_to_tokens",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._from_tokens_to_fullformlist",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._get_tokenizer",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser.__init__",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._compile_dictionary",
+      "sympy/sympy/parsing/mathematica.py::parse_mathematica",
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._parse_old"
+    ]
+  },
+  "sympy__sympy-15011": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-16988": {
+    "found_files": [
+      "sympy/sympy/sets/sets.py",
+      "sympy/sympy/core/operations.py",
+      "sympy/sympy/core/function.py",
+      "sympy/sympy/core/compatibility.py",
+      "sympy/sympy/core/sympify.py",
+      "sympy/sympy/tensor/tensor.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/sets/sets.py::Intersection",
+      "sympy/sympy/sets/sets.py::FiniteSet",
+      "sympy/sympy/core/operations.py::LatticeOp",
+      "sympy/sympy/core/function.py::Subs",
+      "sympy/sympy/tensor/tensor.py::TensExpr"
+    ],
+    "found_functions": [
+      "sympy/sympy/sets/sets.py::Intersection._handle_finite_sets",
+      "sympy/sympy/sets/sets.py::simplify_intersection",
+      "sympy/sympy/sets/sets.py::FiniteSet.__new__",
+      "sympy/sympy/core/operations.py::LatticeOp.args",
+      "sympy/sympy/core/function.py::Subs._hashable_content",
+      "sympy/sympy/core/compatibility.py::ordered",
+      "sympy/sympy/sets/sets.py::Intersection.__new__",
+      "sympy/sympy/core/sympify.py::_sympify",
+      "sympy/sympy/tensor/tensor.py::TensExpr.__div__"
+    ]
+  },
+  "sphinx-doc__sphinx-10325": {
+    "found_files": [
+      "sphinx/sphinx/ext/apidoc.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/ext/apidoc.py::create_package_file",
+      "sphinx/sphinx/ext/apidoc.py::get_parser"
+    ]
+  },
+  "scikit-learn__scikit-learn-11040": {
+    "found_files": [
+      "scikit-learn/sklearn/neighbors/base.py",
+      "scikit-learn/sklearn/neighbors/unsupervised.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/neighbors/base.py::KNeighborsMixin",
+      "scikit-learn/sklearn/neighbors/unsupervised.py::NearestNeighbors",
+      "scikit-learn/sklearn/neighbors/base.py::NeighborsBase"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/neighbors/base.py::KNeighborsMixin.kneighbors",
+      "scikit-learn/sklearn/neighbors/unsupervised.py::NearestNeighbors.__init__"
+    ]
+  },
+  "matplotlib__matplotlib-22835": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/colors.py",
+      "matplotlib/lib/matplotlib/artist.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/colors.py::BoundaryNorm",
+      "matplotlib/lib/matplotlib/artist.py::Artist"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/colors.py::BoundaryNorm.inverse",
+      "matplotlib/lib/matplotlib/artist.py::Artist.format_cursor_data"
+    ]
+  },
+  "scikit-learn__scikit-learn-14092": {
+    "found_files": [
+      "scikit-learn/sklearn/model_selection/_search.py",
+      "scikit-learn/sklearn/utils/validation.py",
+      "scikit-learn/sklearn/neighbors/nca.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/model_selection/_search.py::BaseSearchCV",
+      "scikit-learn/sklearn/neighbors/nca.py::NeighborhoodComponentsAnalysis"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/model_selection/_search.py::BaseSearchCV.fit",
+      "scikit-learn/sklearn/utils/validation.py::check_scalar",
+      "scikit-learn/sklearn/neighbors/nca.py::NeighborhoodComponentsAnalysis.fit",
+      "scikit-learn/sklearn/neighbors/nca.py::NeighborhoodComponentsAnalysis._validate_params"
+    ]
+  },
+  "psf__requests-2317": {
+    "found_files": [
+      "requests/requests/utils.py",
+      "requests/requests/sessions.py"
+    ],
+    "found_modules": [
+      "requests/requests/sessions.py::Session"
+    ],
+    "found_functions": [
+      "requests/requests/utils.py::to_native_string",
+      "requests/requests/sessions.py::Session.request",
+      "requests/requests/sessions.py::Session.put"
+    ]
+  },
+  "matplotlib__matplotlib-24149": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/axes/_axes.py",
+      "matplotlib/lib/matplotlib/cbook/__init__.py",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/axes/_axes.py::Axes",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/axes/_axes.py::Axes._convert_dx",
+      "matplotlib/lib/matplotlib/axes/_axes.py::Axes.bar",
+      "matplotlib/lib/matplotlib/cbook/__init__.py::_safe_first_finite",
+      "matplotlib/lib/matplotlib/cbook/__init__.py::safe_first_element",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.bar"
+    ]
+  },
+  "sympy__sympy-21055": {
+    "found_files": [
+      "sympy/sympy/assumptions/refine.py",
+      "sympy/sympy/functions/elementary/complexes.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/complexes.py::arg"
+    ],
+    "found_functions": [
+      "sympy/sympy/assumptions/refine.py::refine_abs"
+    ]
+  },
+  "django__django-11620": {
+    "found_files": [
+      "django/django/urls/resolvers.py",
+      "django/django/urls/converters.py",
+      "django/django/urls/utils.py",
+      "django/django/http/response.py",
+      "django/django/urls/exceptions.py",
+      "django/django/utils/datastructures.py"
+    ],
+    "found_modules": [
+      "django/django/urls/resolvers.py::URLResolver",
+      "django/django/urls/converters.py::IntConverter",
+      "django/django/urls/converters.py::PathConverter",
+      "django/django/http/response.py::Http404",
+      "django/django/urls/exceptions.py::Resolver404",
+      "django/django/utils/datastructures.py::MultiValueDict"
+    ],
+    "found_functions": [
+      "django/django/urls/resolvers.py::URLResolver._check_custom_error_handlers",
+      "django/django/urls/converters.py::IntConverter.to_python",
+      "django/django/urls/resolvers.py::URLResolver.resolve_error_handler",
+      "django/django/urls/utils.py::get_callable",
+      "django/django/urls/resolvers.py::URLResolver._populate",
+      "django/django/utils/datastructures.py::MultiValueDict.update",
+      "django/django/utils/datastructures.py::MultiValueDict.getlist",
+      "django/django/urls/resolvers.py::URLResolver.resolve"
+    ]
+  },
+  "sympy__sympy-12171": {
+    "found_files": [
+      "sympy/sympy/printing/mathematica.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/mathematica.py::MCodePrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/mathematica.py::MCodePrinter.__init__"
+    ]
+  },
+  "django__django-16595": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-13315": {
+    "found_files": [
+      "django/django/forms/models.py",
+      "django/django/db/models/fields/related.py",
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::RelatedField",
+      "django/django/db/models/fields/related.py::ManyToManyField",
+      "django/django/forms/models.py::ModelMultipleChoiceField",
+      "django/django/db/models/fields/__init__.py::Field",
+      "django/django/forms/models.py::ModelChoiceField"
+    ],
+    "found_functions": [
+      "django/django/forms/models.py::apply_limit_choices_to_to_formfield",
+      "django/django/db/models/fields/related.py::RelatedField.formfield",
+      "django/django/db/models/fields/related.py::ManyToManyField.formfield",
+      "django/django/forms/models.py::fields_for_model",
+      "django/django/db/models/fields/__init__.py::Field.get_choices",
+      "django/django/db/models/fields/__init__.py::Field.formfield",
+      "django/django/forms/models.py::ModelChoiceField.get_limit_choices_to"
+    ]
+  },
+  "astropy__astropy-6938": {
+    "found_files": [
+      "astropy/astropy/io/fits/tests/test_table.py",
+      "astropy/astropy/io/fits/fitsrec.py",
+      "astropy/astropy/io/fits/util.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec"
+    ],
+    "found_functions": [
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec._scale_back_ascii",
+      "astropy/astropy/io/fits/fitsrec.py::_get_recarray_field",
+      "astropy/astropy/io/fits/util.py::encode_ascii",
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec._scale_back",
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec._convert_ascii"
+    ]
+  },
+  "scikit-learn__scikit-learn-10297": {
+    "found_files": [
+      "scikit-learn/sklearn/linear_model/ridge.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/linear_model/ridge.py::_BaseRidgeCV",
+      "scikit-learn/sklearn/linear_model/ridge.py::RidgeClassifierCV"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/linear_model/ridge.py::_BaseRidgeCV.__init__",
+      "scikit-learn/sklearn/linear_model/ridge.py::RidgeClassifierCV.fit",
+      "scikit-learn/sklearn/linear_model/ridge.py::RidgeClassifierCV.__init__"
+    ]
+  },
+  "sympy__sympy-16792": {
+    "found_files": [
+      "sympy/sympy/utilities/autowrap.py",
+      "sympy/sympy/utilities/codegen.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/utilities/autowrap.py::CythonCodeWrapper",
+      "sympy/sympy/utilities/codegen.py::CodeGen",
+      "sympy/sympy/utilities/autowrap.py::CodeWrapper"
+    ],
+    "found_functions": [
+      "sympy/sympy/utilities/autowrap.py::CythonCodeWrapper._partition_args",
+      "sympy/sympy/utilities/codegen.py::CodeGen.routine",
+      "sympy/sympy/utilities/autowrap.py::autowrap",
+      "sympy/sympy/utilities/autowrap.py::CythonCodeWrapper._declare_arg",
+      "sympy/sympy/utilities/autowrap.py::CodeWrapper.wrap_code",
+      "sympy/sympy/utilities/autowrap.py::CythonCodeWrapper._call_arg",
+      "sympy/sympy/utilities/autowrap.py::CythonCodeWrapper.dump_pyx"
+    ]
+  },
+  "django__django-13447": {
+    "found_files": [
+      "django/django/contrib/admin/sites.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/sites.py::AdminSite"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/sites.py::AdminSite._build_app_dict",
+      "django/django/contrib/admin/sites.py::AdminSite.get_app_list",
+      "django/django/contrib/admin/sites.py::AdminSite.index"
+    ]
+  },
+  "mwaskom__seaborn-3190": {
+    "found_files": [
+      "seaborn/seaborn/_core/scales.py",
+      "seaborn/seaborn/_core/plot.py",
+      "seaborn/seaborn/_core/properties.py",
+      "seaborn/seaborn/_core/rules.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/_core/scales.py::ContinuousBase",
+      "seaborn/seaborn/_core/plot.py::Plotter",
+      "seaborn/seaborn/_core/properties.py::Fill",
+      "seaborn/seaborn/_core/scales.py::PseudoAxis",
+      "seaborn/seaborn/_core/scales.py::Nominal"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/_core/scales.py::ContinuousBase._setup",
+      "seaborn/seaborn/_core/plot.py::Plotter._setup_scales",
+      "seaborn/seaborn/_core/properties.py::Fill.get_mapping",
+      "seaborn/seaborn/_core/properties.py::Fill._default_values",
+      "seaborn/seaborn/_core/rules.py::categorical_order",
+      "seaborn/seaborn/_core/scales.py::PseudoAxis.convert_units",
+      "seaborn/seaborn/_core/plot.py::Plotter._get_scale",
+      "seaborn/seaborn/_core/scales.py::Nominal._setup",
+      "seaborn/seaborn/_core/scales.py::Nominal.convert_units"
+    ]
+  },
+  "sphinx-doc__sphinx-11445": {
+    "found_files": [
+      "sphinx/sphinx/parsers.py",
+      "sphinx/sphinx/util/rst.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/parsers.py::RSTParser"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/parsers.py::RSTParser.decorate",
+      "sphinx/sphinx/util/rst.py::prepend_prolog"
+    ]
+  },
+  "django__django-15061": {
+    "found_files": [
+      "django/django/forms/widgets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/widgets.py::ChoiceWidget",
+      "django/django/forms/widgets.py::RadioSelect",
+      "django/django/forms/widgets.py::MultiWidget"
+    ],
+    "found_functions": [
+      "django/django/forms/widgets.py::ChoiceWidget.id_for_label",
+      "django/django/forms/widgets.py::RadioSelect.id_for_label",
+      "django/django/forms/widgets.py::MultiWidget.id_for_label"
+    ]
+  },
+  "django__django-13401": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::Field"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::Field.__hash__",
+      "django/django/db/models/fields/__init__.py::Field.__eq__"
+    ]
+  },
+  "django__django-12308": {
+    "found_files": [
+      "django/django/contrib/admin/utils.py",
+      "django/django/forms/fields.py"
+    ],
+    "found_modules": [
+      "django/django/forms/fields.py::JSONField"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/utils.py::display_for_field",
+      "django/django/forms/fields.py::JSONField.prepare_value"
+    ]
+  },
+  "mwaskom__seaborn-3407": {
+    "found_files": [
+      "seaborn/seaborn/axisgrid.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/axisgrid.py::PairGrid"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/axisgrid.py::PairGrid.map_upper",
+      "seaborn/seaborn/axisgrid.py::PairGrid.map_diag",
+      "seaborn/seaborn/axisgrid.py::pairplot",
+      "seaborn/seaborn/axisgrid.py::PairGrid._add_axis_labels",
+      "seaborn/seaborn/axisgrid.py::PairGrid.map_lower",
+      "seaborn/seaborn/axisgrid.py::PairGrid._plot_bivariate_iter_hue",
+      "seaborn/seaborn/axisgrid.py::PairGrid._find_numeric_cols",
+      "seaborn/seaborn/axisgrid.py::PairGrid.map",
+      "seaborn/seaborn/axisgrid.py::PairGrid._map_bivariate",
+      "seaborn/seaborn/axisgrid.py::PairGrid.__init__",
+      "seaborn/seaborn/axisgrid.py::PairGrid.map_offdiag",
+      "seaborn/seaborn/axisgrid.py::PairGrid._map_diag_iter_hue",
+      "seaborn/seaborn/axisgrid.py::PairGrid._plot_bivariate"
+    ]
+  },
+  "django__django-15498": {
+    "found_files": [
+      "django/django/utils/http.py",
+      "django/django/views/static.py",
+      "django/django/views/decorators/http.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/http.py::parse_http_date",
+      "django/django/views/static.py::serve",
+      "django/django/views/static.py::was_modified_since"
+    ]
+  },
+  "django__django-10914": {
+    "found_files": [
+      "django/django/core/files/uploadedfile.py",
+      "django/django/core/files/storage.py",
+      "django/django/core/files/move.py",
+      "django/django/core/files/uploadhandler.py"
+    ],
+    "found_modules": [
+      "django/django/core/files/uploadedfile.py::TemporaryUploadedFile",
+      "django/django/core/files/storage.py::FileSystemStorage",
+      "django/django/core/files/uploadhandler.py::TemporaryFileUploadHandler"
+    ],
+    "found_functions": [
+      "django/django/core/files/storage.py::FileSystemStorage._save",
+      "django/django/core/files/uploadedfile.py::TemporaryUploadedFile.__init__",
+      "django/django/core/files/move.py::file_move_safe",
+      "django/django/core/files/storage.py::FileSystemStorage.file_permissions_mode",
+      "django/django/core/files/storage.py::FileSystemStorage._value_or_setting"
+    ]
+  },
+  "sympy__sympy-18621": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/matexpr.py",
+      "sympy/sympy/matrices/expressions/blockmatrix.py",
+      "sympy/sympy/matrices/expressions/diagonal.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixExpr",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix",
+      "sympy/sympy/matrices/expressions/diagonal.py::DiagMatrix"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixExpr.as_explicit",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix._entry",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix.__new__",
+      "sympy/sympy/matrices/expressions/diagonal.py::DiagMatrix.as_explicit"
+    ]
+  },
+  "sphinx-doc__sphinx-8713": {
+    "found_files": [
+      "sphinx/sphinx/ext/napoleon/docstring.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._parse_other_parameters_section",
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._parse_parameters_section",
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._format_docutils_params",
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._consume_fields",
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._format_fields"
+    ]
+  },
+  "sympy__sympy-24909": {
+    "found_files": [
+      "sympy/sympy/physics/units/prefixes.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/prefixes.py::Prefix"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/prefixes.py::Prefix.__mul__"
+    ]
+  },
+  "django__django-14016": {
+    "found_files": [
+      "django/django/db/models/query_utils.py",
+      "django/django/utils/tree.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query_utils.py::Q",
+      "django/django/utils/tree.py::Node"
+    ],
+    "found_functions": [
+      "django/django/db/models/query_utils.py::Q._combine",
+      "django/django/utils/tree.py::Node.__init__",
+      "django/django/db/models/query_utils.py::Q.__or__",
+      "django/django/db/models/query_utils.py::Q.__init__"
+    ]
+  },
+  "astropy__astropy-7746": {
+    "found_files": [
+      "astropy/astropy/wcs/wcs.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/wcs/wcs.py::WCS"
+    ],
+    "found_functions": [
+      "astropy/astropy/wcs/wcs.py::WCS._return_list_of_arrays",
+      "astropy/astropy/wcs/wcs.py::WCS.wcs_pix2world",
+      "astropy/astropy/wcs/wcs.py::WCS._array_converter"
+    ]
+  },
+  "pytest-dev__pytest-11143": {
+    "found_files": [
+      "pytest/src/_pytest/assertion/rewrite.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.is_rewrite_disabled",
+      "pytest/src/_pytest/assertion/rewrite.py::rewrite_asserts",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.run"
+    ]
+  },
+  "sympy__sympy-20212": {
+    "found_files": [
+      "sympy/sympy/core/numbers.py",
+      "sympy/sympy/core/power.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/numbers.py::Zero",
+      "sympy/sympy/core/power.py::Pow"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/numbers.py::Zero._eval_power",
+      "sympy/sympy/core/power.py::Pow._eval_is_zero",
+      "sympy/sympy/core/power.py::Pow.__new__",
+      "sympy/sympy/core/power.py::Pow.as_numer_denom",
+      "sympy/sympy/core/power.py::Pow._eval_power"
+    ]
+  },
+  "scikit-learn__scikit-learn-11281": {
+    "found_files": [
+      "scikit-learn/sklearn/mixture/base.py",
+      "scikit-learn/sklearn/mixture/gaussian_mixture.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture",
+      "scikit-learn/sklearn/mixture/gaussian_mixture.py::GaussianMixture"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture._initialize_parameters",
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.predict_proba",
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.fit",
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.predict"
+    ]
+  },
+  "django__django-14999": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::RenameModel"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/models.py::RenameModel.database_forwards"
+    ]
+  },
+  "sympy__sympy-20590": {
+    "found_files": [
+      "sympy/sympy/core/symbol.py",
+      "sympy/sympy/logic/boolalg.py",
+      "sympy/sympy/core/basic.py",
+      "sympy/sympy/core/expr.py",
+      "sympy/sympy/assumptions/assume.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/symbol.py::Symbol",
+      "sympy/sympy/logic/boolalg.py::Boolean",
+      "sympy/sympy/core/basic.py::Basic",
+      "sympy/sympy/core/expr.py::AtomicExpr",
+      "sympy/sympy/logic/boolalg.py::Not",
+      "sympy/sympy/logic/boolalg.py::Equivalent",
+      "sympy/sympy/logic/boolalg.py::BooleanAtom",
+      "sympy/sympy/logic/boolalg.py::And",
+      "sympy/sympy/logic/boolalg.py::Or",
+      "sympy/sympy/assumptions/assume.py::Predicate",
+      "sympy/sympy/assumptions/assume.py::AppliedPredicate",
+      "sympy/sympy/logic/boolalg.py::BooleanFunction",
+      "sympy/sympy/logic/boolalg.py::Xor"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/symbol.py::Symbol.__new_stage2__",
+      "sympy/sympy/core/symbol.py::Symbol.__new__"
+    ]
+  },
+  "sphinx-doc__sphinx-7686": {
+    "found_files": [
+      "sphinx/sphinx/util/inspect.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/util/inspect.py::safe_getmembers"
+    ]
+  },
+  "django__django-12708": {
+    "found_files": [
+      "django/django/db/backends/base/schema.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._delete_composed_index",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor.alter_index_together",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._constraint_names"
+    ]
+  },
+  "sympy__sympy-22840": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/matpow.py",
+      "sympy/sympy/matrices/expressions/blockmatrix.py",
+      "sympy/sympy/simplify/cse_main.py",
+      "sympy/sympy/matrices/expressions/matexpr.py",
+      "sympy/sympy/matrices/expressions/kronecker.py",
+      "sympy/sympy/matrices/expressions/matmul.py",
+      "sympy/sympy/matrices/common.py",
+      "sympy/sympy/core/power.py",
+      "sympy/sympy/matrices/expressions/inverse.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/matpow.py::MatPow",
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixExpr",
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixSymbol",
+      "sympy/sympy/matrices/common.py::NonSquareMatrixError",
+      "sympy/sympy/matrices/expressions/matmul.py::MatMul",
+      "sympy/sympy/core/power.py::Pow",
+      "sympy/sympy/matrices/expressions/inverse.py::Inverse"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::block_collapse",
+      "sympy/sympy/matrices/expressions/matpow.py::MatPow.base",
+      "sympy/sympy/matrices/expressions/matpow.py::MatPow.doit",
+      "sympy/sympy/matrices/expressions/matpow.py::MatPow._entry",
+      "sympy/sympy/simplify/cse_main.py::cse",
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixExpr.__getitem__",
+      "sympy/sympy/matrices/expressions/kronecker.py::combine_kronecker",
+      "sympy/sympy/simplify/cse_main.py::tree_cse",
+      "sympy/sympy/matrices/expressions/matpow.py::MatPow._get_explicit_matrix",
+      "sympy/sympy/matrices/expressions/matmul.py::combine_powers",
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixSymbol._entry",
+      "sympy/sympy/matrices/expressions/matmul.py::MatMul._entry"
+    ]
+  },
+  "django__django-11815": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py",
+      "django/django/db/migrations/writer.py",
+      "django/django/utils/functional.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::ChoicesSerializer",
+      "django/django/db/migrations/writer.py::OperationWriter",
+      "django/django/utils/functional.py::Promise",
+      "django/django/db/migrations/serializer.py::EnumSerializer",
+      "django/django/utils/functional.py::LazyObject",
+      "django/django/utils/functional.py::__proxy__"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/serializer.py::ChoicesSerializer.serialize",
+      "django/django/db/migrations/writer.py::OperationWriter.serialize",
+      "django/django/db/migrations/serializer.py::serializer_factory",
+      "django/django/db/migrations/serializer.py::EnumSerializer.serialize",
+      "django/django/utils/functional.py::LazyObject.__reduce__",
+      "django/django/utils/functional.py::__proxy__.__reduce__"
+    ]
+  },
+  "django__django-16873": {
+    "found_files": [
+      "django/django/template/defaultfilters.py",
+      "django/django/utils/safestring.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/template/defaultfilters.py::join",
+      "django/django/utils/safestring.py::mark_safe"
+    ]
+  },
+  "matplotlib__matplotlib-24970": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-22005": {
+    "found_files": [
+      "sympy/sympy/solvers/polysys.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/solvers/polysys.py::solve_generic",
+      "sympy/sympy/solvers/polysys.py::solve_poly_system"
+    ]
+  },
+  "django__django-13158": {
+    "found_files": [
+      "django/django/db/models/query.py",
+      "django/django/forms/models.py",
+      "django/django/db/models/sql/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query.py::QuerySet",
+      "django/django/forms/models.py::ModelMultipleChoiceField",
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::QuerySet.union",
+      "django/django/db/models/query.py::QuerySet.none",
+      "django/django/forms/models.py::ModelMultipleChoiceField.clean",
+      "django/django/db/models/sql/query.py::Query.__deepcopy__",
+      "django/django/db/models/sql/query.py::Query.set_empty",
+      "django/django/db/models/sql/query.py::Query.clone",
+      "django/django/db/models/sql/query.py::Query.is_empty",
+      "django/django/db/models/sql/query.py::Query.combine"
+    ]
+  },
+  "pydata__xarray-3364": {
+    "found_files": [
+      "xarray/xarray/core/dataarray.py",
+      "xarray/xarray/core/concat.py",
+      "xarray/xarray/core/dataset.py",
+      "xarray/xarray/core/variable.py",
+      "xarray/xarray/core/alignment.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/dataarray.py::DataArray",
+      "xarray/xarray/core/dataset.py::Dataset",
+      "xarray/xarray/core/variable.py::Variable",
+      "xarray/xarray/core/variable.py::IndexVariable"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/dataarray.py::DataArray.reindex",
+      "xarray/xarray/core/concat.py::concat",
+      "xarray/xarray/core/dataset.py::Dataset.equals",
+      "xarray/xarray/core/dataarray.py::DataArray.equals",
+      "xarray/xarray/core/concat.py::_dataset_concat",
+      "xarray/xarray/core/dataset.py::Dataset._set_numpy_data_from_dataframe",
+      "xarray/xarray/core/variable.py::Variable.equals",
+      "xarray/xarray/core/variable.py::IndexVariable.equals",
+      "xarray/xarray/core/concat.py::_calc_concat_over",
+      "xarray/xarray/core/alignment.py::align",
+      "xarray/xarray/core/dataarray.py::DataArray.expand_dims",
+      "xarray/xarray/core/dataset.py::Dataset.compat"
+    ]
+  },
+  "django__django-11742": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py",
+      "django/django/forms/fields.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::Field",
+      "django/django/db/models/fields/__init__.py::CharField",
+      "django/django/db/models/fields/__init__.py::EmailField",
+      "django/django/db/models/fields/__init__.py::GenericIPAddressField",
+      "django/django/db/models/fields/__init__.py::IPAddressField",
+      "django/django/db/models/fields/__init__.py::SlugField",
+      "django/django/forms/fields.py::CharField",
+      "django/django/db/models/fields/__init__.py::URLField",
+      "django/django/db/models/fields/__init__.py::BinaryField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::Field.check",
+      "django/django/db/models/fields/__init__.py::CharField._check_max_length_attribute",
+      "django/django/db/models/fields/__init__.py::CharField.__init__",
+      "django/django/db/models/fields/__init__.py::GenericIPAddressField.__init__",
+      "django/django/db/models/fields/__init__.py::IPAddressField.__init__",
+      "django/django/db/models/fields/__init__.py::CharField.check",
+      "django/django/db/models/fields/__init__.py::Field.__init__",
+      "django/django/forms/fields.py::CharField.__init__",
+      "django/django/db/models/fields/__init__.py::URLField.__init__",
+      "django/django/db/models/fields/__init__.py::EmailField.__init__",
+      "django/django/db/models/fields/__init__.py::BinaryField.__init__",
+      "django/django/db/models/fields/__init__.py::SlugField.__init__"
+    ]
+  },
+  "sympy__sympy-12236": {
+    "found_files": [
+      "sympy/sympy/polys/polytools.py",
+      "sympy/sympy/core/basic.py",
+      "sympy/sympy/polys/partfrac.py",
+      "sympy/sympy/polys/rings.py",
+      "sympy/sympy/core/sympify.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/polys/polytools.py::Poly",
+      "sympy/sympy/core/basic.py::preorder_traversal",
+      "sympy/sympy/polys/rings.py::PolyRing"
+    ],
+    "found_functions": [
+      "sympy/sympy/polys/polytools.py::Poly.div",
+      "sympy/sympy/core/basic.py::preorder_traversal.skip",
+      "sympy/sympy/polys/partfrac.py::apart",
+      "sympy/sympy/polys/rings.py::PolyRing.is_multivariate",
+      "sympy/sympy/polys/polytools.py::Poly.cancel",
+      "sympy/sympy/polys/polytools.py::cancel",
+      "sympy/sympy/core/sympify.py::sympify",
+      "sympy/sympy/polys/polytools.py::Poly.is_multivariate",
+      "sympy/sympy/polys/polytools.py::div"
+    ]
+  },
+  "django__django-15695": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::RenameModel",
+      "django/django/db/migrations/operations/models.py::RenameIndex"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/models.py::RenameModel.database_backwards",
+      "django/django/db/migrations/operations/models.py::RenameIndex.state_forwards",
+      "django/django/db/migrations/operations/models.py::RenameIndex.database_forwards",
+      "django/django/db/migrations/operations/models.py::RenameIndex.database_backwards"
+    ]
+  },
+  "django__django-13321": {
+    "found_files": [
+      "django/django/contrib/sessions/backends/base.py",
+      "django/django/core/signing.py",
+      "django/django/contrib/sessions/backends/db.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/sessions/backends/base.py::SessionBase",
+      "django/django/contrib/sessions/backends/db.py::SessionStore"
+    ],
+    "found_functions": [
+      "django/django/contrib/sessions/backends/base.py::SessionBase._legacy_decode",
+      "django/django/contrib/sessions/backends/base.py::SessionBase.decode",
+      "django/django/core/signing.py::loads",
+      "django/django/contrib/sessions/backends/base.py::SessionBase.encode",
+      "django/django/contrib/sessions/backends/db.py::SessionStore.load",
+      "django/django/core/signing.py::b64_decode"
+    ]
+  },
+  "django__django-15347": {
+    "found_files": [
+      "django/django/contrib/messages/storage/base.py",
+      "django/django/contrib/messages/storage/cookie.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/messages/storage/base.py::Message",
+      "django/django/contrib/messages/storage/cookie.py::MessageEncoder"
+    ],
+    "found_functions": [
+      "django/django/contrib/messages/storage/base.py::Message.__init__",
+      "django/django/contrib/messages/storage/cookie.py::MessageEncoder.default"
+    ]
+  },
+  "scikit-learn__scikit-learn-13779": {
+    "found_files": [
+      "scikit-learn/sklearn/ensemble/voting.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/ensemble/voting.py::VotingClassifier"
+    ],
+    "found_functions": []
+  },
+  "django__django-13757": {
+    "found_files": [
+      "django/django/db/models/fields/json.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/json.py::KeyTransformIsNull",
+      "django/django/db/models/fields/json.py::HasKeyLookup",
+      "django/django/db/models/fields/json.py::KeyTransform",
+      "django/django/db/models/fields/json.py::HasKey"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/json.py::HasKeyLookup.as_oracle",
+      "django/django/db/models/fields/json.py::KeyTransform.as_oracle",
+      "django/django/db/models/fields/json.py::HasKeyLookup.as_sql",
+      "django/django/db/models/fields/json.py::HasKeyLookup.as_sqlite",
+      "django/django/db/models/fields/json.py::KeyTransform.as_sqlite",
+      "django/django/db/models/fields/json.py::KeyTransform.preprocess_lhs",
+      "django/django/db/models/fields/json.py::KeyTransformIsNull.as_oracle",
+      "django/django/db/models/fields/json.py::KeyTransformIsNull.as_sqlite",
+      "django/django/db/models/fields/json.py::compile_json_path"
+    ]
+  },
+  "sympy__sympy-13895": {
+    "found_files": [
+      "sympy/sympy/simplify/powsimp.py",
+      "sympy/sympy/core/power.py",
+      "sympy/sympy/core/compatibility.py",
+      "sympy/sympy/simplify/simplify.py",
+      "sympy/sympy/core/numbers.py",
+      "sympy/sympy/core/function.py",
+      "sympy/sympy/series/gruntz.py",
+      "sympy/sympy/core/expr.py",
+      "sympy/sympy/solvers/ode.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/power.py::Pow",
+      "sympy/sympy/core/numbers.py::ImaginaryUnit",
+      "sympy/sympy/core/numbers.py::Zero",
+      "sympy/sympy/core/expr.py::Expr",
+      "sympy/sympy/core/numbers.py::NegativeOne"
+    ],
+    "found_functions": [
+      "sympy/sympy/simplify/powsimp.py::powsimp",
+      "sympy/sympy/core/compatibility.py::ordered",
+      "sympy/sympy/simplify/simplify.py::hypersimp",
+      "sympy/sympy/core/numbers.py::ImaginaryUnit.as_base_exp",
+      "sympy/sympy/core/function.py::expand_mul",
+      "sympy/sympy/simplify/simplify.py::simplify",
+      "sympy/sympy/core/numbers.py::Zero.as_coeff_Mul",
+      "sympy/sympy/series/gruntz.py::rewrite",
+      "sympy/sympy/core/expr.py::Expr.as_leading_term",
+      "sympy/sympy/solvers/ode.py::_undetermined_coefficients_match",
+      "sympy/sympy/simplify/powsimp.py::powdenest",
+      "sympy/sympy/simplify/powsimp.py::_denest_pow",
+      "sympy/sympy/core/compatibility.py::default_sort_key"
+    ]
+  },
+  "sympy__sympy-15346": {
+    "found_files": [
+      "sympy/sympy/simplify/trigsimp.py",
+      "sympy/sympy/simplify/fu.py",
+      "sympy/sympy/functions/elementary/trigonometric.py",
+      "sympy/sympy/matrices/common.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/trigonometric.py::cos",
+      "sympy/sympy/matrices/common.py::MatrixOperations",
+      "sympy/sympy/functions/elementary/trigonometric.py::sin"
+    ],
+    "found_functions": [
+      "sympy/sympy/simplify/trigsimp.py::trigsimp_groebner",
+      "sympy/sympy/simplify/trigsimp.py::_trigpats",
+      "sympy/sympy/simplify/trigsimp.py::futrig",
+      "sympy/sympy/simplify/fu.py::fu",
+      "sympy/sympy/functions/elementary/trigonometric.py::cos._eval_expand_trig",
+      "sympy/sympy/simplify/trigsimp.py::trigsimp",
+      "sympy/sympy/matrices/common.py::MatrixOperations._eval_trigsimp"
+    ]
+  },
+  "django__django-13028": {
+    "found_files": [
+      "django/django/db/models/sql/query.py",
+      "django/django/db/models/query.py",
+      "django/django/db/models/expressions.py",
+      "django/django/db/utils.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/query.py::QuerySet",
+      "django/django/db/models/query.py::RawQuerySet",
+      "django/django/db/models/expressions.py::OuterRef",
+      "django/django/db/utils.py::NotSupportedError"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.build_filter",
+      "django/django/db/models/sql/query.py::Query._add_q",
+      "django/django/db/models/query.py::QuerySet.none",
+      "django/django/db/models/expressions.py::OuterRef.resolve_expression",
+      "django/django/db/models/query.py::QuerySet.dates",
+      "django/django/db/models/query.py::QuerySet.complex_filter",
+      "django/django/db/models/query.py::QuerySet.datetimes",
+      "django/django/db/models/query.py::QuerySet.only",
+      "django/django/db/models/sql/query.py::Query.check_filterable",
+      "django/django/db/models/sql/query.py::Query.resolve_lookup_value"
+    ]
+  },
+  "django__django-16041": {
+    "found_files": [
+      "django/django/forms/formsets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/formsets.py::BaseFormSet"
+    ],
+    "found_functions": [
+      "django/django/forms/formsets.py::BaseFormSet.empty_form",
+      "django/django/forms/formsets.py::BaseFormSet.get_form_kwargs"
+    ]
+  },
+  "sympy__sympy-13480": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/hyperbolic.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::coth"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::coth.eval"
+    ]
+  },
+  "sympy__sympy-13177": {
+    "found_files": [
+      "sympy/sympy/core/mod.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/mod.py::Mod"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/mod.py::Mod.doit",
+      "sympy/sympy/core/mod.py::Mod.eval"
+    ]
+  },
+  "sympy__sympy-18189": {
+    "found_files": [
+      "sympy/sympy/solvers/diophantine.py",
+      "sympy/sympy/utilities/iterables.py",
+      "sympy/sympy/core/function.py",
+      "sympy/sympy/core/compatibility.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/function.py::Subs"
+    ],
+    "found_functions": [
+      "sympy/sympy/solvers/diophantine.py::diophantine",
+      "sympy/sympy/utilities/iterables.py::subsets",
+      "sympy/sympy/core/function.py::Subs.free_symbols",
+      "sympy/sympy/core/compatibility.py::is_sequence",
+      "sympy/sympy/utilities/iterables.py::permute_signs"
+    ]
+  },
+  "sympy__sympy-13146": {
+    "found_files": [
+      "sympy/sympy/simplify/powsimp.py",
+      "sympy/sympy/core/evalf.py",
+      "sympy/sympy/core/mul.py",
+      "sympy/sympy/simplify/simplify.py",
+      "sympy/sympy/core/power.py",
+      "sympy/sympy/core/expr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/mul.py::Mul",
+      "sympy/sympy/core/evalf.py::EvalfMixin",
+      "sympy/sympy/core/power.py::Pow",
+      "sympy/sympy/core/expr.py::Expr"
+    ],
+    "found_functions": [
+      "sympy/sympy/simplify/powsimp.py::powsimp",
+      "sympy/sympy/core/evalf.py::evalf",
+      "sympy/sympy/core/mul.py::Mul._eval_evalf",
+      "sympy/sympy/core/mul.py::Mul.as_coeff_Mul",
+      "sympy/sympy/simplify/simplify.py::simplify",
+      "sympy/sympy/core/evalf.py::evalf_trig",
+      "sympy/sympy/core/evalf.py::EvalfMixin.evalf",
+      "sympy/sympy/core/power.py::Pow._eval_power",
+      "sympy/sympy/core/expr.py::Expr.round",
+      "sympy/sympy/core/evalf.py::evalf_pow",
+      "sympy/sympy/core/mul.py::Mul.as_base_exp"
+    ]
+  },
+  "django__django-10924": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py",
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::Serializer",
+      "django/django/db/models/fields/__init__.py::FilePathField",
+      "django/django/db/migrations/serializer.py::ModelFieldSerializer",
+      "django/django/db/migrations/serializer.py::DeconstructableSerializer"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::FilePathField.deconstruct",
+      "django/django/db/models/fields/__init__.py::FilePathField.formfield",
+      "django/django/db/migrations/serializer.py::ModelFieldSerializer.serialize",
+      "django/django/db/migrations/serializer.py::serializer_factory",
+      "django/django/db/models/fields/__init__.py::FilePathField.__init__",
+      "django/django/db/migrations/serializer.py::DeconstructableSerializer.serialize_deconstructed"
+    ]
+  },
+  "sphinx-doc__sphinx-8801": {
+    "found_files": [
+      "sphinx/tests/test_ext_autodoc_autoclass.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-7432": {
+    "found_files": [
+      "pytest/src/_pytest/_code/code.py",
+      "pytest/src/_pytest/skipping.py",
+      "pytest/src/_pytest/python.py",
+      "pytest/src/_pytest/store.py",
+      "pytest/src/_pytest/nodes.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/python.py::PyobjMixin",
+      "pytest/src/_pytest/store.py::Store",
+      "pytest/src/_pytest/nodes.py::Item"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/_code/code.py::getfslineno",
+      "pytest/src/_pytest/skipping.py::pytest_runtest_setup",
+      "pytest/src/_pytest/python.py::PyobjMixin.reportinfo",
+      "pytest/src/_pytest/skipping.py::evaluate_skip_marks",
+      "pytest/src/_pytest/skipping.py::pytest_runtest_makereport",
+      "pytest/src/_pytest/python.py::PyobjMixin.getmodpath",
+      "pytest/src/_pytest/store.py::Store.get",
+      "pytest/src/_pytest/nodes.py::Item.reportinfo"
+    ]
+  },
+  "scikit-learn__scikit-learn-15512": {
+    "found_files": [
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py::AffinityPropagation"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py::affinity_propagation",
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py::AffinityPropagation.fit"
+    ]
+  },
+  "django__django-17051": {
+    "found_files": [
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::QuerySet.values_list",
+      "django/django/db/models/query.py::QuerySet._batched_insert",
+      "django/django/db/models/query.py::QuerySet.bulk_create",
+      "django/django/db/models/query.py::QuerySet._insert"
+    ]
+  },
+  "django__django-15789": {
+    "found_files": [
+      "django/django/utils/html.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/html.py::json_script"
+    ]
+  },
+  "mwaskom__seaborn-2848": {
+    "found_files": [
+      "seaborn/seaborn/axisgrid.py",
+      "seaborn/seaborn/distributions.py",
+      "seaborn/seaborn/_oldcore.py",
+      "seaborn/seaborn/relational.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/axisgrid.py::PairGrid",
+      "seaborn/seaborn/axisgrid.py::FacetGrid",
+      "seaborn/seaborn/_oldcore.py::HueMapping",
+      "seaborn/seaborn/axisgrid.py::Grid",
+      "seaborn/seaborn/_oldcore.py::VectorPlotter"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/axisgrid.py::PairGrid.__init__",
+      "seaborn/seaborn/axisgrid.py::FacetGrid.map",
+      "seaborn/seaborn/distributions.py::histplot",
+      "seaborn/seaborn/_oldcore.py::HueMapping.categorical_mapping",
+      "seaborn/seaborn/_oldcore.py::categorical_order",
+      "seaborn/seaborn/_oldcore.py::HueMapping._lookup_single",
+      "seaborn/seaborn/axisgrid.py::pairplot",
+      "seaborn/seaborn/distributions.py::displot",
+      "seaborn/seaborn/axisgrid.py::Grid._get_palette",
+      "seaborn/seaborn/axisgrid.py::FacetGrid.facet_data",
+      "seaborn/seaborn/axisgrid.py::PairGrid.map",
+      "seaborn/seaborn/distributions.py::kdeplot",
+      "seaborn/seaborn/axisgrid.py::FacetGrid.__init__",
+      "seaborn/seaborn/relational.py::scatterplot",
+      "seaborn/seaborn/_oldcore.py::VectorPlotter._attach"
+    ]
+  },
+  "django__django-12908": {
+    "found_files": [
+      "django/django/db/models/expressions.py",
+      "django/django/db/models/sql/query.py",
+      "django/django/db/models/sql/subqueries.py",
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::OuterRef",
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/sql/subqueries.py::AggregateQuery",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/expressions.py::OuterRef.relabeled_clone",
+      "django/django/db/models/sql/query.py::Query.rewrite_cols",
+      "django/django/db/models/sql/query.py::Query.clone",
+      "django/django/db/models/sql/subqueries.py::AggregateQuery.add_subquery",
+      "django/django/db/models/query.py::QuerySet._combinator_query",
+      "django/django/db/models/sql/query.py::Query.add_distinct_fields",
+      "django/django/db/models/sql/query.py::Query.get_count",
+      "django/django/db/models/sql/query.py::Query.clear_limits",
+      "django/django/db/models/sql/query.py::Query.get_aggregation",
+      "django/django/db/models/sql/query.py::Query.change_aliases",
+      "django/django/db/models/query.py::QuerySet.distinct",
+      "django/django/db/models/sql/query.py::Query.has_results",
+      "django/django/db/models/sql/query.py::Query.clear_ordering",
+      "django/django/db/models/sql/query.py::Query.combine",
+      "django/django/db/models/query.py::QuerySet.union"
+    ]
+  },
+  "django__django-15738": {
+    "found_files": [
+      "django/django/db/migrations/autodetector.py",
+      "django/django/db/migrations/operations/models.py",
+      "django/django/db/backends/base/schema.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector",
+      "django/django/db/migrations/operations/models.py::AlterUniqueTogether",
+      "django/django/db/migrations/operations/models.py::AlterIndexTogether",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector._build_migration_list",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_removed_altered_unique_together",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector._generate_altered_foo_together",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector._generate_through_model_map",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_altered_unique_together",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_altered_fields",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._delete_composed_index",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector._detect_changes",
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor.alter_field",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.add_operation",
+      "django/django/db/migrations/autodetector.py::MigrationAutodetector.generate_removed_constraints"
+    ]
+  },
+  "pydata__xarray-4248": {
+    "found_files": [
+      "xarray/xarray/core/formatting.py",
+      "xarray/xarray/core/variable.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/variable.py::Variable"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/formatting.py::_summarize_coord_multiindex",
+      "xarray/xarray/core/formatting.py::coords_repr",
+      "xarray/xarray/core/formatting.py::summarize_coord",
+      "xarray/xarray/core/formatting.py::dataset_repr",
+      "xarray/xarray/core/variable.py::Variable.to_index_variable"
+    ]
+  },
+  "django__django-13265": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py",
+      "django/django/db/migrations/autodetector.py",
+      "django/tests/indexes/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::AddIndex",
+      "django/django/db/migrations/operations/models.py::AlterOrderWithRespectTo"
+    ],
+    "found_functions": []
+  },
+  "django__django-15851": {
+    "found_files": [
+      "django/django/db/backends/postgresql/client.py",
+      "django/django/db/backends/base/client.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/postgresql/client.py::DatabaseClient",
+      "django/django/db/backends/base/client.py::BaseDatabaseClient"
+    ],
+    "found_functions": [
+      "django/django/db/backends/postgresql/client.py::DatabaseClient.settings_to_cmd_args_env",
+      "django/django/db/backends/postgresql/client.py::DatabaseClient.runshell",
+      "django/django/db/backends/base/client.py::BaseDatabaseClient.runshell"
+    ]
+  },
+  "astropy__astropy-12907": {
+    "found_files": [
+      "astropy/astropy/modeling/separable.py",
+      "astropy/astropy/modeling/core.py",
+      "astropy/astropy/modeling/mappings.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/modeling/core.py::Model",
+      "astropy/astropy/modeling/core.py::CompoundModel",
+      "astropy/astropy/modeling/mappings.py::UnitsMapping"
+    ],
+    "found_functions": [
+      "astropy/astropy/modeling/separable.py::_cdot",
+      "astropy/astropy/modeling/separable.py::_separable",
+      "astropy/astropy/modeling/separable.py::_cstack",
+      "astropy/astropy/modeling/separable.py::_compute_n_outputs",
+      "astropy/astropy/modeling/core.py::Model._calculate_separability_matrix",
+      "astropy/astropy/modeling/core.py::CompoundModel.n_outputs",
+      "astropy/astropy/modeling/mappings.py::UnitsMapping.n_outputs",
+      "astropy/astropy/modeling/core.py::Model.n_outputs",
+      "astropy/astropy/modeling/separable.py::_coord_matrix"
+    ]
+  },
+  "pytest-dev__pytest-8365": {
+    "found_files": [
+      "pytest/src/_pytest/tmpdir.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/tmpdir.py::TempPathFactory"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/tmpdir.py::get_user",
+      "pytest/src/_pytest/tmpdir.py::tmpdir_factory",
+      "pytest/src/_pytest/tmpdir.py::TempPathFactory.getbasetemp"
+    ]
+  },
+  "django__django-11797": {
+    "found_files": [
+      "django/django/db/models/sql/query.py",
+      "django/django/db/models/sql/compiler.py",
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query",
+      "django/django/db/models/sql/compiler.py::SQLCompiler",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.set_group_by",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.collapse_group_by",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_group_by",
+      "django/django/db/models/query.py::QuerySet.resolve_expression",
+      "django/django/db/models/sql/query.py::Query.resolve_expression"
+    ]
+  },
+  "matplotlib__matplotlib-24334": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/axis.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/axis.py::Axis"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/axis.py::Axis.set_ticks"
+    ]
+  },
+  "sphinx-doc__sphinx-8627": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/type_comment.py",
+      "sphinx/sphinx/ext/autodoc/typehints.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/typehints.py::insert_field_list"
+    ]
+  },
+  "sympy__sympy-12481": {
+    "found_files": [
+      "sympy/sympy/combinatorics/permutations.py",
+      "sympy/sympy/combinatorics/perm_groups.py",
+      "sympy/sympy/utilities/iterables.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/combinatorics/permutations.py::Permutation",
+      "sympy/sympy/combinatorics/permutations.py::Cycle",
+      "sympy/sympy/combinatorics/perm_groups.py::PermutationGroup",
+      "sympy/sympy/combinatorics/permutations.py::_af_new"
+    ],
+    "found_functions": [
+      "sympy/sympy/combinatorics/permutations.py::Permutation.__new__",
+      "sympy/sympy/combinatorics/permutations.py::Cycle.__init__",
+      "sympy/sympy/combinatorics/perm_groups.py::PermutationGroup.__new__",
+      "sympy/sympy/utilities/iterables.py::has_dups",
+      "sympy/sympy/utilities/iterables.py::uniq"
+    ]
+  },
+  "sympy__sympy-14396": {
+    "found_files": [
+      "sympy/sympy/polys/polyoptions.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/polys/polyoptions.py::Domain"
+    ],
+    "found_functions": [
+      "sympy/sympy/polys/polyoptions.py::Domain.preprocess"
+    ]
+  },
+  "pytest-dev__pytest-9359": {
+    "found_files": [
+      "pytest/src/_pytest/_code/code.py",
+      "pytest/src/_pytest/assertion/rewrite.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/_code/code.py::TracebackEntry",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewritingHook",
+      "pytest/src/_pytest/_code/code.py::Frame"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/_code/code.py::TracebackEntry.lineno",
+      "pytest/src/_pytest/assertion/rewrite.py::traverse_node",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewritingHook._is_marked_for_rewrite",
+      "pytest/src/_pytest/_code/code.py::Frame.lineno"
+    ]
+  },
+  "sympy__sympy-24213": {
+    "found_files": [
+      "sympy/sympy/physics/units/dimensions.py",
+      "sympy/sympy/physics/units/unitsystem.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/dimensions.py::Dimension",
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/dimensions.py::Dimension.__radd__",
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+      "sympy/sympy/physics/units/dimensions.py::Dimension.__truediv__",
+      "sympy/sympy/physics/units/dimensions.py::Dimension.__mul__",
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem.get_dimension_system",
+      "sympy/sympy/physics/units/dimensions.py::Dimension.__add__"
+    ]
+  },
+  "sphinx-doc__sphinx-8435": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-18835": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-13448": {
+    "found_files": [
+      "django/django/db/backends/base/creation.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.serialize_db_to_string",
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.create_test_db"
+    ]
+  },
+  "psf__requests-3362": {
+    "found_files": [
+      "requests/requests/utils.py",
+      "requests/requests/models.py"
+    ],
+    "found_modules": [
+      "requests/requests/models.py::Response"
+    ],
+    "found_functions": [
+      "requests/requests/utils.py::stream_decode_response_unicode",
+      "requests/requests/models.py::Response.text",
+      "requests/requests/models.py::Response.generate",
+      "requests/requests/utils.py::iter_slices",
+      "requests/requests/models.py::Response.iter_content",
+      "requests/requests/models.py::Response.content"
+    ]
+  },
+  "sympy__sympy-24152": {
+    "found_files": [
+      "sympy/sympy/physics/quantum/tensorproduct.py",
+      "sympy/sympy/core/expr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct",
+      "sympy/sympy/core/expr.py::Expr"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct._eval_expand_tensorproduct",
+      "sympy/sympy/core/expr.py::Expr.args_cnc",
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct.__new__",
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct.flatten"
+    ]
+  },
+  "django__django-17087": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py",
+      "django/django/db/migrations/serializer.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::Field",
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::Field.deconstruct",
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer.serialize"
+    ]
+  },
+  "pylint-dev__pylint-7993": {
+    "found_files": [
+      "pylint/pylint/reporters/text.py",
+      "pylint/pylint/lint/pylinter.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/reporters/text.py::TextReporter",
+      "pylint/pylint/lint/pylinter.py::PyLinter",
+      "pylint/pylint/reporters/text.py::ColorizedTextReporter"
+    ],
+    "found_functions": [
+      "pylint/pylint/reporters/text.py::TextReporter.on_set_current_module",
+      "pylint/pylint/lint/pylinter.py::PyLinter.add_message",
+      "pylint/pylint/reporters/text.py::TextReporter.write_message",
+      "pylint/pylint/lint/pylinter.py::PyLinter._emit_stashed_messages",
+      "pylint/pylint/lint/pylinter.py::PyLinter._add_one_message",
+      "pylint/pylint/lint/pylinter.py::PyLinter.set_current_module",
+      "pylint/pylint/reporters/text.py::ColorizedTextReporter.handle_message",
+      "pylint/pylint/lint/pylinter.py::PyLinter._expand_files",
+      "pylint/pylint/lint/pylinter.py::PyLinter._get_asts",
+      "pylint/pylint/lint/pylinter.py::PyLinter._check_file",
+      "pylint/pylint/lint/pylinter.py::PyLinter._lint_file"
+    ]
+  },
+  "django__django-15252": {
+    "found_files": [
+      "django/django/db/migrations/executor.py",
+      "django/django/db/migrations/recorder.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/executor.py::MigrationExecutor",
+      "django/django/db/migrations/recorder.py::Migration",
+      "django/django/db/migrations/recorder.py::MigrationRecorder"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/executor.py::MigrationExecutor.detect_soft_applied",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.record_applied",
+      "django/django/db/migrations/executor.py::MigrationExecutor.apply_migration",
+      "django/django/db/migrations/executor.py::MigrationExecutor.record_migration",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.has_table",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.ensure_schema",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.migration_qs",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.Migration"
+    ]
+  },
+  "django__django-12700": {
+    "found_files": [
+      "django/django/views/debug.py"
+    ],
+    "found_modules": [
+      "django/django/views/debug.py::SafeExceptionReporterFilter"
+    ],
+    "found_functions": [
+      "django/django/views/debug.py::SafeExceptionReporterFilter.cleanse_setting",
+      "django/django/views/debug.py::SafeExceptionReporterFilter.get_safe_settings",
+      "django/django/views/debug.py::technical_404_response"
+    ]
+  },
+  "sympy__sympy-13773": {
+    "found_files": [
+      "sympy/sympy/matrices/common.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/common.py::MatrixArithmetic"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/common.py::MatrixArithmetic.__matmul__",
+      "sympy/sympy/matrices/common.py::MatrixArithmetic.__rmul__",
+      "sympy/sympy/matrices/common.py::MatrixArithmetic.__mul__"
+    ]
+  },
+  "django__django-13933": {
+    "found_files": [
+      "django/django/forms/models.py",
+      "django/django/core/exceptions.py",
+      "django/django/forms/fields.py"
+    ],
+    "found_modules": [
+      "django/django/forms/models.py::ModelChoiceField",
+      "django/django/core/exceptions.py::ValidationError",
+      "django/django/forms/models.py::ModelMultipleChoiceField",
+      "django/django/forms/fields.py::ChoiceField",
+      "django/django/forms/fields.py::FileField"
+    ],
+    "found_functions": [
+      "django/django/forms/models.py::ModelChoiceField.to_python",
+      "django/django/core/exceptions.py::ValidationError.message_dict",
+      "django/django/forms/fields.py::ChoiceField.validate",
+      "django/django/core/exceptions.py::ValidationError.messages",
+      "django/django/forms/fields.py::FileField.clean"
+    ]
+  },
+  "django__django-11001": {
+    "found_files": [
+      "django/django/db/models/expressions.py",
+      "django/django/db/models/sql/compiler.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::RawSQL",
+      "django/django/db/models/sql/compiler.py::SQLCompiler"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_order_by",
+      "django/django/db/models/expressions.py::RawSQL.__init__",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.__init__",
+      "django/django/db/models/expressions.py::RawSQL.as_sql"
+    ]
+  },
+  "matplotlib__matplotlib-23314": {
+    "found_files": [
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D"
+    ],
+    "found_functions": []
+  },
+  "pylint-dev__pylint-7080": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15790": {
+    "found_files": [
+      "django/django/core/checks/templates.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/core/checks/templates.py::check_for_template_tags_with_the_same_name"
+    ]
+  },
+  "sympy__sympy-17022": {
+    "found_files": [
+      "sympy/sympy/printing/lambdarepr.py",
+      "sympy/sympy/utilities/lambdify.py",
+      "sympy/sympy/printing/str.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/lambdarepr.py::LambdaPrinter",
+      "sympy/sympy/utilities/lambdify.py::_EvaluatorPrinter",
+      "sympy/sympy/printing/str.py::StrPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/utilities/lambdify.py::lambdify",
+      "sympy/sympy/utilities/lambdify.py::_EvaluatorPrinter.doprint",
+      "sympy/sympy/utilities/lambdify.py::_imp_namespace",
+      "sympy/sympy/printing/str.py::StrPrinter._print_Identity"
+    ]
+  },
+  "pytest-dev__pytest-8906": {
+    "found_files": [
+      "pytest/src/_pytest/outcomes.py",
+      "pytest/testing/test_skipping.py",
+      "pytest/src/_pytest/pathlib.py",
+      "pytest/src/_pytest/python.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/python.py::Metafunc",
+      "pytest/src/_pytest/python.py::Module",
+      "pytest/src/_pytest/python.py::CallSpec2"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/outcomes.py::skip",
+      "pytest/testing/test_skipping.py::test_skipped_folding",
+      "pytest/src/_pytest/pathlib.py::symlink_or_skip",
+      "pytest/src/_pytest/python.py::Metafunc.parametrize",
+      "pytest/src/_pytest/python.py::Module._importtestmodule",
+      "pytest/src/_pytest/python.py::Metafunc._resolve_arg_value_types",
+      "pytest/src/_pytest/python.py::CallSpec2.copy",
+      "pytest/src/_pytest/python.py::Metafunc._validate_if_using_arg_names"
+    ]
+  },
+  "sympy__sympy-13915": {
+    "found_files": [
+      "sympy/sympy/core/power.py",
+      "sympy/sympy/core/mul.py",
+      "sympy/sympy/simplify/radsimp.py",
+      "sympy/sympy/core/add.py",
+      "sympy/sympy/core/expr.py",
+      "sympy/sympy/core/basic.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/power.py::Pow",
+      "sympy/sympy/core/mul.py::Mul",
+      "sympy/sympy/core/add.py::Add",
+      "sympy/sympy/core/expr.py::Expr",
+      "sympy/sympy/core/basic.py::Basic"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/power.py::Pow._eval_subs",
+      "sympy/sympy/core/mul.py::Mul._eval_subs",
+      "sympy/sympy/simplify/radsimp.py::radsimp",
+      "sympy/sympy/simplify/radsimp.py::fraction",
+      "sympy/sympy/core/mul.py::Mul.as_numer_denom",
+      "sympy/sympy/core/add.py::Add.as_numer_denom",
+      "sympy/sympy/core/add.py::Add._eval_subs",
+      "sympy/sympy/core/mul.py::Mul._eval_expand_mul",
+      "sympy/sympy/simplify/radsimp.py::denom_expand",
+      "sympy/sympy/core/expr.py::Expr.expand",
+      "sympy/sympy/core/basic.py::Basic.subs",
+      "sympy/sympy/core/basic.py::Basic._subs"
+    ]
+  },
+  "django__django-12915": {
+    "found_files": [
+      "django/django/contrib/staticfiles/handlers.py",
+      "django/django/core/handlers/asgi.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/staticfiles/handlers.py::ASGIStaticFilesHandler",
+      "django/django/core/handlers/asgi.py::ASGIHandler",
+      "django/django/contrib/staticfiles/handlers.py::StaticFilesHandlerMixin"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-13043": {
+    "found_files": [
+      "sympy/sympy/integrals/intpoly.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/integrals/intpoly.py::decompose",
+      "sympy/sympy/integrals/intpoly.py::polytope_integrate"
+    ]
+  },
+  "sympy__sympy-18057": {
+    "found_files": [
+      "sympy/sympy/core/expr.py",
+      "sympy/sympy/parsing/sympy_parser.py",
+      "sympy/sympy/core/sympify.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/parsing/sympy_parser.py::parse_expr",
+      "sympy/sympy/core/expr.py::_n2",
+      "sympy/sympy/parsing/sympy_parser.py::eval_expr",
+      "sympy/sympy/core/sympify.py::_sympify",
+      "sympy/sympy/core/sympify.py::sympify"
+    ]
+  },
+  "scikit-learn__scikit-learn-14087": {
+    "found_files": [
+      "scikit-learn/sklearn/linear_model/logistic.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV.fit"
+    ]
+  },
+  "pytest-dev__pytest-5103": {
+    "found_files": [
+      "pytest/src/_pytest/assertion/rewrite.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Assert",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Call_35",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.display",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.assign"
+    ]
+  },
+  "django__django-14915": {
+    "found_files": [
+      "django/django/forms/models.py",
+      "django/django/forms/widgets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/models.py::ModelChoiceIteratorValue",
+      "django/django/forms/widgets.py::ChoiceWidget"
+    ],
+    "found_functions": [
+      "django/django/forms/widgets.py::ChoiceWidget.create_option",
+      "django/django/forms/widgets.py::ChoiceWidget.id_for_label"
+    ]
+  },
+  "django__django-13658": {
+    "found_files": [
+      "django/django/core/management/__init__.py",
+      "django/django/core/management/base.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/__init__.py::ManagementUtility",
+      "django/django/core/management/base.py::CommandParser"
+    ],
+    "found_functions": [
+      "django/django/core/management/__init__.py::ManagementUtility.__init__",
+      "django/django/core/management/__init__.py::ManagementUtility.execute"
+    ]
+  },
+  "pytest-dev__pytest-5692": {
+    "found_files": [
+      "pytest/src/_pytest/junitxml.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/junitxml.py::LogXML"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/junitxml.py::LogXML.pytest_sessionfinish"
+    ]
+  },
+  "matplotlib__matplotlib-23299": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/__init__.py",
+      "matplotlib/lib/matplotlib/pyplot.py",
+      "matplotlib/lib/matplotlib/text.py",
+      "matplotlib/lib/matplotlib/widgets.py",
+      "matplotlib/lib/matplotlib/_pylab_helpers.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/__init__.py::RcParams",
+      "matplotlib/lib/matplotlib/_pylab_helpers.py::Gcf",
+      "matplotlib/lib/matplotlib/pyplot.py::backend_mod"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/__init__.py::get_backend",
+      "matplotlib/lib/matplotlib/pyplot.py::switch_backend",
+      "matplotlib/lib/matplotlib/pyplot.py::figure",
+      "matplotlib/lib/matplotlib/__init__.py::RcParams.__setitem__",
+      "matplotlib/lib/matplotlib/pyplot.py::fill",
+      "matplotlib/lib/matplotlib/pyplot.py::plot_date",
+      "matplotlib/lib/matplotlib/pyplot.py::gray",
+      "matplotlib/lib/matplotlib/pyplot.py::xkcd",
+      "matplotlib/lib/matplotlib/pyplot.py::scatter",
+      "matplotlib/lib/matplotlib/pyplot.py::subplot_tool",
+      "matplotlib/lib/matplotlib/pyplot.py::ion",
+      "matplotlib/lib/matplotlib/__init__.py::rc",
+      "matplotlib/lib/matplotlib/__init__.py::rc_context",
+      "matplotlib/lib/matplotlib/pyplot.py::_get_backend_mod",
+      "matplotlib/lib/matplotlib/__init__.py::RcParams.copy",
+      "matplotlib/lib/matplotlib/pyplot.py::close"
+    ]
+  },
+  "sympy__sympy-12454": {
+    "found_files": [
+      "sympy/sympy/matrices/matrices.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/matrices.py::MatrixShaping",
+      "sympy/sympy/matrices/matrices.py::MatrixProperties"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/matrices.py::MatrixShaping.extract",
+      "sympy/sympy/matrices/matrices.py::MatrixProperties.is_upper"
+    ]
+  },
+  "astropy__astropy-14182": {
+    "found_files": [
+      "astropy/astropy/io/ascii/rst.py",
+      "astropy/astropy/io/ascii/fixedwidth.py",
+      "astropy/astropy/io/ascii/core.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/io/ascii/rst.py::RST",
+      "astropy/astropy/io/ascii/fixedwidth.py::FixedWidth"
+    ],
+    "found_functions": [
+      "astropy/astropy/io/ascii/fixedwidth.py::FixedWidth.__init__",
+      "astropy/astropy/io/ascii/core.py::_get_writer",
+      "astropy/astropy/io/ascii/rst.py::RST.__init__"
+    ]
+  },
+  "pallets__flask-4992": {
+    "found_files": [
+      "flask/src/flask/config.py"
+    ],
+    "found_modules": [
+      "flask/src/flask/config.py::Config"
+    ],
+    "found_functions": [
+      "flask/src/flask/config.py::Config.from_file"
+    ]
+  },
+  "django__django-16229": {
+    "found_files": [
+      "django/django/contrib/postgres/fields/array.py",
+      "django/django/forms/models.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/postgres/fields/array.py::ArrayField",
+      "django/django/forms/models.py::ModelForm"
+    ],
+    "found_functions": [
+      "django/django/contrib/postgres/fields/array.py::ArrayField.value_to_string",
+      "django/django/contrib/postgres/fields/array.py::ArrayField.validate",
+      "django/django/contrib/postgres/fields/array.py::ArrayField._from_db_value"
+    ]
+  },
+  "sympy__sympy-21612": {
+    "found_files": [
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py::convert_comp",
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py::convert_mp",
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py::convert_frac"
+    ]
+  },
+  "sympy__sympy-11897": {
+    "found_files": [
+      "sympy/sympy/core/power.py",
+      "sympy/sympy/simplify/radsimp.py",
+      "sympy/sympy/printing/latex.py",
+      "sympy/sympy/polys/polytools.py",
+      "sympy/sympy/core/mul.py",
+      "sympy/sympy/core/numbers.py",
+      "sympy/sympy/core/add.py",
+      "sympy/sympy/printing/pretty/pretty.py",
+      "sympy/sympy/core/expr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/power.py::Pow",
+      "sympy/sympy/printing/latex.py::LatexPrinter",
+      "sympy/sympy/core/mul.py::Mul",
+      "sympy/sympy/core/numbers.py::NegativeOne",
+      "sympy/sympy/core/numbers.py::ImaginaryUnit",
+      "sympy/sympy/core/add.py::Add",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter",
+      "sympy/sympy/core/numbers.py::Integer",
+      "sympy/sympy/core/expr.py::Expr"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/power.py::Pow.as_numer_denom",
+      "sympy/sympy/simplify/radsimp.py::fraction",
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Pow",
+      "sympy/sympy/polys/polytools.py::cancel",
+      "sympy/sympy/core/mul.py::Mul._eval_expand_mul",
+      "sympy/sympy/core/mul.py::Mul.as_base_exp",
+      "sympy/sympy/core/numbers.py::ImaginaryUnit.as_base_exp",
+      "sympy/sympy/core/mul.py::Mul.as_two_terms",
+      "sympy/sympy/core/add.py::Add.primitive",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Mul",
+      "sympy/sympy/core/mul.py::Mul._eval_subs",
+      "sympy/sympy/core/numbers.py::Integer.as_numer_denom",
+      "sympy/sympy/core/add.py::Add.as_numer_denom",
+      "sympy/sympy/core/mul.py::Mul.as_numer_denom",
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Mul",
+      "sympy/sympy/core/expr.py::Expr.expand",
+      "sympy/sympy/simplify/radsimp.py::numer_expand",
+      "sympy/sympy/core/mul.py::Mul.breakup",
+      "sympy/sympy/core/mul.py::Mul.rejoin"
+    ]
+  },
+  "django__django-15902": {
+    "found_files": [
+      "django/django/forms/formsets.py",
+      "django/django/utils/deprecation.py"
+    ],
+    "found_modules": [
+      "django/django/forms/formsets.py::BaseFormSet",
+      "django/django/utils/deprecation.py::RemovedInDjango50Warning",
+      "django/django/forms/formsets.py::ManagementForm"
+    ],
+    "found_functions": [
+      "django/django/forms/formsets.py::BaseFormSet.management_form"
+    ]
+  },
+  "django__django-13768": {
+    "found_files": [
+      "django/django/dispatch/dispatcher.py",
+      "django/django/utils/log.py",
+      "django/tests/logging_tests/tests.py"
+    ],
+    "found_modules": [
+      "django/django/dispatch/dispatcher.py::Signal",
+      "django/django/utils/log.py::AdminEmailHandler",
+      "django/django/utils/log.py::DEFAULT_LOGGING"
+    ],
+    "found_functions": [
+      "django/django/dispatch/dispatcher.py::Signal.send_robust",
+      "django/django/utils/log.py::configure_logging",
+      "django/django/utils/log.py::log_response"
+    ]
+  },
+  "pytest-dev__pytest-7373": {
+    "found_files": [
+      "pytest/src/_pytest/mark/evaluate.py",
+      "pytest/src/_pytest/store.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator",
+      "pytest/src/_pytest/mark/evaluate.py::evalcache_key",
+      "pytest/src/_pytest/store.py::Store"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator.istrue",
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator._istrue",
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator.__init__",
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator._getglobals",
+      "pytest/src/_pytest/store.py::Store.setdefault",
+      "pytest/src/_pytest/mark/evaluate.py::cached_eval"
+    ]
+  },
+  "scikit-learn__scikit-learn-25747": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/_set_output.py",
+      "scikit-learn/sklearn/pipeline.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/pipeline.py::FeatureUnion"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/_set_output.py::_wrap_in_pandas_container",
+      "scikit-learn/sklearn/pipeline.py::_fit_transform_one",
+      "scikit-learn/sklearn/utils/_set_output.py::_wrap_data_with_container",
+      "scikit-learn/sklearn/pipeline.py::FeatureUnion.fit_transform"
+    ]
+  },
+  "matplotlib__matplotlib-23964": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py",
+      "matplotlib/lib/matplotlib/text.py",
+      "matplotlib/lib/matplotlib/axes/_base.py",
+      "matplotlib/lib/matplotlib/artist.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py::RendererPS",
+      "matplotlib/lib/matplotlib/text.py::Text",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase",
+      "matplotlib/lib/matplotlib/artist.py::Artist"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py::RendererPS.draw_text",
+      "matplotlib/lib/matplotlib/text.py::Text.draw",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.draw",
+      "matplotlib/lib/matplotlib/backends/backend_ps.py::RendererPS.draw_mathtext",
+      "matplotlib/lib/matplotlib/artist.py::Artist._set_gc_clip"
+    ]
+  },
+  "django__django-11099": {
+    "found_files": [
+      "django/django/contrib/auth/validators.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/validators.py::ASCIIUsernameValidator",
+      "django/django/contrib/auth/validators.py::UnicodeUsernameValidator"
+    ],
+    "found_functions": []
+  },
+  "django__django-15388": {
+    "found_files": [
+      "django/django/utils/autoreload.py",
+      "django/django/template/autoreload.py"
+    ],
+    "found_modules": [
+      "django/django/utils/autoreload.py::StatReloader",
+      "django/django/utils/autoreload.py::BaseReloader",
+      "django/django/utils/autoreload.py::WatchmanReloader"
+    ],
+    "found_functions": [
+      "django/django/utils/autoreload.py::StatReloader.snapshot_files",
+      "django/django/utils/autoreload.py::BaseReloader.watched_files",
+      "django/django/utils/autoreload.py::WatchmanReloader._update_watches",
+      "django/django/utils/autoreload.py::BaseReloader.notify_file_changed",
+      "django/django/template/autoreload.py::template_changed",
+      "django/django/utils/autoreload.py::BaseReloader.watch_dir",
+      "django/django/template/autoreload.py::get_template_directories"
+    ]
+  },
+  "scikit-learn__scikit-learn-25638": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/multiclass.py",
+      "scikit-learn/sklearn/utils/validation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/multiclass.py::unique_labels",
+      "scikit-learn/sklearn/utils/multiclass.py::type_of_target",
+      "scikit-learn/sklearn/utils/multiclass.py::_unique_multiclass",
+      "scikit-learn/sklearn/utils/validation.py::check_array",
+      "scikit-learn/sklearn/utils/validation.py::_pandas_dtype_needs_early_conversion"
+    ]
+  },
+  "pytest-dev__pytest-5227": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14672": {
+    "found_files": [
+      "django/django/db/models/fields/reverse_related.py",
+      "django/django/utils/hashable.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/reverse_related.py::ManyToManyRel",
+      "django/django/db/models/fields/reverse_related.py::ForeignObjectRel"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/reverse_related.py::ManyToManyRel.__init__",
+      "django/django/db/models/fields/reverse_related.py::ManyToManyRel.identity",
+      "django/django/db/models/fields/reverse_related.py::ForeignObjectRel.__hash__",
+      "django/django/utils/hashable.py::make_hashable",
+      "django/django/db/models/fields/reverse_related.py::ForeignObjectRel.identity"
+    ]
+  },
+  "sympy__sympy-15678": {
+    "found_files": [
+      "sympy/sympy/geometry/util.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/geometry/util.py::idiff"
+    ]
+  },
+  "scikit-learn__scikit-learn-25500": {
+    "found_files": [
+      "scikit-learn/sklearn/isotonic.py",
+      "scikit-learn/sklearn/calibration.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/isotonic.py::IsotonicRegression",
+      "scikit-learn/sklearn/calibration.py::_CalibratedClassifier"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/isotonic.py::IsotonicRegression.predict",
+      "scikit-learn/sklearn/calibration.py::_CalibratedClassifier.predict_proba",
+      "scikit-learn/sklearn/isotonic.py::IsotonicRegression.transform"
+    ]
+  },
+  "sympy__sympy-15345": {
+    "found_files": [
+      "sympy/sympy/printing/mathematica.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/mathematica.py::MCodePrinter"
+    ],
+    "found_functions": []
+  },
+  "django__django-12113": {
+    "found_files": [
+      "django/django/db/backends/sqlite3/base.py",
+      "django/tests/admin_views/test_multidb.py",
+      "django/tests/save_delete_hooks/models.py",
+      "django/tests/m2m_multiple/models.py",
+      "django/tests/generic_inline_admin/models.py",
+      "django/tests/dates/models.py",
+      "django/tests/admin_changelist/models.py",
+      "django/tests/m2o_recursive/models.py",
+      "django/tests/proxy_models/models.py",
+      "django/tests/update/models.py",
+      "django/django/contrib/sessions/models.py",
+      "django/tests/generic_relations/models.py",
+      "django/tests/admin_filters/models.py",
+      "django/tests/m2m_regress/models.py",
+      "django/tests/indexes/models.py",
+      "django/tests/known_related_objects/models.py",
+      "django/tests/properties/models.py",
+      "django/tests/migrations2/models.py",
+      "django/tests/basic/models.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-18199": {
+    "found_files": [
+      "sympy/sympy/ntheory/residue_ntheory.py",
+      "sympy/sympy/core/compatibility.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/ntheory/residue_ntheory.py::nthroot_mod",
+      "sympy/sympy/ntheory/residue_ntheory.py::is_nthpow_residue",
+      "sympy/sympy/core/compatibility.py::as_int"
+    ]
+  },
+  "django__django-15320": {
+    "found_files": [
+      "django/django/db/models/expressions.py",
+      "django/django/contrib/postgres/expressions.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::Subquery",
+      "django/django/contrib/postgres/expressions.py::ArraySubquery"
+    ],
+    "found_functions": [
+      "django/django/db/models/expressions.py::Subquery.as_sql",
+      "django/django/db/models/expressions.py::Subquery.__init__"
+    ]
+  },
+  "matplotlib__matplotlib-23987": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/figure.py",
+      "matplotlib/lib/matplotlib/layout_engine.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/figure.py::Figure",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase",
+      "matplotlib/lib/matplotlib/figure.py::SubFigure",
+      "matplotlib/lib/matplotlib/layout_engine.py::ConstrainedLayoutEngine",
+      "matplotlib/lib/matplotlib/figure.py::SubplotParams"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/figure.py::Figure.__init__",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase.subplots_adjust",
+      "matplotlib/lib/matplotlib/figure.py::SubFigure.get_layout_engine",
+      "matplotlib/lib/matplotlib/layout_engine.py::ConstrainedLayoutEngine.set",
+      "matplotlib/lib/matplotlib/figure.py::Figure._check_layout_engines_compat",
+      "matplotlib/lib/matplotlib/figure.py::Figure.set_layout_engine",
+      "matplotlib/lib/matplotlib/figure.py::SubplotParams.__init__",
+      "matplotlib/lib/matplotlib/figure.py::Figure.get_constrained_layout"
+    ]
+  },
+  "sympy__sympy-23262": {
+    "found_files": [
+      "sympy/sympy/utilities/lambdify.py",
+      "sympy/sympy/utilities/iterables.py",
+      "sympy/sympy/printing/numpy.py",
+      "sympy/sympy/codegen/ast.py",
+      "sympy/sympy/printing/lambdarepr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/utilities/lambdify.py::_EvaluatorPrinter",
+      "sympy/sympy/utilities/lambdify.py::_TensorflowEvaluatorPrinter",
+      "sympy/sympy/printing/numpy.py::NumPyPrinter",
+      "sympy/sympy/codegen/ast.py::For"
+    ],
+    "found_functions": [
+      "sympy/sympy/utilities/lambdify.py::_EvaluatorPrinter.doprint",
+      "sympy/sympy/utilities/iterables.py::iterable",
+      "sympy/sympy/utilities/lambdify.py::_TensorflowEvaluatorPrinter.flat_indexes",
+      "sympy/sympy/utilities/lambdify.py::lambdastr",
+      "sympy/sympy/utilities/lambdify.py::_EvaluatorPrinter._preprocess",
+      "sympy/sympy/utilities/lambdify.py::_recursive_to_string",
+      "sympy/sympy/printing/numpy.py::NumPyPrinter._print_seq",
+      "sympy/sympy/codegen/ast.py::For._construct_iterable",
+      "sympy/sympy/printing/lambdarepr.py::lambdarepr"
+    ]
+  },
+  "django__django-11583": {
+    "found_files": [
+      "django/django/utils/autoreload.py"
+    ],
+    "found_modules": [
+      "django/django/utils/autoreload.py::StatReloader",
+      "django/django/utils/autoreload.py::BaseReloader"
+    ],
+    "found_functions": [
+      "django/django/utils/autoreload.py::StatReloader.snapshot_files",
+      "django/django/utils/autoreload.py::BaseReloader.watched_files",
+      "django/django/utils/autoreload.py::StatReloader.tick",
+      "django/django/utils/autoreload.py::sys_path_directories",
+      "django/django/utils/autoreload.py::iter_modules_and_files",
+      "django/django/utils/autoreload.py::iter_all_python_module_files"
+    ]
+  },
+  "scikit-learn__scikit-learn-13439": {
+    "found_files": [
+      "scikit-learn/sklearn/pipeline.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/pipeline.py::Pipeline"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/pipeline.py::Pipeline.__getitem__"
+    ]
+  },
+  "pylint-dev__pylint-7114": {
+    "found_files": [
+      "pylint/pylint/lint/expand_modules.py",
+      "pylint/pylint/pyreverse/inspector.py",
+      "pylint/pylint/lint/utils.py",
+      "pylint/pylint/lint/pylinter.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/pyreverse/inspector.py::Project",
+      "pylint/pylint/lint/pylinter.py::PyLinter"
+    ],
+    "found_functions": [
+      "pylint/pylint/lint/expand_modules.py::expand_modules",
+      "pylint/pylint/pyreverse/inspector.py::project_from_files",
+      "pylint/pylint/lint/expand_modules.py::get_python_path",
+      "pylint/pylint/lint/utils.py::_patch_sys_path",
+      "pylint/pylint/pyreverse/inspector.py::Project.add_module",
+      "pylint/pylint/lint/pylinter.py::PyLinter._expand_files"
+    ]
+  },
+  "sphinx-doc__sphinx-8506": {
+    "found_files": [
+      "sphinx/sphinx/domains/std.py",
+      "sphinx/sphinx/addnodes.py",
+      "sphinx/sphinx/domains/c.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/domains/std.py::Cmdoption",
+      "sphinx/sphinx/addnodes.py::desc_addname",
+      "sphinx/sphinx/addnodes.py::desc_name",
+      "sphinx/sphinx/domains/c.py::ASTNestedName"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/domains/std.py::Cmdoption.handle_signature",
+      "sphinx/sphinx/domains/c.py::ASTNestedName.describe_signature"
+    ]
+  },
+  "django__django-12184": {
+    "found_files": [
+      "django/django/urls/resolvers.py",
+      "django/django/urls/base.py"
+    ],
+    "found_modules": [
+      "django/django/urls/resolvers.py::ResolverMatch",
+      "django/django/urls/resolvers.py::URLPattern",
+      "django/django/urls/resolvers.py::RoutePattern",
+      "django/django/urls/resolvers.py::RegexPattern"
+    ],
+    "found_functions": [
+      "django/django/urls/resolvers.py::ResolverMatch.__init__",
+      "django/django/urls/resolvers.py::URLPattern.resolve",
+      "django/django/urls/resolvers.py::_route_to_regex",
+      "django/django/urls/base.py::resolve",
+      "django/django/urls/resolvers.py::RoutePattern.match",
+      "django/django/urls/resolvers.py::RegexPattern.match"
+    ]
+  },
+  "matplotlib__matplotlib-23476": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/backends/backend_macosx.py",
+      "matplotlib/lib/matplotlib/backend_bases.py",
+      "matplotlib/lib/matplotlib/backends/backend_agg.py",
+      "matplotlib/lib/matplotlib/figure.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/backend_bases.py::_Backend",
+      "matplotlib/lib/matplotlib/backends/backend_macosx.py::FigureCanvasMac",
+      "matplotlib/lib/matplotlib/figure.py::Figure"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/backend_bases.py::_Backend.new_figure_manager_given_figure",
+      "matplotlib/lib/matplotlib/figure.py::Figure.__setstate__"
+    ]
+  },
+  "scikit-learn__scikit-learn-14894": {
+    "found_files": [
+      "scikit-learn/sklearn/svm/base.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/svm/base.py::BaseLibSVM"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/svm/base.py::BaseLibSVM._sparse_fit",
+      "scikit-learn/sklearn/svm/base.py::BaseLibSVM.fit",
+      "scikit-learn/sklearn/svm/base.py::BaseLibSVM._warn_from_fit_status"
+    ]
+  },
+  "django__django-16408": {
+    "found_files": [
+      "django/django/db/models/query_utils.py",
+      "django/django/db/models/fields/related.py",
+      "django/django/db/models/fields/related_descriptors.py",
+      "django/django/db/models/query.py",
+      "django/django/db/models/fields/related_lookups.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query_utils.py::FilteredRelation",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/query_utils.py::FilteredRelation.as_sql",
+      "django/django/db/models/query_utils.py::FilteredRelation.clone",
+      "django/django/db/models/query.py::QuerySet.select_related"
+    ]
+  },
+  "pylint-dev__pylint-6506": {
+    "found_files": [
+      "pylint/pylint/__init__.py",
+      "pylint/pylint/lint/run.py",
+      "pylint/pylint/config/arguments_manager.py",
+      "pylint/pylint/config/exceptions.py",
+      "pylint/pylint/lint/__init__.py",
+      "pylint/pylint/config/config_initialization.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/config/arguments_manager.py::_ArgumentsManager",
+      "pylint/pylint/config/exceptions.py::_UnrecognizedOptionError",
+      "pylint/pylint/lint/run.py::UNUSED_PARAM_SENTINEL"
+    ],
+    "found_functions": [
+      "pylint/pylint/__init__.py::run_pylint",
+      "pylint/pylint/config/arguments_manager.py::_ArgumentsManager._parse_configuration_file",
+      "pylint/pylint/config/config_initialization.py::_config_initialization"
+    ]
+  },
+  "scikit-learn__scikit-learn-15535": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/validation.py",
+      "scikit-learn/sklearn/metrics/cluster/_supervised.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/validation.py::check_X_y",
+      "scikit-learn/sklearn/metrics/cluster/_supervised.py::check_clusterings",
+      "scikit-learn/sklearn/metrics/cluster/_supervised.py::mutual_info_score",
+      "scikit-learn/sklearn/utils/validation.py::check_array"
+    ]
+  },
+  "matplotlib__matplotlib-25079": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/colors.py",
+      "matplotlib/lib/matplotlib/scale.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/colors.py::Normalize",
+      "matplotlib/lib/matplotlib/scale.py::LogisticTransform",
+      "matplotlib/lib/matplotlib/colors.py::Norm",
+      "matplotlib/lib/matplotlib/colors.py::LogNorm.__name__",
+      "matplotlib/lib/matplotlib/colors.py::NoNorm",
+      "matplotlib/lib/matplotlib/scale.py::FuncTransform",
+      "matplotlib/lib/matplotlib/colors.py::TwoSlopeNorm",
+      "matplotlib/lib/matplotlib/scale.py::AsinhScale",
+      "matplotlib/lib/matplotlib/scale.py::LogScale",
+      "matplotlib/lib/matplotlib/scale.py::FuncScale",
+      "matplotlib/lib/matplotlib/colors.py::PowerNorm"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/colors.py::Normalize.__init__",
+      "matplotlib/lib/matplotlib/scale.py::LogisticTransform.__init__",
+      "matplotlib/lib/matplotlib/colors.py::Norm.__call__",
+      "matplotlib/lib/matplotlib/colors.py::Norm.inverse",
+      "matplotlib/lib/matplotlib/colors.py::NoNorm.__call__",
+      "matplotlib/lib/matplotlib/scale.py::FuncTransform.__init__",
+      "matplotlib/lib/matplotlib/colors.py::Norm.__init__",
+      "matplotlib/lib/matplotlib/colors.py::TwoSlopeNorm.__init__",
+      "matplotlib/lib/matplotlib/colors.py::_make_norm_from_scale",
+      "matplotlib/lib/matplotlib/colors.py::Norm.autoscale_None",
+      "matplotlib/lib/matplotlib/scale.py::AsinhScale.get_transform",
+      "matplotlib/lib/matplotlib/scale.py::LogScale.get_transform",
+      "matplotlib/lib/matplotlib/scale.py::FuncScale.get_transform",
+      "matplotlib/lib/matplotlib/colors.py::PowerNorm.__init__",
+      "matplotlib/lib/matplotlib/colors.py::make_norm_from_scale"
+    ]
+  },
+  "psf__requests-2148": {
+    "found_files": [
+      "requests/requests/exceptions.py",
+      "requests/requests/models.py"
+    ],
+    "found_modules": [
+      "requests/requests/exceptions.py::ConnectionError",
+      "requests/requests/models.py::Response"
+    ],
+    "found_functions": [
+      "requests/requests/models.py::Response.iter_content"
+    ]
+  },
+  "pallets__flask-5063": {
+    "found_files": [
+      "flask/src/flask/cli.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "flask/src/flask/cli.py::routes_command"
+    ]
+  },
+  "matplotlib__matplotlib-26020": {
+    "found_files": [
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/axes_grid.py",
+      "matplotlib/lib/matplotlib/projections/geo.py",
+      "matplotlib/lib/matplotlib/projections/polar.py",
+      "matplotlib/galleries/examples/specialty_plots/skewt.py",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/axes_rgb.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::Axes",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/axes_grid.py::AxesGrid",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::AxisDict",
+      "matplotlib/lib/matplotlib/projections/geo.py::GeoAxes",
+      "matplotlib/lib/matplotlib/projections/polar.py::PolarAxes",
+      "matplotlib/galleries/examples/specialty_plots/skewt.py::SkewXAxes",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::SimpleAxisArtist"
+    ],
+    "found_functions": [
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::Axes.axis",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::AxisDict.__init__",
+      "matplotlib/lib/matplotlib/projections/geo.py::GeoAxes._init_axis",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/axes_grid.py::_tick_only",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::Axes.__call__",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::SimpleAxisArtist.toggle",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/axes_rgb.py::make_rgb_axes",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::Axes.clear",
+      "matplotlib/lib/mpl_toolkits/axes_grid1/mpl_axes.py::AxisDict.__getitem__"
+    ]
+  },
+  "django__django-11283": {
+    "found_files": [
+      "django/django/contrib/auth/migrations/0011_update_proxy_permissions.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/contrib/auth/migrations/0011_update_proxy_permissions.py::update_proxy_model_permissions",
+      "django/django/contrib/auth/migrations/0011_update_proxy_permissions.py::revert_proxy_model_permissions"
+    ]
+  },
+  "sympy__sympy-19007": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py",
+      "sympy/sympy/matrices/expressions/matexpr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix",
+      "sympy/sympy/matrices/expressions/matexpr.py::MatrixSymbol",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockDiagMatrix"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::bc_unpack",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix.blockshape",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockDiagMatrix.blockshape",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix.shape",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::deblock",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockDiagMatrix.blocks",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix._entry",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::block_collapse",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::reblock_2x2",
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix.blocks"
+    ]
+  },
+  "matplotlib__matplotlib-25311": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/offsetbox.py",
+      "matplotlib/lib/matplotlib/figure.py",
+      "matplotlib/lib/matplotlib/legend.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase",
+      "matplotlib/lib/matplotlib/figure.py::Figure",
+      "matplotlib/lib/matplotlib/legend.py::Legend"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/offsetbox.py::DraggableBase.__init__",
+      "matplotlib/lib/matplotlib/figure.py::Figure.__getstate__",
+      "matplotlib/lib/matplotlib/legend.py::Legend.set_draggable"
+    ]
+  },
+  "django__django-12856": {
+    "found_files": [
+      "django/django/db/models/base.py",
+      "django/django/db/models/constraints.py",
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model",
+      "django/django/db/models/constraints.py::UniqueConstraint",
+      "django/django/db/migrations/operations/models.py::CreateModel"
+    ],
+    "found_functions": [
+      "django/django/db/models/base.py::Model._check_unique_together",
+      "django/django/db/models/constraints.py::UniqueConstraint.__init__",
+      "django/django/db/models/constraints.py::UniqueConstraint._get_condition_sql",
+      "django/django/db/models/base.py::Model._check_local_fields"
+    ]
+  },
+  "astropy__astropy-14995": {
+    "found_files": [
+      "astropy/astropy/nddata/mixins/ndarithmetic.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/nddata/mixins/ndarithmetic.py::NDArithmeticMixin"
+    ],
+    "found_functions": [
+      "astropy/astropy/nddata/mixins/ndarithmetic.py::NDArithmeticMixin._prepare_then_do_arithmetic",
+      "astropy/astropy/nddata/mixins/ndarithmetic.py::NDArithmeticMixin.multiply",
+      "astropy/astropy/nddata/mixins/ndarithmetic.py::NDArithmeticMixin._arithmetic",
+      "astropy/astropy/nddata/mixins/ndarithmetic.py::NDArithmeticMixin._arithmetic_mask"
+    ]
+  },
+  "pylint-dev__pylint-7228": {
+    "found_files": [
+      "pylint/pylint/config/config_initialization.py",
+      "pylint/pylint/config/arguments_manager.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/config/arguments_manager.py::_ArgumentsManager"
+    ],
+    "found_functions": [
+      "pylint/pylint/config/config_initialization.py::_config_initialization",
+      "pylint/pylint/config/arguments_manager.py::_ArgumentsManager._parse_configuration_file"
+    ]
+  },
+  "sympy__sympy-18532": {
+    "found_files": [
+      "sympy/sympy/core/basic.py",
+      "sympy/sympy/combinatorics/permutations.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/basic.py::Atom",
+      "sympy/sympy/core/basic.py::Basic",
+      "sympy/sympy/combinatorics/permutations.py::Permutation"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/basic.py::Basic.atoms"
+    ]
+  },
+  "scikit-learn__scikit-learn-10508": {
+    "found_files": [
+      "scikit-learn/sklearn/preprocessing/label.py",
+      "scikit-learn/sklearn/preprocessing/data.py",
+      "scikit-learn/sklearn/ensemble/voting_classifier.py",
+      "scikit-learn/sklearn/calibration.py",
+      "scikit-learn/sklearn/linear_model/logistic.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/preprocessing/label.py::LabelEncoder",
+      "scikit-learn/sklearn/preprocessing/data.py::CategoricalEncoder",
+      "scikit-learn/sklearn/ensemble/voting_classifier.py::VotingClassifier",
+      "scikit-learn/sklearn/calibration.py::_CalibratedClassifier",
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/preprocessing/label.py::LabelEncoder.transform",
+      "scikit-learn/sklearn/preprocessing/data.py::_transform_selected",
+      "scikit-learn/sklearn/preprocessing/data.py::CategoricalEncoder.transform",
+      "scikit-learn/sklearn/ensemble/voting_classifier.py::VotingClassifier.transform",
+      "scikit-learn/sklearn/calibration.py::_CalibratedClassifier._preproc",
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV.fit",
+      "scikit-learn/sklearn/ensemble/voting_classifier.py::VotingClassifier.fit"
+    ]
+  },
+  "sympy__sympy-20154": {
+    "found_files": [
+      "sympy/sympy/utilities/iterables.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/utilities/iterables.py::partitions"
+    ]
+  },
+  "pydata__xarray-5131": {
+    "found_files": [
+      "xarray/xarray/core/groupby.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/groupby.py::GroupBy"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/groupby.py::GroupBy.__repr__"
+    ]
+  },
+  "sympy__sympy-16503": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py",
+      "sympy/sympy/printing/pretty/stringpict.py",
+      "sympy/sympy/printing/pretty/pretty_symbology.py",
+      "sympy/sympy/printing/printer.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict",
+      "sympy/sympy/printing/printer.py::Printer"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Sum",
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Add",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict.right",
+      "sympy/sympy/printing/pretty/pretty_symbology.py::hobj",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict.stack",
+      "sympy/sympy/printing/pretty/pretty_symbology.py::xobj",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict.height",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict.width",
+      "sympy/sympy/printing/pretty/stringpict.py::stringPict.below",
+      "sympy/sympy/printing/printer.py::Printer._print"
+    ]
+  },
+  "sympy__sympy-17630": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-26011": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/axis.py",
+      "matplotlib/lib/matplotlib/axes/_base.py",
+      "matplotlib/lib/matplotlib/cbook.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/axis.py::Axis",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase",
+      "matplotlib/lib/matplotlib/cbook.py::CallbackRegistry"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/axis.py::Axis._set_lim",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.sharex",
+      "matplotlib/lib/matplotlib/cbook.py::CallbackRegistry.process",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.__init__",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.set_xlim",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.get_xlim"
+    ]
+  },
+  "pytest-dev__pytest-7490": {
+    "found_files": [
+      "pytest/src/_pytest/skipping.py",
+      "pytest/testing/test_mark.py",
+      "pytest/src/_pytest/nodes.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/nodes.py::Node"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/skipping.py::evaluate_xfail_marks",
+      "pytest/src/_pytest/skipping.py::pytest_runtest_setup",
+      "pytest/src/_pytest/skipping.py::pytest_runtest_makereport",
+      "pytest/testing/test_mark.py::test_addmarker_order",
+      "pytest/src/_pytest/nodes.py::Node.add_marker",
+      "pytest/src/_pytest/skipping.py::pytest_runtest_call"
+    ]
+  },
+  "django__django-12286": {
+    "found_files": [
+      "django/django/core/checks/translation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/core/checks/translation.py::check_language_settings_consistent"
+    ]
+  },
+  "django__django-16400": {
+    "found_files": [
+      "django/django/core/management/sql.py",
+      "django/django/core/management/commands/migrate.py",
+      "django/django/db/migrations/executor.py",
+      "django/django/core/management/commands/flush.py",
+      "django/django/contrib/auth/management/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/migrate.py::Command",
+      "django/django/db/migrations/executor.py::MigrationExecutor",
+      "django/django/core/management/commands/flush.py::Command"
+    ],
+    "found_functions": [
+      "django/django/core/management/sql.py::emit_post_migrate_signal",
+      "django/django/db/migrations/executor.py::MigrationExecutor.migrate",
+      "django/django/core/management/commands/flush.py::Command.handle",
+      "django/django/contrib/auth/management/__init__.py::create_permissions",
+      "django/django/core/management/commands/migrate.py::Command.handle",
+      "django/django/core/management/sql.py::emit_pre_migrate_signal"
+    ]
+  },
+  "mwaskom__seaborn-3010": {
+    "found_files": [
+      "seaborn/seaborn/_stats/regression.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/_stats/regression.py::PolyFit"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/_stats/regression.py::PolyFit._fit_predict",
+      "seaborn/seaborn/_stats/regression.py::PolyFit.__call__"
+    ]
+  },
+  "matplotlib__matplotlib-23913": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/legend.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/legend.py::Legend"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/legend.py::Legend.set_draggable",
+      "matplotlib/lib/matplotlib/legend.py::Legend.get_draggable",
+      "matplotlib/lib/matplotlib/legend.py::Legend.__init__"
+    ]
+  },
+  "sympy__sympy-20049": {
+    "found_files": [
+      "sympy/sympy/physics/vector/point.py",
+      "sympy/sympy/physics/vector/frame.py",
+      "sympy/sympy/vector/point.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/vector/point.py::Point",
+      "sympy/sympy/physics/vector/frame.py::ReferenceFrame",
+      "sympy/sympy/vector/point.py::Point"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/vector/point.py::Point.vel",
+      "sympy/sympy/physics/vector/point.py::Point.set_pos",
+      "sympy/sympy/physics/vector/point.py::Point.locatenew",
+      "sympy/sympy/physics/vector/frame.py::ReferenceFrame.ang_vel_in",
+      "sympy/sympy/physics/vector/point.py::Point.v1pt_theory",
+      "sympy/sympy/physics/vector/point.py::Point.v2pt_theory"
+    ]
+  },
+  "django__django-16139": {
+    "found_files": [
+      "django/django/contrib/auth/admin.py",
+      "django/django/contrib/auth/forms.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/admin.py::UserAdmin",
+      "django/django/contrib/auth/forms.py::UserChangeForm"
+    ],
+    "found_functions": [
+      "django/django/contrib/auth/admin.py::UserAdmin.get_urls",
+      "django/django/contrib/auth/forms.py::UserChangeForm.__init__"
+    ]
+  },
+  "django__django-13710": {
+    "found_files": [
+      "django/django/contrib/admin/options.py",
+      "django/django/db/models/options.py",
+      "django/django/utils/text.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/options.py::InlineModelAdmin",
+      "django/django/db/models/options.py::Options"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/options.py::InlineModelAdmin.__init__",
+      "django/django/db/models/options.py::Options.contribute_to_class",
+      "django/django/utils/text.py::camel_case_to_spaces"
+    ]
+  },
+  "sympy__sympy-13471": {
+    "found_files": [
+      "sympy/sympy/core/numbers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/numbers.py::Float",
+      "sympy/sympy/core/numbers.py::converter[float]"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/numbers.py::Float.__new__",
+      "sympy/sympy/core/numbers.py::Float._as_mpf_val"
+    ]
+  },
+  "pydata__xarray-4493": {
+    "found_files": [
+      "xarray/xarray/core/dataset.py",
+      "xarray/xarray/core/merge.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/dataset.py::Dataset"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/dataset.py::Dataset.copy",
+      "xarray/xarray/core/dataset.py::Dataset.swap_dims",
+      "xarray/xarray/core/merge.py::dataset_update_method",
+      "xarray/xarray/core/dataset.py::Dataset.update",
+      "xarray/xarray/core/merge.py::merge_data_and_coords",
+      "xarray/xarray/core/dataset.py::Dataset._dask_postpersist",
+      "xarray/xarray/core/merge.py::merge_core",
+      "xarray/xarray/core/dataset.py::Dataset.indexes",
+      "xarray/xarray/core/dataset.py::Dataset.__init__",
+      "xarray/xarray/core/dataset.py::Dataset.drop_vars",
+      "xarray/xarray/core/dataset.py::Dataset.__getitem__",
+      "xarray/xarray/core/dataset.py::Dataset._persist_inplace"
+    ]
+  },
+  "django__django-12747": {
+    "found_files": [
+      "django/django/db/models/deletion.py",
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/deletion.py::Collector",
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/deletion.py::Collector.delete",
+      "django/django/db/models/query.py::QuerySet.delete",
+      "django/django/db/models/deletion.py::Collector.can_fast_delete",
+      "django/django/db/models/deletion.py::Collector.sort"
+    ]
+  },
+  "psf__requests-2674": {
+    "found_files": [
+      "requests/requests/packages/urllib3/connectionpool.py",
+      "requests/requests/packages/urllib3/exceptions.py",
+      "requests/requests/models.py",
+      "requests/requests/adapters.py",
+      "requests/requests/sessions.py"
+    ],
+    "found_modules": [
+      "requests/requests/packages/urllib3/connectionpool.py::HTTPConnectionPool",
+      "requests/requests/packages/urllib3/exceptions.py::ProxyError",
+      "requests/requests/models.py::Response",
+      "requests/requests/adapters.py::HTTPAdapter",
+      "requests/requests/sessions.py::Session",
+      "requests/requests/packages/urllib3/exceptions.py::ProtocolError",
+      "requests/requests/packages/urllib3/exceptions.py::HostChangedError",
+      "requests/requests/packages/urllib3/exceptions.py::EmptyPoolError",
+      "requests/requests/sessions.py::SessionRedirectMixin"
+    ],
+    "found_functions": [
+      "requests/requests/packages/urllib3/connectionpool.py::HTTPConnectionPool._prepare_proxy",
+      "requests/requests/packages/urllib3/connectionpool.py::HTTPConnectionPool._make_request",
+      "requests/requests/models.py::Response.iter_content",
+      "requests/requests/adapters.py::HTTPAdapter.send",
+      "requests/requests/sessions.py::Session.send",
+      "requests/requests/packages/urllib3/connectionpool.py::HTTPConnectionPool.urlopen",
+      "requests/requests/sessions.py::Session.request",
+      "requests/requests/sessions.py::SessionRedirectMixin.resolve_redirects"
+    ]
+  },
+  "django__django-15202": {
+    "found_files": [
+      "django/django/forms/fields.py",
+      "django/django/core/validators.py",
+      "django/django/utils/ipv6.py"
+    ],
+    "found_modules": [
+      "django/django/forms/fields.py::Field",
+      "django/django/core/validators.py::URLValidator"
+    ],
+    "found_functions": [
+      "django/django/forms/fields.py::Field.run_validators",
+      "django/django/core/validators.py::validate_ipv6_address",
+      "django/django/forms/fields.py::Field.clean",
+      "django/django/core/validators.py::validate_ipv4_address",
+      "django/django/core/validators.py::ip_address_validators"
+    ]
+  },
+  "django__django-13220": {
+    "found_files": [
+      "django/django/core/exceptions.py",
+      "django/django/forms/models.py"
+    ],
+    "found_modules": [
+      "django/django/core/exceptions.py::ValidationError",
+      "django/django/forms/models.py::BaseModelFormSet"
+    ],
+    "found_functions": [
+      "django/django/core/exceptions.py::ValidationError.messages",
+      "django/django/core/exceptions.py::ValidationError.__init__",
+      "django/django/core/exceptions.py::ValidationError.__iter__",
+      "django/django/forms/models.py::BaseModelFormSet.__init__"
+    ]
+  },
+  "django__django-14238": {
+    "found_files": [
+      "django/django/db/models/options.py",
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/options.py::Options",
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta"
+    ],
+    "found_functions": [
+      "django/django/db/models/options.py::Options._get_default_pk_class",
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta.__subclasscheck__",
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta._subclasses"
+    ]
+  },
+  "sympy__sympy-15609": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py",
+      "sympy/sympy/tensor/indexed.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter",
+      "sympy/sympy/tensor/indexed.py::Indexed",
+      "sympy/sympy/tensor/indexed.py::IndexedBase"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_MatMul",
+      "sympy/sympy/tensor/indexed.py::IndexedBase.__getitem__",
+      "sympy/sympy/tensor/indexed.py::Indexed.__new__"
+    ]
+  },
+  "scikit-learn__scikit-learn-12471": {
+    "found_files": [
+      "scikit-learn/sklearn/preprocessing/_encoders.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/preprocessing/_encoders.py::OneHotEncoder",
+      "scikit-learn/sklearn/preprocessing/_encoders.py::_BaseEncoder"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/preprocessing/_encoders.py::OneHotEncoder._transform_new",
+      "scikit-learn/sklearn/preprocessing/_encoders.py::_BaseEncoder._transform"
+    ]
+  },
+  "matplotlib__matplotlib-25498": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/colorbar.py",
+      "matplotlib/lib/matplotlib/colors.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/colorbar.py::Colorbar",
+      "matplotlib/lib/matplotlib/colors.py::LogNorm"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/colorbar.py::Colorbar._process_values",
+      "matplotlib/lib/matplotlib/colorbar.py::Colorbar._reset_locator_formatter_scale",
+      "matplotlib/lib/matplotlib/colors.py::make_norm_from_scale",
+      "matplotlib/lib/matplotlib/colors.py::_make_norm_from_scale",
+      "matplotlib/lib/matplotlib/colorbar.py::Colorbar.update_normal",
+      "matplotlib/lib/matplotlib/colorbar.py::Colorbar._draw_all"
+    ]
+  },
+  "sphinx-doc__sphinx-8721": {
+    "found_files": [
+      "sphinx/sphinx/ext/viewcode.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/ext/viewcode.py::doctree_read",
+      "sphinx/sphinx/ext/viewcode.py::collect_pages",
+      "sphinx/sphinx/ext/viewcode.py::should_generate_module_page"
+    ]
+  },
+  "sympy__sympy-14024": {
+    "found_files": [
+      "sympy/sympy/simplify/powsimp.py",
+      "sympy/sympy/core/numbers.py",
+      "sympy/sympy/core/mul.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/numbers.py::Rational",
+      "sympy/sympy/core/mul.py::Mul",
+      "sympy/sympy/core/numbers.py::Integer"
+    ],
+    "found_functions": [
+      "sympy/sympy/simplify/powsimp.py::powsimp",
+      "sympy/sympy/core/numbers.py::Rational.as_numer_denom",
+      "sympy/sympy/core/mul.py::Mul.as_coeff_Mul",
+      "sympy/sympy/core/numbers.py::Integer.as_numer_denom"
+    ]
+  },
+  "scikit-learn__scikit-learn-13142": {
+    "found_files": [
+      "scikit-learn/sklearn/mixture/base.py",
+      "scikit-learn/sklearn/mixture/gaussian_mixture.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture",
+      "scikit-learn/sklearn/mixture/gaussian_mixture.py::GaussianMixture"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.fit_predict",
+      "scikit-learn/sklearn/mixture/gaussian_mixture.py::GaussianMixture._set_parameters",
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture._check_initial_parameters"
+    ]
+  },
+  "django__django-11422": {
+    "found_files": [
+      "django/django/utils/autoreload.py"
+    ],
+    "found_modules": [
+      "django/django/utils/autoreload.py::StatReloader",
+      "django/django/utils/autoreload.py::BaseReloader"
+    ],
+    "found_functions": [
+      "django/django/utils/autoreload.py::BaseReloader.watched_files",
+      "django/django/utils/autoreload.py::StatReloader.snapshot_files",
+      "django/django/utils/autoreload.py::StatReloader.tick",
+      "django/django/utils/autoreload.py::BaseReloader.__init__"
+    ]
+  },
+  "django__django-16816": {
+    "found_files": [
+      "django/django/contrib/admin/checks.py",
+      "django/django/contrib/admin/utils.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/checks.py::ModelAdminChecks"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/checks.py::ModelAdminChecks._check_list_display_item",
+      "django/django/contrib/admin/checks.py::ModelAdminChecks._check_list_display",
+      "django/django/contrib/admin/checks.py::ModelAdminChecks.check",
+      "django/django/contrib/admin/utils.py::label_for_field"
+    ]
+  },
+  "django__django-14017": {
+    "found_files": [
+      "django/django/db/models/query_utils.py",
+      "django/django/db/models/expressions.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query_utils.py::Q",
+      "django/django/db/models/expressions.py::Combinable"
+    ],
+    "found_functions": [
+      "django/django/db/models/query_utils.py::Q._combine",
+      "django/django/db/models/query_utils.py::Q.__and__",
+      "django/django/db/models/query_utils.py::Q.resolve_expression",
+      "django/django/db/models/expressions.py::Combinable.__rand__",
+      "django/django/db/models/expressions.py::Combinable.__and__",
+      "django/django/db/models/expressions.py::Combinable._combine"
+    ]
+  },
+  "matplotlib__matplotlib-24265": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/style/core.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/style/core.py::library"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-17655": {
+    "found_files": [
+      "sympy/sympy/geometry/point.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/geometry/point.py::Point"
+    ],
+    "found_functions": [
+      "sympy/sympy/geometry/point.py::Point.__add__",
+      "sympy/sympy/geometry/point.py::Point._normalize_dimension"
+    ]
+  },
+  "django__django-16379": {
+    "found_files": [
+      "django/django/core/cache/backends/filebased.py"
+    ],
+    "found_modules": [
+      "django/django/core/cache/backends/filebased.py::FileBasedCache"
+    ],
+    "found_functions": [
+      "django/django/core/cache/backends/filebased.py::FileBasedCache._is_expired",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache.has_key",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache.delete",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache._list_cache_files",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache._delete",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache.clear",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache.set",
+      "django/django/core/cache/backends/filebased.py::FileBasedCache._cull"
+    ]
+  },
+  "django__django-12284": {
+    "found_files": [
+      "django/django/utils/hashable.py",
+      "django/django/db/models/base.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model"
+    ],
+    "found_functions": [
+      "django/django/utils/hashable.py::make_hashable",
+      "django/django/db/models/base.py::Model._get_FIELD_display"
+    ]
+  },
+  "django__django-12497": {
+    "found_files": [
+      "django/django/db/models/fields/related.py",
+      "django/django/db/backends/utils.py",
+      "django/django/db/models/fields/related_descriptors.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ManyToManyField",
+      "django/django/db/models/fields/related_descriptors.py::ManyToManyDescriptor"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::resolve_relation",
+      "django/django/db/models/fields/related.py::lazy_related_operation",
+      "django/django/db/models/fields/related.py::ManyToManyField._check_relationship_model",
+      "django/django/db/models/fields/related.py::ManyToManyField.contribute_to_class",
+      "django/django/db/backends/utils.py::strip_quotes",
+      "django/django/db/backends/utils.py::truncate_name",
+      "django/django/db/models/fields/related.py::ManyToManyField.check",
+      "django/django/db/models/fields/related.py::ManyToManyField._get_m2m_db_table",
+      "django/django/db/models/fields/related.py::ManyToManyField._get_m2m_attr",
+      "django/django/db/models/fields/related.py::create_many_to_many_intermediary_model"
+    ]
+  },
+  "django__django-12125": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py",
+      "django/django/core/management/commands/makemigrations.py",
+      "django/django/db/migrations/state.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer",
+      "django/django/db/migrations/state.py::ModelState"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer.serialize"
+    ]
+  },
+  "django__django-12453": {
+    "found_files": [
+      "django/django/db/backends/base/creation.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.deserialize_db_from_string",
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.get_objects",
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.serialize_db_to_string"
+    ]
+  },
+  "sphinx-doc__sphinx-8595": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/__init__.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::ModuleDocumenter"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::ModuleDocumenter.get_object_members"
+    ]
+  },
+  "django__django-14855": {
+    "found_files": [
+      "django/django/contrib/admin/helpers.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/helpers.py::AdminReadonlyField",
+      "django/django/contrib/admin/helpers.py::AdminForm"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/helpers.py::AdminReadonlyField.contents",
+      "django/django/contrib/admin/helpers.py::AdminReadonlyField.get_admin_url",
+      "django/django/contrib/admin/helpers.py::AdminForm.__init__"
+    ]
+  },
+  "django__django-14730": {
+    "found_files": [
+      "django/django/db/models/fields/related.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ManyToManyField",
+      "django/django/db/models/fields/related.py::RelatedField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::ManyToManyField.__init__",
+      "django/django/db/models/fields/related.py::ManyToManyField.check",
+      "django/django/db/models/fields/related.py::RelatedField.contribute_to_class",
+      "django/django/db/models/fields/related.py::lazy_related_operation",
+      "django/django/db/models/fields/related.py::resolve_relation",
+      "django/django/db/models/fields/related.py::ManyToManyField.contribute_to_class"
+    ]
+  },
+  "django__django-11999": {
+    "found_files": [
+      "django/django/db/models/base.py",
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model",
+      "django/django/db/models/fields/__init__.py::Field"
+    ],
+    "found_functions": [
+      "django/django/db/models/base.py::Model._get_FIELD_display",
+      "django/django/db/models/fields/__init__.py::Field.contribute_to_class"
+    ]
+  },
+  "django__django-11133": {
+    "found_files": [
+      "django/django/http/response.py"
+    ],
+    "found_modules": [
+      "django/django/http/response.py::HttpResponse",
+      "django/django/http/response.py::HttpResponseBase"
+    ],
+    "found_functions": [
+      "django/django/http/response.py::HttpResponse.content",
+      "django/django/http/response.py::HttpResponse.write",
+      "django/django/http/response.py::HttpResponseBase.make_bytes"
+    ]
+  },
+  "django__django-14155": {
+    "found_files": [
+      "django/django/urls/resolvers.py"
+    ],
+    "found_modules": [
+      "django/django/urls/resolvers.py::URLPattern",
+      "django/django/urls/resolvers.py::ResolverMatch"
+    ],
+    "found_functions": [
+      "django/django/urls/resolvers.py::URLPattern.lookup_str",
+      "django/django/urls/resolvers.py::ResolverMatch.__init__"
+    ]
+  },
+  "sympy__sympy-21614": {
+    "found_files": [
+      "sympy/sympy/core/function.py",
+      "sympy/sympy/concrete/expr_with_limits.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/function.py::Derivative",
+      "sympy/sympy/concrete/expr_with_limits.py::ExprWithLimits"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/function.py::Derivative.__new__",
+      "sympy/sympy/concrete/expr_with_limits.py::ExprWithLimits.kind",
+      "sympy/sympy/core/function.py::Derivative._eval_lseries"
+    ]
+  },
+  "pytest-dev__pytest-5413": {
+    "found_files": [
+      "pytest/src/_pytest/python_api.py",
+      "pytest/src/_pytest/_code/code.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/_code/code.py::ExceptionInfo",
+      "pytest/src/_pytest/_code/code.py::ReprFileLocation"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/python_api.py::raises",
+      "pytest/src/_pytest/_code/code.py::ExceptionInfo.__str__",
+      "pytest/src/_pytest/_code/code.py::ExceptionInfo.getrepr",
+      "pytest/src/_pytest/_code/code.py::ExceptionInfo.traceback",
+      "pytest/src/_pytest/_code/code.py::ExceptionInfo.exconly"
+    ]
+  },
+  "sympy__sympy-15308": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/trace.py",
+      "sympy/sympy/printing/latex.py",
+      "sympy/sympy/printing/repr.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/trace.py::Trace",
+      "sympy/sympy/printing/latex.py::LatexPrinter",
+      "sympy/sympy/printing/repr.py::ReprPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/trace.py::Trace.doit",
+      "sympy/sympy/printing/repr.py::ReprPrinter.emptyPrinter",
+      "sympy/sympy/matrices/expressions/trace.py::trace",
+      "sympy/sympy/matrices/expressions/trace.py::Trace._eval_rewrite_as_Sum"
+    ]
+  },
+  "django__django-13551": {
+    "found_files": [
+      "django/django/contrib/auth/tokens.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator"
+    ],
+    "found_functions": [
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator._make_hash_value",
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator.check_token",
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator._make_token_with_timestamp",
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator.make_token"
+    ]
+  },
+  "scikit-learn__scikit-learn-13241": {
+    "found_files": [
+      "scikit-learn/sklearn/decomposition/kernel_pca.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/decomposition/kernel_pca.py::KernelPCA"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/decomposition/kernel_pca.py::KernelPCA._fit_transform"
+    ]
+  },
+  "sympy__sympy-19487": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/complexes.py",
+      "sympy/sympy/series/gruntz.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/complexes.py::sign"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/elementary/complexes.py::sign.doit",
+      "sympy/sympy/functions/elementary/complexes.py::sign._eval_is_zero",
+      "sympy/sympy/series/gruntz.py::sign",
+      "sympy/sympy/functions/elementary/complexes.py::sign.eval"
+    ]
+  },
+  "pydata__xarray-4094": {
+    "found_files": [
+      "xarray/xarray/core/dataset.py",
+      "xarray/xarray/core/dataarray.py",
+      "xarray/xarray/core/groupby.py",
+      "xarray/xarray/core/common.py",
+      "xarray/xarray/core/merge.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/dataset.py::Dataset",
+      "xarray/xarray/core/dataarray.py::DataArray",
+      "xarray/xarray/core/common.py::DataWithCoords"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/dataset.py::Dataset.ensure_stackable",
+      "xarray/xarray/core/dataarray.py::DataArray.to_unstacked_dataset",
+      "xarray/xarray/core/dataset.py::Dataset.__init__",
+      "xarray/xarray/core/groupby.py::_ensure_1d",
+      "xarray/xarray/core/dataset.py::Dataset.stack",
+      "xarray/xarray/core/dataarray.py::DataArray.expand_dims",
+      "xarray/xarray/core/common.py::DataWithCoords.assign_coords",
+      "xarray/xarray/core/dataset.py::Dataset.to_stacked_array",
+      "xarray/xarray/core/dataset.py::Dataset.expand_dims",
+      "xarray/xarray/core/merge.py::merge_data_and_coords"
+    ]
+  },
+  "pytest-dev__pytest-7168": {
+    "found_files": [
+      "pytest/src/_pytest/assertion/util.py",
+      "pytest/src/_pytest/_io/saferepr.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/_io/saferepr.py::SafeRepr"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/_io/saferepr.py::SafeRepr.repr",
+      "pytest/src/_pytest/_io/saferepr.py::_try_repr_or_str"
+    ]
+  },
+  "django__django-11848": {
+    "found_files": [
+      "django/django/utils/http.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/http.py::parse_http_date"
+    ]
+  },
+  "pytest-dev__pytest-6116": {
+    "found_files": [
+      "pytest/src/_pytest/main.py",
+      "pytest/src/_pytest/config/argparsing.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/config/argparsing.py::Argument",
+      "pytest/src/_pytest/main.py::Failed"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/main.py::pytest_addoption",
+      "pytest/src/_pytest/config/argparsing.py::Argument._set_opt_strings",
+      "pytest/src/_pytest/main.py::pytest_runtestloop"
+    ]
+  },
+  "sympy__sympy-23117": {
+    "found_files": [
+      "sympy/sympy/tensor/array/ndim_array.py",
+      "sympy/sympy/tensor/array/dense_ndim_array.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray",
+      "sympy/sympy/tensor/array/dense_ndim_array.py::ImmutableDenseNDimArray",
+      "sympy/sympy/tensor/array/dense_ndim_array.py::MutableDenseNDimArray"
+    ],
+    "found_functions": [
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray._handle_ndarray_creation_inputs",
+      "sympy/sympy/tensor/array/dense_ndim_array.py::ImmutableDenseNDimArray._new",
+      "sympy/sympy/tensor/array/dense_ndim_array.py::ImmutableDenseNDimArray.__new__",
+      "sympy/sympy/tensor/array/dense_ndim_array.py::MutableDenseNDimArray.__new__",
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray.f",
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray._scan_iterable_shape"
+    ]
+  },
+  "django__django-11049": {
+    "found_files": [
+      "django/django/forms/fields.py",
+      "django/django/db/models/fields/__init__.py",
+      "django/django/utils/dateparse.py"
+    ],
+    "found_modules": [
+      "django/django/forms/fields.py::DurationField",
+      "django/django/db/models/fields/__init__.py::DurationField",
+      "django/django/forms/fields.py::Field"
+    ],
+    "found_functions": [
+      "django/django/forms/fields.py::DurationField.to_python",
+      "django/django/db/models/fields/__init__.py::DurationField.to_python",
+      "django/django/utils/dateparse.py::parse_duration"
+    ]
+  },
+  "sympy__sympy-21847": {
+    "found_files": [
+      "sympy/sympy/polys/monomials.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/polys/monomials.py::itermonomials"
+    ]
+  },
+  "scikit-learn__scikit-learn-13497": {
+    "found_files": [
+      "scikit-learn/sklearn/feature_selection/mutual_info_.py",
+      "scikit-learn/sklearn/feature_selection/tests/test_mutual_info.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/feature_selection/mutual_info_.py::_estimate_mi"
+    ]
+  },
+  "matplotlib__matplotlib-23562": {
+    "found_files": [
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection"
+    ],
+    "found_functions": [
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.get_facecolor",
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.do_3d_projection",
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.set_3d_properties",
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.get_edgecolor",
+      "matplotlib/lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.__init__"
+    ]
+  },
+  "django__django-16255": {
+    "found_files": [
+      "django/django/contrib/sitemaps/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/sitemaps/__init__.py::Sitemap"
+    ],
+    "found_functions": [
+      "django/django/contrib/sitemaps/__init__.py::Sitemap.get_latest_lastmod",
+      "django/django/contrib/sitemaps/__init__.py::Sitemap.items"
+    ]
+  },
+  "django__django-13590": {
+    "found_files": [
+      "django/django/db/models/utils.py",
+      "django/django/db/models/sql/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/utils.py::create_namedtuple_class",
+      "django/django/db/models/sql/query.py::Query.resolve_lookup_value",
+      "django/django/db/models/sql/query.py::Query.build_filter",
+      "django/django/db/models/sql/query.py::Query.resolve_expression"
+    ]
+  },
+  "sympy__sympy-18698": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-18869": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-11148": {
+    "found_files": [
+      "pytest/src/_pytest/pathlib.py",
+      "pytest/testing/test_pathlib.py",
+      "pytest/src/_pytest/python.py"
+    ],
+    "found_modules": [
+      "pytest/testing/test_pathlib.py::TestImportPath",
+      "pytest/testing/test_pathlib.py::TestImportLibMode",
+      "pytest/src/_pytest/python.py::Module"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/pathlib.py::insert_missing_modules",
+      "pytest/src/_pytest/pathlib.py::import_path",
+      "pytest/testing/test_pathlib.py::TestImportPath.test_importmode_importlib",
+      "pytest/testing/test_pathlib.py::TestImportLibMode.test_importmode_importlib_with_pickle",
+      "pytest/testing/test_pathlib.py::TestImportPath.test_issue131_on__init__",
+      "pytest/testing/test_pathlib.py::TestImportPath.test_smoke_test",
+      "pytest/src/_pytest/python.py::Module._importtestmodule",
+      "pytest/testing/test_pathlib.py::TestImportPath.test_importmode_twice_is_different_module",
+      "pytest/src/_pytest/pathlib.py::module_name_from_path",
+      "pytest/src/_pytest/python.py::Module._getobj",
+      "pytest/testing/test_pathlib.py::TestImportPath.test_dir",
+      "pytest/src/_pytest/pathlib.py::resolve_package_path"
+    ]
+  },
+  "django__django-12983": {
+    "found_files": [
+      "django/django/utils/text.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/text.py::slugify"
+    ]
+  }
+}

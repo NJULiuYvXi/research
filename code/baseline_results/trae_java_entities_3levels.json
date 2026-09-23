@@ -1,0 +1,1475 @@
+{
+  "fasterxml__jackson-dataformat-xml-531": {
+    "found_files": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java"
+    ],
+    "found_modules": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.Feature",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator"
+    ],
+    "found_functions": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.setNextName",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.setNextNameIfMissing",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.startWrappedValue",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeFieldName",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeStartObject",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator._handleStartObject",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeString",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBinary",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBoolean",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNull",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNumber",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.close",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.checkNextIsUnwrapped"
+    ]
+  },
+  "fasterxml__jackson-databind-3716": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/AsDeductionTypeDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/AsDeductionTypeDeserializer.java::AsDeductionTypeDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/AsDeductionTypeDeserializer.java::AsDeductionTypeDeserializer.buildFingerprints",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/AsDeductionTypeDeserializer.java::AsDeductionTypeDeserializer.deserializeTypedFromObject"
+    ]
+  },
+  "elastic__logstash-13880": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "mockito__mockito-3424": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/Mockito.java",
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/MockMethodInterceptor.java",
+      "mockito/src/main/java/org/mockito/plugins/InlineMockMaker.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/Mockito.java::Mockito",
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java::MockitoCore",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java::InlineDelegateByteBuddyMockMaker",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/MockMethodInterceptor.java::MockMethodInterceptor",
+      "mockito/src/main/java/org/mockito/plugins/InlineMockMaker.java::InlineMockMaker"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java::MockitoCore.clearAllCaches",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java::InlineDelegateByteBuddyMockMaker.clearMock",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/MockMethodInterceptor.java::MockMethodInterceptor.MockMethodInterceptor",
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/MockMethodInterceptor.java::MockMethodInterceptor.doIntercept"
+    ]
+  },
+  "google__gson-1093": {
+    "found_files": [
+      "gson/gson/src/main/java/com/google/gson/stream/JsonWriter.java"
+    ],
+    "found_modules": [
+      "gson/gson/src/main/java/com/google/gson/stream/JsonWriter.java::JsonWriter"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4641": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory.buildBuilderBasedDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory._resolveAnySetter",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector.getAnySetterMethod",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector._addCreatorParams",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector._addSetterMethod"
+    ]
+  },
+  "fasterxml__jackson-databind-3626": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::ObjectMapper"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-183": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-1053": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version.hashCode",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version.equals",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version.compareTo"
+    ]
+  },
+  "elastic__logstash-14000": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-370": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java::ReaderBasedJsonParser"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java::ReaderBasedJsonParser._nextTokenNotInObject"
+    ]
+  },
+  "elastic__logstash-15964": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.SchedulerService",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.FixedRateScheduler",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.NoopScheduler",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.close"
+    ]
+  },
+  "fasterxml__jackson-databind-4159": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::ObjectMapper.DefaultTyping",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::DefaultTypeResolverBuilder"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::DefaultTypeResolverBuilder.useForType"
+    ]
+  },
+  "fasterxml__jackson-databind-3666": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer.vanillaDeserialize",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer._deserializeFromArray",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer.deserialize",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer.deserializeEnumUsingPropertyBased"
+    ]
+  },
+  "fasterxml__jackson-databind-4132": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/JsonNode.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/JsonNode.java::JsonNode"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/JsonNode.java::JsonNode.withObject"
+    ]
+  },
+  "elastic__logstash-14571": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-1923": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-16094": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "googlecontainertools__jib-2536": {
+    "found_files": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/credentials/json/DockerConfigTemplate.java"
+    ],
+    "found_modules": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/credentials/json/DockerConfigTemplate.java::DockerConfigTemplate"
+    ],
+    "found_functions": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/credentials/json/DockerConfigTemplate.java::DockerConfigTemplate.DockerConfigTemplate"
+    ]
+  },
+  "fasterxml__jackson-databind-4072": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/ThrowableDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/ThrowableDeserializer.java::ThrowableDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/ThrowableDeserializer.java::ThrowableDeserializer.deserializeFromObject"
+    ]
+  },
+  "fasterxml__jackson-core-174": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonPointer.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonPointer.java::JsonPointer"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4426": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector._addCreatorParam",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/POJOPropertiesCollector.java::POJOPropertiesCollector._addSetterMethod"
+    ]
+  },
+  "fasterxml__jackson-databind-3509": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/NumberDeserializers.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/NumberDeserializers.java::FloatDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/NumberDeserializers.java::BigDecimalDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java::StdDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/NumberDeserializers.java::FloatDeserializer._parseFloat",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/NumberDeserializers.java::BigDecimalDeserializer.deserialize",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdDeserializer.java::StdDeserializer._parseFloatPrimitive"
+    ]
+  },
+  "fasterxml__jackson-core-891": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate.writeStartObject"
+    ]
+  },
+  "fasterxml__jackson-databind-4050": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::ObjectMapper"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java::ObjectMapper.valueToTree"
+    ]
+  },
+  "mockito__mockito-3133": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/Captor.java",
+      "mockito/subprojects/junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java"
+    ],
+    "found_modules": [
+      "mockito/subprojects/junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java::MockitoExtension"
+    ],
+    "found_functions": [
+      "mockito/subprojects/junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java::MockitoExtension.supportsParameter",
+      "mockito/subprojects/junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java::MockitoExtension.resolveParameter"
+    ]
+  },
+  "fasterxml__jackson-dataformat-xml-644": {
+    "found_files": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java"
+    ],
+    "found_modules": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.Feature",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator"
+    ],
+    "found_functions": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeString",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBinary",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBoolean",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNull",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNumber",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.checkNextIsUnwrapped"
+    ]
+  },
+  "fasterxml__jackson-databind-3371": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-15000": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.flushCheck",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.finalizeSegment",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.sealSegment"
+    ]
+  },
+  "fasterxml__jackson-databind-4186": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer.vanillaDeserialize",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializer.java::BeanDeserializer.deserializeFromObject"
+    ]
+  },
+  "fasterxml__jackson-databind-3625": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/CoercionConfigs.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/CoercionConfigs.java::CoercionConfigs"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/CoercionConfigs.java::CoercionConfigs.findCoercion"
+    ]
+  },
+  "fasterxml__jackson-dataformat-xml-544": {
+    "found_files": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanPropertyWriter.java",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java"
+    ],
+    "found_modules": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanPropertyWriter.java::XmlBeanPropertyWriter",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java::XmlBeanSerializerModifier"
+    ],
+    "found_functions": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeString",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeRawValue",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBinary",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBoolean",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNull",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNumber",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.close",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.checkNextIsUnwrapped",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanPropertyWriter.java::XmlBeanPropertyWriter.XmlBeanPropertyWriter",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanPropertyWriter.java::XmlBeanPropertyWriter.serializeAsField",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java::XmlBeanSerializerModifier.changeProperties"
+    ]
+  },
+  "elastic__logstash-16195": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueReader.java",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueReader.java::DeadLetterQueueReader",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueReader.java::DeadLetterQueueReader.deleteSegment",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.DeadLetterQueueWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.close",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.writeEntry"
+    ]
+  },
+  "fasterxml__jackson-databind-4013": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/MapperFeature.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/MapperFeature.java::MapperFeature",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser.TypeParser",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser.withFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser.parse",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser.parseType",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser.parseTypes",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeParser.java::TypeParser._problem"
+    ]
+  },
+  "fasterxml__jackson-dataformat-xml-590": {
+    "found_files": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializer.java",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java"
+    ],
+    "found_modules": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializer.java::XmlBeanSerializer",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java::XmlBeanSerializerBase",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java::XmlBeanSerializerModifier"
+    ],
+    "found_functions": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializer.java::XmlBeanSerializer.serialize",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java::XmlBeanSerializerBase.serializeFields",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java::XmlBeanSerializerBase.serializeFieldsFiltered",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerModifier.java::XmlBeanSerializerModifier.changeProperties"
+    ]
+  },
+  "elastic__logstash-15233": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.readTimestampOfLastEventInSegment"
+    ]
+  },
+  "elastic__logstash-13997": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/config/ir/compiler/EventCondition.java",
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/ConfigVariableExpander.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/config/ir/compiler/EventCondition.java::Compiler",
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/ConfigVariableExpander.java::ConfigVariableExpander"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/config/ir/compiler/EventCondition.java::Compiler.eq",
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/ConfigVariableExpander.java::ConfigVariableExpander.expand"
+    ]
+  },
+  "google__gson-1703": {
+    "found_files": [
+      "gson/gson/src/main/java/com/google/gson/Gson.java",
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java"
+    ],
+    "found_modules": [
+      "gson/gson/src/main/java/com/google/gson/Gson.java::Gson",
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java::TypeAdapters"
+    ],
+    "found_functions": [
+      "gson/gson/src/main/java/com/google/gson/Gson.java::Gson.Gson"
+    ]
+  },
+  "fasterxml__jackson-databind-4360": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/util/EnumValues.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/util/EnumValues.java::EnumValues"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/util/EnumValues.java::EnumValues.constructFromToString"
+    ]
+  },
+  "fasterxml__jackson-databind-4189": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerBase.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerBase.java::BeanDeserializerBase"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerBase.java::BeanDeserializerBase.BeanDeserializerBase",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerBase.java::BeanDeserializerBase.createContextual"
+    ]
+  },
+  "elastic__logstash-15697": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-16079": {
+    "found_files": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java"
+    ],
+    "found_modules": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java::JvmOptionsParser"
+    ],
+    "found_functions": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java::JvmOptionsParser.handleJvmOptions"
+    ]
+  },
+  "fasterxml__jackson-core-1309": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/io/NumberInput.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/io/NumberInput.java::NumberInput"
+    ],
+    "found_functions": []
+  },
+  "mockito__mockito-3129": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/internal/util/MockUtil.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/internal/util/MockUtil.java::MockUtil"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/internal/util/MockUtil.java::MockUtil.getMockMaker"
+    ]
+  },
+  "mockito__mockito-3167": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java::ReturnsDeepStubs"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java::ReturnsDeepStubs.answer"
+    ]
+  },
+  "elastic__logstash-14970": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.readTimestampOfLastEventInSegment"
+    ]
+  },
+  "fasterxml__jackson-databind-4469": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java::FieldProperty"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java::FieldProperty.deserializeAndSet",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java::FieldProperty.deserializeSetAndReturn",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java::FieldProperty.set",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/impl/FieldProperty.java::FieldProperty.setAndReturn"
+    ]
+  },
+  "fasterxml__jackson-databind-3560": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/SettableAnyProperty.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/SettableAnyProperty.java::SettableAnyProperty"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/SettableAnyProperty.java::SettableAnyProperty.set"
+    ]
+  },
+  "fasterxml__jackson-databind-3701": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/package-info.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.JsonNodeFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.booleanNode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.nullNode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.missingNode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.textNode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/JsonNodeFactory.java::JsonNodeFactory.binaryNode"
+    ]
+  },
+  "alibaba__fastjson2-2097": {
+    "found_files": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java"
+    ],
+    "found_modules": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java::ObjectReaderImplList"
+    ],
+    "found_functions": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java::ObjectReaderImplList.of"
+    ]
+  },
+  "fasterxml__jackson-core-1016": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-1142": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version.hashCode",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/Version.java::Version.equals"
+    ]
+  },
+  "fasterxml__jackson-dataformat-xml-638": {
+    "found_files": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java"
+    ],
+    "found_modules": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java::XmlBeanSerializerBase"
+    ],
+    "found_functions": [
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.ToXmlGenerator",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.setNextName",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.startWrappedValue",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.finishWrappedValue",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeString",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBinary",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeBoolean",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNull",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.writeNumber",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/ToXmlGenerator.java::ToXmlGenerator.checkNextIsUnwrapped",
+      "jackson-dataformat-xml/src/main/java/com/fasterxml/jackson/dataformat/xml/ser/XmlBeanSerializerBase.java::XmlBeanSerializerBase.serializeFields"
+    ]
+  },
+  "fasterxml__jackson-core-980": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/base/ParserBase.java",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/io/NumberInput.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/base/ParserBase.java::ParserBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/io/NumberInput.java::NumberInput"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/base/ParserBase.java::ParserBase.convertNumberToBigInteger"
+    ]
+  },
+  "alibaba__fastjson2-2559": {
+    "found_files": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/util/TypeUtils.java"
+    ],
+    "found_modules": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/util/TypeUtils.java::TypeUtils"
+    ],
+    "found_functions": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/util/TypeUtils.java::TypeUtils.cast"
+    ]
+  },
+  "elastic__logstash-14898": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.finalizeSegment"
+    ]
+  },
+  "apache__dubbo-11781": {
+    "found_files": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/URLStrParser.java"
+    ],
+    "found_modules": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/URLStrParser.java::URLStrParser"
+    ],
+    "found_functions": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/URLStrParser.java::URLStrParser.addParam"
+    ]
+  },
+  "google__gson-1391": {
+    "found_files": [
+      "gson/gson/src/main/java/com/google/gson/internal/$Gson$Types.java"
+    ],
+    "found_modules": [
+      "gson/gson/src/main/java/com/google/gson/internal/$Gson$Types.java::$Gson$Types"
+    ],
+    "found_functions": [
+      "gson/gson/src/main/java/com/google/gson/internal/$Gson$Types.java::$Gson$Types.resolve",
+      "gson/gson/src/main/java/com/google/gson/internal/$Gson$Types.java::$Gson$Types.resolveTypeVariable"
+    ]
+  },
+  "elastic__logstash-14897": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.flushCheck",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.finalizeSegment"
+    ]
+  },
+  "fasterxml__jackson-databind-4230": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode.findValues",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode.findValuesAsText",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode.findParents"
+    ]
+  },
+  "elastic__logstash-17019": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "google__gson-1555": {
+    "found_files": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java"
+    ],
+    "found_modules": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java::JsonAdapterAnnotationTypeAdapterFactory"
+    ],
+    "found_functions": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java::JsonAdapterAnnotationTypeAdapterFactory.getTypeAdapter"
+    ]
+  },
+  "alibaba__fastjson2-2285": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-15969": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "mockito__mockito-3173": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java::InlineDelegateByteBuddyMockMaker"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/internal/creation/bytebuddy/InlineDelegateByteBuddyMockMaker.java::InlineDelegateByteBuddyMockMaker.InlineDelegateByteBuddyMockMaker"
+    ]
+  },
+  "fasterxml__jackson-databind-4468": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ext/CoreXMLDeserializers.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ext/CoreXMLDeserializers.java::CoreXMLDeserializers.Std"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4320": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4338": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/std/AtomicReferenceSerializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/std/AtomicReferenceSerializer.java::AtomicReferenceSerializer"
+    ],
+    "found_functions": []
+  },
+  "elastic__logstash-13902": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::SettingsImpl.BuilderImpl",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::BuilderImpl",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::BuilderImpl.BuilderImpl",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::BuilderImpl.checkpointRetry",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO.FileCheckpointIO",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO.write"
+    ]
+  },
+  "alibaba__fastjson2-82": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-14058": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.getStoragePolicy",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.innerWriteEntry"
+    ]
+  },
+  "fasterxml__jackson-databind-3621": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/PrimitiveArrayDeserializers.java::PrimitiveArrayDeserializers.handleNonArray"
+    ]
+  },
+  "fasterxml__jackson-databind-4015": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-2036": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/DeserializationFeature.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/TypeDeserializerBase.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/DeserializationFeature.java::DeserializationFeature",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/TypeDeserializerBase.java::TypeDeserializerBase"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/TypeDeserializerBase.java::TypeDeserializerBase.toString",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/impl/TypeDeserializerBase.java::TypeDeserializerBase._findDefaultImplDeserializer"
+    ]
+  },
+  "elastic__logstash-15241": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.readTimestampOfLastEventInSegment"
+    ]
+  },
+  "elastic__logstash-16482": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.init",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.extract",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.flush",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.isEmpty"
+    ]
+  },
+  "fasterxml__jackson-core-922": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.java",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java::ReaderBasedJsonParser",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.java::UTF8DataInputJsonParser",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java::UTF8StreamJsonParser"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java::ReaderBasedJsonParser._readBinary",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java::ReaderBasedJsonParser._decodeBase64",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.java::UTF8DataInputJsonParser._getText2",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.java::UTF8DataInputJsonParser._readBinary",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.java::UTF8DataInputJsonParser._decodeBase64",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java::UTF8StreamJsonParser._getText2",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java::UTF8StreamJsonParser._readBinary",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/json/UTF8StreamJsonParser.java::UTF8StreamJsonParser._decodeBase64"
+    ]
+  },
+  "googlecontainertools__jib-2542": {
+    "found_files": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/http/ResponseException.java"
+    ],
+    "found_modules": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/http/ResponseException.java::ResponseException"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-1204": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::RecyclerPool",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::ThreadLocalPoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::NonRecyclingPoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::ConcurrentDequePoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::LockFreePoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::BoundedPoolBase"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-729": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilter.java",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilter.java::TokenFilter",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java::TokenFilterContext"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate.writeStartArray",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate.writeStartObject",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate.writeFieldName",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/FilteringGeneratorDelegate.java::FilteringGeneratorDelegate.writeString",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java::TokenFilterContext.TokenFilterContext",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java::TokenFilterContext.reset",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java::TokenFilterContext.closeArray",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/filter/TokenFilterContext.java::TokenFilterContext.closeObject"
+    ]
+  },
+  "fasterxml__jackson-databind-4486": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/EnumFeature.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/EnumDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/cfg/EnumFeature.java::EnumFeature",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/EnumDeserializer.java::EnumDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/EnumDeserializer.java::EnumDeserializer.EnumDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/EnumDeserializer.java::EnumDeserializer.useNullForUnknownEnum"
+    ]
+  },
+  "fasterxml__jackson-databind-4615": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/AnnotationIntrospector.java::AnnotationIntrospector"
+    ],
+    "found_functions": []
+  },
+  "elastic__logstash-13930": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO.write"
+    ]
+  },
+  "elastic__logstash-13931": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::BuilderImpl",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/SettingsImpl.java::BuilderImpl.BuilderImpl",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO.FileCheckpointIO",
+      "logstash/logstash-core/src/main/java/org/logstash/ackedqueue/io/FileCheckpointIO.java::FileCheckpointIO.write"
+    ]
+  },
+  "fasterxml__jackson-databind-4325": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-964": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonFactory.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonFactory.java::JsonFactory"
+    ],
+    "found_functions": []
+  },
+  "googlecontainertools__jib-4144": {
+    "found_files": [
+      "jib/jib-plugins-common/src/main/java/com/google/cloud/tools/jib/plugins/common/PluginConfigurationProcessor.java"
+    ],
+    "found_modules": [
+      "jib/jib-plugins-common/src/main/java/com/google/cloud/tools/jib/plugins/common/PluginConfigurationProcessor.java::PluginConfigurationProcessor"
+    ],
+    "found_functions": [
+      "jib/jib-plugins-common/src/main/java/com/google/cloud/tools/jib/plugins/common/PluginConfigurationProcessor.java::PluginConfigurationProcessor.getJavaContainerBuilderWithBaseImage",
+      "jib/jib-plugins-common/src/main/java/com/google/cloud/tools/jib/plugins/common/PluginConfigurationProcessor.java::PluginConfigurationProcessor.getDefaultBaseImage"
+    ]
+  },
+  "elastic__logstash-15928": {
+    "found_files": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java"
+    ],
+    "found_modules": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java::JvmOptionsParser"
+    ],
+    "found_functions": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java::JvmOptionsParser.handleJvmOptions"
+    ]
+  },
+  "elastic__logstash-16579": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.init",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.extract",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.flush",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.isEmpty"
+    ]
+  },
+  "elastic__logstash-13825": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-3860": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdNodeBasedDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdNodeBasedDeserializer.java::StdNodeBasedDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdNodeBasedDeserializer.java::StdNodeBasedDeserializer.convert",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/StdNodeBasedDeserializer.java::StdNodeBasedDeserializer.deserialize"
+    ]
+  },
+  "elastic__logstash-15680": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.Builder",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::Builder"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::Builder.build",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.DeadLetterQueueWriter",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.close",
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.createFlushScheduler"
+    ]
+  },
+  "elastic__logstash-14027": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "elastic__logstash-14878": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.finalizeSegment"
+    ]
+  },
+  "googlecontainertools__jib-4035": {
+    "found_files": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/RegistryAuthenticator.java"
+    ],
+    "found_modules": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/RegistryAuthenticator.java::RegistryAuthenticator"
+    ],
+    "found_functions": [
+      "jib/jib-core/src/main/java/com/google/cloud/tools/jib/registry/RegistryAuthenticator.java::RegistryAuthenticator.fromAuthenticationMethod"
+    ]
+  },
+  "elastic__logstash-15925": {
+    "found_files": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java"
+    ],
+    "found_modules": [
+      "logstash/tools/jvm-options-parser/src/main/java/org/logstash/launchers/JvmOptionsParser.java::JvmOptionsParser"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-1172": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonPointer.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonPointer.java::JsonPointer"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonPointer.java::JsonPointer.append"
+    ]
+  },
+  "elastic__logstash-15008": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.flushCheck"
+    ]
+  },
+  "alibaba__fastjson2-1245": {
+    "found_files": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java"
+    ],
+    "found_modules": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java::ObjectReaderImplList"
+    ],
+    "found_functions": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/reader/ObjectReaderImplList.java::ObjectReaderImplList.of"
+    ]
+  },
+  "apache__dubbo-10638": {
+    "found_files": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/CompatibleTypeUtils.java",
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java"
+    ],
+    "found_modules": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/CompatibleTypeUtils.java::CompatibleTypeUtils",
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java::ReflectUtils"
+    ],
+    "found_functions": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/CompatibleTypeUtils.java::CompatibleTypeUtils.compatibleTypeConvert",
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java::ReflectUtils.isPrimitive"
+    ]
+  },
+  "fasterxml__jackson-databind-4131": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/JsonNode.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/JsonNode.java::JsonNode",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/node/ObjectNode.java::ObjectNode.isObject"
+    ]
+  },
+  "fasterxml__jackson-databind-4487": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java::TypeFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/type/TypeFactory.java::TypeFactory._fromWellKnownClass"
+    ]
+  },
+  "fasterxml__jackson-databind-4365": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyName.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyName.java::PropertyName",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java::AnnotationIntrospectorPair"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/AnnotationIntrospectorPair.java::AnnotationIntrospectorPair.findRootName"
+    ]
+  },
+  "fasterxml__jackson-databind-3851": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer.deserialize",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/std/FactoryBasedEnumDeserializer.java::FactoryBasedEnumDeserializer.deserializeEnumUsingPropertyBased"
+    ]
+  },
+  "elastic__logstash-14981": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/io/DeadLetterQueueWriter.java::DeadLetterQueueWriter.readTimestampOfLastEventInSegment"
+    ]
+  },
+  "google__gson-1787": {
+    "found_files": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java"
+    ],
+    "found_modules": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java::TypeAdapterRuntimeTypeWrapper"
+    ],
+    "found_functions": [
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java::TypeAdapterRuntimeTypeWrapper.TypeAdapterRuntimeTypeWrapper",
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java::TypeAdapterRuntimeTypeWrapper.read",
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java::TypeAdapterRuntimeTypeWrapper.write",
+      "gson/gson/src/main/java/com/google/gson/internal/bind/TypeAdapterRuntimeTypeWrapper.java::TypeAdapterRuntimeTypeWrapper.getRuntimeTypeIfMoreSpecific"
+    ]
+  },
+  "alibaba__fastjson2-2775": {
+    "found_files": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/JSON.java"
+    ],
+    "found_modules": [
+      "fastjson2/core/src/main/java/com/alibaba/fastjson2/JSON.java::JSON"
+    ],
+    "found_functions": []
+  },
+  "elastic__logstash-14045": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "googlecontainertools__jib-2688": {
+    "found_files": [
+      "jib/jib-maven-plugin/src/main/java/com/google/cloud/tools/jib/maven/MavenProjectProperties.java"
+    ],
+    "found_modules": [
+      "jib/jib-maven-plugin/src/main/java/com/google/cloud/tools/jib/maven/MavenProjectProperties.java::MavenProjectProperties"
+    ],
+    "found_functions": [
+      "jib/jib-maven-plugin/src/main/java/com/google/cloud/tools/jib/maven/MavenProjectProperties.java::MavenProjectProperties.getSpringBootRepackageConfiguration"
+    ]
+  },
+  "elastic__logstash-16569": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.init",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.extract",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.flush",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.isEmpty"
+    ]
+  },
+  "fasterxml__jackson-databind-4311": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java::PropertyNamingStrategy"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java::PropertyNamingStrategy.nameForField",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java::PropertyNamingStrategy.nameForGetterMethod",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java::PropertyNamingStrategy.nameForSetterMethod",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/PropertyNamingStrategy.java::PropertyNamingStrategy.nameForConstructorParameter"
+    ]
+  },
+  "elastic__logstash-16681": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/pipeline/PipelineBusV2.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/pipeline/PipelineBusV2.java::AddressStateMapping"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/plugins/pipeline/PipelineBusV2.java::AddressStateMapping.mutate"
+    ]
+  },
+  "elastic__logstash-16968": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.extract",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.flush"
+    ]
+  },
+  "fasterxml__jackson-databind-4048": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java::JacksonAnnotationIntrospector"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/introspect/JacksonAnnotationIntrospector.java::JacksonAnnotationIntrospector._isIgnorable"
+    ]
+  },
+  "fasterxml__jackson-core-1182": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonParser.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonParser.java::JsonParser"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4257": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory.buildBuilderBasedDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BeanDeserializerFactory.java::BeanDeserializerFactory.addBeanProps"
+    ]
+  },
+  "fasterxml__jackson-databind-4219": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.findValueInstantiator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.createArrayDeserializer"
+    ]
+  },
+  "fasterxml__jackson-core-1263": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::RecyclerPool",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::ConcurrentDequePoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::LockFreePoolBase",
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/util/RecyclerPool.java::BoundedPoolBase"
+    ],
+    "found_functions": []
+  },
+  "elastic__logstash-17020": {
+    "found_files": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java"
+    ],
+    "found_modules": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt"
+    ],
+    "found_functions": [
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.extract",
+      "logstash/logstash-core/src/main/java/org/logstash/common/BufferedTokenizerExt.java::BufferedTokenizerExt.flush"
+    ]
+  },
+  "fasterxml__jackson-core-566": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonGenerator.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/JsonGenerator.java::JsonGenerator"
+    ],
+    "found_functions": []
+  },
+  "mockito__mockito-3220": {
+    "found_files": [
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java",
+      "mockito/src/main/java/org/mockito/plugins/DoNotMockEnforcer.java"
+    ],
+    "found_modules": [
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java::MockitoCore",
+      "mockito/src/main/java/org/mockito/plugins/DoNotMockEnforcer.java::DoNotMockEnforcer"
+    ],
+    "found_functions": [
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java::MockitoCore.mockStatic",
+      "mockito/src/main/java/org/mockito/internal/MockitoCore.java::MockitoCore.mockConstruction"
+    ]
+  },
+  "elastic__logstash-17021": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4304": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/TypeIdResolver.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/jsontype/TypeIdResolver.java::TypeIdResolver"
+    ],
+    "found_functions": []
+  },
+  "fasterxml__jackson-databind-4228": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.findValueInstantiator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.constructCreatorProperty"
+    ]
+  },
+  "apache__dubbo-7041": {
+    "found_files": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java"
+    ],
+    "found_modules": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java::ReflectUtils"
+    ],
+    "found_functions": [
+      "dubbo/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ReflectUtils.java::ReflectUtils.getReturnTypes"
+    ]
+  },
+  "fasterxml__jackson-databind-4087": {
+    "found_files": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ext/OptionalHandlerFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java"
+    ],
+    "found_modules": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ext/OptionalHandlerFactory.java::OptionalHandlerFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java::BasicSerializerFactory",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java::BeanSerializerFactory"
+    ],
+    "found_functions": [
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.findValueInstantiator",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/deser/BasicDeserializerFactory.java::BasicDeserializerFactory.findOptionalStdDeserializer",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BasicSerializerFactory.java::BasicSerializerFactory.findSerializerFromAnnotation",
+      "jackson-databind/src/main/java/com/fasterxml/jackson/databind/ser/BeanSerializerFactory.java::BeanSerializerFactory.createSerializer"
+    ]
+  },
+  "elastic__logstash-13914": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "fasterxml__jackson-core-1208": {
+    "found_files": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/sym/CharsToNameCanonicalizer.java"
+    ],
+    "found_modules": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/sym/CharsToNameCanonicalizer.java::CharsToNameCanonicalizer"
+    ],
+    "found_functions": [
+      "jackson-core/src/main/java/com/fasterxml/jackson/core/sym/CharsToNameCanonicalizer.java::CharsToNameCanonicalizer.findSymbol"
+    ]
+  }
+}

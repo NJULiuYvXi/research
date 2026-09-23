@@ -1,0 +1,8 @@
+@echo off
+REM Copy this file to keys.bat and fill in your own keys.
+REM keys.bat is the real file; do NOT commit it anywhere.
+set "OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+set "ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+REM Optional: only needed if you route through a proxy / relay endpoint
+REM set "OPENAI_API_BASE=https://your-relay.example.com/v1"
+REM set "ANTHROPIC_API_BASE=https://your-relay.example.com"

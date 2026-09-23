@@ -1,0 +1,2107 @@
+{
+  "UKPLab__sentence-transformers-3104": {
+    "found_files": [
+      "sentence-transformers/sentence_transformers/cross_encoder/CrossEncoder.py",
+      "sentence-transformers/sentence_transformers/util.py"
+    ],
+    "found_modules": [
+      "sentence-transformers/sentence_transformers/cross_encoder/CrossEncoder.py::CrossEncoder"
+    ],
+    "found_functions": [
+      "sentence-transformers/sentence_transformers/cross_encoder/CrossEncoder.py::CrossEncoder.__init__",
+      "sentence-transformers/sentence_transformers/cross_encoder/CrossEncoder.py::CrossEncoder.predict",
+      "sentence-transformers/sentence_transformers/util.py::get_device_name"
+    ]
+  },
+  "cisagov__manage.get.gov-1669": {
+    "found_files": [
+      "manage.get.gov/src/registrar/utility/csv_export.py",
+      "manage.get.gov/src/registrar/models/domain.py",
+      "manage.get.gov/src/registrar/models/public_contact.py"
+    ],
+    "found_modules": [
+      "manage.get.gov/src/registrar/models/domain.py::Domain",
+      "manage.get.gov/src/registrar/models/domain.py::State",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact",
+      "manage.get.gov/src/registrar/models/public_contact.py::ContactTypeChoices"
+    ],
+    "found_functions": [
+      "manage.get.gov/src/registrar/utility/csv_export.py::write_row",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._make_epp_contact_postal_info",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact.get_max_id_length",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._set_singleton_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._get_or_create_public_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._get_or_create_contact",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact.save",
+      "manage.get.gov/src/registrar/utility/csv_export.py::write_body",
+      "manage.get.gov/src/registrar/utility/csv_export.py::export_data_federal_to_csv",
+      "manage.get.gov/src/registrar/utility/csv_export.py::export_data_growth_to_csv",
+      "manage.get.gov/src/registrar/utility/csv_export.py::get_domain_infos",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._update_epp_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain.get_default_security_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._make_contact_in_registry",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._fetch_contacts",
+      "manage.get.gov/src/registrar/models/domain.py::Domain.contacts",
+      "manage.get.gov/src/registrar/utility/csv_export.py::export_data_full_to_csv",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._add_registrant_to_existing_domain",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._update_domain_with_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._registrant_to_public_contact",
+      "manage.get.gov/src/registrar/models/domain.py::Domain.addRegistrant",
+      "manage.get.gov/src/registrar/models/domain.py::Domain.addAllDefaults",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._update_security_contact_in_db",
+      "manage.get.gov/src/registrar/utility/csv_export.py::export_data_type_to_csv",
+      "manage.get.gov/src/registrar/models/domain.py::Domain._disclose_fields",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact.get_default_technical",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact.get_default_administrative",
+      "manage.get.gov/src/registrar/models/public_contact.py::PublicContact.get_default_security"
+    ]
+  },
+  "NatLibFi__Annif-610": {
+    "found_files": [
+      "Annif/annif/vocab.py",
+      "Annif/annif/project.py",
+      "Annif/annif/registry.py",
+      "Annif/annif/datadir.py"
+    ],
+    "found_modules": [
+      "Annif/annif/vocab.py::AnnifVocabulary",
+      "Annif/annif/project.py::AnnifProject",
+      "Annif/annif/registry.py::AnnifRegistry",
+      "Annif/annif/datadir.py::DatadirMixin"
+    ],
+    "found_functions": [
+      "Annif/annif/vocab.py::AnnifVocabulary.skos",
+      "Annif/annif/vocab.py::get_vocab",
+      "Annif/annif/vocab.py::AnnifVocabulary._create_subject_index",
+      "Annif/annif/datadir.py::DatadirMixin.datadir",
+      "Annif/annif/project.py::AnnifProject.vocab"
+    ]
+  },
+  "scikit-learn__scikit-learn-16948": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/extmath.py",
+      "scikit-learn/benchmarks/bench_plot_nmf.py",
+      "scikit-learn/sklearn/decomposition/_nmf.py",
+      "scikit-learn/sklearn/utils/validation.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::_PGNMF"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/extmath.py::squared_norm",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::_norm",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::_fit_projected_gradient",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::_nls_subproblem",
+      "scikit-learn/sklearn/decomposition/_nmf.py::_initialize_nmf",
+      "scikit-learn/sklearn/decomposition/_nmf.py::_check_init",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::bench_one",
+      "scikit-learn/sklearn/utils/validation.py::check_non_negative",
+      "scikit-learn/sklearn/utils/validation.py::check_array",
+      "scikit-learn/sklearn/decomposition/_nmf.py::_beta_divergence",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF.fit_transform",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF.transform",
+      "scikit-learn/sklearn/utils/extmath.py::safe_sparse_dot",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF._check_params",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF.fit",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::_PGNMF._fit_transform",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF._fit_transform",
+      "scikit-learn/benchmarks/bench_plot_nmf.py::build_clfs",
+      "scikit-learn/sklearn/decomposition/_nmf.py::NMF.__init__"
+    ]
+  },
+  "jax-ml__jax-22049": {
+    "found_files": [
+      "jax/jax/experimental/shard_map.py",
+      "jax/jax/_src/core.py",
+      "jax/jax/_src/util.py"
+    ],
+    "found_modules": [
+      "jax/jax/_src/core.py::Primitive",
+      "jax/jax/_src/core.py::CallPrimitive",
+      "jax/jax/_src/util.py::memoize",
+      "jax/jax/experimental/shard_map.py::ShardMapPrimitive",
+      "jax/jax/experimental/shard_map.py::_SpecError"
+    ],
+    "found_functions": [
+      "jax/jax/experimental/shard_map.py::_shard_map",
+      "jax/jax/_src/core.py::find_top_trace",
+      "jax/jax/_src/core.py::Primitive.bind",
+      "jax/jax/experimental/shard_map.py::shard_map",
+      "jax/jax/experimental/shard_map.py::_no_rewrite",
+      "jax/jax/_src/core.py::CallPrimitive.bind",
+      "jax/jax/experimental/shard_map.py::ShardMapPrimitive.bind",
+      "jax/jax/experimental/shard_map.py::_check_specs_vs_args",
+      "jax/jax/experimental/shard_map.py::_shard_map_jvp",
+      "jax/jax/experimental/shard_map.py::_canonicalize_spec",
+      "jax/jax/experimental/shard_map.py::_pjit_rewrite",
+      "jax/jax/experimental/shard_map.py::_spec_rank_error",
+      "jax/jax/_src/util.py::as_hashable_function",
+      "jax/jax/experimental/shard_map.py::_shard_map_partial_eval"
+    ]
+  },
+  "aio-libs__aiohttp-9767": {
+    "found_files": [
+      "aiohttp/aiohttp/payload.py"
+    ],
+    "found_modules": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry"
+    ],
+    "found_functions": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.register",
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.__init__",
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.get"
+    ]
+  },
+  "huggingface__diffusers-9606": {
+    "found_files": [
+      "diffusers/src/diffusers/utils/import_utils.py",
+      "diffusers/src/diffusers/models/embeddings.py",
+      "diffusers/src/diffusers/pipelines/deepfloyd_if/pipeline_output.py",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py"
+    ],
+    "found_modules": [
+      "diffusers/src/diffusers/utils/import_utils.py::FLAX_IMPORT_ERROR",
+      "diffusers/src/diffusers/utils/import_utils.py::TRANSFORMERS_IMPORT_ERROR",
+      "diffusers/src/diffusers/models/embeddings.py::FluxPosEmbed",
+      "diffusers/src/diffusers/utils/import_utils.py::BACKENDS_MAPPING",
+      "diffusers/src/diffusers/models/embeddings.py::ImagePositionalEmbeddings",
+      "diffusers/src/diffusers/models/embeddings.py::ImageTimeEmbedding",
+      "diffusers/src/diffusers/models/embeddings.py::LabelEmbedding",
+      "diffusers/src/diffusers/models/embeddings.py::PatchEmbed",
+      "diffusers/src/diffusers/models/embeddings.py::IPAdapterPlusImageProjection",
+      "diffusers/src/diffusers/models/embeddings.py::SinusoidalPositionalEmbedding",
+      "diffusers/src/diffusers/models/embeddings.py::IPAdapterFullImageProjection",
+      "diffusers/src/diffusers/models/embeddings.py::PixArtAlphaTextProjection",
+      "diffusers/src/diffusers/models/embeddings.py::HunyuanDiTAttentionPool",
+      "diffusers/src/diffusers/models/embeddings.py::TextImageProjection",
+      "diffusers/src/diffusers/models/embeddings.py::ImageHintTimeEmbedding",
+      "diffusers/src/diffusers/models/embeddings.py::CombinedTimestepLabelEmbeddings",
+      "diffusers/src/diffusers/models/embeddings.py::TextTimeEmbedding",
+      "diffusers/src/diffusers/models/embeddings.py::GaussianFourierProjection",
+      "diffusers/src/diffusers/models/embeddings.py::AttentionPooling"
+    ],
+    "found_functions": [
+      "diffusers/src/diffusers/utils/import_utils.py::is_k_diffusion_version",
+      "diffusers/src/diffusers/models/embeddings.py::FluxPosEmbed.forward",
+      "diffusers/src/diffusers/utils/import_utils.py::is_torch_xla_available",
+      "diffusers/src/diffusers/models/embeddings.py::get_1d_rotary_pos_embed",
+      "diffusers/src/diffusers/models/embeddings.py::get_2d_rotary_pos_embed",
+      "diffusers/src/diffusers/models/embeddings.py::get_2d_sincos_pos_embed_from_grid",
+      "diffusers/src/diffusers/models/embeddings.py::get_3d_rotary_pos_embed",
+      "diffusers/src/diffusers/utils/import_utils.py::is_onnx_available",
+      "diffusers/src/diffusers/utils/import_utils.py::is_bitsandbytes_available",
+      "diffusers/src/diffusers/utils/import_utils.py::is_librosa_available",
+      "diffusers/src/diffusers/utils/import_utils.py::is_scipy_available",
+      "diffusers/src/diffusers/utils/import_utils.py::is_transformers_version",
+      "diffusers/src/diffusers/models/embeddings.py::get_2d_rotary_pos_embed_lumina",
+      "diffusers/src/diffusers/models/embeddings.py::get_2d_rotary_pos_embed_from_grid",
+      "diffusers/src/diffusers/utils/import_utils.py::is_timm_available",
+      "diffusers/src/diffusers/models/embeddings.py::get_3d_sincos_pos_embed"
+    ]
+  },
+  "TagStudioDev__TagStudio-735": {
+    "found_files": [
+      "TagStudio/tagstudio/src/qt/ts_qt.py",
+      "TagStudio/tagstudio/src/qt/widgets/panel.py",
+      "TagStudio/tagstudio/src/qt/helpers/custom_runnable.py",
+      "TagStudio/tagstudio/src/qt/modals/tag_database.py",
+      "TagStudio/tagstudio/src/qt/modals/build_tag.py",
+      "TagStudio/tagstudio/src/qt/splash.py",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py"
+    ],
+    "found_modules": [
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver",
+      "TagStudio/tagstudio/src/qt/widgets/panel.py::PanelModal",
+      "TagStudio/tagstudio/src/qt/helpers/custom_runnable.py::CustomRunnable",
+      "TagStudio/tagstudio/src/qt/modals/tag_database.py::TagDatabasePanel",
+      "TagStudio/tagstudio/src/qt/modals/build_tag.py::BuildTagPanel",
+      "TagStudio/tagstudio/src/qt/splash.py::Splash",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library"
+    ],
+    "found_functions": [
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.add_tag_action_callback",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.__init__",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.update_completions_list",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.show_grid_filenames",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.init_library_window",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.thumb_size_callback",
+      "TagStudio/tagstudio/src/qt/modals/tag_database.py::TagDatabasePanel.build_tag",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.start",
+      "TagStudio/tagstudio/src/qt/splash.py::Splash.show",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.add_tag",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.update_aliases",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.update_parent_tags",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.shutdown",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.search_tags",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.tags",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.update_badges",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.toggle_item_selection",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.open_library",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.update_libs_list",
+      "TagStudio/tagstudio/src/core/library/alchemy/library.py::Library.add_tags_to_entry",
+      "TagStudio/tagstudio/src/qt/ts_qt.py::QtDriver.filter_items"
+    ]
+  },
+  "scikit-learn__scikit-learn-10471": {
+    "found_files": [
+      "scikit-learn/sklearn/cluster/k_means_.py",
+      "scikit-learn/sklearn/utils/extmath.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/cluster/k_means_.py::_kmeans_single_lloyd",
+      "scikit-learn/sklearn/utils/extmath.py::_impose_f_order"
+    ]
+  },
+  "matchms__matchms-backup-187": {
+    "found_files": [
+      "matchms-backup/readthedocs/conf.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "DS4SD__docling-314": {
+    "found_files": [
+      "docling/docling/backend/msword_backend.py",
+      "docling/docling/models/table_structure_model.py",
+      "docling/docling/datamodel/pipeline_options.py",
+      "docling/docling/backend/md_backend.py",
+      "docling/docling/datamodel/base_models.py",
+      "docling/docling/backend/abstract_backend.py",
+      "docling/docling/cli/main.py",
+      "docling/docling/backend/asciidoc_backend.py",
+      "docling/docling/backend/docling_parse_backend.py",
+      "docling/docling/backend/pypdfium2_backend.py",
+      "docling/docling/backend/docling_parse_v2_backend.py",
+      "docling/docling/backend/mspowerpoint_backend.py",
+      "docling/docling/utils/export.py"
+    ],
+    "found_modules": [
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend",
+      "docling/docling/models/table_structure_model.py::TableStructureModel",
+      "docling/docling/datamodel/pipeline_options.py::TableFormerMode",
+      "docling/docling/backend/md_backend.py::MarkdownDocumentBackend",
+      "docling/docling/datamodel/base_models.py::TableStructurePrediction",
+      "docling/docling/backend/abstract_backend.py::DeclarativeDocumentBackend",
+      "docling/docling/backend/asciidoc_backend.py::AsciiDocBackend",
+      "docling/docling/backend/docling_parse_backend.py::DoclingParsePageBackend",
+      "docling/docling/backend/pypdfium2_backend.py::PyPdfiumPageBackend",
+      "docling/docling/backend/docling_parse_v2_backend.py::DoclingParseV2PageBackend",
+      "docling/docling/backend/mspowerpoint_backend.py::MsPowerpointDocumentBackend",
+      "docling/docling/datamodel/base_models.py::Table"
+    ],
+    "found_functions": [
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.handle_tables",
+      "docling/docling/models/table_structure_model.py::TableStructureModel.__call__",
+      "docling/docling/models/table_structure_model.py::TableStructureModel.__init__",
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.unload",
+      "docling/docling/backend/md_backend.py::MarkdownDocumentBackend.close_table",
+      "docling/docling/backend/md_backend.py::MarkdownDocumentBackend.shorten_underscore_sequences",
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.walk_linear",
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.__init__",
+      "docling/docling/cli/main.py::export_documents",
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.is_valid",
+      "docling/docling/backend/md_backend.py::MarkdownDocumentBackend.__init__",
+      "docling/docling/backend/md_backend.py::MarkdownDocumentBackend.iterate_elements",
+      "docling/docling/backend/msword_backend.py::MsWordDocumentBackend.convert",
+      "docling/docling/models/table_structure_model.py::TableStructureModel.draw_table_and_cells",
+      "docling/docling/utils/export.py::generate_multimodal_pages"
+    ]
+  },
+  "scikit-learn__scikit-learn-11179": {
+    "found_files": [
+      "scikit-learn/sklearn/metrics/classification.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/metrics/classification.py::confusion_matrix",
+      "scikit-learn/sklearn/metrics/classification.py::fbeta_score",
+      "scikit-learn/sklearn/metrics/classification.py::recall_score",
+      "scikit-learn/sklearn/metrics/classification.py::_prf_divide",
+      "scikit-learn/sklearn/metrics/classification.py::precision_score",
+      "scikit-learn/sklearn/metrics/classification.py::precision_recall_fscore_support",
+      "scikit-learn/sklearn/metrics/classification.py::_check_targets",
+      "scikit-learn/sklearn/metrics/classification.py::classification_report"
+    ]
+  },
+  "pandas-dev__pandas-20796": {
+    "found_files": [
+      "pandas/pandas/core/frame.py"
+    ],
+    "found_modules": [
+      "pandas/pandas/core/frame.py::DataFrame"
+    ],
+    "found_functions": [
+      "pandas/pandas/core/frame.py::DataFrame.itertuples"
+    ]
+  },
+  "fortra__impacket-1636": {
+    "found_files": [
+      "impacket/impacket/examples/ntlmrelayx/servers/socksserver.py"
+    ],
+    "found_modules": [
+      "impacket/impacket/examples/ntlmrelayx/servers/socksserver.py::SOCKS"
+    ],
+    "found_functions": [
+      "impacket/impacket/examples/ntlmrelayx/servers/socksserver.py::SOCKS.__init__",
+      "impacket/impacket/examples/ntlmrelayx/servers/socksserver.py::webService"
+    ]
+  },
+  "Chainlit__chainlit-1575": {
+    "found_files": [
+      "chainlit/backend/chainlit/config.py",
+      "chainlit/backend/chainlit/cli/__init__.py"
+    ],
+    "found_modules": [
+      "chainlit/backend/chainlit/config.py::ChainlitConfig",
+      "chainlit/backend/chainlit/config.py::DEFAULT_CONFIG_STR",
+      "chainlit/backend/chainlit/config.py::ProjectSettings",
+      "chainlit/backend/chainlit/config.py::DEFAULT_HOST"
+    ],
+    "found_functions": [
+      "chainlit/backend/chainlit/config.py::init_config",
+      "chainlit/backend/chainlit/config.py::load_config",
+      "chainlit/backend/chainlit/config.py::load_settings",
+      "chainlit/backend/chainlit/config.py::reload_config",
+      "chainlit/backend/chainlit/cli/__init__.py::chainlit_init"
+    ]
+  },
+  "rapidsai__dask-cuda-98": {
+    "found_files": [
+      "dask-cuda/dask_cuda/is_device_object.py",
+      "dask-cuda/dask_cuda/device_host_file.py"
+    ],
+    "found_modules": [
+      "dask-cuda/dask_cuda/device_host_file.py::DeviceHostFile"
+    ],
+    "found_functions": [
+      "dask-cuda/dask_cuda/is_device_object.py::is_device_object_default",
+      "dask-cuda/dask_cuda/device_host_file.py::DeviceHostFile.__init__",
+      "dask-cuda/dask_cuda/device_host_file.py::_serialize_if_device",
+      "dask-cuda/dask_cuda/device_host_file.py::_deserialize_if_device",
+      "dask-cuda/dask_cuda/device_host_file.py::DeviceHostFile.__setitem__",
+      "dask-cuda/dask_cuda/is_device_object.py::is_device_object_python_collection",
+      "dask-cuda/dask_cuda/is_device_object.py::register_cudf",
+      "dask-cuda/dask_cuda/device_host_file.py::DeviceHostFile.__getitem__"
+    ]
+  },
+  "pandas-dev__pandas-60398": {
+    "found_files": [
+      "pandas/pandas/core/series.py",
+      "pandas/pandas/core/frame.py"
+    ],
+    "found_modules": [
+      "pandas/pandas/core/series.py::Series",
+      "pandas/pandas/core/frame.py::DataFrame"
+    ],
+    "found_functions": [
+      "pandas/pandas/core/series.py::Series.__arrow_c_stream__",
+      "pandas/pandas/core/frame.py::DataFrame.__arrow_c_stream__",
+      "pandas/pandas/core/series.py::Series.sort_values"
+    ]
+  },
+  "sqlfluff__sqlfluff-5805": {
+    "found_files": [
+      "sqlfluff/src/sqlfluff/cli/commands.py",
+      "sqlfluff/src/sqlfluff/core/config.py",
+      "sqlfluff/src/sqlfluff/cli/outputstream.py",
+      "sqlfluff/plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py"
+    ],
+    "found_modules": [
+      "sqlfluff/src/sqlfluff/core/config.py::FluffConfig",
+      "sqlfluff/plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py::DbtTemplater"
+    ],
+    "found_functions": [
+      "sqlfluff/src/sqlfluff/cli/commands.py::_handle_unparsable",
+      "sqlfluff/src/sqlfluff/core/config.py::FluffConfig.get",
+      "sqlfluff/src/sqlfluff/cli/commands.py::get_config",
+      "sqlfluff/src/sqlfluff/cli/commands.py::common_options",
+      "sqlfluff/src/sqlfluff/cli/commands.py::parse",
+      "sqlfluff/src/sqlfluff/cli/outputstream.py::make_output_stream",
+      "sqlfluff/src/sqlfluff/cli/commands.py::dump_file_payload",
+      "sqlfluff/plugins/sqlfluff-templater-dbt/sqlfluff_templater_dbt/templater.py::DbtTemplater._find_node",
+      "sqlfluff/src/sqlfluff/cli/commands.py::_stdin_fix",
+      "sqlfluff/src/sqlfluff/cli/commands.py::core_options",
+      "sqlfluff/src/sqlfluff/cli/commands.py::cli_format",
+      "sqlfluff/src/sqlfluff/cli/commands.py::fix",
+      "sqlfluff/src/sqlfluff/cli/commands.py::lint"
+    ]
+  },
+  "Agenta-AI__agenta-1639": {
+    "found_files": [
+      "agenta/agenta-backend/agenta_backend/models/db_models.py",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py",
+      "agenta/agenta-backend/agenta_backend/tasks/evaluations.py",
+      "agenta/agenta-backend/agenta_backend/routers/app_router.py",
+      "agenta/agenta-backend/agenta_backend/models/converters.py",
+      "agenta/agenta-backend/agenta_backend/routers/configs_router.py",
+      "agenta/agenta-backend/agenta_backend/models/api/api_models.py"
+    ],
+    "found_modules": [
+      "agenta/agenta-backend/agenta_backend/models/db_models.py::EvaluatorConfigDB",
+      "agenta/agenta-backend/agenta_backend/models/db_models.py::AppEnvironmentDB",
+      "agenta/agenta-backend/agenta_backend/models/api/api_models.py::EnvironmentOutput"
+    ],
+    "found_functions": [
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::fetch_evaluator_config",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::get_app_variant_instance_by_id",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::list_environments",
+      "agenta/agenta-backend/agenta_backend/tasks/evaluations.py::evaluate",
+      "agenta/agenta-backend/agenta_backend/tasks/evaluations.py::aggregate_evaluator_results",
+      "agenta/agenta-backend/agenta_backend/routers/app_router.py::list_environments",
+      "agenta/agenta-backend/agenta_backend/models/converters.py::environment_db_and_revision_to_extended_output",
+      "agenta/agenta-backend/agenta_backend/routers/configs_router.py::get_config",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::fetch_base_by_id",
+      "agenta/agenta-backend/agenta_backend/models/converters.py::human_evaluation_db_to_pydantic",
+      "agenta/agenta-backend/agenta_backend/models/converters.py::evaluation_db_to_pydantic",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::list_variants_for_base",
+      "agenta/agenta-backend/agenta_backend/models/converters.py::aggregated_result_to_pydantic",
+      "agenta/agenta-backend/agenta_backend/models/converters.py::environment_db_to_output",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::fetch_app_by_id",
+      "agenta/agenta-backend/agenta_backend/services/db_manager.py::get_app_variant_revision_by_id"
+    ]
+  },
+  "zulip__zulip-14091": {
+    "found_files": [
+      "zulip/zerver/lib/rate_limiter.py",
+      "zulip/zerver/openapi/curl_param_value_generators.py",
+      "zulip/zerver/tornado/views.py"
+    ],
+    "found_modules": [
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend",
+      "zulip/zerver/lib/rate_limiter.py::RateLimiterLockingException",
+      "zulip/zerver/lib/rate_limiter.py::client"
+    ],
+    "found_functions": [
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend.incr_ratelimit",
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend.rate_limit_entity",
+      "zulip/zerver/openapi/curl_param_value_generators.py::get_events",
+      "zulip/zerver/tornado/views.py::get_events",
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend.get_api_calls_left",
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend.get_keys",
+      "zulip/zerver/lib/rate_limiter.py::RedisRateLimiterBackend.is_ratelimited"
+    ]
+  },
+  "UXARRAY__uxarray-1151": {
+    "found_files": [
+      "uxarray/uxarray/grid/grid.py",
+      "uxarray/uxarray/grid/connectivity.py",
+      "uxarray/uxarray/grid/slice.py"
+    ],
+    "found_modules": [
+      "uxarray/uxarray/grid/grid.py::Grid"
+    ],
+    "found_functions": [
+      "uxarray/uxarray/grid/grid.py::Grid.edge_node_connectivity",
+      "uxarray/uxarray/grid/grid.py::Grid.face_lat",
+      "uxarray/uxarray/grid/grid.py::Grid.boundary_node_indices",
+      "uxarray/uxarray/grid/connectivity.py::_populate_face_edge_connectivity",
+      "uxarray/uxarray/grid/grid.py::Grid.isel",
+      "uxarray/uxarray/grid/grid.py::Grid.coordinates",
+      "uxarray/uxarray/grid/slice.py::_slice_edge_indices",
+      "uxarray/uxarray/grid/connectivity.py::_populate_edge_node_connectivity",
+      "uxarray/uxarray/grid/grid.py::Grid.edge_edge_connectivity",
+      "uxarray/uxarray/grid/grid.py::Grid.node_z",
+      "uxarray/uxarray/grid/grid.py::Grid.node_lat",
+      "uxarray/uxarray/grid/grid.py::Grid.n_edge",
+      "uxarray/uxarray/grid/grid.py::Grid.to_polycollection",
+      "uxarray/uxarray/grid/slice.py::_slice_face_indices",
+      "uxarray/uxarray/grid/grid.py::Grid.node_lon",
+      "uxarray/uxarray/grid/grid.py::Grid.__init__",
+      "uxarray/uxarray/grid/slice.py::_slice_node_indices"
+    ]
+  },
+  "sopel-irc__sopel-2285": {
+    "found_files": [
+      "sopel/sopel/plugin.py",
+      "sopel/sopel/coretasks.py",
+      "sopel/sopel/builtins/url.py",
+      "sopel/sopel/tools/web.py",
+      "sopel/sopel/bot.py"
+    ],
+    "found_modules": [
+      "sopel/sopel/builtins/url.py::DEFAULT_HEADERS",
+      "sopel/sopel/tools/web.py::DEFAULT_HEADERS",
+      "sopel/sopel/builtins/url.py::QUOTED_TITLE",
+      "sopel/sopel/bot.py::Sopel",
+      "sopel/sopel/builtins/url.py::TITLE_TAG_DATA",
+      "sopel/sopel/builtins/url.py::URLInfo",
+      "sopel/sopel/builtins/url.py::MAX_BYTES"
+    ],
+    "found_functions": [
+      "sopel/sopel/plugin.py::search",
+      "sopel/sopel/coretasks.py::handle_url_callbacks",
+      "sopel/sopel/tools/web.py::decode",
+      "sopel/sopel/builtins/url.py::find_title",
+      "sopel/sopel/bot.py::Sopel.search_url_callbacks",
+      "sopel/sopel/builtins/url.py::process_urls",
+      "sopel/sopel/builtins/url.py::check_callbacks",
+      "sopel/sopel/plugin.py::url",
+      "sopel/sopel/builtins/url.py::title_command",
+      "sopel/sopel/builtins/url.py::title_auto"
+    ]
+  },
+  "rucio__rucio-4930": {
+    "found_files": [
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py",
+      "rucio/setup_webui.py"
+    ],
+    "found_modules": [
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RefreshOIDC",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::TokenOIDC",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::CodeOIDC",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RedirectOIDC",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::UserPass",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::GSS",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::Validate",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::SSHChallengeToken",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::x509",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::SAML"
+    ],
+    "found_functions": [
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RefreshOIDC.get",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::UserPass.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::GSS.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::Validate.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::SSHChallengeToken.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::blueprint",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::GSS.get",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::Validate.get",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::SSHChallengeToken.get",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::TokenOIDC.get",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RefreshOIDC.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RefreshOIDC.options",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::TokenOIDC.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::CodeOIDC.get_headers",
+      "rucio/lib/rucio/web/rest/flaskapi/v1/auth.py::RedirectOIDC.get_headers"
+    ]
+  },
+  "DS4SD__docling-528": {
+    "found_files": [
+      "docling/docling/datamodel/document.py",
+      "docling/docling/document_converter.py",
+      "docling/docling/pipeline/base_pipeline.py",
+      "docling/docling/models/base_ocr_model.py",
+      "docling/docling/models/tesseract_ocr_model.py",
+      "docling/docling/models/easyocr_model.py",
+      "docling/docling/exceptions.py",
+      "docling/docs/examples/develop_picture_enrichment.py",
+      "docling/docling/pipeline/standard_pdf_pipeline.py",
+      "docling/docling/models/rapid_ocr_model.py",
+      "docling/docling/models/table_structure_model.py",
+      "docling/docling/utils/profiling.py",
+      "docling/docling/utils/utils.py"
+    ],
+    "found_modules": [
+      "docling/docling/datamodel/document.py::_DocumentConversionInput",
+      "docling/docling/document_converter.py::DocumentConverter",
+      "docling/docling/pipeline/base_pipeline.py::PaginatedPipeline",
+      "docling/docling/models/base_ocr_model.py::BaseOcrModel",
+      "docling/docling/models/tesseract_ocr_model.py::TesseractOcrModel",
+      "docling/docling/datamodel/document.py::ConversionResult",
+      "docling/docling/models/easyocr_model.py::EasyOcrModel",
+      "docling/docling/exceptions.py::ConversionError",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline",
+      "docling/docs/examples/develop_picture_enrichment.py::ExamplePictureClassifierPipeline",
+      "docling/docling/pipeline/standard_pdf_pipeline.py::StandardPdfPipeline",
+      "docling/docling/models/rapid_ocr_model.py::RapidOcrModel",
+      "docling/docling/models/table_structure_model.py::TableStructureModel",
+      "docling/docling/utils/profiling.py::TimeRecorder"
+    ],
+    "found_functions": [
+      "docling/docling/document_converter.py::DocumentConverter._get_pipeline",
+      "docling/docling/pipeline/base_pipeline.py::PaginatedPipeline._build_document",
+      "docling/docling/document_converter.py::DocumentConverter.convert_all",
+      "docling/docling/models/base_ocr_model.py::BaseOcrModel.post_process_cells",
+      "docling/docling/models/tesseract_ocr_model.py::TesseractOcrModel.__call__",
+      "docling/docling/document_converter.py::DocumentConverter.__init__",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline._build_document",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline._filter_elements",
+      "docling/docling/models/base_ocr_model.py::BaseOcrModel.get_ocr_rects",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline._enrich_document",
+      "docling/docling/models/rapid_ocr_model.py::RapidOcrModel.__init__",
+      "docling/docling/document_converter.py::DocumentConverter.initialize_pipeline",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline.execute",
+      "docling/docling/models/base_ocr_model.py::BaseOcrModel.find_ocr_rects",
+      "docling/docling/document_converter.py::DocumentConverter._process_document",
+      "docling/docling/utils/utils.py::chunkify",
+      "docling/docling/pipeline/base_pipeline.py::BasePipeline.__init__",
+      "docling/docling/document_converter.py::DocumentConverter._execute_pipeline"
+    ]
+  },
+  "streamlit__streamlit-9472": {
+    "found_files": [
+      "streamlit/lib/streamlit/runtime/state/session_state.py",
+      "streamlit/lib/streamlit/elements/widgets/number_input.py",
+      "streamlit/lib/streamlit/runtime/state/session_state_proxy.py",
+      "streamlit/lib/streamlit/runtime/state/common.py"
+    ],
+    "found_modules": [
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState",
+      "streamlit/lib/streamlit/elements/widgets/number_input.py::NumberInputMixin"
+    ],
+    "found_functions": [
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.__getitem__",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.__contains__",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._getitem",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::_missing_key_error_message",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._reverse_key_wid_map",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.register_widget",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.on_script_will_rerun",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._reset_triggers",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._set_widget_metadata",
+      "streamlit/lib/streamlit/elements/widgets/number_input.py::NumberInputMixin.number_input",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._set_key_widget_mapping",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.__delitem__",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::_is_internal_key",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.is_new_state_value",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._keys",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._compact_state",
+      "streamlit/lib/streamlit/runtime/state/session_state_proxy.py::get_session_state",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.clear",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._get_widget_id",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.__setitem__",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState.filtered_state",
+      "streamlit/lib/streamlit/runtime/state/common.py::is_keyed_element_id",
+      "streamlit/lib/streamlit/runtime/state/common.py::is_element_id",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._call_callbacks",
+      "streamlit/lib/streamlit/runtime/state/session_state.py::SessionState._widget_changed"
+    ]
+  },
+  "django__django-17904": {
+    "found_files": [
+      "django/django/urls/resolvers.py",
+      "django/django/core/checks/urls.py"
+    ],
+    "found_modules": [
+      "django/django/urls/resolvers.py::RoutePattern",
+      "django/django/urls/resolvers.py::LocaleRegexDescriptor"
+    ],
+    "found_functions": [
+      "django/django/urls/resolvers.py::RoutePattern.__init__",
+      "django/django/urls/resolvers.py::RoutePattern._compile",
+      "django/django/urls/resolvers.py::LocaleRegexDescriptor.__get__",
+      "django/django/urls/resolvers.py::_route_to_regex",
+      "django/django/core/checks/urls.py::check_url_config"
+    ]
+  },
+  "scikit-learn__scikit-learn-6116": {
+    "found_files": [
+      "scikit-learn/sklearn/ensemble/gradient_boosting.py",
+      "scikit-learn/sklearn/utils/validation.py",
+      "scikit-learn/sklearn/ensemble/weight_boosting.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/ensemble/gradient_boosting.py::GradientBoostingClassifier",
+      "scikit-learn/sklearn/ensemble/weight_boosting.py::BaseWeightBoosting"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/ensemble/gradient_boosting.py::GradientBoostingClassifier.predict",
+      "scikit-learn/sklearn/utils/validation.py::check_array",
+      "scikit-learn/sklearn/utils/validation.py::_ensure_sparse_format",
+      "scikit-learn/sklearn/ensemble/gradient_boosting.py::GradientBoostingClassifier.decision_function",
+      "scikit-learn/sklearn/ensemble/weight_boosting.py::BaseWeightBoosting._validate_X_predict"
+    ]
+  },
+  "pandas-dev__pandas-29944": {
+    "found_files": [
+      "pandas/pandas/plotting/_matplotlib/core.py",
+      "pandas/pandas/plotting/_core.py",
+      "pandas/pandas/plotting/_matplotlib/tools.py"
+    ],
+    "found_modules": [
+      "pandas/pandas/plotting/_matplotlib/core.py::MPLPlot",
+      "pandas/pandas/plotting/_core.py::PlotAccessor"
+    ],
+    "found_functions": [
+      "pandas/pandas/plotting/_matplotlib/core.py::MPLPlot._setup_subplots",
+      "pandas/pandas/plotting/_matplotlib/core.py::MPLPlot.nseries",
+      "pandas/pandas/plotting/_matplotlib/tools.py::create_subplots",
+      "pandas/pandas/plotting/_matplotlib/core.py::MPLPlot._iter_data",
+      "pandas/pandas/plotting/_matplotlib/core.py::MPLPlot.generate"
+    ]
+  },
+  "tobymao__sqlglot-4369": {
+    "found_files": [
+      "sqlglot/sqlglot/expressions.py"
+    ],
+    "found_modules": [
+      "sqlglot/sqlglot/expressions.py::Expression",
+      "sqlglot/sqlglot/expressions.py::Paren",
+      "sqlglot/sqlglot/expressions.py::Or"
+    ],
+    "found_functions": [
+      "sqlglot/sqlglot/expressions.py::Expression._binop",
+      "sqlglot/sqlglot/expressions.py::Expression.is_leaf",
+      "sqlglot/sqlglot/expressions.py::Expression.__repr__",
+      "sqlglot/sqlglot/expressions.py::Expression.to_s",
+      "sqlglot/sqlglot/expressions.py::Expression.or_",
+      "sqlglot/sqlglot/expressions.py::Expression.ilike",
+      "sqlglot/sqlglot/expressions.py::Expression.__truediv__",
+      "sqlglot/sqlglot/expressions.py::Expression.__lt__",
+      "sqlglot/sqlglot/expressions.py::Expression.__rmul__",
+      "sqlglot/sqlglot/expressions.py::Expression.__rand__",
+      "sqlglot/sqlglot/expressions.py::Expression.neq",
+      "sqlglot/sqlglot/expressions.py::Expression.is_",
+      "sqlglot/sqlglot/expressions.py::Expression.__mod__",
+      "sqlglot/sqlglot/expressions.py::Expression.__pow__",
+      "sqlglot/sqlglot/expressions.py::Expression.__ror__",
+      "sqlglot/sqlglot/expressions.py::or_",
+      "sqlglot/sqlglot/expressions.py::condition",
+      "sqlglot/sqlglot/expressions.py::_to_s",
+      "sqlglot/sqlglot/expressions.py::_wrap",
+      "sqlglot/sqlglot/expressions.py::Expression.copy",
+      "sqlglot/sqlglot/expressions.py::_combine"
+    ]
+  },
+  "kedro-org__kedro-4367": {
+    "found_files": [
+      "kedro/kedro/config/omegaconf_config.py"
+    ],
+    "found_modules": [
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader"
+    ],
+    "found_functions": [
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader.load_and_merge_dir_config",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._merge_configs",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader.__getitem__",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._get_globals_value",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._get_all_keys",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._check_duplicates",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._soft_merge",
+      "kedro/kedro/config/omegaconf_config.py::OmegaConfigLoader._resolve_environment_variables"
+    ]
+  },
+  "Happy-Algorithms-League__hal-cgp-180": {
+    "found_files": [
+      "hal-cgp/examples/example_mountain_car.py",
+      "hal-cgp/cgp/population.py",
+      "hal-cgp/cgp/genome.py",
+      "hal-cgp/cgp/cartesian_graph.py",
+      "hal-cgp/cgp/primitives.py"
+    ],
+    "found_modules": [
+      "hal-cgp/examples/example_mountain_car.py::ConstantFloatZeroPointOne",
+      "hal-cgp/examples/example_mountain_car.py::ConstantFloatTen",
+      "hal-cgp/cgp/population.py::Population",
+      "hal-cgp/cgp/genome.py::Genome",
+      "hal-cgp/cgp/cartesian_graph.py::CartesianGraph",
+      "hal-cgp/cgp/primitives.py::Primitives"
+    ],
+    "found_functions": [
+      "hal-cgp/cgp/population.py::Population._generate_random_parent_population",
+      "hal-cgp/cgp/genome.py::Genome._is_function_gene",
+      "hal-cgp/cgp/genome.py::Genome._is_gene_in_output_region",
+      "hal-cgp/cgp/genome.py::Genome.count_dna_differences",
+      "hal-cgp/cgp/genome.py::Genome._is_input_region",
+      "hal-cgp/cgp/genome.py::Genome._is_hidden_region",
+      "hal-cgp/cgp/genome.py::Genome._mutate_output_region",
+      "hal-cgp/examples/example_mountain_car.py::evolve",
+      "hal-cgp/cgp/genome.py::Genome.dna",
+      "hal-cgp/cgp/cartesian_graph.py::CartesianGraph._hidden_column_idx",
+      "hal-cgp/cgp/genome.py::Genome._hidden_column_idx",
+      "hal-cgp/cgp/population.py::Population.__init__",
+      "hal-cgp/cgp/genome.py::Genome.__setitem__",
+      "hal-cgp/cgp/genome.py::Genome.__getitem__",
+      "hal-cgp/cgp/genome.py::Genome.randomize",
+      "hal-cgp/cgp/genome.py::Genome._validate_dna",
+      "hal-cgp/cgp/genome.py::Genome._is_output_region",
+      "hal-cgp/cgp/genome.py::Genome._mutate_hidden_region",
+      "hal-cgp/cgp/genome.py::Genome._create_random_output_region",
+      "hal-cgp/cgp/genome.py::Genome._create_random_hidden_region",
+      "hal-cgp/cgp/genome.py::Genome._create_input_region",
+      "hal-cgp/cgp/genome.py::Genome._is_active_input_gene",
+      "hal-cgp/cgp/genome.py::Genome.mutate",
+      "hal-cgp/cgp/genome.py::Genome._permissible_inputs",
+      "hal-cgp/cgp/genome.py::Genome._permissible_inputs_for_output_region",
+      "hal-cgp/cgp/primitives.py::Primitives.is_valid_allele"
+    ]
+  },
+  "nautobot__nautobot-6364": {
+    "found_files": [
+      "nautobot/nautobot/extras/models/groups.py",
+      "nautobot/nautobot/extras/models/metadata.py",
+      "nautobot/nautobot/core/utils/data.py",
+      "nautobot/nautobot/core/models/__init__.py"
+    ],
+    "found_modules": [
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup",
+      "nautobot/nautobot/extras/models/metadata.py::ObjectMetadata",
+      "nautobot/nautobot/extras/models/groups.py::StaticGroupAssociation",
+      "nautobot/nautobot/core/models/__init__.py::BaseModel"
+    ],
+    "found_functions": [
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._generate_query_for_filter",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._remove_members",
+      "nautobot/nautobot/extras/models/metadata.py::ObjectMetadata.clean",
+      "nautobot/nautobot/extras/models/metadata.py::ObjectMetadata.validated_save",
+      "nautobot/nautobot/extras/models/groups.py::StaticGroupAssociation.to_objectchange",
+      "nautobot/nautobot/core/utils/data.py::is_uuid",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.generate_query",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._perform_membership_set_operation",
+      "nautobot/nautobot/extras/models/groups.py::StaticGroupAssociation.clean",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.filterset_class",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.remove_child",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._add_members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.add_child",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.remove_members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.update_cached_members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.clean_filter",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.clean",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.delete",
+      "nautobot/nautobot/core/models/__init__.py::BaseModel.validated_save",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup.add_members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._set_members",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._get_group_queryset",
+      "nautobot/nautobot/extras/models/groups.py::DynamicGroup._generate_filter_based_query"
+    ]
+  },
+  "modin-project__modin-3404": {
+    "found_files": [
+      "modin/modin/experimental/xgboost/xgboost.py",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py",
+      "modin/modin/core/storage_formats/pandas/query_compiler.py"
+    ],
+    "found_modules": [
+      "modin/modin/experimental/xgboost/xgboost.py::DMatrix",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler",
+      "modin/modin/core/storage_formats/pandas/query_compiler.py::PandasQueryCompiler"
+    ],
+    "found_functions": [
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.min",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.sum",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.max",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.nunique",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.mean",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.count",
+      "modin/modin/experimental/xgboost/xgboost.py::DMatrix.__iter__",
+      "modin/modin/experimental/xgboost/xgboost.py::DMatrix.__init__",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler._set_columns",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.getitem_array",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.dtypes",
+      "modin/modin/core/storage_formats/pandas/query_compiler.py::PandasQueryCompiler.dtypes",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.has_multiindex",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.reset_index",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler._set_index",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler.groupby_size",
+      "modin/modin/experimental/core/storage_formats/omnisci/query_compiler.py::DFAlgQueryCompiler._agg"
+    ]
+  },
+  "home-assistant__core-136739": {
+    "found_files": [
+      "core/homeassistant/helpers/debounce.py",
+      "core/homeassistant/helpers/ratelimit.py",
+      "core/homeassistant/helpers/entity_platform.py",
+      "core/homeassistant/components/apcupsd/coordinator.py",
+      "core/homeassistant/components/rainbird/coordinator.py",
+      "core/homeassistant/components/rachio/coordinator.py",
+      "core/homeassistant/components/habitica/coordinator.py",
+      "core/homeassistant/components/plugwise/coordinator.py",
+      "core/homeassistant/components/iotawatt/coordinator.py",
+      "core/homeassistant/components/tplink/coordinator.py",
+      "core/homeassistant/components/flux_led/coordinator.py",
+      "core/homeassistant/components/lifx/coordinator.py",
+      "core/homeassistant/components/shelly/coordinator.py",
+      "core/homeassistant/components/screenlogic/coordinator.py",
+      "core/homeassistant/helpers/event.py"
+    ],
+    "found_modules": [
+      "core/homeassistant/helpers/debounce.py::Debouncer",
+      "core/homeassistant/helpers/ratelimit.py::KeyedRateLimit",
+      "core/homeassistant/helpers/entity_platform.py::EntityPlatform",
+      "core/homeassistant/components/apcupsd/coordinator.py::APCUPSdCoordinator",
+      "core/homeassistant/components/rainbird/coordinator.py::RainbirdUpdateCoordinator",
+      "core/homeassistant/components/rachio/coordinator.py::RachioUpdateCoordinator",
+      "core/homeassistant/components/habitica/coordinator.py::HabiticaDataUpdateCoordinator",
+      "core/homeassistant/components/plugwise/coordinator.py::PlugwiseDataUpdateCoordinator",
+      "core/homeassistant/components/iotawatt/coordinator.py::IotawattUpdater",
+      "core/homeassistant/components/tplink/coordinator.py::TPLinkDataUpdateCoordinator",
+      "core/homeassistant/components/flux_led/coordinator.py::FluxLedUpdateCoordinator",
+      "core/homeassistant/components/lifx/coordinator.py::LIFXUpdateCoordinator",
+      "core/homeassistant/components/shelly/coordinator.py::ShellyCoordinatorBase",
+      "core/homeassistant/components/screenlogic/coordinator.py::ScreenlogicDataUpdateCoordinator",
+      "core/homeassistant/helpers/event.py::call_later"
+    ],
+    "found_functions": [
+      "core/homeassistant/helpers/debounce.py::Debouncer._on_debounce",
+      "core/homeassistant/helpers/ratelimit.py::KeyedRateLimit.__init__",
+      "core/homeassistant/helpers/debounce.py::Debouncer.async_shutdown",
+      "core/homeassistant/helpers/debounce.py::Debouncer.async_schedule_call",
+      "core/homeassistant/helpers/debounce.py::Debouncer._schedule_timer",
+      "core/homeassistant/helpers/debounce.py::Debouncer._async_schedule_or_call_now",
+      "core/homeassistant/helpers/ratelimit.py::KeyedRateLimit.async_triggered",
+      "core/homeassistant/helpers/debounce.py::Debouncer.__init__",
+      "core/homeassistant/components/tplink/coordinator.py::TPLinkDataUpdateCoordinator.__init__",
+      "core/homeassistant/components/flux_led/coordinator.py::FluxLedUpdateCoordinator.__init__",
+      "core/homeassistant/components/lifx/coordinator.py::LIFXUpdateCoordinator.__init__",
+      "core/homeassistant/components/shelly/coordinator.py::ShellyCoordinatorBase.__init__",
+      "core/homeassistant/components/screenlogic/coordinator.py::ScreenlogicDataUpdateCoordinator.__init__",
+      "core/homeassistant/helpers/debounce.py::Debouncer.function",
+      "core/homeassistant/helpers/debounce.py::Debouncer._handle_timer_finish",
+      "core/homeassistant/helpers/ratelimit.py::KeyedRateLimit.async_schedule_action",
+      "core/homeassistant/helpers/ratelimit.py::KeyedRateLimit.async_has_timer",
+      "core/homeassistant/helpers/debounce.py::Debouncer.async_cancel"
+    ]
+  },
+  "azavea__raster-vision-676": {
+    "found_files": [
+      "raster-vision/rastervision/data/raster_source/geotiff_source.py",
+      "raster-vision/rastervision/data/raster_source/image_source_config.py",
+      "raster-vision/rastervision/data/raster_source/raster_source_config.py",
+      "raster-vision/rastervision/data/raster_source/rasterized_source_config.py",
+      "raster-vision/rastervision/utils/files.py",
+      "raster-vision/rastervision/filesystem/filesystem.py",
+      "raster-vision/rastervision/data/raster_source/image_source.py",
+      "raster-vision/rastervision/data/raster_source/geotiff_source_config.py",
+      "raster-vision/rastervision/backend/tf_object_detection.py",
+      "raster-vision/rastervision/predictor.py",
+      "raster-vision/rastervision/plugin.py",
+      "raster-vision/rastervision/backend/keras_classification/backend.py",
+      "raster-vision/rastervision/data/vector_source/label_maker/filter.py",
+      "raster-vision/rastervision/data/label_store/object_detection_geojson_store.py",
+      "raster-vision/rastervision/data/label_store/chip_classification_geojson_store.py",
+      "raster-vision/rastervision/data/vector_source/geojson_vector_source.py",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source.py",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source_config.py"
+    ],
+    "found_modules": [
+      "raster-vision/rastervision/data/raster_source/image_source_config.py::ImageSourceConfig",
+      "raster-vision/rastervision/data/raster_source/raster_source_config.py::RasterSourceConfig",
+      "raster-vision/rastervision/data/raster_source/rasterized_source_config.py::RasterizedSourceConfig",
+      "raster-vision/rastervision/filesystem/filesystem.py::FileSystem",
+      "raster-vision/rastervision/data/raster_source/image_source.py::ImageSource",
+      "raster-vision/rastervision/data/raster_source/geotiff_source_config.py::GeoTiffSourceConfig",
+      "raster-vision/rastervision/data/raster_source/geotiff_source.py::GeoTiffSource",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TrainingPackage",
+      "raster-vision/rastervision/predictor.py::Predictor",
+      "raster-vision/rastervision/plugin.py::PluginRegistry",
+      "raster-vision/rastervision/backend/keras_classification/backend.py::DatasetFiles",
+      "raster-vision/rastervision/data/label_store/object_detection_geojson_store.py::ObjectDetectionGeoJSONStore",
+      "raster-vision/rastervision/data/label_store/chip_classification_geojson_store.py::ChipClassificationGeoJSONStore",
+      "raster-vision/rastervision/data/vector_source/geojson_vector_source.py::GeoJSONVectorSource",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TFObjectDetection",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source.py::VectorTileVectorSource",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source_config.py::VectorTileVectorSourceConfig"
+    ],
+    "found_functions": [
+      "raster-vision/rastervision/data/raster_source/geotiff_source.py::build_vrt",
+      "raster-vision/rastervision/data/raster_source/raster_source_config.py::RasterSourceConfig.to_builder",
+      "raster-vision/rastervision/utils/files.py::download_or_copy",
+      "raster-vision/rastervision/filesystem/filesystem.py::FileSystem.get_file_system",
+      "raster-vision/rastervision/filesystem/filesystem.py::FileSystem.copy_from",
+      "raster-vision/rastervision/data/raster_source/geotiff_source.py::GeoTiffSource._download_data",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TrainingPackage.download_data",
+      "raster-vision/rastervision/predictor.py::Predictor.__init__",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TrainingPackage.download_pretrained_model",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TrainingPackage.download_if_needed",
+      "raster-vision/rastervision/plugin.py::PluginRegistry._load_from_files",
+      "raster-vision/rastervision/backend/keras_classification/backend.py::DatasetFiles._download",
+      "raster-vision/rastervision/data/raster_source/image_source_config.py::ImageSourceConfig.create_local",
+      "raster-vision/rastervision/data/raster_source/rasterized_source_config.py::RasterizedSourceConfig.create_local",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TrainingPackage.download_config",
+      "raster-vision/rastervision/backend/tf_object_detection.py::TFObjectDetection.load_model",
+      "raster-vision/rastervision/data/raster_source/geotiff_source.py::download_and_build_vrt",
+      "raster-vision/rastervision/data/raster_source/image_source.py::ImageSource._download_data",
+      "raster-vision/rastervision/data/raster_source/geotiff_source_config.py::GeoTiffSourceConfig.create_local",
+      "raster-vision/rastervision/utils/files.py::get_cached_file",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source.py::VectorTileVectorSource._get_geojson",
+      "raster-vision/rastervision/utils/files.py::get_local_path",
+      "raster-vision/rastervision/utils/files.py::download_if_needed",
+      "raster-vision/rastervision/data/vector_source/vector_tile_vector_source_config.py::VectorTileVectorSourceConfig.create_source"
+    ]
+  },
+  "TransformerLensOrg__TransformerLens-333": {
+    "found_files": [
+      "TransformerLens/transformer_lens/loading_from_pretrained.py",
+      "TransformerLens/transformer_lens/HookedTransformer.py",
+      "TransformerLens/transformer_lens/FactoredMatrix.py",
+      "TransformerLens/transformer_lens/utils.py"
+    ],
+    "found_modules": [
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix"
+    ],
+    "found_functions": [
+      "TransformerLens/transformer_lens/loading_from_pretrained.py::get_pretrained_model_config",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.refactor_factored_attn_matrices",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.Vh",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.U",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.S",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.from_pretrained",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.__init__",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.to",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.svd",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.fold_layer_norm",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.center_unembed",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.fold_value_biases",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.center_writing_weights",
+      "TransformerLens/transformer_lens/HookedTransformer.py::HookedTransformer.load_and_process_state_dict",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.__init__",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.make_even",
+      "TransformerLens/transformer_lens/utils.py::transpose",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.AB",
+      "TransformerLens/transformer_lens/FactoredMatrix.py::FactoredMatrix.__matmul__"
+    ]
+  },
+  "sancus-tee__sancus-compiler-36": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "Ouranosinc__xclim-477": {
+    "found_files": [
+      "xclim/xclim/sdba/utils.py",
+      "xclim/xclim/sdba/detrending.py",
+      "xclim/xclim/sdba/adjustment.py",
+      "xclim/xclim/sdba/processing.py",
+      "xclim/xclim/sdba/base.py"
+    ],
+    "found_modules": [
+      "xclim/xclim/sdba/detrending.py::BaseDetrend",
+      "xclim/xclim/sdba/adjustment.py::EmpiricalQuantileMapping",
+      "xclim/xclim/sdba/base.py::Grouper"
+    ],
+    "found_functions": [
+      "xclim/xclim/sdba/utils.py::add_cyclic_bounds",
+      "xclim/xclim/sdba/utils.py::broadcast",
+      "xclim/xclim/sdba/utils.py::equally_spaced_nodes",
+      "xclim/xclim/sdba/utils.py::map_cdf",
+      "xclim/xclim/sdba/detrending.py::BaseDetrend.get_trend",
+      "xclim/xclim/sdba/detrending.py::BaseDetrend._detrend",
+      "xclim/xclim/sdba/utils.py::interp_on_quantiles",
+      "xclim/xclim/sdba/adjustment.py::EmpiricalQuantileMapping._adjust",
+      "xclim/xclim/sdba/utils.py::rank",
+      "xclim/xclim/sdba/utils.py::extrapolate_qm",
+      "xclim/xclim/sdba/processing.py::adapt_freq",
+      "xclim/xclim/sdba/base.py::Grouper.group",
+      "xclim/xclim/sdba/base.py::Grouper.get_index",
+      "xclim/xclim/sdba/utils.py::ecdf",
+      "xclim/xclim/sdba/detrending.py::BaseDetrend.detrend",
+      "xclim/xclim/sdba/base.py::Grouper.apply"
+    ]
+  },
+  "modin-project__modin-6836": {
+    "found_files": [
+      "modin/docs/conf.py",
+      "modin/modin/pandas/base.py",
+      "modin/modin/numpy/arr.py",
+      "modin/modin/pandas/dataframe.py"
+    ],
+    "found_modules": [
+      "modin/docs/conf.py::ray.remote",
+      "modin/modin/pandas/base.py::BasePandasDataset",
+      "modin/modin/numpy/arr.py::array",
+      "modin/modin/pandas/dataframe.py::DataFrame"
+    ],
+    "found_functions": [
+      "modin/modin/pandas/base.py::BasePandasDataset._validate_other",
+      "modin/modin/pandas/base.py::BasePandasDataset._default_to_pandas",
+      "modin/modin/pandas/base.py::BasePandasDataset._binary_op",
+      "modin/modin/numpy/arr.py::array._preprocess_binary_op",
+      "modin/modin/pandas/base.py::BasePandasDataset.__xor__",
+      "modin/modin/pandas/base.py::BasePandasDataset.rtruediv",
+      "modin/modin/pandas/dataframe.py::DataFrame.ne",
+      "modin/modin/pandas/dataframe.py::DataFrame.radd",
+      "modin/modin/pandas/dataframe.py::DataFrame.rpow",
+      "modin/modin/pandas/base.py::BasePandasDataset.combine_first",
+      "modin/modin/pandas/dataframe.py::DataFrame.eq"
+    ]
+  },
+  "Standard-Labs__real-intent-27": {
+    "found_files": [
+      "real-intent/bigdbm/validate/email.py",
+      "real-intent/bigdbm/validate/pii.py",
+      "real-intent/bigdbm/validate/simple.py",
+      "real-intent/bigdbm/validate/phone.py",
+      "real-intent/bigdbm/validate/home_attrs.py"
+    ],
+    "found_modules": [
+      "real-intent/bigdbm/validate/email.py::EmailValidator"
+    ],
+    "found_functions": [
+      "real-intent/bigdbm/validate/email.py::EmailValidator.validate",
+      "real-intent/bigdbm/validate/email.py::EmailValidator._validate_email"
+    ]
+  },
+  "SYSTRAN__faster-whisper-1141": {
+    "found_files": [
+      "faster-whisper/faster_whisper/vad.py",
+      "faster-whisper/faster_whisper/transcribe.py",
+      "faster-whisper/faster_whisper/tokenizer.py"
+    ],
+    "found_modules": [
+      "faster-whisper/faster_whisper/transcribe.py::WhisperModel",
+      "faster-whisper/faster_whisper/transcribe.py::BatchedInferencePipeline",
+      "faster-whisper/faster_whisper/tokenizer.py::Tokenizer"
+    ],
+    "found_functions": [
+      "faster-whisper/faster_whisper/vad.py::collect_chunks",
+      "faster-whisper/faster_whisper/transcribe.py::WhisperModel._split_segments_by_timestamps",
+      "faster-whisper/faster_whisper/vad.py::merge_segments",
+      "faster-whisper/faster_whisper/transcribe.py::BatchedInferencePipeline.__init__",
+      "faster-whisper/faster_whisper/tokenizer.py::Tokenizer.decode",
+      "faster-whisper/faster_whisper/transcribe.py::BatchedInferencePipeline.transcribe",
+      "faster-whisper/faster_whisper/transcribe.py::BatchedInferencePipeline.forward",
+      "faster-whisper/faster_whisper/transcribe.py::BatchedInferencePipeline._batched_segments_generator"
+    ]
+  },
+  "tardis-sn__tardis-2782": {
+    "found_files": [
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py",
+      "tardis/benchmarks/benchmark_base.py",
+      "tardis/tardis/transport/montecarlo/base.py",
+      "tardis/tardis/transport/montecarlo/packet_trackers.py"
+    ],
+    "found_modules": [
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py::BenchmarkTransportMontecarloPacketTrackers",
+      "tardis/benchmarks/benchmark_base.py::BenchmarkBase",
+      "tardis/tardis/transport/montecarlo/base.py::MonteCarloTransportSolver",
+      "tardis/tardis/transport/montecarlo/packet_trackers.py::RPacketTracker"
+    ],
+    "found_functions": [
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py::BenchmarkTransportMontecarloPacketTrackers.time_generate_rpacket_last_interaction_tracker_list",
+      "tardis/tardis/transport/montecarlo/base.py::MonteCarloTransportSolver.run",
+      "tardis/tardis/transport/montecarlo/packet_trackers.py::generate_rpacket_last_interaction_tracker_list",
+      "tardis/tardis/transport/montecarlo/packet_trackers.py::generate_rpacket_tracker_list",
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py::BenchmarkTransportMontecarloPacketTrackers.setup",
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py::BenchmarkTransportMontecarloPacketTrackers.time_rpacket_trackers_to_dataframe",
+      "tardis/benchmarks/transport_montecarlo_packet_trackers.py::BenchmarkTransportMontecarloPacketTrackers.time_generate_rpacket_tracker_list"
+    ]
+  },
+  "Open-MSS__MSS-1967": {
+    "found_files": [
+      "MSS/mslib/msui/editor.py",
+      "MSS/conftest.py",
+      "MSS/mslib/msui/msui_mainwindow.py",
+      "MSS/mslib/msui/msui.py",
+      "MSS/mslib/msui/qt5/ui_about_dialog.py",
+      "MSS/mslib/msui/qt5/ui_linearview_window.py",
+      "MSS/mslib/msui/qt5/ui_performance_dockwidget.py",
+      "MSS/mslib/msui/qt5/ui_sideview_window.py",
+      "MSS/mslib/msui/qt5/ui_add_user_dialog.py",
+      "MSS/mslib/msui/qt5/ui_mscolab_admin_window.py",
+      "MSS/mslib/msui/qt5/ui_add_operation_dialog.py",
+      "MSS/mslib/msui/kmloverlay_dockwidget.py",
+      "MSS/mslib/msui/tableview.py",
+      "MSS/tutorials/utils/constants.py",
+      "MSS/tests/constants.py",
+      "MSS/mslib/msui/constants.py",
+      "MSS/mslib/msui/multiple_flightpath_dockwidget.py",
+      "MSS/mslib/msui/satellite_dockwidget.py",
+      "MSS/mslib/msui/airdata_dockwidget.py",
+      "MSS/mslib/msui/qt5/ui_shortcuts.py",
+      "MSS/mslib/msui/qt5/ui_topview_mapappearance.py",
+      "MSS/mslib/msui/qt5/ui_mscolab_operation_window.py",
+      "MSS/mslib/msui/qt5/ui_mss_rename_message.py",
+      "MSS/mslib/msui/qt5/ui_linearview_options.py",
+      "MSS/mslib/msui/qt5/ui_mscolab_help_dialog.py",
+      "MSS/mslib/msui/qt5/ui_mainwindow.py",
+      "MSS/mslib/msui/qt5/ui_mscolab_merge_waypoints_dialog.py",
+      "MSS/mslib/msui/qt5/ui_wms_multilayers.py",
+      "MSS/mslib/msui/qt5/ui_mscolab_connect_dialog.py",
+      "MSS/mslib/msui/mscolab.py",
+      "MSS/mslib/msui/mscolab_chat.py"
+    ],
+    "found_modules": [
+      "MSS/mslib/msui/editor.py::ConfigurationEditorWindow",
+      "MSS/mslib/msui/msui_mainwindow.py::MSUI_AboutDialog",
+      "MSS/mslib/msui/constants.py::MSS_AUTOPLOT",
+      "MSS/mslib/msui/constants.py::HOME",
+      "MSS/mslib/msui/constants.py::MSUI_CONFIG_PATH",
+      "MSS/mslib/msui/constants.py::MSUI_SETTINGS"
+    ],
+    "found_functions": [
+      "MSS/mslib/msui/editor.py::get_root_index"
+    ]
+  },
+  "internetarchive__openlibrary-7929": {
+    "found_files": [
+      "openlibrary/openlibrary/core/models.py",
+      "openlibrary/openlibrary/core/cache.py",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py",
+      "openlibrary/openlibrary/core/lending.py",
+      "openlibrary/openlibrary/plugins/upstream/utils.py",
+      "openlibrary/openlibrary/accounts/model.py",
+      "openlibrary/openlibrary/plugins/ol_infobase.py",
+      "openlibrary/openlibrary/utils/olmemcache.py",
+      "openlibrary/openlibrary/solr/data_provider.py",
+      "openlibrary/openlibrary/olbase/events.py"
+    ],
+    "found_modules": [
+      "openlibrary/openlibrary/core/models.py::User",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::MemcacheMiddleware",
+      "openlibrary/openlibrary/core/cache.py::MemcacheCache",
+      "openlibrary/openlibrary/core/lending.py::logger",
+      "openlibrary/openlibrary/core/cache.py::RequestCache",
+      "openlibrary/openlibrary/plugins/upstream/utils.py::UpstreamMemcacheClient",
+      "openlibrary/openlibrary/core/cache.py::Cache",
+      "openlibrary/openlibrary/plugins/upstream/utils.py::HasGetKeyRevision",
+      "openlibrary/openlibrary/accounts/model.py::OpenLibraryAccount",
+      "openlibrary/openlibrary/accounts/model.py::InternetArchiveAccount",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::ConnectionMiddleware",
+      "openlibrary/openlibrary/plugins/ol_infobase.py::MemcacheInvalidater",
+      "openlibrary/openlibrary/utils/olmemcache.py::Client",
+      "openlibrary/openlibrary/core/lending.py::config_loanstatus_url",
+      "openlibrary/openlibrary/solr/data_provider.py::BetterDataProvider"
+    ],
+    "found_functions": [
+      "openlibrary/openlibrary/core/models.py::User.get_loan_for",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.memcache_get",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::MemcacheMiddleware.mc_get",
+      "openlibrary/openlibrary/core/cache.py::MemcacheCache.get",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::MemcacheMiddleware.get",
+      "openlibrary/openlibrary/core/cache.py::RequestCache.get",
+      "openlibrary/openlibrary/plugins/upstream/utils.py::UpstreamMemcacheClient.get",
+      "openlibrary/openlibrary/core/cache.py::Cache.get",
+      "openlibrary/openlibrary/plugins/upstream/utils.py::HasGetKeyRevision.get",
+      "openlibrary/openlibrary/accounts/model.py::OpenLibraryAccount.get",
+      "openlibrary/openlibrary/accounts/model.py::InternetArchiveAccount.get",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::MemcacheMiddleware.account_request",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::ConnectionMiddleware.store_get",
+      "openlibrary/openlibrary/plugins/ol_infobase.py::MemcacheInvalidater.invalidate_work",
+      "openlibrary/openlibrary/core/models.py::User.has_borrowed",
+      "openlibrary/openlibrary/core/lending.py::add_availability",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.compute_key",
+      "openlibrary/openlibrary/utils/olmemcache.py::Client.get",
+      "openlibrary/openlibrary/core/lending.py::get_loans_of_user",
+      "openlibrary/openlibrary/core/lending.py::get_loan",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.memcache_delete",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.update",
+      "openlibrary/openlibrary/core/cache.py::MemcacheCache.memcache",
+      "openlibrary/openlibrary/core/lending.py::get_availability",
+      "openlibrary/openlibrary/core/lending.py::get_ocaid",
+      "openlibrary/openlibrary/plugins/openlibrary/connection.py::MemcacheMiddleware.store_get",
+      "openlibrary/openlibrary/core/lending.py::get_resource_id",
+      "openlibrary/openlibrary/core/lending.py::get_groundtruth_availability",
+      "openlibrary/openlibrary/core/lending.py::get_available",
+      "openlibrary/openlibrary/solr/data_provider.py::BetterDataProvider.clear_cache",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.update_async",
+      "openlibrary/openlibrary/olbase/events.py::get_memcache",
+      "openlibrary/openlibrary/plugins/ol_infobase.py::MemcacheInvalidater.get_memcache_client",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize._get_memcache",
+      "openlibrary/openlibrary/core/cache.py::memcache_memoize.__call__"
+    ]
+  },
+  "aio-libs__aiohttp-9762": {
+    "found_files": [
+      "aiohttp/aiohttp/payload.py"
+    ],
+    "found_modules": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry"
+    ],
+    "found_functions": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.get",
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.__init__",
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.register"
+    ]
+  },
+  "scikit-learn__scikit-learn-30128": {
+    "found_files": [
+      "scikit-learn/sklearn/metrics/_regression.py",
+      "scikit-learn/sklearn/utils/_encode.py",
+      "scikit-learn/sklearn/utils/_array_api.py",
+      "scikit-learn/sklearn/neighbors/_regression.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/utils/_array_api.py::_NumPyAPIWrapper"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/metrics/_regression.py::_check_reg_targets",
+      "scikit-learn/sklearn/utils/_encode.py::_check_unknown",
+      "scikit-learn/sklearn/utils/_encode.py::_encode",
+      "scikit-learn/sklearn/metrics/_regression.py::mean_squared_log_error",
+      "scikit-learn/sklearn/metrics/_regression.py::mean_absolute_error",
+      "scikit-learn/sklearn/metrics/_regression.py::mean_squared_error",
+      "scikit-learn/sklearn/metrics/_regression.py::mean_absolute_percentage_error",
+      "scikit-learn/sklearn/metrics/_regression.py::r2_score",
+      "scikit-learn/sklearn/utils/_array_api.py::_find_matching_floating_dtype",
+      "scikit-learn/sklearn/utils/_array_api.py::supported_float_dtypes",
+      "scikit-learn/sklearn/utils/_array_api.py::_average",
+      "scikit-learn/sklearn/utils/_array_api.py::_NumPyAPIWrapper.asarray",
+      "scikit-learn/sklearn/utils/_array_api.py::isdtype",
+      "scikit-learn/sklearn/utils/_array_api.py::_NumPyAPIWrapper.isdtype",
+      "scikit-learn/sklearn/utils/_array_api.py::_isdtype_single"
+    ]
+  },
+  "justin13601__ACES-145": {
+    "found_files": [
+      "ACES/src/aces/constraints.py",
+      "ACES/src/aces/aggregate.py",
+      "ACES/src/aces/extract_subtree.py",
+      "ACES/src/aces/query.py",
+      "ACES/src/aces/types.py",
+      "ACES/src/aces/config.py"
+    ],
+    "found_modules": [
+      "ACES/src/aces/types.py::ToEventWindowBounds",
+      "ACES/src/aces/config.py::TaskExtractorConfig",
+      "ACES/src/aces/config.py::WindowConfig"
+    ],
+    "found_functions": [
+      "ACES/src/aces/constraints.py::check_static_variables",
+      "ACES/src/aces/aggregate.py::aggregate_event_bound_window",
+      "ACES/src/aces/extract_subtree.py::extract_subtree",
+      "ACES/src/aces/query.py::query",
+      "ACES/src/aces/types.py::ToEventWindowBounds.boolean_expr_bound_sum_kwargs",
+      "ACES/src/aces/aggregate.py::boolean_expr_bound_sum",
+      "ACES/src/aces/aggregate.py::aggregate_temporal_window",
+      "ACES/src/aces/constraints.py::check_constraints",
+      "ACES/src/aces/config.py::TaskExtractorConfig.window_tree",
+      "ACES/src/aces/config.py::WindowConfig.root_node"
+    ]
+  },
+  "JoinMarket-Org__joinmarket-clientserver-1180": {
+    "found_files": [
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py",
+      "joinmarket-clientserver/jmclient/jmclient/blockchaininterface.py"
+    ],
+    "found_modules": [
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService",
+      "joinmarket-clientserver/jmclient/jmclient/blockchaininterface.py::BitcoinCoreInterface"
+    ],
+    "found_functions": [
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_wallet",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_addresses_fast",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.check_callback_called",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_addresses",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.collect_addresses_init",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.check_for_reuse",
+      "joinmarket-clientserver/jmclient/jmclient/blockchaininterface.py::BitcoinCoreInterface.get_transaction",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_wallet_fast",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.collect_addresses_gap",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.has_address_been_used",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_burner_outputs",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.update_blockheight",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.register_callbacks",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.transaction_monitor",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.get_transaction",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.__init__",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.get_all_transactions",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.import_non_wallet_address",
+      "joinmarket-clientserver/jmclient/jmclient/blockchaininterface.py::BitcoinCoreInterface._rpc",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.get_balance_by_mixdepth",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.log_new_tx",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.sync_unspent",
+      "joinmarket-clientserver/jmclient/jmclient/wallet_service.py::WalletService.start_wallet_monitoring"
+    ]
+  },
+  "CWorthy-ocean__roms-tools-227": {
+    "found_files": [
+      "roms-tools/roms_tools/setup/surface_forcing.py",
+      "roms-tools/roms_tools/setup/utils.py",
+      "roms-tools/roms_tools/regrid.py",
+      "roms-tools/roms_tools/setup/datasets.py"
+    ],
+    "found_modules": [
+      "roms-tools/roms_tools/setup/surface_forcing.py::SurfaceForcing",
+      "roms-tools/roms_tools/regrid.py::LateralRegrid"
+    ],
+    "found_functions": [
+      "roms-tools/roms_tools/setup/surface_forcing.py::SurfaceForcing.__post_init__",
+      "roms-tools/roms_tools/setup/utils.py::interpolate_from_climatology",
+      "roms-tools/roms_tools/setup/surface_forcing.py::SurfaceForcing._apply_correction",
+      "roms-tools/roms_tools/regrid.py::LateralRegrid.apply",
+      "roms-tools/roms_tools/setup/surface_forcing.py::SurfaceForcing._validate",
+      "roms-tools/roms_tools/setup/surface_forcing.py::SurfaceForcing._write_into_dataset",
+      "roms-tools/roms_tools/setup/datasets.py::_select_relevant_times",
+      "roms-tools/roms_tools/setup/utils.py::nan_check"
+    ]
+  },
+  "aio-libs__aiohttp-7829": {
+    "found_files": [
+      "aiohttp/aiohttp/web_request.py",
+      "aiohttp/aiohttp/web_urldispatcher.py",
+      "aiohttp/aiohttp/web_app.py",
+      "aiohttp/aiohttp/web_middlewares.py"
+    ],
+    "found_modules": [
+      "aiohttp/aiohttp/web_request.py::BaseRequest",
+      "aiohttp/aiohttp/web_urldispatcher.py::ResourcesView",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher",
+      "aiohttp/aiohttp/web_urldispatcher.py::RoutesView",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo",
+      "aiohttp/aiohttp/web_urldispatcher.py::DynamicResource",
+      "aiohttp/aiohttp/web_urldispatcher.py::StaticResource",
+      "aiohttp/aiohttp/web_app.py::Application",
+      "aiohttp/aiohttp/web_request.py::Request",
+      "aiohttp/aiohttp/web_urldispatcher.py::PlainResource"
+    ],
+    "found_functions": [
+      "aiohttp/aiohttp/web_request.py::BaseRequest.rel_url",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.routes",
+      "aiohttp/aiohttp/web_urldispatcher.py::_unquote_path",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo.set_current_app",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo.freeze",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_post",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_delete",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_put",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_patch",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_route",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_get",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo.handler",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo.http_exception",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlMappingMatchInfo.get_info",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.register_resource",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.resolve",
+      "aiohttp/aiohttp/web_urldispatcher.py::UrlDispatcher.add_resource",
+      "aiohttp/aiohttp/web_urldispatcher.py::DynamicResource._match",
+      "aiohttp/aiohttp/web_urldispatcher.py::StaticResource.resolve",
+      "aiohttp/aiohttp/web_app.py::Application._handle",
+      "aiohttp/aiohttp/web_middlewares.py::_check_request_resolves",
+      "aiohttp/aiohttp/web_urldispatcher.py::_requote_path",
+      "aiohttp/aiohttp/web_request.py::Request.clone",
+      "aiohttp/aiohttp/web_request.py::Request.match_info",
+      "aiohttp/aiohttp/web_request.py::Request.app",
+      "aiohttp/aiohttp/web_urldispatcher.py::PlainResource.raw_match",
+      "aiohttp/aiohttp/web_urldispatcher.py::DynamicResource.raw_match"
+    ]
+  },
+  "scikit-learn__scikit-learn-14012": {
+    "found_files": [
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+      "scikit-learn/sklearn/ensemble/gradient_boosting.py",
+      "scikit-learn/sklearn/utils/validation.py",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/binning.py",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/grower.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/binning.py::_BinMapper"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting.fit",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting._raw_predict",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting.n_iter_",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting._check_early_stopping_loss",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting.__init__",
+      "scikit-learn/sklearn/utils/validation.py::check_is_fitted",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting._bin_data",
+      "scikit-learn/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::BaseHistGradientBoosting._validate_parameters"
+    ]
+  },
+  "nautobot__nautobot-6837": {
+    "found_files": [
+      "nautobot/nautobot/dcim/tables/devices.py",
+      "nautobot/nautobot/ipam/tables.py",
+      "nautobot/nautobot/extras/models/customfields.py",
+      "nautobot/nautobot/dcim/views.py",
+      "nautobot/nautobot/core/ui/object_detail.py",
+      "nautobot/nautobot/core/templatetags/helpers.py",
+      "nautobot/nautobot/core/models/fields.py"
+    ],
+    "found_modules": [
+      "nautobot/nautobot/dcim/tables/devices.py::VirtualDeviceContextTable",
+      "nautobot/nautobot/ipam/tables.py::VRFDeviceAssignmentTable",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField",
+      "nautobot/nautobot/dcim/views.py::DeviceView",
+      "nautobot/nautobot/core/ui/object_detail.py::Button",
+      "nautobot/nautobot/core/ui/object_detail.py::DropdownButton",
+      "nautobot/nautobot/core/ui/object_detail.py::ObjectDetailContent",
+      "nautobot/nautobot/extras/models/customfields.py::ComputedField",
+      "nautobot/nautobot/extras/models/customfields.py::CustomFieldModel",
+      "nautobot/nautobot/core/models/fields.py::LaxURLField"
+    ],
+    "found_functions": [
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.save",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.to_filter_form_field",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.to_form_field",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.clean",
+      "nautobot/nautobot/extras/models/customfields.py::ComputedField.render",
+      "nautobot/nautobot/core/templatetags/helpers.py::render_markdown",
+      "nautobot/nautobot/extras/models/customfields.py::ComputedField.clean",
+      "nautobot/nautobot/dcim/views.py::DeviceView.get_extra_context",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.add_prefix_to_cf_key",
+      "nautobot/nautobot/extras/models/customfields.py::CustomField.validate"
+    ]
+  },
+  "huggingface__diffusers-9579": {
+    "found_files": [
+      "diffusers/src/diffusers/utils/import_utils.py",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py",
+      "diffusers/src/diffusers/models/embeddings.py"
+    ],
+    "found_modules": [
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py::StableDiffusion3Pipeline",
+      "diffusers/src/diffusers/models/embeddings.py::TimestepEmbedding"
+    ],
+    "found_functions": [
+      "diffusers/src/diffusers/utils/import_utils.py::get_objects_from_module",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py::StableDiffusion3Pipeline.__call__",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py::StableDiffusion3Pipeline.check_inputs",
+      "diffusers/src/diffusers/utils/import_utils.py::is_bitsandbytes_version",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py::StableDiffusion3Pipeline.joint_attention_kwargs",
+      "diffusers/src/diffusers/utils/import_utils.py::is_torch_version",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py::StableDiffusion3Pipeline._get_t5_prompt_embeds"
+    ]
+  },
+  "Bears-R-Us__arkouda-1969": {
+    "found_files": [
+      "arkouda/arkouda/client.py",
+      "arkouda/arkouda/io.py",
+      "arkouda/arkouda/pdarrayclass.py",
+      "arkouda/arkouda/categorical.py",
+      "arkouda/arkouda/dataframe.py",
+      "arkouda/arkouda/strings.py"
+    ],
+    "found_modules": [
+      "arkouda/arkouda/pdarrayclass.py::pdarray",
+      "arkouda/arkouda/categorical.py::Categorical",
+      "arkouda/arkouda/dataframe.py::DataFrame",
+      "arkouda/arkouda/strings.py::Strings"
+    ],
+    "found_functions": [
+      "arkouda/arkouda/client.py::generic_msg",
+      "arkouda/arkouda/io.py::to_parquet",
+      "arkouda/arkouda/io.py::_bulk_write_prep",
+      "arkouda/arkouda/pdarrayclass.py::pdarray.to_parquet",
+      "arkouda/arkouda/pdarrayclass.py::pdarray.to_ndarray",
+      "arkouda/arkouda/io.py::mode_str_to_int",
+      "arkouda/arkouda/categorical.py::Categorical.to_parquet",
+      "arkouda/arkouda/categorical.py::Categorical._get_components_dict",
+      "arkouda/arkouda/dataframe.py::DataFrame.to_parquet",
+      "arkouda/arkouda/strings.py::Strings.save"
+    ]
+  },
+  "huggingface__diffusers-9583": {
+    "found_files": [
+      "diffusers/src/diffusers/utils/import_utils.py",
+      "diffusers/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py",
+      "diffusers/src/diffusers/pipelines/deepfloyd_if/pipeline_output.py",
+      "diffusers/src/diffusers/models/embeddings.py",
+      "diffusers/examples/research_projects/scheduled_huber_loss_training/dreambooth/train_dreambooth_lora_sdxl.py",
+      "diffusers/examples/text_to_image/train_text_to_image.py",
+      "diffusers/examples/controlnet/train_controlnet_flux.py",
+      "diffusers/examples/research_projects/multi_token_textual_inversion/textual_inversion.py",
+      "diffusers/examples/research_projects/onnxruntime/textual_inversion/textual_inversion.py"
+    ],
+    "found_modules": [
+      "diffusers/src/diffusers/utils/import_utils.py::_wandb_available",
+      "diffusers/src/diffusers/utils/import_utils.py::_k_diffusion_available",
+      "diffusers/src/diffusers/utils/import_utils.py::_torch_version",
+      "diffusers/src/diffusers/utils/import_utils.py::FLAX_IMPORT_ERROR",
+      "diffusers/src/diffusers/utils/import_utils.py::TRANSFORMERS_IMPORT_ERROR"
+    ],
+    "found_functions": [
+      "diffusers/src/diffusers/utils/import_utils.py::is_google_colab",
+      "diffusers/src/diffusers/utils/import_utils.py::is_bs4_available"
+    ]
+  },
+  "vllm-project__vllm-5473": {
+    "found_files": [
+      "vllm/vllm/entrypoints/llm.py",
+      "vllm/vllm/engine/arg_utils.py",
+      "vllm/vllm/spec_decode/spec_decode_worker.py"
+    ],
+    "found_modules": [
+      "vllm/vllm/entrypoints/llm.py::LLM",
+      "vllm/vllm/spec_decode/spec_decode_worker.py::SpecDecodeWorker",
+      "vllm/vllm/engine/arg_utils.py::EngineArgs"
+    ],
+    "found_functions": [
+      "vllm/vllm/entrypoints/llm.py::LLM.__init__",
+      "vllm/vllm/engine/arg_utils.py::_vlm_engine_args_parser",
+      "vllm/vllm/engine/arg_utils.py::_engine_args_parser",
+      "vllm/vllm/spec_decode/spec_decode_worker.py::SpecDecodeWorker.device"
+    ]
+  },
+  "pandas-dev__pandas-19074": {
+    "found_files": [
+      "pandas/pandas/core/indexes/multi.py",
+      "pandas/pandas/core/indexes/base.py"
+    ],
+    "found_modules": [
+      "pandas/pandas/core/indexes/multi.py::MultiIndex",
+      "pandas/pandas/core/indexes/base.py::Index"
+    ],
+    "found_functions": [
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.isin",
+      "pandas/pandas/core/indexes/base.py::Index._join_level",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex._set_levels",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.get_loc",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.values",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.from_product",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex._update_indexer",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.convert_indexer",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.__len__",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.get_loc_level",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex._shallow_copy",
+      "pandas/pandas/core/indexes/multi.py::MultiIndex.nlevels"
+    ]
+  },
+  "huggingface__transformers-22498": {
+    "found_files": [
+      "transformers/src/transformers/trainer.py",
+      "transformers/src/transformers/modeling_utils.py"
+    ],
+    "found_modules": [
+      "transformers/src/transformers/trainer.py::Trainer",
+      "transformers/src/transformers/modeling_utils.py::PreTrainedModel"
+    ],
+    "found_functions": [
+      "transformers/src/transformers/trainer.py::Trainer._load_from_checkpoint",
+      "transformers/src/transformers/trainer.py::Trainer._inner_training_loop",
+      "transformers/src/transformers/modeling_utils.py::PreTrainedModel._load_pretrained_model_low_mem",
+      "transformers/src/transformers/modeling_utils.py::load_state_dict",
+      "transformers/src/transformers/modeling_utils.py::PreTrainedModel._tie_encoder_decoder_weights"
+    ]
+  },
+  "AzureAD__microsoft-authentication-library-for-python-454": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-5605": {
+    "found_files": [
+      "django/django/middleware/csrf.py",
+      "django/django/views/decorators/csrf.py",
+      "django/django/utils/http.py",
+      "django/django/utils/text.py",
+      "django/django/utils/encoding.py",
+      "django/django/contrib/postgres/fields/hstore.py",
+      "django/django/contrib/gis/gdal/field.py",
+      "django/django/template/defaultfilters.py"
+    ],
+    "found_modules": [
+      "django/django/middleware/csrf.py::CsrfViewMiddleware",
+      "django/django/views/decorators/csrf.py::_EnsureCsrfCookie",
+      "django/django/middleware/csrf.py::CSRF_KEY_LENGTH",
+      "django/django/contrib/postgres/fields/hstore.py::HStoreField",
+      "django/django/contrib/gis/gdal/field.py::Field"
+    ],
+    "found_functions": [
+      "django/django/middleware/csrf.py::CsrfViewMiddleware.process_response",
+      "django/django/views/decorators/csrf.py::_EnsureCsrfCookie.process_view",
+      "django/django/middleware/csrf.py::_sanitize_token",
+      "django/django/middleware/csrf.py::CsrfViewMiddleware.process_view",
+      "django/django/utils/http.py::is_safe_url",
+      "django/django/utils/text.py::get_valid_filename",
+      "django/django/utils/encoding.py::force_text",
+      "django/django/contrib/postgres/fields/hstore.py::HStoreField.get_prep_value",
+      "django/django/contrib/gis/gdal/field.py::Field.as_string",
+      "django/django/template/defaultfilters.py::stringfilter"
+    ]
+  },
+  "ray-project__ray-26818": {
+    "found_files": [
+      "ray/dashboard/head.py",
+      "ray/dashboard/http_server_head.py",
+      "ray/python/ray/_private/gcs_pubsub.py",
+      "ray/python/ray/_private/gcs_utils.py",
+      "ray/python/ray/experimental/state/common.py",
+      "ray/dashboard/agent.py",
+      "ray/python/ray/_private/worker.py",
+      "ray/dashboard/dashboard.py"
+    ],
+    "found_modules": [
+      "ray/dashboard/head.py::DashboardHead",
+      "ray/dashboard/http_server_head.py::HttpServerDashboardHead",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsErrorSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsFunctionKeySubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioActorSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsActorSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsLogSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioResourceUsageSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::_SyncSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioLogSubscriber",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient",
+      "ray/python/ray/_private/gcs_pubsub.py::_AioSubscriber",
+      "ray/python/ray/_private/gcs_pubsub.py::_SubscriberBase",
+      "ray/python/ray/experimental/state/common.py::ActorState",
+      "ray/dashboard/agent.py::DashboardAgent",
+      "ray/python/ray/_private/gcs_utils.py::GcsChannel",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioErrorSubscriber",
+      "ray/python/ray/_private/gcs_utils.py::GcsClient",
+      "ray/dashboard/head.py::GCSHealthCheckThread"
+    ],
+    "found_functions": [
+      "ray/dashboard/head.py::DashboardHead._configure_http_server",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsActorSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsLogSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioResourceUsageSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::_SyncSubscriber._poll_locked",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioLogSubscriber.poll",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.internal_kv_exists",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.internal_kv_put",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.check_alive",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.internal_kv_get",
+      "ray/python/ray/_private/gcs_pubsub.py::_SyncSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::_AioSubscriber.__init__",
+      "ray/dashboard/head.py::DashboardHead._async_notify",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsErrorSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsFunctionKeySubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioActorSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioLogSubscriber.__init__",
+      "ray/python/ray/_private/gcs_pubsub.py::_SubscriberBase._should_terminate_polling",
+      "ray/dashboard/head.py::DashboardHead._load_modules",
+      "ray/python/ray/_private/worker.py::listen_error_messages",
+      "ray/python/ray/_private/gcs_pubsub.py::_AioSubscriber._poll",
+      "ray/python/ray/_private/gcs_pubsub.py::_SubscriberBase._poll_request",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsLogSubscriber.poll",
+      "ray/python/ray/_private/gcs_pubsub.py::_SyncSubscriber.close",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsErrorSubscriber.poll",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsFunctionKeySubscriber.poll",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsAioActorSubscriber.poll",
+      "ray/python/ray/_private/gcs_pubsub.py::GcsActorSubscriber.poll",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient._connect",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.__init__",
+      "ray/python/ray/_private/gcs_utils.py::GcsAioClient.channel",
+      "ray/dashboard/head.py::DashboardHead._gcs_check_alive"
+    ]
+  },
+  "rwth-i6__sisyphus-191": {
+    "found_files": [
+      "sisyphus/sisyphus/job_path.py",
+      "sisyphus/sisyphus/manager.py",
+      "sisyphus/sisyphus/toolkit.py",
+      "sisyphus/sisyphus/worker.py",
+      "sisyphus/sisyphus/job.py"
+    ],
+    "found_modules": [
+      "sisyphus/sisyphus/job_path.py::AbstractPath",
+      "sisyphus/sisyphus/manager.py::Manager",
+      "sisyphus/sisyphus/manager.py::JobCleaner",
+      "sisyphus/sisyphus/worker.py::LoggingThread",
+      "sisyphus/sisyphus/job.py::Job"
+    ],
+    "found_functions": [
+      "sisyphus/sisyphus/job_path.py::AbstractPath.available",
+      "sisyphus/sisyphus/manager.py::Manager.check_output",
+      "sisyphus/sisyphus/manager.py::Manager.update_jobs",
+      "sisyphus/sisyphus/manager.py::Manager.run",
+      "sisyphus/sisyphus/toolkit.py::run",
+      "sisyphus/sisyphus/worker.py::worker",
+      "sisyphus/sisyphus/manager.py::Manager.clear_states",
+      "sisyphus/sisyphus/manager.py::Manager.run_jobs",
+      "sisyphus/sisyphus/manager.py::Manager.resume_jobs",
+      "sisyphus/sisyphus/worker.py::LoggingThread.log_usage",
+      "sisyphus/sisyphus/worker.py::LoggingThread.stop",
+      "sisyphus/sisyphus/worker.py::worker_helper",
+      "sisyphus/sisyphus/job.py::Job._sis_setup_directory",
+      "sisyphus/sisyphus/manager.py::Manager.setup_holded_jobs",
+      "sisyphus/sisyphus/worker.py::format_time",
+      "sisyphus/sisyphus/manager.py::Manager.startup",
+      "sisyphus/sisyphus/worker.py::LoggingThread.run"
+    ]
+  },
+  "huggingface__transformers-29688": {
+    "found_files": [
+      "transformers/src/transformers/models/whisper/generation_whisper.py"
+    ],
+    "found_modules": [
+      "transformers/src/transformers/models/whisper/generation_whisper.py::WhisperGenerationMixin"
+    ],
+    "found_functions": [
+      "transformers/src/transformers/models/whisper/generation_whisper.py::WhisperGenerationMixin._set_language_and_task",
+      "transformers/src/transformers/models/whisper/generation_whisper.py::WhisperGenerationMixin.detect_language",
+      "transformers/src/transformers/models/whisper/generation_whisper.py::WhisperGenerationMixin._retrieve_init_tokens"
+    ]
+  },
+  "avantifellows__quiz-backend-84": {
+    "found_files": [
+      "quiz-backend/app/models.py",
+      "quiz-backend/app/routers/session_answers.py",
+      "quiz-backend/app/routers/sessions.py",
+      "quiz-backend/app/database.py",
+      "quiz-backend/app/schemas.py"
+    ],
+    "found_modules": [
+      "quiz-backend/app/models.py::QuestionSetResponse",
+      "quiz-backend/app/models.py::UpdateSession",
+      "quiz-backend/app/database.py::client",
+      "quiz-backend/app/models.py::GetQuizResponse",
+      "quiz-backend/app/models.py::Event",
+      "quiz-backend/app/schemas.py::EventType",
+      "quiz-backend/app/models.py::CreateQuizResponse",
+      "quiz-backend/app/models.py::Quiz",
+      "quiz-backend/app/models.py::QuizMetadata"
+    ],
+    "found_functions": [
+      "quiz-backend/app/routers/session_answers.py::update_session_answer",
+      "quiz-backend/app/routers/sessions.py::update_session",
+      "quiz-backend/app/routers/sessions.py::create_session",
+      "quiz-backend/app/routers/sessions.py::get_session",
+      "quiz-backend/app/routers/session_answers.py::get_session_answer"
+    ]
+  },
+  "matplotlib__matplotlib-29254": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/gridspec.py",
+      "matplotlib/lib/matplotlib/gridspec.pyi",
+      "matplotlib/lib/matplotlib/figure.py",
+      "matplotlib/lib/matplotlib/cbook.pyi",
+      "matplotlib/lib/matplotlib/cbook.py",
+      "matplotlib/lib/matplotlib/axes/_base.py",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecFromSubplotSpec",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecBase",
+      "matplotlib/lib/matplotlib/gridspec.pyi::GridSpecFromSubplotSpec",
+      "matplotlib/lib/matplotlib/gridspec.pyi::GridSpec",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase",
+      "matplotlib/lib/matplotlib/cbook.pyi::Grouper",
+      "matplotlib/lib/matplotlib/cbook.py::Grouper",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecFromSubplotSpec.get_topmost_subplotspec",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.get_topmost_subplotspec",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.get_position",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecBase.__getitem__",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecBase._normalize",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecFromSubplotSpec.get_subplot_params",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecFromSubplotSpec.__init__",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.is_first_col",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.is_last_row",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.is_last_col",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.rowspan",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.get_geometry",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase.align_xlabels",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase.align_labels",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase.align_titles",
+      "matplotlib/lib/matplotlib/cbook.pyi::Grouper.join",
+      "matplotlib/lib/matplotlib/cbook.py::Grouper.join",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.__setstate__",
+      "matplotlib/lib/matplotlib/gridspec.py::GridSpecBase._check_gridspec_exists",
+      "matplotlib/lib/matplotlib/figure.py::FigureBase.align_ylabels",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.shareview",
+      "matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.sharez",
+      "matplotlib/lib/matplotlib/axes/_base.py::_AxesBase.sharey",
+      "matplotlib/lib/matplotlib/gridspec.pyi::GridSpecFromSubplotSpec.get_topmost_subplotspec",
+      "matplotlib/lib/matplotlib/gridspec.py::SubplotSpec.get_gridspec"
+    ]
+  },
+  "gammasim__simtools-1183": {
+    "found_files": [
+      "simtools/simtools/model/site_model.py",
+      "simtools/simtools/model/model_parameter.py",
+      "simtools/simtools/model/calibration_model.py",
+      "simtools/simtools/model/camera.py",
+      "simtools/simtools/model/mirrors.py",
+      "simtools/simtools/corsika/corsika_config.py",
+      "simtools/simtools/model/array_model.py",
+      "simtools/simtools/db/db_handler.py",
+      "simtools/simtools/model/telescope_model.py"
+    ],
+    "found_modules": [
+      "simtools/simtools/model/site_model.py::SiteModel",
+      "simtools/simtools/model/model_parameter.py::ModelParameter",
+      "simtools/simtools/model/calibration_model.py::CalibrationModel",
+      "simtools/simtools/model/camera.py::Camera",
+      "simtools/simtools/model/mirrors.py::Mirrors",
+      "simtools/simtools/corsika/corsika_config.py::CorsikaConfig",
+      "simtools/simtools/model/array_model.py::ArrayModel",
+      "simtools/simtools/db/db_handler.py::DatabaseHandler",
+      "simtools/simtools/model/telescope_model.py::TelescopeModel"
+    ],
+    "found_functions": [
+      "simtools/simtools/model/site_model.py::SiteModel.__init__",
+      "simtools/simtools/model/calibration_model.py::CalibrationModel.__init__",
+      "simtools/simtools/model/camera.py::Camera.__init__",
+      "simtools/simtools/model/mirrors.py::Mirrors.__init__",
+      "simtools/simtools/corsika/corsika_config.py::CorsikaConfig.fill_corsika_configuration",
+      "simtools/simtools/model/array_model.py::ArrayModel._initialize",
+      "simtools/simtools/db/db_handler.py::DatabaseHandler._open_mongo_db",
+      "simtools/simtools/model/model_parameter.py::ModelParameter.export_model_files",
+      "simtools/simtools/model/model_parameter.py::ModelParameter.export_parameter_file",
+      "simtools/simtools/model/model_parameter.py::ModelParameter._set_config_file_directory_and_name",
+      "simtools/simtools/model/model_parameter.py::ModelParameter.config_file_path",
+      "simtools/simtools/model/model_parameter.py::ModelParameter._load_simulation_software_parameter",
+      "simtools/simtools/db/db_handler.py::DatabaseHandler.__init__",
+      "simtools/simtools/db/db_handler.py::DatabaseHandler._set_up_connection",
+      "simtools/simtools/model/mirrors.py::Mirrors._read_mirror_list",
+      "simtools/simtools/model/model_parameter.py::ModelParameter._load_parameters_from_db",
+      "simtools/simtools/model/model_parameter.py::ModelParameter.__init__",
+      "simtools/simtools/model/model_parameter.py::ModelParameter.derived",
+      "simtools/simtools/model/model_parameter.py::ModelParameter._load_derived_values",
+      "simtools/simtools/db/db_handler.py::DatabaseHandler._find_latest_simulation_model_db",
+      "simtools/simtools/model/telescope_model.py::TelescopeModel.__init__"
+    ]
+  },
+  "ivadomed__ivadomed-1081": {
+    "found_files": [
+      "ivadomed/ivadomed/evaluation.py",
+      "ivadomed/ivadomed/metrics.py"
+    ],
+    "found_modules": [
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics",
+      "ivadomed/ivadomed/metrics.py::MetricManager"
+    ],
+    "found_functions": [
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.__init__",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.get_rvd",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.get_lfdr",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.get_vol",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.get_avd",
+      "ivadomed/ivadomed/evaluation.py::evaluate",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics._get_size_ranges",
+      "ivadomed/ivadomed/metrics.py::MetricManager.get_results",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics._get_lfp",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics._get_ltp_lfn",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.label_per_size",
+      "ivadomed/ivadomed/evaluation.py::Evaluation3DMetrics.run_eval"
+    ]
+  },
+  "intelowlproject__GreedyBear-397": {
+    "found_files": [
+      "GreedyBear/api/serializers.py",
+      "GreedyBear/api/views.py",
+      "GreedyBear/greedybear/models.py"
+    ],
+    "found_modules": [
+      "GreedyBear/api/serializers.py::FeedsResponseSerializer",
+      "GreedyBear/greedybear/models.py::IOC"
+    ],
+    "found_functions": [
+      "GreedyBear/api/views.py::get_queryset",
+      "GreedyBear/api/views.py::feeds_pagination",
+      "GreedyBear/api/views.py::feeds_response",
+      "GreedyBear/api/views.py::feeds"
+    ]
+  },
+  "pyca__pyopenssl-578": {
+    "found_files": [
+      "pyopenssl/src/OpenSSL/SSL.py"
+    ],
+    "found_modules": [
+      "pyopenssl/src/OpenSSL/SSL.py::Connection"
+    ],
+    "found_functions": [
+      "pyopenssl/src/OpenSSL/SSL.py::Connection.recv"
+    ]
+  },
+  "spacetelescope__stcal-337": {
+    "found_files": [
+      "stcal/src/stcal/jump/twopoint_difference.py",
+      "stcal/src/stcal/jump/jump.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "stcal/src/stcal/jump/twopoint_difference.py::calc_med_first_diffs",
+      "stcal/src/stcal/jump/twopoint_difference.py::find_crs_old",
+      "stcal/src/stcal/jump/jump.py::get_bigcontours",
+      "stcal/src/stcal/jump/jump.py::find_faint_extended",
+      "stcal/src/stcal/jump/jump.py::extend_saturation",
+      "stcal/src/stcal/jump/jump.py::twopoint_diff_multi",
+      "stcal/src/stcal/jump/jump.py::calc_num_slices",
+      "stcal/src/stcal/jump/jump.py::process_ellipses",
+      "stcal/src/stcal/jump/jump.py::extend_ellipses",
+      "stcal/src/stcal/jump/jump.py::diff_meddiff_int",
+      "stcal/src/stcal/jump/jump.py::nan_invalid_data",
+      "stcal/src/stcal/jump/jump.py::detect_jumps_data",
+      "stcal/src/stcal/jump/jump.py::max_flux_showers"
+    ]
+  },
+  "webcompat__webcompat.com-2731": {
+    "found_files": [
+      "webcompat.com/webcompat/api/endpoints.py",
+      "webcompat.com/webcompat/helpers.py"
+    ],
+    "found_modules": [
+      "webcompat.com/webcompat/helpers.py::JSON_MIME"
+    ],
+    "found_functions": [
+      "webcompat.com/webcompat/api/endpoints.py::proxy_comments",
+      "webcompat.com/webcompat/helpers.py::proxy_request",
+      "webcompat.com/webcompat/helpers.py::api_request",
+      "webcompat.com/webcompat/helpers.py::get_comment_data",
+      "webcompat.com/webcompat/helpers.py::get_response_headers",
+      "webcompat.com/webcompat/helpers.py::get_request_headers",
+      "webcompat.com/webcompat/helpers.py::rewrite_and_sanitize_link"
+    ]
+  },
+  "pandas-dev__pandas-21401": {
+    "found_files": [
+      "pandas/pandas/core/dtypes/cast.py",
+      "pandas/pandas/core/arrays/categorical.py",
+      "pandas/pandas/io/sql.py",
+      "pandas/pandas/io/formats/format.py",
+      "pandas/pandas/core/arrays/timedeltas.py",
+      "pandas/pandas/core/series.py",
+      "pandas/pandas/core/dtypes/missing.py"
+    ],
+    "found_modules": [
+      "pandas/pandas/core/arrays/categorical.py::Categorical",
+      "pandas/pandas/io/sql.py::SQLTable",
+      "pandas/pandas/io/sql.py::SQLDatabase",
+      "pandas/pandas/io/formats/format.py::FloatArrayFormatter",
+      "pandas/pandas/io/sql.py::SQLiteTable",
+      "pandas/pandas/core/arrays/timedeltas.py::TimedeltaArrayMixin",
+      "pandas/pandas/core/series.py::Series"
+    ],
+    "found_functions": [
+      "pandas/pandas/core/dtypes/cast.py::maybe_upcast_putmask",
+      "pandas/pandas/core/dtypes/cast.py::astype_nansafe",
+      "pandas/pandas/core/arrays/categorical.py::Categorical.fillna",
+      "pandas/pandas/io/sql.py::SQLTable._execute_insert",
+      "pandas/pandas/io/sql.py::SQLTable.insert_statement",
+      "pandas/pandas/io/sql.py::to_sql",
+      "pandas/pandas/io/formats/format.py::FloatArrayFormatter.format_values_with",
+      "pandas/pandas/io/sql.py::SQLiteTable._execute_insert",
+      "pandas/pandas/io/sql.py::SQLTable.insert_data",
+      "pandas/pandas/core/arrays/timedeltas.py::TimedeltaArrayMixin._validate_fill_value",
+      "pandas/pandas/core/series.py::Series.__setitem__",
+      "pandas/pandas/io/sql.py::SQLDatabase.to_sql",
+      "pandas/pandas/core/dtypes/missing.py::isna",
+      "pandas/pandas/io/sql.py::SQLTable.insert"
+    ]
+  },
+  "aio-libs__aiohttp-9766": {
+    "found_files": [
+      "aiohttp/aiohttp/payload.py"
+    ],
+    "found_modules": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry",
+      "aiohttp/aiohttp/payload.py::_PayloadRegistryItem"
+    ],
+    "found_functions": [
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.__init__",
+      "aiohttp/aiohttp/payload.py::PayloadRegistry.get"
+    ]
+  },
+  "jupyterhub__oauthenticator-764": {
+    "found_files": [
+      "oauthenticator/oauthenticator/google.py"
+    ],
+    "found_modules": [
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator",
+      "oauthenticator/oauthenticator/google.py::LocalGoogleOAuthenticator"
+    ],
+    "found_functions": [
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator.update_auth_model",
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator._setup_service",
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator._fetch_member_groups",
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator._service_client_credentials",
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator._service_client",
+      "oauthenticator/oauthenticator/google.py::GoogleOAuthenticator.check_allowed"
+    ]
+  },
+  "zarr-developers__zarr-python-738": {
+    "found_files": [
+      "zarr-python/zarr/core.py",
+      "zarr-python/zarr/indexing.py"
+    ],
+    "found_modules": [
+      "zarr-python/zarr/core.py::Array"
+    ],
+    "found_functions": [
+      "zarr-python/zarr/core.py::Array._chunk_setitem",
+      "zarr-python/zarr/core.py::Array._process_for_setitem",
+      "zarr-python/zarr/core.py::Array._chunk_setitem_nosync",
+      "zarr-python/zarr/core.py::Array._set_selection",
+      "zarr-python/zarr/core.py::Array.set_basic_selection",
+      "zarr-python/zarr/core.py::Array._set_basic_selection_nd",
+      "zarr-python/zarr/core.py::Array.__setitem__",
+      "zarr-python/zarr/indexing.py::is_scalar",
+      "zarr-python/zarr/core.py::Array._set_basic_selection_zd",
+      "zarr-python/zarr/core.py::Array._chunk_setitems",
+      "zarr-python/zarr/core.py::Array.nchunks_initialized",
+      "zarr-python/zarr/core.py::Array.set_coordinate_selection"
+    ]
+  }
+}

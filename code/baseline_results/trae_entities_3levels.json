@@ -1,0 +1,2551 @@
+{
+  "django__django-11815": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-13895": {
+    "found_files": [
+      "sympy/sympy/core/power.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/power.py::Pow"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/power.py::Pow._eval_power"
+    ]
+  },
+  "sympy__sympy-24152": {
+    "found_files": [
+      "sympy/sympy/physics/quantum/tensorproduct.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/quantum/tensorproduct.py::TensorProduct._eval_expand_tensorproduct"
+    ]
+  },
+  "sympy__sympy-13773": {
+    "found_files": [
+      "sympy/sympy/matrices/common.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/common.py::MatrixArithmetic"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/common.py::MatrixArithmetic.__matmul__"
+    ]
+  },
+  "matplotlib__matplotlib-25079": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-11400": {
+    "found_files": [
+      "sympy/sympy/printing/ccode.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/ccode.py::CCodePrinter"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-13031": {
+    "found_files": [
+      "sympy/doc/ext/numpydoc.py",
+      "sympy/sympy/core/basic.py",
+      "sympy/sympy/matrices/common.py",
+      "sympy/sympy/matrices/matrices.py",
+      "sympy/sympy/matrices/sparse.py",
+      "sympy/sympy/plotting/plot.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/common.py::MatrixShaping",
+      "sympy/sympy/matrices/matrices.py::MatrixBase",
+      "sympy/sympy/matrices/sparse.py::SparseMatrix"
+    ],
+    "found_functions": [
+      "sympy/doc/ext/numpydoc.py::mangle_signature",
+      "sympy/sympy/matrices/common.py::MatrixShaping.row_join",
+      "sympy/sympy/matrices/matrices.py::MatrixBase._handle_creation_inputs",
+      "sympy/sympy/matrices/sparse.py::SparseMatrix.__new__"
+    ]
+  },
+  "pytest-dev__pytest-5495": {
+    "found_files": [
+      "pytest/src/_pytest/assertion/util.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "pytest/src/_pytest/assertion/util.py::assertrepr_compare",
+      "pytest/src/_pytest/assertion/util.py::_diff_text"
+    ]
+  },
+  "pytest-dev__pytest-5227": {
+    "found_files": [
+      "pytest/src/_pytest/logging.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/logging.py::DEFAULT_LOG_FORMAT"
+    ],
+    "found_functions": []
+  },
+  "django__django-14155": {
+    "found_files": [
+      "django/django/urls/resolvers.py"
+    ],
+    "found_modules": [
+      "django/django/urls/resolvers.py::ResolverMatch"
+    ],
+    "found_functions": [
+      "django/django/urls/resolvers.py::ResolverMatch.__init__"
+    ]
+  },
+  "django__django-16873": {
+    "found_files": [
+      "django/django/template/defaultfilters.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/template/defaultfilters.py::join"
+    ]
+  },
+  "sympy__sympy-17630": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix._blockmul"
+    ]
+  },
+  "django__django-16255": {
+    "found_files": [
+      "django/django/contrib/sitemaps/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/sitemaps/__init__.py::Sitemap"
+    ],
+    "found_functions": [
+      "django/django/contrib/sitemaps/__init__.py::Sitemap.get_latest_lastmod"
+    ]
+  },
+  "django__django-12589": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "mwaskom__seaborn-2848": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11049": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::DurationField"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-15308": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/trace.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-10297": {
+    "found_files": [
+      "scikit-learn/sklearn/linear_model/ridge.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/linear_model/ridge.py::RidgeClassifierCV"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/linear_model/ridge.py::RidgeClassifierCV.__init__"
+    ]
+  },
+  "django__django-12983": {
+    "found_files": [
+      "django/django/utils/text.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/text.py::slugify"
+    ]
+  },
+  "scikit-learn__scikit-learn-13497": {
+    "found_files": [
+      "scikit-learn/sklearn/feature_selection/mutual_info_.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/feature_selection/mutual_info_.py::_estimate_mi"
+    ]
+  },
+  "django__django-13158": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-13265": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-18087": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-23964": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py::RendererPS"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/backends/backend_ps.py::RendererPS.draw_text"
+    ]
+  },
+  "matplotlib__matplotlib-24265": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-14983": {
+    "found_files": [
+      "scikit-learn/sklearn/model_selection/_split.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/model_selection/_split.py::_RepeatedSplits"
+    ],
+    "found_functions": []
+  },
+  "django__django-15738": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "psf__requests-3362": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-11870": {
+    "found_files": [
+      "sympy/sympy/simplify/trigsimp.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/simplify/trigsimp.py::trigsimp"
+    ]
+  },
+  "sympy__sympy-13971": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15061": {
+    "found_files": [
+      "django/django/forms/widgets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/widgets.py::MultiWidget"
+    ],
+    "found_functions": [
+      "django/django/forms/widgets.py::MultiWidget.id_for_label"
+    ]
+  },
+  "matplotlib__matplotlib-26020": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pallets__flask-5063": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "psf__requests-2674": {
+    "found_files": [
+      "requests/requests/adapters.py"
+    ],
+    "found_modules": [
+      "requests/requests/adapters.py::HTTPAdapter"
+    ],
+    "found_functions": [
+      "requests/requests/adapters.py::HTTPAdapter.send"
+    ]
+  },
+  "django__django-13447": {
+    "found_files": [
+      "django/django/contrib/admin/sites.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/sites.py::AdminSite"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/sites.py::AdminSite._build_app_dict",
+      "django/django/contrib/admin/sites.py::AdminSite.get_app_list",
+      "django/django/contrib/admin/sites.py::AdminSite.app_index"
+    ]
+  },
+  "django__django-12113": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-16229": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-17087": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/serializer.py::FunctionTypeSerializer.serialize"
+    ]
+  },
+  "psf__requests-863": {
+    "found_files": [
+      "requests/requests/models.py"
+    ],
+    "found_modules": [
+      "requests/requests/models.py::Request"
+    ],
+    "found_functions": [
+      "requests/requests/models.py::Request.__init__"
+    ]
+  },
+  "django__django-11905": {
+    "found_files": [
+      "django/django/db/models/lookups.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/lookups.py::IsNull"
+    ],
+    "found_functions": []
+  },
+  "django__django-12125": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15814": {
+    "found_files": [
+      "django/django/db/models/sql/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.deferred_to_data"
+    ]
+  },
+  "django__django-15202": {
+    "found_files": [
+      "django/django/forms/fields.py"
+    ],
+    "found_modules": [
+      "django/django/forms/fields.py::URLField"
+    ],
+    "found_functions": [
+      "django/django/forms/fields.py::URLField.to_python",
+      "django/django/forms/fields.py::URLField.split_url"
+    ]
+  },
+  "sympy__sympy-24066": {
+    "found_files": [
+      "sympy/sympy/physics/units/unitsystem.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension"
+    ]
+  },
+  "django__django-12915": {
+    "found_files": [
+      "django/django/contrib/staticfiles/handlers.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-20212": {
+    "found_files": [
+      "sympy/sympy/core/numbers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/numbers.py::Zero"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/numbers.py::Zero._eval_power"
+    ]
+  },
+  "sympy__sympy-20154": {
+    "found_files": [
+      "sympy/sympy/utilities/iterables.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/utilities/iterables.py::partitions"
+    ]
+  },
+  "pytest-dev__pytest-11148": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15819": {
+    "found_files": [
+      "django/django/core/management/commands/inspectdb.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/inspectdb.py::Command"
+    ],
+    "found_functions": [
+      "django/django/core/management/commands/inspectdb.py::Command.handle_inspection"
+    ]
+  },
+  "sympy__sympy-19487": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/complexes.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-23314": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-19007": {
+    "found_files": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/expressions/blockmatrix.py::BlockMatrix._entry"
+    ]
+  },
+  "django__django-14787": {
+    "found_files": [
+      "django/django/utils/decorators.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/decorators.py::_multi_decorate"
+    ]
+  },
+  "django__django-15347": {
+    "found_files": [
+      "django/django/contrib/messages/storage/cookie.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/messages/storage/cookie.py::MessageEncoder"
+    ],
+    "found_functions": [
+      "django/django/contrib/messages/storage/cookie.py::MessageEncoder.default"
+    ]
+  },
+  "sympy__sympy-12481": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-10924": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::FilePathField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::FilePathField.check"
+    ]
+  },
+  "scikit-learn__scikit-learn-14894": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11179": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-22711": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/widgets.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/widgets.py::RangeSlider"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/widgets.py::RangeSlider.set_val"
+    ]
+  },
+  "sphinx-doc__sphinx-11445": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11019": {
+    "found_files": [
+      "django/django/forms/widgets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/widgets.py::Media"
+    ],
+    "found_functions": [
+      "django/django/forms/widgets.py::Media.merge"
+    ]
+  },
+  "sympy__sympy-24213": {
+    "found_files": [
+      "sympy/sympy/physics/units/unitsystem.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension"
+    ]
+  },
+  "django__django-14411": {
+    "found_files": [
+      "django/django/contrib/auth/forms.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-12700": {
+    "found_files": [
+      "django/django/views/debug.py"
+    ],
+    "found_modules": [
+      "django/django/views/debug.py::SafeExceptionReporterFilter"
+    ],
+    "found_functions": [
+      "django/django/views/debug.py::SafeExceptionReporterFilter.cleanse_setting"
+    ]
+  },
+  "django__django-13448": {
+    "found_files": [
+      "django/django/db/backends/base/creation.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.create_test_db"
+    ]
+  },
+  "django__django-13590": {
+    "found_files": [
+      "django/django/db/models/sql/query.py",
+      "django/django/utils/version.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.resolve_lookup_value"
+    ]
+  },
+  "sympy__sympy-12236": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pylint-dev__pylint-5859": {
+    "found_files": [
+      "pylint/pylint/checkers/misc.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/checkers/misc.py::EncodingChecker"
+    ],
+    "found_functions": [
+      "pylint/pylint/checkers/misc.py::EncodingChecker.open"
+    ]
+  },
+  "django__django-15320": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-5221": {
+    "found_files": [
+      "pytest/src/_pytest/python.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "pytest/src/_pytest/python.py::_showfixtures_main"
+    ]
+  },
+  "matplotlib__matplotlib-22835": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-13471": {
+    "found_files": [
+      "sympy/sympy/core/numbers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/numbers.py::Float"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/numbers.py::Float.__new__"
+    ]
+  },
+  "pydata__xarray-4248": {
+    "found_files": [
+      "xarray/xarray/core/formatting.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "xarray/xarray/core/formatting.py::summarize_variable"
+    ]
+  },
+  "matplotlib__matplotlib-23476": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-13779": {
+    "found_files": [
+      "scikit-learn/sklearn/ensemble/voting.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/ensemble/voting.py::_BaseVoting"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/ensemble/voting.py::_BaseVoting.fit"
+    ]
+  },
+  "pytest-dev__pytest-5692": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-26011": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/axis.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/axis.py::Axis"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/axis.py::Axis._set_lim"
+    ]
+  },
+  "scikit-learn__scikit-learn-11281": {
+    "found_files": [
+      "scikit-learn/sklearn/mixture/base.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.__init__",
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.fit"
+    ]
+  },
+  "django__django-16041": {
+    "found_files": [
+      "django/django/forms/formsets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/formsets.py::BaseFormSet"
+    ],
+    "found_functions": [
+      "django/django/forms/formsets.py::BaseFormSet.get_form_kwargs"
+    ]
+  },
+  "scikit-learn__scikit-learn-14092": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/validation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/validation.py::check_scalar"
+    ]
+  },
+  "matplotlib__matplotlib-25442": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-18532": {
+    "found_files": [
+      "sympy/sympy/core/basic.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/basic.py::Basic"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/basic.py::Basic.atoms"
+    ]
+  },
+  "sympy__sympy-17655": {
+    "found_files": [
+      "sympy/sympy/geometry/point.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/geometry/point.py::Point"
+    ],
+    "found_functions": [
+      "sympy/sympy/geometry/point.py::Point.__sub__"
+    ]
+  },
+  "django__django-12856": {
+    "found_files": [
+      "django/django/db/models/base.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/base.py::Model"
+    ],
+    "found_functions": [
+      "django/django/db/models/base.py::Model._check_constraints"
+    ]
+  },
+  "django__django-13658": {
+    "found_files": [
+      "django/django/core/management/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/__init__.py::ManagementUtility"
+    ],
+    "found_functions": [
+      "django/django/core/management/__init__.py::ManagementUtility.execute"
+    ]
+  },
+  "sphinx-doc__sphinx-7975": {
+    "found_files": [
+      "sphinx/setup.py",
+      "sphinx/sphinx/environment/adapters/indexentries.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires",
+      "sphinx/sphinx/environment/adapters/indexentries.py::IndexEntries"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/environment/adapters/indexentries.py::IndexEntries.keyfunc"
+    ]
+  },
+  "django__django-15781": {
+    "found_files": [
+      "django/django/core/management/base.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/base.py::DjangoHelpFormatter"
+    ],
+    "found_functions": []
+  },
+  "django__django-15252": {
+    "found_files": [
+      "django/django/db/migrations/recorder.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/recorder.py::MigrationRecorder"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/recorder.py::MigrationRecorder.ensure_schema",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.record_applied",
+      "django/django/db/migrations/recorder.py::MigrationRecorder.record_unapplied"
+    ]
+  },
+  "sympy__sympy-20639": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Pow"
+    ]
+  },
+  "scikit-learn__scikit-learn-10508": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15996": {
+    "found_files": [
+      "django/django/db/migrations/serializer.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/serializer.py::EnumSerializer"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/serializer.py::EnumSerializer.serialize"
+    ]
+  },
+  "matplotlib__matplotlib-24970": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-12471": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-16408": {
+    "found_files": [
+      "django/django/db/models/query.py",
+      "django/django/db/models/sql/compiler.py",
+      "django/django/db/models/sql/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query.py::ModelIterable",
+      "django/django/db/models/sql/compiler.py::SQLCompiler",
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::ModelIterable.__iter__",
+      "django/django/db/models/sql/compiler.py::SQLCompiler._get_field_choices",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_related_selections",
+      "django/django/db/models/sql/query.py::Query.add_filtered_relation"
+    ]
+  },
+  "django__django-13315": {
+    "found_files": [
+      "django/django/forms/models.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/forms/models.py::apply_limit_choices_to_to_formfield"
+    ]
+  },
+  "scikit-learn__scikit-learn-10949": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-13241": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-21847": {
+    "found_files": [
+      "sympy/sympy/polys/monomials.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/polys/monomials.py::itermonomials"
+    ]
+  },
+  "sympy__sympy-15609": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_MatrixElement"
+    ]
+  },
+  "django__django-15789": {
+    "found_files": [
+      "django/django/utils/html.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/html.py::json_script"
+    ]
+  },
+  "django__django-13321": {
+    "found_files": [
+      "django/django/contrib/sessions/backends/base.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/sessions/backends/base.py::SessionBase"
+    ],
+    "found_functions": [
+      "django/django/contrib/sessions/backends/base.py::SessionBase._legacy_decode"
+    ]
+  },
+  "django__django-16139": {
+    "found_files": [
+      "django/django/contrib/auth/forms.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/forms.py::UserChangeForm"
+    ],
+    "found_functions": [
+      "django/django/contrib/auth/forms.py::UserChangeForm.__init__"
+    ]
+  },
+  "django__django-11797": {
+    "found_files": [
+      "django/django/db/models/sql/compiler.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/compiler.py::SQLCompiler"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_group_by",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.collapse_group_by",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.as_subquery_condition"
+    ]
+  },
+  "scikit-learn__scikit-learn-13496": {
+    "found_files": [
+      "scikit-learn/examples/ensemble/plot_isolation_forest.py",
+      "scikit-learn/sklearn/ensemble/iforest.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/ensemble/iforest.py::IsolationForest"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/ensemble/iforest.py::IsolationForest.__init__"
+    ]
+  },
+  "django__django-14580": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-7220": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14382": {
+    "found_files": [
+      "django/django/core/management/templates.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/templates.py::TemplateCommand"
+    ],
+    "found_functions": [
+      "django/django/core/management/templates.py::TemplateCommand.handle"
+    ]
+  },
+  "matplotlib__matplotlib-23563": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-9359": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sphinx-doc__sphinx-10451": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/typehints.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/typehints.py::modify_field_list",
+      "sphinx/sphinx/ext/autodoc/typehints.py::augment_descriptions_with_types"
+    ]
+  },
+  "django__django-12708": {
+    "found_files": [
+      "django/django/db/backends/base/schema.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._delete_composed_index"
+    ]
+  },
+  "sympy__sympy-20049": {
+    "found_files": [
+      "sympy/sympy/physics/vector/point.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/vector/point.py::Point"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/vector/point.py::Point.vel"
+    ]
+  },
+  "django__django-11099": {
+    "found_files": [
+      "django/django/contrib/auth/validators.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/validators.py::ASCIIUsernameValidator",
+      "django/django/contrib/auth/validators.py::UnicodeUsernameValidator"
+    ],
+    "found_functions": []
+  },
+  "django__django-11848": {
+    "found_files": [
+      "django/django/utils/http.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/http.py::parse_http_date"
+    ]
+  },
+  "django__django-13220": {
+    "found_files": [
+      "django/django/core/exceptions.py",
+      "django/django/utils/version.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/version.py::get_version_tuple"
+    ]
+  },
+  "sympy__sympy-17139": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-7168": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-12454": {
+    "found_files": [
+      "sympy/sympy/matrices/matrices.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/matrices.py::MatrixProperties"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/matrices.py::MatrixProperties.is_upper"
+    ]
+  },
+  "matplotlib__matplotlib-25311": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14752": {
+    "found_files": [
+      "django/django/contrib/admin/views/autocomplete.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/views/autocomplete.py::AutocompleteJsonView"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/views/autocomplete.py::AutocompleteJsonView.get"
+    ]
+  },
+  "sympy__sympy-21614": {
+    "found_files": [
+      "sympy/sympy/core/function.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/function.py::Derivative"
+    ],
+    "found_functions": []
+  },
+  "pylint-dev__pylint-7080": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15902": {
+    "found_files": [
+      "django/django/forms/formsets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/formsets.py::ManagementForm"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-15011": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-16527": {
+    "found_files": [
+      "django/django/contrib/admin/templatetags/admin_modify.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/contrib/admin/templatetags/admin_modify.py::submit_row"
+    ]
+  },
+  "sympy__sympy-21627": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/hyperbolic.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh.fdiff",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh.eval",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh.taylor_term",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_conjugate",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh.as_real_imag",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_expand_complex",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_expand_trig",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_rewrite_as_tractable",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_rewrite_as_exp",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_rewrite_as_sinh",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_rewrite_as_tanh",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_rewrite_as_coth",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_as_leading_term",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_is_real",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_is_positive",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_is_nonnegative",
+      "sympy/sympy/functions/elementary/hyperbolic.py::cosh._eval_is_finite"
+    ]
+  },
+  "sphinx-doc__sphinx-8435": {
+    "found_files": [
+      "sphinx/setup.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": []
+  },
+  "django__django-10914": {
+    "found_files": [
+      "django/django/conf/global_settings.py"
+    ],
+    "found_modules": [
+      "django/django/conf/global_settings.py::FILE_UPLOAD_PERMISSIONS"
+    ],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-13584": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "mwaskom__seaborn-3010": {
+    "found_files": [
+      "seaborn/seaborn/_stats/regression.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/_stats/regression.py::PolyFit"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/_stats/regression.py::PolyFit._fit_predict"
+    ]
+  },
+  "sympy__sympy-13177": {
+    "found_files": [
+      "sympy/sympy/core/mod.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/mod.py::Mod"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/mod.py::Mod.doit"
+    ]
+  },
+  "sympy__sympy-18199": {
+    "found_files": [
+      "sympy/sympy/ntheory/residue_ntheory.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/ntheory/residue_ntheory.py::nthroot_mod"
+    ]
+  },
+  "matplotlib__matplotlib-18869": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/__init__.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/__init__.py::__getattr__"
+    ]
+  },
+  "django__django-14534": {
+    "found_files": [
+      "django/django/forms/boundfield.py"
+    ],
+    "found_modules": [
+      "django/django/forms/boundfield.py::BoundWidget"
+    ],
+    "found_functions": [
+      "django/django/forms/boundfield.py::BoundWidget.id_for_label"
+    ]
+  },
+  "django__django-13660": {
+    "found_files": [
+      "django/django/core/management/commands/shell.py",
+      "django/django/utils/version.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/shell.py::Command"
+    ],
+    "found_functions": [
+      "django/django/core/management/commands/shell.py::Command.handle"
+    ]
+  },
+  "scikit-learn__scikit-learn-13142": {
+    "found_files": [
+      "scikit-learn/sklearn/mixture/base.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/mixture/base.py::BaseMixture.fit_predict"
+    ]
+  },
+  "matplotlib__matplotlib-23913": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/legend.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/legend.py::Legend"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/legend.py::Legend.__init__"
+    ]
+  },
+  "matplotlib__matplotlib-23299": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "psf__requests-2148": {
+    "found_files": [
+      "requests/requests/models.py"
+    ],
+    "found_modules": [
+      "requests/requests/models.py::Response"
+    ],
+    "found_functions": [
+      "requests/requests/models.py::Response.content"
+    ]
+  },
+  "django__django-12308": {
+    "found_files": [
+      "django/django/contrib/admin/utils.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/contrib/admin/utils.py::display_for_field"
+    ]
+  },
+  "sympy__sympy-15346": {
+    "found_files": [
+      "sympy/sympy/simplify/trigsimp.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/simplify/trigsimp.py::_trigpats"
+    ]
+  },
+  "django__django-13401": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::Field"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::Field.__eq__",
+      "django/django/db/models/fields/__init__.py::Field.__lt__",
+      "django/django/db/models/fields/__init__.py::Field.__hash__"
+    ]
+  },
+  "psf__requests-1963": {
+    "found_files": [
+      "requests/requests/sessions.py"
+    ],
+    "found_modules": [
+      "requests/requests/sessions.py::SessionRedirectMixin"
+    ],
+    "found_functions": [
+      "requests/requests/sessions.py::SessionRedirectMixin.resolve_redirects"
+    ]
+  },
+  "scikit-learn__scikit-learn-25500": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pallets__flask-4992": {
+    "found_files": [
+      "flask/src/flask/config.py"
+    ],
+    "found_modules": [
+      "flask/src/flask/config.py::Config"
+    ],
+    "found_functions": [
+      "flask/src/flask/config.py::Config.from_file"
+    ]
+  },
+  "sympy__sympy-14308": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_BasisDependent"
+    ]
+  },
+  "django__django-15388": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11630": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11001": {
+    "found_files": [
+      "django/django/db/models/sql/compiler.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/compiler.py::SQLCompiler"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_order_by",
+      "django/django/db/models/sql/compiler.py::SQLCompiler.get_extra_select"
+    ]
+  },
+  "pytest-dev__pytest-6116": {
+    "found_files": [
+      "pytest/src/_pytest/main.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "pytest/src/_pytest/main.py::pytest_addoption"
+    ]
+  },
+  "pydata__xarray-5131": {
+    "found_files": [
+      "xarray/xarray/core/groupby.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/groupby.py::GroupBy"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/groupby.py::GroupBy.__repr__"
+    ]
+  },
+  "astropy__astropy-12907": {
+    "found_files": [
+      "astropy/astropy/modeling/separable.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "astropy/astropy/modeling/separable.py::_cstack"
+    ]
+  },
+  "sympy__sympy-11897": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Mul",
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Pow"
+    ]
+  },
+  "django__django-15400": {
+    "found_files": [
+      "django/django/utils/functional.py"
+    ],
+    "found_modules": [
+      "django/django/utils/functional.py::LazyObject"
+    ],
+    "found_functions": []
+  },
+  "astropy__astropy-7746": {
+    "found_files": [
+      "astropy/astropy/wcs/wcs.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/wcs/wcs.py::WCS"
+    ],
+    "found_functions": [
+      "astropy/astropy/wcs/wcs.py::WCS._return_list_of_arrays",
+      "astropy/astropy/wcs/wcs.py::WCS._return_single_array"
+    ]
+  },
+  "django__django-12747": {
+    "found_files": [
+      "django/django/db/models/deletion.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/deletion.py::Collector"
+    ],
+    "found_functions": [
+      "django/django/db/models/deletion.py::Collector.delete"
+    ]
+  },
+  "scikit-learn__scikit-learn-13439": {
+    "found_files": [
+      "scikit-learn/sklearn/pipeline.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/pipeline.py::Pipeline"
+    ],
+    "found_functions": []
+  },
+  "django__django-16820": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::CreateModel"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/models.py::CreateModel.reduce"
+    ]
+  },
+  "pytest-dev__pytest-5413": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-12284": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-14024": {
+    "found_files": [
+      "sympy/sympy/simplify/powsimp.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/simplify/powsimp.py::powsimp"
+    ]
+  },
+  "astropy__astropy-14995": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14915": {
+    "found_files": [
+      "django/django/forms/models.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-13480": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/hyperbolic.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::coth"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/elementary/hyperbolic.py::coth.eval"
+    ]
+  },
+  "sympy__sympy-17022": {
+    "found_files": [
+      "sympy/sympy/core/cache.py",
+      "sympy/sympy/external/importtools.py",
+      "sympy/sympy/interactive/printing.py",
+      "sympy/sympy/interactive/session.py",
+      "sympy/sympy/printing/pycode.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pycode.py::NumPyPrinter"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-15678": {
+    "found_files": [
+      "sympy/sympy/geometry/util.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/geometry/util.py::idiff"
+    ]
+  },
+  "pallets__flask-4045": {
+    "found_files": [
+      "flask/src/flask/blueprints.py"
+    ],
+    "found_modules": [
+      "flask/src/flask/blueprints.py::Blueprint"
+    ],
+    "found_functions": [
+      "flask/src/flask/blueprints.py::Blueprint.__init__"
+    ]
+  },
+  "django__django-14730": {
+    "found_files": [
+      "django/django/db/models/fields/related.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ManyToManyField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::ManyToManyField.__init__"
+    ]
+  },
+  "django__django-12453": {
+    "found_files": [
+      "django/django/db/backends/base/creation.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation"
+    ],
+    "found_functions": [
+      "django/django/db/backends/base/creation.py::BaseDatabaseCreation.deserialize_db_from_string"
+    ]
+  },
+  "sympy__sympy-20322": {
+    "found_files": [
+      "sympy/sympy/functions/elementary/integers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/elementary/integers.py::ceiling"
+    ],
+    "found_functions": []
+  },
+  "mwaskom__seaborn-3190": {
+    "found_files": [
+      "seaborn/seaborn/_core/scales.py"
+    ],
+    "found_modules": [
+      "seaborn/seaborn/_core/scales.py::ContinuousBase"
+    ],
+    "found_functions": [
+      "seaborn/seaborn/_core/scales.py::ContinuousBase._setup"
+    ]
+  },
+  "django__django-13757": {
+    "found_files": [
+      "django/django/db/models/fields/json.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/json.py::KeyTransformIsNull"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/json.py::KeyTransformIsNull.as_oracle",
+      "django/django/db/models/fields/json.py::KeyTransformIsNull.as_sqlite"
+    ]
+  },
+  "mwaskom__seaborn-3407": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-14817": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_MatAdd"
+    ]
+  },
+  "pylint-dev__pylint-6506": {
+    "found_files": [
+      "pylint/pylint/lint/run.py"
+    ],
+    "found_modules": [
+      "pylint/pylint/lint/run.py::Run"
+    ],
+    "found_functions": [
+      "pylint/pylint/lint/run.py::Run.__init__"
+    ]
+  },
+  "pytest-dev__pytest-7490": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14608": {
+    "found_files": [
+      "django/django/forms/formsets.py"
+    ],
+    "found_modules": [
+      "django/django/forms/formsets.py::BaseFormSet"
+    ],
+    "found_functions": [
+      "django/django/forms/formsets.py::BaseFormSet.full_clean"
+    ]
+  },
+  "sympy__sympy-22005": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-12497": {
+    "found_files": [
+      "django/django/db/models/fields/related.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/related.py::ManyToManyField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/related.py::ManyToManyField._check_relationship_model"
+    ]
+  },
+  "sphinx-doc__sphinx-8713": {
+    "found_files": [
+      "sphinx/setup.py",
+      "sphinx/sphinx/ext/napoleon/docstring.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires",
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/napoleon/docstring.py::GoogleDocstring._parse_other_parameters_section"
+    ]
+  },
+  "scikit-learn__scikit-learn-14087": {
+    "found_files": [
+      "scikit-learn/sklearn/linear_model/logistic.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/linear_model/logistic.py::LogisticRegressionCV.fit"
+    ]
+  },
+  "scikit-learn__scikit-learn-11040": {
+    "found_files": [
+      "scikit-learn/sklearn/neighbors/base.py"
+    ],
+    "found_modules": [
+      "scikit-learn/sklearn/neighbors/base.py::NeighborsBase",
+      "scikit-learn/sklearn/neighbors/base.py::KNeighborsMixin"
+    ],
+    "found_functions": [
+      "scikit-learn/sklearn/neighbors/base.py::NeighborsBase.__init__",
+      "scikit-learn/sklearn/neighbors/base.py::KNeighborsMixin.kneighbors"
+    ]
+  },
+  "django__django-13710": {
+    "found_files": [
+      "django/django/contrib/admin/options.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/admin/options.py::InlineModelAdmin"
+    ],
+    "found_functions": [
+      "django/django/contrib/admin/options.py::InlineModelAdmin.__init__"
+    ]
+  },
+  "sympy__sympy-18835": {
+    "found_files": [
+      "sympy/sympy/utilities/iterables.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/utilities/iterables.py::uniq"
+    ]
+  },
+  "sphinx-doc__sphinx-8474": {
+    "found_files": [
+      "sphinx/setup.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-14774": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Function"
+    ]
+  },
+  "django__django-14999": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::RenameModel"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/models.py::RenameModel.database_forwards"
+    ]
+  },
+  "sympy__sympy-14396": {
+    "found_files": [
+      "sympy/sympy/polys/polyoptions.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/polys/polyoptions.py::Domain"
+    ],
+    "found_functions": [
+      "sympy/sympy/polys/polyoptions.py::Domain.preprocess"
+    ]
+  },
+  "django__django-12908": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-22840": {
+    "found_files": [
+      "sympy/sympy/simplify/cse_main.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/simplify/cse_main.py::tree_cse"
+    ]
+  },
+  "sympy__sympy-16281": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Product"
+    ]
+  },
+  "sphinx-doc__sphinx-8506": {
+    "found_files": [
+      "sphinx/setup.py",
+      "sphinx/sphinx/domains/std.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires",
+      "sphinx/sphinx/domains/std.py::option_desc_re"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-12171": {
+    "found_files": [
+      "sympy/sympy/printing/mathematica.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-16816": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-16988": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11133": {
+    "found_files": [
+      "django/django/http/response.py"
+    ],
+    "found_modules": [
+      "django/django/http/response.py::HttpResponseBase"
+    ],
+    "found_functions": [
+      "django/django/http/response.py::HttpResponseBase.make_bytes"
+    ]
+  },
+  "django__django-12286": {
+    "found_files": [
+      "django/django/core/checks/translation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/core/checks/translation.py::check_language_settings_consistent"
+    ]
+  },
+  "matplotlib__matplotlib-23987": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15695": {
+    "found_files": [
+      "django/django/db/migrations/operations/models.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/models.py::RenameIndex"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/models.py::RenameIndex.database_backwards"
+    ]
+  },
+  "django__django-13551": {
+    "found_files": [
+      "django/django/contrib/auth/tokens.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator"
+    ],
+    "found_functions": [
+      "django/django/contrib/auth/tokens.py::PasswordResetTokenGenerator._make_hash_value"
+    ]
+  },
+  "django__django-13033": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-25498": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-14997": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-25433": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-21612": {
+    "found_files": [
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/parsing/latex/_parse_latex_antlr.py::convert_frac"
+    ]
+  },
+  "sympy__sympy-13437": {
+    "found_files": [
+      "sympy/sympy/functions/combinatorial/numbers.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/functions/combinatorial/numbers.py::bell"
+    ],
+    "found_functions": [
+      "sympy/sympy/functions/combinatorial/numbers.py::bell.eval"
+    ]
+  },
+  "sympy__sympy-18698": {
+    "found_files": [
+      "sympy/sympy/polys/sqfreetools.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/polys/sqfreetools.py::dup_sqf_list",
+      "sympy/sympy/polys/sqfreetools.py::dmp_sqf_list"
+    ]
+  },
+  "matplotlib__matplotlib-24149": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-15345": {
+    "found_files": [
+      "sympy/sympy/printing/mathematica.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/mathematica.py::known_functions"
+    ],
+    "found_functions": []
+  },
+  "pylint-dev__pylint-7228": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "pydata__xarray-3364": {
+    "found_files": [
+      "xarray/xarray/core/concat.py",
+      "xarray/xarray/core/dtypes.py"
+    ],
+    "found_modules": [
+      "xarray/xarray/core/dtypes.py::PROMOTE_TO_OBJECT"
+    ],
+    "found_functions": [
+      "xarray/xarray/core/concat.py::concat",
+      "xarray/xarray/core/concat.py::_dataset_concat"
+    ]
+  },
+  "pytest-dev__pytest-7373": {
+    "found_files": [
+      "pytest/src/_pytest/mark/evaluate.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/mark/evaluate.py::evalcache_key",
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/mark/evaluate.py::cached_eval",
+      "pytest/src/_pytest/mark/evaluate.py::MarkEvaluator._istrue"
+    ]
+  },
+  "sympy__sympy-22714": {
+    "found_files": [
+      "sympy/sympy/geometry/point.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/geometry/point.py::Point"
+    ],
+    "found_functions": [
+      "sympy/sympy/geometry/point.py::Point.__new__"
+    ]
+  },
+  "django__django-15213": {
+    "found_files": [
+      "django/django/db/models/expressions.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/expressions.py::ExpressionWrapper"
+    ],
+    "found_functions": [
+      "django/django/db/models/expressions.py::ExpressionWrapper.as_sql"
+    ]
+  },
+  "sympy__sympy-16106": {
+    "found_files": [
+      "sympy/sympy/printing/mathml.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/mathml.py::MathMLContentPrinter"
+    ],
+    "found_functions": []
+  },
+  "pytest-dev__pytest-8906": {
+    "found_files": [
+      "pytest/src/_pytest/outcomes.py",
+      "pytest/src/_pytest/python.py",
+      "pytest/src/pytest/__init__.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/python.py::Module",
+      "pytest/src/pytest/__init__.py::__all__"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/python.py::Module._importtestmodule"
+    ]
+  },
+  "sympy__sympy-20442": {
+    "found_files": [
+      "sympy/sympy/physics/units/util.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/physics/units/util.py::_get_conversion_matrix_for_expr"
+    ]
+  },
+  "django__django-11999": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-13043": {
+    "found_files": [
+      "sympy/sympy/core/basic.py",
+      "sympy/sympy/integrals/intpoly.py",
+      "sympy/sympy/plotting/plot.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/integrals/intpoly.py::decompose"
+    ]
+  },
+  "pytest-dev__pytest-7432": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-13647": {
+    "found_files": [
+      "sympy/sympy/matrices/common.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/matrices/common.py::MatrixShaping"
+    ],
+    "found_functions": [
+      "sympy/sympy/matrices/common.py::MatrixShaping.entry"
+    ]
+  },
+  "scikit-learn__scikit-learn-15512": {
+    "found_files": [
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/cluster/_affinity_propagation.py::affinity_propagation"
+    ]
+  },
+  "django__django-12184": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-24909": {
+    "found_files": [
+      "sympy/sympy/physics/units/prefixes.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/physics/units/prefixes.py::Prefix"
+    ],
+    "found_functions": [
+      "sympy/sympy/physics/units/prefixes.py::Prefix.__mul__"
+    ]
+  },
+  "sphinx-doc__sphinx-8627": {
+    "found_files": [
+      "sphinx/setup.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": []
+  },
+  "django__django-14017": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "astropy__astropy-6938": {
+    "found_files": [
+      "astropy/astropy/io/fits/fitsrec.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec"
+    ],
+    "found_functions": [
+      "astropy/astropy/io/fits/fitsrec.py::FITS_rec._scale_back_ascii"
+    ]
+  },
+  "django__django-11742": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::CharField"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::CharField._check_max_length_attribute"
+    ]
+  },
+  "sympy__sympy-16792": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-25332": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "psf__requests-2317": {
+    "found_files": [
+      "requests/requests/sessions.py"
+    ],
+    "found_modules": [
+      "requests/requests/sessions.py::Session"
+    ],
+    "found_functions": [
+      "requests/requests/sessions.py::Session.request"
+    ]
+  },
+  "sympy__sympy-21055": {
+    "found_files": [
+      "sympy/sympy/assumptions/refine.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/assumptions/refine.py::handlers_dict"
+    ],
+    "found_functions": []
+  },
+  "django__django-14672": {
+    "found_files": [
+      "django/django/db/models/fields/reverse_related.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/reverse_related.py::ManyToManyRel"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/reverse_related.py::ManyToManyRel.identity"
+    ]
+  },
+  "sphinx-doc__sphinx-8273": {
+    "found_files": [
+      "sphinx/setup.py",
+      "sphinx/sphinx/builders/manpage.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires",
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder.get_outdated_docs",
+      "sphinx/sphinx/builders/manpage.py::ManualPageBuilder.write"
+    ]
+  },
+  "django__django-14667": {
+    "found_files": [
+      "django/django/db/models/sql/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/sql/query.py::Query"
+    ],
+    "found_functions": [
+      "django/django/db/models/sql/query.py::Query.add_deferred_loading"
+    ]
+  },
+  "django__django-16595": {
+    "found_files": [
+      "django/django/db/migrations/operations/fields.py"
+    ],
+    "found_modules": [
+      "django/django/db/migrations/operations/fields.py::AlterField"
+    ],
+    "found_functions": [
+      "django/django/db/migrations/operations/fields.py::AlterField.reduce"
+    ]
+  },
+  "pydata__xarray-4094": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11910": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-11583": {
+    "found_files": [
+      "django/django/utils/autoreload.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-17051": {
+    "found_files": [
+      "django/django/db/models/query.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/query.py::QuerySet"
+    ],
+    "found_functions": [
+      "django/django/db/models/query.py::QuerySet.bulk_create",
+      "django/django/db/models/query.py::QuerySet._batched_insert"
+    ]
+  },
+  "pytest-dev__pytest-11143": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "astropy__astropy-14182": {
+    "found_files": [
+      "astropy/astropy/io/ascii/rst.py"
+    ],
+    "found_modules": [
+      "astropy/astropy/io/ascii/rst.py::RST"
+    ],
+    "found_functions": [
+      "astropy/astropy/io/ascii/rst.py::RST.__init__",
+      "astropy/astropy/io/ascii/rst.py::RST.write"
+    ]
+  },
+  "pytest-dev__pytest-8365": {
+    "found_files": [
+      "pytest/src/_pytest/tmpdir.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "pytest/src/_pytest/tmpdir.py::get_user"
+    ]
+  },
+  "matplotlib__matplotlib-24334": {
+    "found_files": [
+      "matplotlib/lib/matplotlib/axis.py"
+    ],
+    "found_modules": [
+      "matplotlib/lib/matplotlib/axis.py::Axis"
+    ],
+    "found_functions": [
+      "matplotlib/lib/matplotlib/axis.py::Axis.set_ticks"
+    ]
+  },
+  "sympy__sympy-14317": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_Poly"
+    ]
+  },
+  "sphinx-doc__sphinx-10325": {
+    "found_files": [
+      "sphinx/sphinx/ext/autodoc/__init__.py"
+    ],
+    "found_modules": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::Documenter"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/autodoc/__init__.py::inherited_members_option",
+      "sphinx/sphinx/ext/autodoc/__init__.py::Documenter.is_filtered_inherited_member"
+    ]
+  },
+  "pytest-dev__pytest-5103": {
+    "found_files": [
+      "pytest/src/_pytest/assertion/rewrite.py"
+    ],
+    "found_modules": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewritingHook",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter"
+    ],
+    "found_functions": [
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewritingHook.find_module",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.run",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.assign",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.helper",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.builtin",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.explanation_param",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Assert",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_UnaryOp",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_BinOp",
+      "pytest/src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Call_35"
+    ]
+  },
+  "sympy__sympy-18189": {
+    "found_files": [
+      "sympy/sympy/solvers/diophantine.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/solvers/diophantine.py::diophantine"
+    ]
+  },
+  "django__django-13768": {
+    "found_files": [
+      "django/django/dispatch/dispatcher.py"
+    ],
+    "found_modules": [
+      "django/django/dispatch/dispatcher.py::Signal"
+    ],
+    "found_functions": [
+      "django/django/dispatch/dispatcher.py::Signal.send_robust"
+    ]
+  },
+  "django__django-13925": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-13230": {
+    "found_files": [
+      "django/django/contrib/syndication/views.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/syndication/views.py::Feed"
+    ],
+    "found_functions": [
+      "django/django/contrib/syndication/views.py::Feed.get_feed"
+    ]
+  },
+  "django__django-15790": {
+    "found_files": [
+      "django/django/core/checks/templates.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/core/checks/templates.py::check_for_template_tags_with_the_same_name"
+    ]
+  },
+  "pydata__xarray-4493": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "scikit-learn__scikit-learn-15535": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/validation.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/validation.py::check_array"
+    ]
+  },
+  "sphinx-doc__sphinx-8801": {
+    "found_files": [
+      "sphinx/setup.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-21171": {
+    "found_files": [
+      "sympy/sympy/printing/latex.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/latex.py::LatexPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/latex.py::LatexPrinter._print_SingularityFunction"
+    ]
+  },
+  "sphinx-doc__sphinx-8282": {
+    "found_files": [
+      "sphinx/setup.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": []
+  },
+  "django__django-14238": {
+    "found_files": [
+      "django/django/db/models/fields/__init__.py"
+    ],
+    "found_modules": [
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta"
+    ],
+    "found_functions": [
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta.__instancecheck__",
+      "django/django/db/models/fields/__init__.py::AutoFieldMeta.__subclasscheck__"
+    ]
+  },
+  "sympy__sympy-24102": {
+    "found_files": [
+      "sympy/sympy/parsing/mathematica.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser"
+    ],
+    "found_functions": [
+      "sympy/sympy/parsing/mathematica.py::MathematicaParser._get_tokenizer"
+    ]
+  },
+  "django__django-16046": {
+    "found_files": [
+      "django/django/utils/numberformat.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/utils/numberformat.py::format"
+    ]
+  },
+  "django__django-12470": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15498": {
+    "found_files": [
+      "django/django/views/static.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "django/django/views/static.py::was_modified_since"
+    ]
+  },
+  "django__django-11564": {
+    "found_files": [
+      "django/django/core/files/storage.py",
+      "django/django/templatetags/static.py"
+    ],
+    "found_modules": [
+      "django/django/core/files/storage.py::FileSystemStorage",
+      "django/django/templatetags/static.py::StaticNode"
+    ],
+    "found_functions": [
+      "django/django/core/files/storage.py::FileSystemStorage.__init__",
+      "django/django/core/files/storage.py::FileSystemStorage._clear_cached_properties",
+      "django/django/core/files/storage.py::FileSystemStorage.url",
+      "django/django/templatetags/static.py::StaticNode.url",
+      "django/django/templatetags/static.py::StaticNode.handle_simple"
+    ]
+  },
+  "pylint-dev__pylint-7114": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-15851": {
+    "found_files": [
+      "django/django/db/backends/postgresql/client.py"
+    ],
+    "found_modules": [
+      "django/django/db/backends/postgresql/client.py::DatabaseClient"
+    ],
+    "found_functions": [
+      "django/django/db/backends/postgresql/client.py::DatabaseClient.settings_to_cmd_args_env"
+    ]
+  },
+  "django__django-11620": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "astropy__astropy-14365": {
+    "found_files": [
+      "astropy/astropy/io/ascii/qdp.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "astropy/astropy/io/ascii/qdp.py::_line_type"
+    ]
+  },
+  "sympy__sympy-16503": {
+    "found_files": [
+      "sympy/sympy/printing/pretty/pretty.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter"
+    ],
+    "found_functions": [
+      "sympy/sympy/printing/pretty/pretty.py::PrettyPrinter._print_Sum"
+    ]
+  },
+  "sympy__sympy-23262": {
+    "found_files": [
+      "sympy/sympy/__init__.py",
+      "sympy/sympy/printing/lambdarepr.py"
+    ],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-13933": {
+    "found_files": [
+      "django/django/forms/models.py"
+    ],
+    "found_modules": [
+      "django/django/forms/models.py::ModelChoiceField"
+    ],
+    "found_functions": []
+  },
+  "sympy__sympy-19254": {
+    "found_files": [
+      "sympy/sympy/polys/factortools.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "sympy/sympy/polys/factortools.py::dup_zz_mignotte_bound",
+      "sympy/sympy/polys/factortools.py::dmp_zz_mignotte_bound"
+    ]
+  },
+  "django__django-11039": {
+    "found_files": [
+      "django/django/core/management/commands/sqlmigrate.py"
+    ],
+    "found_modules": [
+      "django/django/core/management/commands/sqlmigrate.py::Command"
+    ],
+    "found_functions": [
+      "django/django/core/management/commands/sqlmigrate.py::Command.handle"
+    ]
+  },
+  "scikit-learn__scikit-learn-25638": {
+    "found_files": [
+      "scikit-learn/sklearn/utils/multiclass.py"
+    ],
+    "found_modules": [],
+    "found_functions": [
+      "scikit-learn/sklearn/utils/multiclass.py::type_of_target"
+    ]
+  },
+  "sphinx-doc__sphinx-8721": {
+    "found_files": [
+      "sphinx/setup.py",
+      "sphinx/sphinx/ext/viewcode.py"
+    ],
+    "found_modules": [
+      "sphinx/setup.py::install_requires"
+    ],
+    "found_functions": [
+      "sphinx/sphinx/ext/viewcode.py::collect_pages"
+    ]
+  },
+  "sympy__sympy-23117": {
+    "found_files": [
+      "sympy/sympy/tensor/array/ndim_array.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray"
+    ],
+    "found_functions": [
+      "sympy/sympy/tensor/array/ndim_array.py::NDimArray.f"
+    ]
+  },
+  "django__django-13028": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "django__django-16400": {
+    "found_files": [
+      "django/django/contrib/contenttypes/models.py"
+    ],
+    "found_modules": [
+      "django/django/contrib/contenttypes/models.py::ContentTypeManager"
+    ],
+    "found_functions": [
+      "django/django/contrib/contenttypes/models.py::ContentTypeManager.get_for_model"
+    ]
+  },
+  "pylint-dev__pylint-7993": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "matplotlib__matplotlib-23562": {
+    "found_files": [],
+    "found_modules": [],
+    "found_functions": []
+  },
+  "sympy__sympy-20590": {
+    "found_files": [
+      "sympy/sympy/core/assumptions.py"
+    ],
+    "found_modules": [
+      "sympy/sympy/core/assumptions.py::ManagedProperties"
+    ],
+    "found_functions": [
+      "sympy/sympy/core/assumptions.py::ManagedProperties.__init__"
+    ]
+  },
+  "django__django-16379": {
+    "found_files": [
+      "django/django/core/cache/backends/filebased.py"
+    ],
+    "found_modules": [
+      "django/django/core/cache/backends/filebased.py::FileBasedCache"
+    ],
+    "found_functions": [
+      "django/django/core/cache/backends/filebased.py::FileBasedCache.has_key"
+    ]
+  }
+}
