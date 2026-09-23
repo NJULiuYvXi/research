@@ -1,7 +1,7 @@
 """GraphLocator 环境自检（WSL / Linux 版）。
 
 用法：
-    ./run.sh ../utils/linux/verify_env.py
+    ./run.sh ../tools/linux/verify_env.py
     # 或者
     PYTHONPATH=<code_root> .venv/bin/python verify_env.py
 """

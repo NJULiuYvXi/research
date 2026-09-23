@@ -87,7 +87,8 @@ research/
 ├── wiki/               # 知识库（概念、方法、工具经验）
 ├── src/                # 源码（当前：GraphLocator 复现环境）
 ├── test/               # 测试
-└── utils/              # 仓库级工具脚本
+├── utils/              # 团队后续开发的代码（公共模块 / 工具）
+└── tools/              # 辅助脚本（资料管理 / 文档生成 / 环境搭建，非项目源码）
     ├── fetch_refs.py / patch_refs.py / make_refs_index.py
     ├── collect_compared_papers.py / make_innovation_html.py
     ├── env_run.bat / keys.bat.example / requirements-noheavy.txt
@@ -109,7 +110,7 @@ research/
 | tree-sitter 语言库 | 官方包（48 种语言） | 自建（Python + Java） |
 | 适合 | 跑真数据集（ext4 快） | 改代码、看结果 |
 
-- Ubuntu：[`utils/linux/SETUP.md`](utils/linux/SETUP.md)
+- Ubuntu：[`tools/linux/SETUP.md`](tools/linux/SETUP.md)
 - Windows：[`docs/WINDOWS_SETUP.md`](docs/WINDOWS_SETUP.md)
 - 共有注意事项：[`docs/ENV_SETUP.md`](docs/ENV_SETUP.md)
 
@@ -124,7 +125,7 @@ research/
 
 ```bat
 :: Windows（在仓库根目录下）
-utils\env_run.bat verify_env.py
+tools\env_run.bat verify_env.py
 ```
 
 > ⚠️ `--repo_playground` 必须放在大盘（每个 issue 要 clone 一个仓库，全量跑几十 GB），路径不要带空格。

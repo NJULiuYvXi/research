@@ -1,7 +1,7 @@
 # 环境搭建总览（Windows 原生 / Ubuntu 两套）
 
 > 本仓库提供 **两套**可用环境，按需选择。
-> - Ubuntu 详细说明：[`../utils/linux/SETUP.md`](../utils/linux/SETUP.md)
+> - Ubuntu 详细说明：[`../tools/linux/SETUP.md`](../tools/linux/SETUP.md)
 > - Windows 详细说明：[`WINDOWS_SETUP.md`](WINDOWS_SETUP.md)
 
 ## 1. 我该用哪套？
@@ -22,7 +22,7 @@
 
 ```bash
 mkdir -p ~/gl-harness
-cp -r <仓库根>/utils/linux/. ~/gl-harness/
+cp -r <仓库根>/tools/linux/. ~/gl-harness/
 cd ~/gl-harness
 sed -i 's/\r$//' *.sh
 bash setup_ubuntu.sh
@@ -44,9 +44,9 @@ cp keys.env.example keys.env && vi keys.env
 在**仓库根目录**下（不是 `src\`）：
 
 ```bat
-utils\env_run.bat verify_env.py             :: 9/9 自检
-copy utils\keys.bat.example utils\keys.bat  :: 填 API Key
-utils\env_run.bat graphlocator.py --dataset_name swe_bench_lite --dataset_language python ^
+tools\env_run.bat verify_env.py             :: 9/9 自检
+copy tools\keys.bat.example tools\keys.bat  :: 填 API Key
+tools\env_run.bat graphlocator.py --dataset_name swe_bench_lite --dataset_language python ^
     --model_name gpt-4o-2024-11-20 --results_dir .\results\swe_lite ^
     --repo_playground D:\repo_playground
 ```
@@ -61,7 +61,7 @@ utils\env_run.bat graphlocator.py --dataset_name swe_bench_lite --dataset_langua
 2. **API Key 不是建图的必要条件**
    RDFS 构建、Phase I/II 之外的工具链、评测脚本都不需要 key。
    只有真正让 LLM 推理时才需要 `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`。
-   代码只读环境变量，**没有用 dotenv**，所以 key 要写在 `utils\keys.bat`（Windows）或 `utils/linux/keys.env`（Ubuntu），由入口脚本加载。
+   代码只读环境变量，**没有用 dotenv**，所以 key 要写在 `tools\keys.bat`（Windows）或 `tools/linux/keys.env`（Ubuntu），由入口脚本加载。
 
 3. **官方 README 有个笔误**
    跑 Multi-SWE-bench Java 那条命令写的是 `--dataset_language python`，应该是 `java`。

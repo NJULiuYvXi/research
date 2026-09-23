@@ -4,12 +4,12 @@
 > | 文中旧路径 | 现在的位置 |
 > | --- | --- |
 > | `code/` | `src/` |
-> | `env_run.bat` / `keys.bat.example` | `utils/` 下 |
-> | `linux/` | `utils/linux/` |
-> | `ts_build/` | `utils/ts_build/` |
+> | `env_run.bat` / `keys.bat.example` | `tools/` 下 |
+> | `linux/` | `tools/linux/` |
+> | `ts_build/` | `tools/ts_build/` |
 > | `papers_compared/` | `papers/compared/` |
-> | 顶层的精读/分析 `*.html`、`*.md` | `docs/` 下 |
-> | 顶层 `fetch_refs.py` 等脚本 | `utils/` 下 |
+> | 顶层的精读/分析 `*.html`、`*.md` | `docs/GraphLocator/` 下 |
+> | 顶层 `fetch_refs.py` 等脚本 | `tools/` 下 |
 
 # GraphLocator 在 Windows 上跑起来 —— 环境配置说明
 

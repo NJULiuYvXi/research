@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # ============================================================================
 #  GraphLocator 统一入口（Ubuntu / 任意 Linux / WSL）
-#  对应 Windows 下的 utils/env_run.bat
+#  对应 Windows 下的 tools/env_run.bat
 # ============================================================================
 #  用法：
 #      ./run.sh graphlocator.py --help
-#      ./run.sh ../utils/linux/verify_env.py       # Ubuntu 环境自检
+#      ./run.sh ../tools/linux/verify_env.py       # Ubuntu 环境自检
 #
 #  它会自动搞定三件事：
 #   1. 找到虚拟环境（兼容"仓库就在根目录""仓库在 ./src/ 或 ./code/ 下"几种布局）
@@ -31,7 +31,7 @@ find_repo_root() {
 
 if ! REPO_ROOT="$(find_repo_root "$SCRIPT_DIR")"; then
   echo "[ERROR] 从 $SCRIPT_DIR 向上找不到 graphlocator.py。" >&2
-  echo "        请把 run.sh 放在项目里，或先运行 bash utils/linux/setup_ubuntu.sh" >&2
+  echo "        请把 run.sh 放在项目里，或先运行 bash tools/linux/setup_ubuntu.sh" >&2
   exit 1
 fi
 REPO_PARENT="$(dirname "$REPO_ROOT")"
@@ -44,7 +44,7 @@ for cand in "$REPO_ROOT/.venv/bin/python" "$REPO_PARENT/.venv/bin/python" \
 done
 if [ -z "$PY" ]; then
   echo "[ERROR] 找不到虚拟环境。" >&2
-  echo "        先运行: bash utils/linux/setup_ubuntu.sh" >&2
+  echo "        先运行: bash tools/linux/setup_ubuntu.sh" >&2
   exit 1
 fi
 

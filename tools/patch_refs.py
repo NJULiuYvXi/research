@@ -27,7 +27,7 @@ import urllib.request
 import certifi
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-# 脚本位于 utils/ 下：向上找含 papers/ 的仓库根
+# 脚本位于 tools/ 下：向上找含 papers/ 的仓库根
 BASE = _HERE
 while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
     BASE = os.path.dirname(BASE)
