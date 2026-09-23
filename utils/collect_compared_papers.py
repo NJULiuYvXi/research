@@ -77,7 +77,7 @@ for n in CITED:
 
 # 顺手把对比文档本身也放进来，让文件夹自洽
 for extra in ["GraphLocator_创新点与可借鉴思路.html", "GraphLocator_创新点与可借鉴思路.md"]:
-    p = os.path.join(BASE, "docs", extra)
+    p = os.path.join(BASE, "docs", "GraphLocator", extra)
     if os.path.exists(p):
         shutil.copy2(p, os.path.join(DST, extra))
 

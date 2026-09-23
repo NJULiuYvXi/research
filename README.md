@@ -1,110 +1,107 @@
-# GraphLocator 研究（基于图模型强化 LLM Agent 的代码仓库理解）
+# 图模型 × LLM Agent × 代码仓库理解
 
-> 让 LLM Agent 先「看懂仓库的图」，再「推理出问题的因」——从 Issue 精准定位到需要修改的代码。
+> 用图结构强化 LLM Agent 对代码仓库的理解 —— 让它先「看懂仓库的图」，再「在图上推理、定位、动手」。
 
-本仓库是「基于图模型的 LLM Agent 代码仓库理解」方向的共享协作仓，沉淀论文精读、方法分析、实验数据、复现环境与工具脚本。
+本仓库是「基于图模型的 LLM Agent 代码仓库理解」方向的**研究协作仓**：沉淀该方向的论文资料、方法分析、实验数据、复现代码与工具脚本。
 
-- **对标论文**：*GraphLocator: Graph-guided Causal Reasoning for Issue Localization*（arXiv:2512.22469，北大 + 字节）
-- **官方代码**：<https://github.com/oceaneLIU/GraphLocator>
+- **研究主题**：图结构（依赖图 / 调用图 / 结构图）如何表示代码仓库，以及如何用它强化 LLM Agent 的理解与操作能力
+- **当前重点**：精读并复现 **GraphLocator**（arXiv:2512.22469）—— 见 [`docs/GraphLocator/`](docs/GraphLocator/)
 - **仓库维护**：[@NJULiuYvXi](https://github.com/NJULiuYvXi)、[@ztluck78](https://github.com/ztluck78)
 - **协作规范**：见 [`AGENTS.md`](AGENTS.md)
 
 ---
 
-## 一、研究背景
+## 一、研究方向与问题
 
-### 1.1 问题：Issue 定位
+### 1.1 为什么要「用图」
 
-给定一条自然语言 Issue（如「用 `--flag` 跑会崩」），在真实仓库中找出**真正需要修改的文件 / 函数**，是自动化修 bug（SWE-bench 类任务）的第一步，也是最关键的一步。
+LLM 做软件工程任务（Issue 定位、代码修改、测试生成）时，面临三个硬约束：
 
-### 1.2 现有做法的两个死角
+1. **上下文有限**：真实仓库动辄几千上万文件，不可能整仓塞进上下文；
+2. **结构信息丢失**：扁平的文本切片 / 向量检索丢掉了代码之间最关键的**调用、继承、import、包含**等结构关系；
+3. **幻觉与漂移**：没有约束的自由探索或自由生成，容易产出「看着相关其实无关」的代码。
 
-| 路线 | 代表 | 问题 |
-| --- | --- | --- |
-| 扁平相似度检索 | SWERank 等 | 只看「代码块和 Issue 语义像不像」，捞回一堆相关但无关的噪声 |
-| 自由 Agent 探索 | LocAgent 等 | 让 LLM 在仓库里乱逛，注意力涣散、因果链断裂，多跳追不到根因 |
+**图**恰好是仓库的一种天然、可压缩、可扩展的表示：把仓库抽象成节点（文件 / 类 / 函数）与边（依赖关系），就能在**有限的 token 预算里保留结构**，并给 LLM 的推理提供一张**可校验的地图**。
 
-### 1.3 我们的思路：先建图，再推理
+### 1.2 该方向绕不开的几个问题
 
-**把「仓库理解」变成「在图上做因果溯因」**：
-
-1. 先用**静态分析**（tree-sitter）把仓库结构抽象成一张确定性的依赖图 —— 客观、零 LLM、可缓存；
-2. 再让 **LLM 在这张图上**做受限的因果推理，逐步逼近根因代码。
-
----
-
-## 二、核心方法：RDFS + CIG 两阶段
-
-### 2.1 RDFS：仓库依赖图（地图）
-
-- **怎么来**：tree-sitter 解析 AST + 静态分析（import / 继承 / 调用），构建 **文件 → 类 → 函数** 的分层异构图；层内是依赖，跨层是包含。
-- **特点**：纯静态、**零 LLM**、确定性、可缓存，一次建好供后续两阶段共用。
-- **作用**：回答「这个仓库长什么样」。它是 LLM 推理的**假设空间边界**——每个候选代码都必须是图里真实存在的节点，从根上压制幻觉。
-
-### 2.2 Phase I：症状顶点定位（SearchAgent）
-
-- LLM 带着 `search_vertex / search_edge / finish` 工具，在 RDFS 上自主搜索，把「Issue 描述的现象」对齐到**具体代码顶点**，得到种子位置（症状集合）。
-- 这一步只保证**语义对齐**，不保证是根因。
-
-### 2.3 Phase II：因果溯因（CausalAgent + dynamic CIG）
-
-- LLM 生成「子问题」作为因子，接地（φ）到 RDFS 顶点，并给因子间的因果边打概率 ψ，形成 **CIG（因果 Issue 图）**。
-- 循环（最多 20 轮）：优先级队列取 ψ 最大的因子 → 沿 RDFS 取一跳邻居作为新观测 → 结合「Issue + 当前 CIG + 新观测」让 LLM 判断「这些是不是它的原因」→ 加因子 / 改 ψ。CIG 由此动态生长。
-- **关键设计**：ψ 只用于**决定探索顺序**（优先级队列），不参与最终答案打分；最终结果由所有节点挂接的代码实体**并集**给出。
-
-### 2.4 输出与评测
-
-汇总 CIG 各节点接地的代码，输出**文件 / 模块 / 函数**三层定位结果，按 top-k 命中率评测（recall / F1 / SuccLoc）。
-
-### 2.5 实验规模（论文）
-
-| 数据集 | 规模 | 语言 |
-| --- | --- | --- |
-| SWE-bench Lite | 300 | Python |
-| LocBench | 559 | Python |
-| Multi-SWE-bench | 128 | Java |
-
-对比基线：SWERank-Small / Large、Agentless、LocAgent、CoSIL。全量数据见 [`docs/table2_full_data.md`](docs/table2_full_data.md)。
+| 问题 | 具体要回答什么 |
+| --- | --- |
+| **表示** | 仓库该抽成什么图？粒度（文件 / 类 / 函数）、边类型、跨语言、增量更新 |
+| **注入** | 图怎么给到 Agent？当检索索引、当导航空间、还是当推理的约束骨架 |
+| **推理** | 如何在图上组织多跳、回溯、因果式的推理，而不是一次性相似度匹配 |
+| **可信** | 如何抑制幻觉、让每一步都落在真实代码上 |
+| **成本** | 图构建（静态 vs 动态）、探索预算、token 消耗的权衡 |
 
 ---
 
-## 三、仓库结构
+## 二、技术路线（方向视角）
+
+按「图上的一条流水线」来切分，当前主流工作大致落在下面几个环节：
+
+| 环节 | 做什么 | 相关代表工作（见 `papers/`） |
+| --- | --- | --- |
+| 图构建 | 用 tree-sitter 等做静态分析，抽取依赖 / 调用关系 | GraphLocator（RDFS）、RepoGraph |
+| 图检索 | 在图上做相似度、传播或排序，缩小候选集 | SWERank、RepoGraph |
+| 图引导推理 | 让 LLM 沿图做多跳 / 因果式推理，逐步逼近根因 | GraphLocator（CIG）、CoSIL |
+| Agent 图导航 | 把图当作 agent 的动作空间，边探索边收敛 | LocAgent |
+
+> 具体做法、优缺点与可借鉴点，见 [`docs/GraphLocator/`](docs/GraphLocator/) 下的精读与对比分析。
+
+---
+
+## 三、当前进展：GraphLocator 精读与复现
+
+GraphLocator 是本方向一个「把静态依赖图 + LLM 因果推理」结合得比较完整的样本：先用静态分析建**仓库依赖图（RDFS）**当世界模型，再让 LLM 在其上构建**因果溯因图（CIG）**，两阶段完成 Issue → 根因代码的定位。
+
+围绕它已完成的工作：
+
+| 产物 | 位置 |
+| --- | --- |
+| 论文 16 节精读（含手绘架构图 + 实验数据） | [`docs/GraphLocator/GraphLocator_论文精读.html`](docs/GraphLocator/GraphLocator_论文精读.html) |
+| 创新点与可借鉴思路（对标 44 篇引用文献） | [`docs/GraphLocator/GraphLocator_创新点与可借鉴思路.html`](docs/GraphLocator/GraphLocator_创新点与可借鉴思路.html) |
+| 论文 Tab.2 全量实验数据 + baseline 清单 | [`docs/GraphLocator/table2_full_data.md`](docs/GraphLocator/table2_full_data.md) |
+| 论文全文提取文本 | [`docs/GraphLocator/paper_raw.txt`](docs/GraphLocator/paper_raw.txt) |
+| 官方代码复现环境（含 Windows 补丁） | [`src/`](src/) |
+| 参考文献全量包 + 索引 | [`papers/`](papers/) |
+
+**实验规模**（论文）：SWE-bench Lite（300，Python）、LocBench（559，Python）、Multi-SWE-bench（128，Java）；对比基线 SWERank-Small/Large、Agentless、LocAgent、CoSIL。
+
+---
+
+## 四、仓库结构
 
 ```
 research/
-├── README.md           # 本文件：项目总说明
-├── AGENTS.md           # Agent 协作规范（命名、提交、平台约束）
+├── README.md           # 本文件：方向总说明
+├── AGENTS.md           # 协作规范（目录职责、命名、提交规范）
 ├── docs/               # 共享文档
-│   ├── GraphLocator_论文精读.html          # 论文 16 节精读（含手绘架构图 + 实验数据）
-│   ├── GraphLocator_创新点与可借鉴思路.html # 对标 44 篇引用文献的创新点分析
-│   ├── GraphLocator_创新点与可借鉴思路.md   # 同上（Markdown 版）
-│   ├── table2_full_data.md                # 论文 Tab.2 全量数据 + baseline 清单
-│   ├── WINDOWS_SETUP.md                   # Windows 原生环境搭建与踩坑
-│   ├── ENV_SETUP.md                       # 两套环境总览与注意事项
-│   ├── paper_raw.txt                      # 论文全文提取文本
-│   └── minutes/                           # 会议纪要（MINUTES-YYYYMMDD[-slug].md）
-├── papers/             # 论文资料
-│   ├── README.md                  # 索引表（已下载 / 按主题分组 / 未拿到）
-│   ├── refs.json / refs_raw.json  # 参考文献元数据
-│   ├── *.pdf                      # 引用论文全量包
-│   └── compared/                  # 创新点对比中实际引用的论文 + 角色说明
+│   ├── GraphLocator/   # 当前重点：单篇精读 + 分析 + 数据
+│   ├── ENV_SETUP.md    # 两套环境总览与注意事项
+│   ├── WINDOWS_SETUP.md# Windows 原生环境搭建与踩坑
+│   └── minutes/        # 会议纪要（MINUTES-YYYYMMDD[-slug].md）
+├── papers/             # 论文资料库
+│   ├── README.md / refs.json / refs_raw.json
+│   ├── *.pdf           # 引用论文全量包
+│   └── compared/       # 重点对比 / 对标论文子集
 ├── wiki/               # 知识库（概念、方法、工具经验）
-├── src/                # 源码：GraphLocator 复现环境（含 Windows 补丁）
+├── src/                # 源码（当前：GraphLocator 复现环境）
 ├── test/               # 测试
 └── utils/              # 仓库级工具脚本
-    ├── fetch_refs.py / patch_refs.py / make_refs_index.py   # 论文批量下载与索引
-    ├── collect_compared_papers.py                            # 抽取对比论文子集
-    ├── make_innovation_html.py                               # 生成创新点分析 HTML
-    ├── env_run.bat / keys.bat.example                        # Windows 运行入口
-    ├── linux/                                                # Ubuntu 环境脚本
-    └── ts_build/                                             # Windows tree-sitter 语言库构建工程
+    ├── fetch_refs.py / patch_refs.py / make_refs_index.py
+    ├── collect_compared_papers.py / make_innovation_html.py
+    ├── env_run.bat / keys.bat.example / requirements-noheavy.txt
+    ├── linux/          # Ubuntu 环境脚本
+    └── ts_build/       # Windows tree-sitter 语言库构建工程
 ```
+
+> 约定：`docs/` 下**每个研究主题一个子目录**（如 `GraphLocator/`），新增论文 / 子课题时照此扩展。
 
 ---
 
-## 四、快速开始
+## 五、快速开始
 
-### 4.1 环境（二选一）
+### 5.1 环境（二选一）
 
 | | **Ubuntu（推荐跑数据集）** | **Windows 原生（已装好）** |
 | --- | --- | --- |
@@ -114,9 +111,9 @@ research/
 
 - Ubuntu：[`utils/linux/SETUP.md`](utils/linux/SETUP.md)
 - Windows：[`docs/WINDOWS_SETUP.md`](docs/WINDOWS_SETUP.md)
-- 两套环境共有的注意事项：[`docs/ENV_SETUP.md`](docs/ENV_SETUP.md)
+- 共有注意事项：[`docs/ENV_SETUP.md`](docs/ENV_SETUP.md)
 
-### 4.2 跑一次定位
+### 5.2 跑一次定位
 
 ```bash
 # Ubuntu（在安装目标 ~/GraphLocator 下）
@@ -135,7 +132,7 @@ utils\env_run.bat verify_env.py
 
 ---
 
-## 五、协作与规范
+## 六、协作与规范
 
 - 协作规则（目录职责、命名、提交规范、平台约束）见 [`AGENTS.md`](AGENTS.md)；
 - 大文件（实验数据、轨迹包）不上 GitHub，走南大网盘；
@@ -143,10 +140,9 @@ utils\env_run.bat verify_env.py
 
 ---
 
-## 六、参考资料
+## 七、参考资料
 
-- GraphLocator 论文：arXiv:2512.22469（全文文本见 [`docs/paper_raw.txt`](docs/paper_raw.txt)）
-- 论文精读页：[`docs/GraphLocator_论文精读.html`](docs/GraphLocator_论文精读.html)
-- 创新点与可借鉴思路：[`docs/GraphLocator_创新点与可借鉴思路.html`](docs/GraphLocator_创新点与可借鉴思路.html)
+- GraphLocator 论文：arXiv:2512.22469
+- 精读与分析：[`docs/GraphLocator/`](docs/GraphLocator/)
 - 参考文献全量包：[`papers/README.md`](papers/README.md)
 - 官方代码仓库：<https://github.com/oceaneLIU/GraphLocator>

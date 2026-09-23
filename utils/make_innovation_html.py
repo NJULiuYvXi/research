@@ -12,8 +12,8 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = _HERE
 while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
     BASE = os.path.dirname(BASE)
-SRC = os.path.join(BASE, "docs", "GraphLocator_论文精读.html")
-OUT = os.path.join(BASE, "docs", "GraphLocator_创新点与可借鉴思路.html")
+SRC = os.path.join(BASE, "docs", "GraphLocator", "GraphLocator_论文精读.html")
+OUT = os.path.join(BASE, "docs", "GraphLocator", "GraphLocator_创新点与可借鉴思路.html")
 
 style = re.search(r"<style>.*?</style>", io.open(SRC, encoding="utf-8").read(), re.S).group(0)
 
