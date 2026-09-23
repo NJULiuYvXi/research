@@ -7,7 +7,7 @@
 > | `env_run.bat` / `keys.bat.example` | `tools/` 下 |
 > | `linux/` | `tools/linux/` |
 > | `ts_build/` | `tools/ts_build/` |
-> | `papers_compared/` | `papers/compared/` |
+> | `papers_compared/` | `sources/papers/compared/` |
 > | 顶层的精读/分析 `*.html`、`*.md` | `docs/GraphLocator/` 下 |
 > | 顶层 `fetch_refs.py` 等脚本 | `tools/` 下 |
 

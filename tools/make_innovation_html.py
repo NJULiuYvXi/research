@@ -8,9 +8,9 @@ import os
 import re
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-# 脚本位于 tools/ 下：向上找含 papers/ 的仓库根
+# 脚本位于 tools/ 下：向上找含 sources/ 的仓库根
 BASE = _HERE
-while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "sources")):
     BASE = os.path.dirname(BASE)
 SRC = os.path.join(BASE, "docs", "GraphLocator", "GraphLocator_论文精读.html")
 OUT = os.path.join(BASE, "docs", "GraphLocator", "GraphLocator_创新点与可借鉴思路.html")

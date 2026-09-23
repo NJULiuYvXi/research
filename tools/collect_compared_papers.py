@@ -9,11 +9,11 @@ import os
 import shutil
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-# 脚本位于 tools/ 下：向上找含 papers/ 的仓库根
+# 脚本位于 tools/ 下：向上找含 sources/ 的仓库根
 BASE = _HERE
-while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "sources")):
     BASE = os.path.dirname(BASE)
-SRC = os.path.join(BASE, "papers")
+SRC = os.path.join(BASE, "sources", "papers")
 DST = os.path.join(SRC, "compared")
 os.makedirs(DST, exist_ok=True)
 
