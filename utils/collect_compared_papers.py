@@ -8,9 +8,13 @@ import json
 import os
 import shutil
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# 脚本位于 utils/ 下：向上找含 papers/ 的仓库根
+BASE = _HERE
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+    BASE = os.path.dirname(BASE)
 SRC = os.path.join(BASE, "papers")
-DST = os.path.join(BASE, "papers_compared")
+DST = os.path.join(SRC, "compared")
 os.makedirs(DST, exist_ok=True)
 
 rows = json.load(io.open(os.path.join(SRC, "refs.json"), encoding="utf-8"))
@@ -73,7 +77,7 @@ for n in CITED:
 
 # 顺手把对比文档本身也放进来，让文件夹自洽
 for extra in ["GraphLocator_创新点与可借鉴思路.html", "GraphLocator_创新点与可借鉴思路.md"]:
-    p = os.path.join(BASE, extra)
+    p = os.path.join(BASE, "docs", extra)
     if os.path.exists(p):
         shutil.copy2(p, os.path.join(DST, extra))
 

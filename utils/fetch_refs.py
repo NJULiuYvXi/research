@@ -28,7 +28,11 @@ from difflib import SequenceMatcher
 
 import certifi
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# 脚本位于 utils/ 下：向上找含 papers/ 的仓库根
+BASE = _HERE
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+    BASE = os.path.dirname(BASE)
 PAPERS = os.path.join(BASE, "papers")
 os.makedirs(PAPERS, exist_ok=True)
 
@@ -123,7 +127,7 @@ def download_pdf(arxiv_id, path):
 
 
 def main():
-    items = json.load(io.open(os.path.join(BASE, "refs_raw.json"), encoding="utf-8"))
+    items = json.load(io.open(os.path.join(PAPERS, "refs_raw.json"), encoding="utf-8"))
     out = []
 
     for n, body in items:

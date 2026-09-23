@@ -155,7 +155,7 @@ else
   echo "    克隆 $REPO_URL -> $TARGET"
   if ! git clone --depth 1 "$REPO_URL" "$TARGET"; then
     die "克隆失败。GitHub 连不上就先在 Ubuntu 里配代理，或用本地副本：
-    SRC_DIR=/mnt/c/Users/a/WorkBuddy/2026-09-15-15-04-12/GraphLocator/code bash setup_ubuntu.sh"
+    SRC_DIR=/mnt/c/Users/a/WorkBuddy/2026-09-15-15-04-12/GraphLocator/src bash setup_ubuntu.sh"
   fi
 fi
 ok "代码就绪 -> $TARGET"

@@ -7,9 +7,13 @@ import io
 import os
 import re
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(BASE, "GraphLocator_论文精读.html")
-OUT = os.path.join(BASE, "GraphLocator_创新点与可借鉴思路.html")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# 脚本位于 utils/ 下：向上找含 papers/ 的仓库根
+BASE = _HERE
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+    BASE = os.path.dirname(BASE)
+SRC = os.path.join(BASE, "docs", "GraphLocator_论文精读.html")
+OUT = os.path.join(BASE, "docs", "GraphLocator_创新点与可借鉴思路.html")
 
 style = re.search(r"<style>.*?</style>", io.open(SRC, encoding="utf-8").read(), re.S).group(0)
 

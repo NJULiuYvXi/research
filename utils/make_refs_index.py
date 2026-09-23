@@ -5,7 +5,11 @@ import json
 import os
 import re
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# 脚本位于 utils/ 下：向上找含 papers/ 的仓库根
+BASE = _HERE
+while BASE != os.path.dirname(BASE) and not os.path.isdir(os.path.join(BASE, "papers")):
+    BASE = os.path.dirname(BASE)
 PAPERS = os.path.join(BASE, "papers")
 
 # 已知不是「可下载论文」或没有免费版的条目（人工核对后标注）

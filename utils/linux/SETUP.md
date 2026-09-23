@@ -1,3 +1,16 @@
+> ⚠️ **路径说明（2026-09-23 仓库重组后）**
+> 本文件记录的是重组**之前**的操作过程，文中旧路径请按下表对照：
+>
+> | 文中旧路径 | 现在的位置 |
+> | --- | --- |
+> | `code/` | `src/` |
+> | `env_run.bat` / `keys.bat.example` | `utils/` 下 |
+> | `linux/` | `utils/linux/` |
+> | `ts_build/` | `utils/ts_build/` |
+> | `papers_compared/` | `papers/compared/` |
+> | 顶层的精读/分析 `*.html`、`*.md` | `docs/` 下 |
+> | 顶层 `fetch_refs.py` 等脚本 | `utils/` 下 |
+
 # 在 WSL / Ubuntu 上跑 GraphLocator
 
 > 这是**推荐路线**：官方支持 Linux，`languages-linux-x86_64.so` 直接用，**不需要任何补丁**，

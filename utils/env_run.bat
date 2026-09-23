@@ -1,15 +1,17 @@
 @echo off
 setlocal
-set "ROOT=%~dp0"
+rem This file lives in utils\ ; ROOT = repository root (one level up)
+set "HERE=%~dp0"
+set "ROOT=%HERE%..\"
 set "PY=C:\Users\a\.workbuddy\binaries\python\envs\graphlocator\Scripts\python.exe"
 if not exist "%PY%" goto :nopy
 
-if exist "%ROOT%keys.bat" call "%ROOT%keys.bat"
+if exist "%HERE%keys.bat" call "%HERE%keys.bat"
 
-set "PYTHONPATH=%ROOT%code;%PYTHONPATH%"
+set "PYTHONPATH=%ROOT%src;%PYTHONPATH%"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
-cd /d "%ROOT%code"
+cd /d "%ROOT%src"
 
 "%PY%" %*
 endlocal
@@ -18,5 +20,5 @@ exit /b %errorlevel%
 :nopy
 echo [ERROR] venv python not found:
 echo         C:\Users\a\.workbuddy\binaries\python\envs\graphlocator\Scripts\python.exe
-echo Rebuild it with the instructions in WINDOWS_SETUP.md
+echo Rebuild it with the instructions in docs\WINDOWS_SETUP.md
 exit /b 1

@@ -1,9 +1,9 @@
 """GraphLocator 环境自检（WSL / Linux 版）。
 
 用法：
-    ./run.sh verify_env.py
+    ./run.sh ../utils/linux/verify_env.py
     # 或者
-    PYTHONPATH=<repo_root> .venv/bin/python verify_env.py
+    PYTHONPATH=<code_root> .venv/bin/python verify_env.py
 """
 import os
 import sys
@@ -130,7 +130,15 @@ def t_eval_metric():
 
 @check("数据集文件是否齐全")
 def t_datasets():
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # 定位代码根（含 graphlocator.py 的目录；兼容 ./src/ 与 ./code/ 布局）
+    here = os.path.dirname(os.path.abspath(__file__))
+    while here != os.path.dirname(here):
+        if os.path.isfile(os.path.join(here, "graphlocator.py")):
+            break
+        if os.path.isfile(os.path.join(here, "src", "graphlocator.py")):
+            here = os.path.join(here, "src")
+            break
+        here = os.path.dirname(here)
     want = ["swe_bench_lite.jsonl", "locbench.jsonl", "multi_swe_bench_java.jsonl",
             "swe_bench_lite_gt_entities_3levels.json",
             "locbench_gt_entities_3levels.json",

@@ -8,7 +8,7 @@ __pycache__/
 # --- 本地密钥（真实密钥文件绝不提交；.example 模板保留）---
 keys.bat
 keys.env
-linux/keys.env
+utils/linux/keys.env
 .env
 
 # --- 虚拟环境 ---
@@ -21,6 +21,9 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- 本地 Agent 工具记忆（WorkBuddy），不入共享仓 ---
+.workbuddy/
 
 # --- 日志 / 临时文件 ---
 *.log
