@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面向仓库级软件工程的表示与探索方法研究进展 · 组会汇报</title>
+<style>
+:root{
+  --bg:#f4f5f8; --card:#ffffff; --ink:#111620; --ink2:#4e5566; --ink3:#868d9e;
+  --line:#e2e5ec; --line2:#cbd1dd;
+  --blue:#2557c7; --blue-bg:#eaf0fb; --blue-line:#c4d3ee;
+  --teal:#0d6e5c; --teal-bg:#e4f3ef; --teal-line:#b4dcd2;
+  --violet:#5b3fbe; --violet-bg:#eeebfb; --violet-line:#d3caf3;
+  --amber:#8a5a0b; --amber-bg:#fbf2e2; --amber-line:#eedab0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:13px;background:#eff1f6;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.wrap{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto;padding:0 24px 90px}
+nav.toc{position:sticky;top:22px;flex:0 0 244px;width:244px;max-height:calc(100vh - 44px);overflow-y:auto;
+  padding:18px 8px 18px 0;font-size:13px}
+nav.toc .ttl{font-size:11px;letter-spacing:.16em;color:var(--ink3);font-weight:700;margin:0 0 12px 14px}
+nav.toc a{display:block;padding:5px 10px 5px 14px;color:var(--ink2);border-left:2px solid transparent;border-radius:0 4px 4px 0;line-height:1.5}
+nav.toc a:hover{background:#e9ecf3;text-decoration:none;color:var(--ink)}
+nav.toc a.sub{padding-left:28px;font-size:12.5px;color:var(--ink3)}
+nav.toc a.active{color:var(--blue);border-left-color:var(--blue);background:var(--blue-bg);font-weight:600}
+main{flex:1 1 auto;min-width:0;max-width:1040px}
+
+/* 封面 */
+header.cover{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 44px 34px;margin:28px 0 24px}
+.cover .kicker{font-size:11.5px;letter-spacing:.18em;color:var(--ink3);font-weight:700;margin:0 0 16px}
+.cover h1{font-size:30px;line-height:1.4;margin:0 0 10px;font-weight:700;letter-spacing:-.005em}
+.cover h2{font-size:16px;line-height:1.6;margin:0 0 24px;font-weight:400;color:var(--ink2)}
+.cover .hr{height:1px;background:var(--line);margin:0 0 20px}
+.cover dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;font-size:13.5px}
+.cover dt{color:var(--ink3);font-size:12px;letter-spacing:.04em;margin:0 0 2px}
+.cover dd{margin:0;color:var(--ink)}
+.cover .kw{margin-top:22px;font-size:13px;color:var(--ink2)}
+.cover .kw span{display:inline-block;border:1px solid var(--line2);border-radius:3px;padding:2px 9px;margin:3px 6px 3px 0;font-size:12.5px;color:var(--ink2)}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 40px;margin:0 0 24px}
+section>h2{font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:-.005em}
+section>h2 .no{color:var(--ink3);font-family:var(--mono);font-size:15px;margin-right:10px}
+.lede{color:var(--ink2);margin:0 0 26px;font-size:14.5px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:32px 0 10px;font-weight:700}
+h3:first-of-type{margin-top:8px}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--ink)}
+p{margin:0 0 14px;text-align:justify}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 8px}
+li::marker{color:var(--ink3)}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px solid var(--line2)}
+
+/* 来源标注 */
+.src-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;
+  border-radius:3px;padding:0 6px;margin-left:5px;vertical-align:1.5px;border:1px solid}
+.t1{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-line)}
+.t2{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+.t3{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.notebox{border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:18px 0;background:#fafbfd;font-size:14px}
+.notebox .h{font-weight:700;font-size:13.5px;margin:0 0 6px;color:var(--ink)}
+.notebox p:last-child{margin-bottom:0}
+.notebox.key{border-color:var(--blue-line);background:#f7f9fe}
+.notebox.key .h{color:var(--blue)}
+.notebox.warn{border-color:var(--amber-line);background:#fdfaf4}
+.notebox.warn .h{color:var(--amber)}
+.notebox.ok{border-color:var(--teal-line);background:#f6fbf9}
+.notebox.ok .h{color:var(--teal)}
+
+.quote{background:#f6f7fa;border-left:3px solid #9aa1b0;border-radius:0 8px 8px 0;padding:13px 18px;margin:16px 0 0;
+  font-family:var(--mono);font-size:12.6px;line-height:1.75;color:#2a3040}
+.quote::before{content:"原文摘录";display:block;font-size:10.5px;letter-spacing:.14em;color:#9aa1b0;font-weight:700;margin-bottom:8px}
+.quote b{background:#fff0c2;font-weight:400}
+.qsrc{font-size:12.5px;color:var(--ink3);margin:6px 0 20px;display:block}
+
+.tw{overflow-x:auto;margin:18px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65}
+th{background:#f6f7fa;font-weight:700;color:var(--ink2);font-size:12.2px;letter-spacing:.02em;border-bottom:1px solid var(--line2)}
+tbody tr:hover{background:#fafbfe}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12.6px;white-space:nowrap}
+.cap{font-size:12.5px;color:var(--ink3);margin:-14px 0 22px}
+
+.fig{margin:22px 0 6px}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:12.5px;color:var(--ink3);margin:10px 0 24px;text-align:center}
+
+.rw{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.rw:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.rw h3{margin-top:0}
+.rw .meta{font-size:12.5px;color:var(--ink3);font-family:var(--mono);margin:0 0 10px}
+
+footer{max-width:1040px;margin:0 auto;padding:10px 40px 70px;color:var(--ink3);font-size:12.6px;line-height:1.85}
+footer h4{color:var(--ink2);font-size:13px;margin:18px 0 8px}
+ol.ref{padding-left:24px;font-size:12.8px;color:var(--ink2)}
+ol.ref li{margin-bottom:9px}
+@media (max-width:1020px){
+  nav.toc{display:none}
+  .wrap{padding:0 16px 70px}
+  section{padding:24px 20px}
+  header.cover{padding:28px 22px}
+  .cover h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <p class="ttl">汇报目录</p>
+  <a href="#s0">摘要</a>
+  <a href="#s1">一、研究背景与问题定义</a>
+  <a href="#s2">二、SeeRepo 的定稿状态与补充结果</a>
+  <a href="#s3">三、并行路线：FastContext</a>
+  <a href="#s4">四、直接后继：RepoAtlas</a>
+  <a href="#s5">五、同赛道其他工作</a>
+  <a href="#s6">六、评测层面的反思</a>
+  <a href="#s7">七、方法横向对比</a>
+  <a href="#s8">八、相关工作综述</a>
+  <a class="sub" href="#rw1">8.1 图结构表示</a>
+  <a class="sub" href="#rw2">8.2 视觉与多模态表示</a>
+  <a class="sub" href="#rw3">8.3 探索职责分离</a>
+  <a class="sub" href="#rw4">8.4 检索与探索结构</a>
+  <a class="sub" href="#rw5">8.5 执行行为表示</a>
+  <a class="sub" href="#rw6">8.6 记忆表示</a>
+  <a class="sub" href="#rw7">8.7 评测基准</a>
+  <a href="#s9">九、待验证问题与后续计划</a>
+  <a href="#s10">十、参考文献</a>
+</nav>
+
+<main>
+
+<header class="cover">
+  <p class="kicker">GROUP MEETING · LITERATURE TRACKING REPORT</p>
+  <h1>面向仓库级软件工程的表示与探索方法研究进展</h1>
+  <h2>以 SeeRepo 为中心的工作追踪与相关工作梳理</h2>
+  <div class="hr"></div>
+  <dl>
+    <div><dt>汇报主题</dt><dd>视觉与多模态仓库表示方向的最新进展</dd></div>
+    <div><dt>汇报人</dt><dd>（待填写）</dd></div>
+    <div><dt>汇报日期</dt><dd>2026 年 9 月 29 日</dd></div>
+    <div><dt>追踪时间窗</dt><dd>2026 年 5 月 — 2026 年 9 月</dd></div>
+    <div><dt>核心论文</dt><dd>SeeRepo（ASE 2026）</dd></div>
+    <div><dt>涉及文献</dt><dd>17 篇（其中预印本 6 篇）</dd></div>
+  </dl>
+  <p class="kw">关键词：
+    <span>仓库级代码理解</span><span>多模态表示</span><span>Agent 上下文工程</span>
+    <span>仓库探索</span><span>故障定位</span><span>SWE-bench</span>
+  </p>
+</header>
+
+<!-- ===== 摘要 ===== -->
+<section id="s0">
+  <h2><span class="no">00</span>摘要</h2>
+  <p class="lede">本页汇总对 SeeRepo 一文的追踪结果，并梳理其所属研究方向的并行工作与后续进展。</p>
+
+  <p>SeeRepo（论文题名 <em>LLM Agents Can See Code Repositories</em>）于 2026 年 6 月首次公开，
+  同年 8 月更新为定稿版本，已被 <strong>ASE 2026 主会录用</strong>。该工作首次系统性地考察了
+  「将代码仓库以视觉形式呈现给多模态大模型」这一设问，其核心结论为：
+  <strong>纯视觉表示会同时降低准确率并抬高成本，但将结构图作为文本接口的补充模态，可在准确率不降的前提下降低输入开销。</strong></p>
+
+  <p>在追踪过程中发现三个值得关注的事实。其一，SeeRepo 的直接后继工作已经出现
+  （RepoAtlas，2026 年 9 月），针对 SeeRepo 提出的两个遗留问题给出改进方案。其二，
+  <strong>SeeRepo 与 FastContext 存在共同作者</strong>（上海交通大学 Yuling Shi、Xiaodong Gu），
+  两篇论文于 2026 年 6 月同期提交，但针对同一瓶颈提出了方向相反的解决方案：
+  前者改变表示形式，后者改变系统职责划分。其三，评测层面的工作（SWE-Cycle）指出，
+  当前包含 SeeRepo 在内的一批方法均在预配置环境中评测，可能系统性高估了实际自主能力。</p>
+
+  <div class="notebox key">
+    <p class="h">本次汇报的主要结论</p>
+    <p>围绕「仓库规模超出上下文预算」这一瓶颈，2026 年已形成三条并行技术路线：
+    <strong>改进表示形式</strong>（SeeRepo、RepoAtlas）、
+    <strong>分离探索职责</strong>（FastContext）、
+    <strong>重构探索结构</strong>（LARGER、领域并行探索）。
+    三者在实验口径、成本结构和训练需求上差异显著，目前尚无统一的横向对照实验。</p>
+  </div>
+</section>
+
+<!-- ===== 一 ===== -->
+<section id="s1">
+  <h2><span class="no">01</span>研究背景与问题定义</h2>
+  <p class="lede">仓库级软件工程任务的核心约束，以及现有方法在该约束下的取舍。</p>
+
+  <h3>1.1 问题来源</h3>
+  <p>以 SWE-bench 系列为代表的仓库级任务要求智能体在真实代码库中完成故障定位、补丁生成与验证。
+  此类任务的规模远超模型的上下文预算：据 FastContext 对 SWE-bench Multilingual 上 300 条执行轨迹的统计，
+  读文件与代码搜索两类操作占全部工具调用轮次的 56.2%，消耗主模型 46.5% 的 token，
+  且智能体平均需要到第 8.47 轮才开始首次代码编辑 <span class="src-tag t2">官方来源</span>。
+  换言之，超过一半的推理开销被用于「定位相关代码」这一前置步骤。</p>
+
+  <h3>1.2 现有方法的取舍</h3>
+  <p>针对上述约束，既有工作可归纳为三种应对策略：</p>
+  <ul>
+    <li><strong>压缩表示</strong>：以函数签名为单位构造仓库索引，按引用频次排序后填充 token 预算。</li>
+    <li><strong>结构化表示</strong>：将仓库抽象为依赖图或调用图，使非局部的结构关系可被遍历与查询。</li>
+    <li><strong>工具化检索</strong>：不预先注入上下文，改为向智能体暴露查询原语，由其在推理过程中按需获取。</li>
+  </ul>
+  <p>三种策略的共同前提是<strong>以文本作为信息载体</strong>。SeeRepo 的出发点正是对这一前提提出质疑：
+  人类开发者在理解陌生代码库时高度依赖文件夹层级与依赖关系等视觉线索，
+  而现有智能体将这些线索全部序列化为线性文本，可能造成结构性信息的损失。</p>
+
+  <h3>1.3 本方向的核心设问</h3>
+  <p>SeeRepo 将该设问形式化为四个研究问题，分别考察<strong>模态替换的可行性</strong>、
+  <strong>多模态融合方式</strong>、<strong>视觉布局设计</strong>与<strong>工具调用时机</strong>。
+  这一四段式结构已被后续工作沿用，可视为该子方向的实验设计范式。</p>
+</section>
+
+<!-- ===== 二 ===== -->
+<section id="s2">
+  <h2><span class="no">02</span>SeeRepo 的定稿状态与补充实验细节</h2>
+  <p class="lede">该工作已由预印本转为正式发表，以下为定稿版本中补充的实验设置与结果。</p>
+
+  <h3>2.1 发表状态</h3>
+  <div class="tw">
+  <table>
+    <tbody>
+      <tr><th style="width:180px">论文题名</th><td>LLM Agents Can See Code Repositories</td></tr>
+      <tr><th>作者与单位</th><td>Dongjian Ma、Silin Chen、Yufei Yang、Yuling Shi、Yanfu Yan、Xiaodong Gu（通信作者）<br>上海交通大学、西安交通大学、浙江大学</td></tr>
+      <tr><th>发表会议</th><td>ASE 2026（第 41 届 IEEE/ACM 国际自动化软件工程会议），2026 年 10 月 12–16 日，德国慕尼黑</td></tr>
+      <tr><th>DOI / 编号</th><td class="mono">10.1145/3832783.3834363 &nbsp;·&nbsp; ase26main-p734</td></tr>
+      <tr><th>预印本</th><td class="mono">arXiv:2606.14061（v1 2026-06-12，v2 2026-08-03）</td></tr>
+      <tr><th>代码与数据</th><td class="mono">github.com/cslsolow/SeeRepo</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2.2 方法概要</h3>
+  <p>SeeRepo 通过基于抽象语法树的静态分析，为核心仓库构建有向异构图，包含四类关系：
+  <code>contains</code>（文件系统层级）、<code>imports</code>（模块级依赖）、
+  <code>invokes</code>（函数调用）、<code>inherits</code>（类继承）。
+  给定查询节点，系统通过上游与下游的双向广度优先遍历构造子图，
+  其中上游依赖记为负距离、下游依赖记为正距离；
+  子图随后经 Graphviz DOT 引擎以分层左右布局渲染为 PNG 图像，图像像素上限为 3500 万。
+  图像与文本形式的代码访问接口并存，构成混合模态接口。</p>
+
+  <h3>2.3 实验设置</h3>
+  <p>实验以 Mini-SWE-Agent 为基座框架，在 SWE-bench Verified 的 500 条实例上进行，
+  另在 SWE-Rebench Leaderboard 与 SWE-QA 上验证泛化性。
+  解码温度设为 0；单条实例成本上限为 3 美元；原则上取三次独立运行的均值。
+  效率指标包括输入 token 数、API 调用次数与货币成本。</p>
+
+  <h3>2.4 主要结果</h3>
+  <p><strong>纯视觉配置的性能退化。</strong> 将全部 Bash 命令的返回结果替换为渲染图像后，三个模型的解决准确率均显著下降，
+  且成本不降反升。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>模型</th><th class="num">Pass@1（文本 → 纯视觉）</th><th class="num">变化</th><th class="num">成本变化</th></tr></thead>
+    <tbody>
+      <tr><td>GPT-5-mini</td><td class="num">55.0% → 41.4%</td><td class="num">−13.6</td><td class="num">+42%</td></tr>
+      <tr><td>Doubao-Seed-2.0-Lite</td><td class="num">51.0% → 16.9%</td><td class="num">−34.1</td><td class="num">+268%</td></tr>
+      <tr><td>Kimi K2.5</td><td class="num">70.3% → 55.0%</td><td class="num">−15.3</td><td class="num">+27%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 1　纯视觉配置下的性能与成本变化（SWE-bench Verified，500 条实例）<span class="src-tag t1">原文核实</span></p>
+
+  <p>作者将该现象归因于符号信息的缺失：智能体因缺乏精确的符号细节而反复发起图像查询，
+  在累积高额开销的同时未能恢复准确率。其中 Kimi K2.5 的 API 调用次数增加 95%，
+  Doubao-Seed-2.0-Lite 的输入 token 增长 379%，反映不同模型采用了不同的补偿策略。</p>
+
+  <p><strong>混合模态配置的效果。</strong> 将视觉结构作为补充模态时，成本显著下降而准确率保持或提升。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>模型</th><th class="num">Pass@1 变化</th><th class="num">输入 token</th><th class="num">成本变化</th></tr></thead>
+    <tbody>
+      <tr><td>GPT-5-mini</td><td class="num">55.0% → 55.4%（+0.4）</td><td class="num">−25%</td><td class="num">−26%</td></tr>
+      <tr><td>GPT-5.1</td><td class="num">−2.2</td><td class="num">—</td><td class="num">−46%</td></tr>
+      <tr><td>Kimi K2.5</td><td class="num">68.8% → 70.6%（+1.8）</td><td class="num">—</td><td class="num">−3%</td></tr>
+      <tr><td>Doubao-Seed-2.0-Lite</td><td class="num">+1.0</td><td class="num">—</td><td class="num">−6%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 2　混合模态配置下的效果（相对文本基线）<span class="src-tag t1">原文核实</span></p>
+
+  <p>需要特别指出的是，<strong>−46% 是 GPT-5.1 的成本降幅，而非 token 降幅</strong>；
+  该模型同时出现 2.2 分的准确率下降，作者将其归因于对表层结构匹配的过度依赖。
+  论文摘要给出的 token 降幅上限为 26%。</p>
+
+  <div class="notebox warn">
+    <p class="h">二手来源已出现数据讹误，此处作为方法学提醒</p>
+    <p>第三方音频摘要站点将「GPT-5.1 成本下降 46%」表述为「输入 token 降低最多 46%」，
+    与摘要原文的 26% 不符。该例说明在追踪新工作时，<strong>数字应以论文原文为准，
+    不应采信二次转述</strong>。本汇报对所有引用数据均标注来源等级。</p>
+  </div>
+
+  <h3>2.5 设计选择的影响</h3>
+  <p><strong>视觉布局。</strong> 三种布局均优于纯文本基线，但侧重不同：
+  图布局的 token 效率最佳（输入 token −25%，成本 −26%，准确率 +0.4）；
+  表格式布局准确率最高（Pass@1 56.2%，+1.2，成本 −16%）；
+  嵌套式布局介于两者之间（Pass@1 55.8%，成本 −18%）。
+  作者认为图布局更适合导航场景，表格式布局的语义配色则更利于精确定位。</p>
+  <p><strong>子图深度。</strong> 固定深度 <code>k∈{1,2,3,4}</code> 中，
+  <code>k=1</code> 因邻域过浅导致准确率下降 0.6；<code>k=4</code> 准确率最高（57.2%，+2.2）但 token 开销上升。
+  由智能体自适应决定深度可在准确率 +0.4 的同时实现输入 token −25%、成本 −26%。</p>
+
+  <h3>2.6 工具调用时机（对本方向最具指导意义的结论）</h3>
+  <p>作者将 issue 解决流程划分为定位、修复、验证三个阶段，并构造仅在单一阶段启用视觉工具的对照组。结果为：</p>
+  <ul>
+    <li><strong>定位阶段启用</strong>：准确率 +0.4，成本 −26%，为默认配置；</li>
+    <li><strong>修复阶段启用</strong>：Pass@1 下降 <strong>5.0</strong> 分；</li>
+    <li><strong>验证阶段启用</strong>：Pass@1 下降 <strong>3.4</strong> 分。</li>
+  </ul>
+  <p>该结论表明，结构信息在任务早期具有明确的收敛作用，而在精确编辑阶段会构成干扰。
+  案例研究进一步显示，<code>astropy</code> 仓库的某实例中，
+  文本基线的智能体需 8 步定位目标文件，引入视觉结构后缩短至 2 步；
+  整体 token 消耗下降 32.6%，交互轮次下降 29%。<span class="src-tag t1">原文核实</span></p>
+
+  <h3>2.7 作者自陈的局限性</h3>
+  <ul>
+    <li><strong>外部效度</strong>：全部实验基于 SWE-bench Verified 的 500 条实例，作者将其列为主要效度威胁；</li>
+    <li><strong>成本口径</strong>：效率核算以 token 与 API 成本为准，未计入图像渲染与传输开销；</li>
+    <li><strong>模型范围</strong>：评测对象限于四个较新的多模态模型，结论对小规模模型的可外推性未知；</li>
+    <li><strong>语言范围</strong>：仅覆盖 Python。</li>
+  </ul>
+</section>
+
+<!-- ===== 三 ===== -->
+<section id="s3">
+  <h2><span class="no">03</span>并行路线：FastContext（同组同期工作）</h2>
+  <p class="lede">与 SeeRepo 共享作者、同期提交，但针对同一瓶颈给出了方向相反的解决方案。</p>
+
+  <div class="notebox key">
+    <p class="h">作者重合情况</p>
+    <p>两篇论文均含上海交通大学 Yuling Shi 与 Xiaodong Gu，其中后者为 SeeRepo 的通信作者。
+    两篇论文的提交时间分别为 2026 年 6 月 12 日与 6 月 18 日。
+    <strong>即同一研究组在同一时间段内，从「表示形式」与「系统职责」两个角度分别求解同一问题。</strong>
+    <span class="src-tag t2">官方来源</span></p>
+  </div>
+
+  <h3>3.1 问题诊断</h3>
+  <p>FastContext 的核心观察是：在现有智能体中，<strong>同一模型既负责仓库探索又负责任务求解</strong>，
+  导致探索阶段的读取与搜索记录全部沉积在求解器的历史中。
+  作者对 SWE-bench Multilingual 上 300 条执行轨迹的统计显示：</p>
+  <ul>
+    <li>读取与搜索两类动作占全部工具调用轮次的 <strong>56.2%</strong>；</li>
+    <li>这两类动作消耗主模型 <strong>46.5%</strong> 的 token；</li>
+    <li>在 284 条可识别首次编辑的轨迹中，首次代码编辑平均发生在第 <strong>8.47</strong> 轮；</li>
+    <li>未解决实例平均经历 8.34 轮探索，已解决实例为 6.67 轮。</li>
+  </ul>
+
+  <h3>3.2 方法设计</h3>
+  <p>FastContext 将仓库探索从主求解智能体中解耦，设计为可独立训练与评测的专职子智能体。
+  其设计要点包括：</p>
+  <ul>
+    <li><strong>按需委托机制</strong>：主智能体传递问题描述与仓库路径，子智能体返回聚焦的上下文；</li>
+    <li><strong>受限工具集</strong>：仅暴露 <code>READ</code>、<code>GLOB</code>、<code>GREP</code> 三类只读工具，语言无关；</li>
+    <li><strong>并行工具调用</strong>：单轮可并发发起多个检索动作，显著压缩串行轮次；</li>
+    <li><strong>极简输出格式</strong>：仅返回 <code>文件路径:起始行-结束行</code> 形式的引用及其片段，
+    子智能体的内部检索日志不传入主模型上下文。</li>
+  </ul>
+
+  <h3>3.3 训练方案</h3>
+  <p>探索模型基于 Qwen3 系列，提供 4B 至 30B 的多个规模，采用两阶段训练：</p>
+  <ol>
+    <li><strong>监督微调</strong>：以强参考模型轨迹为初始化，通过过滤后的检索轨迹学习查询理解、并行工具调用与引用生成；</li>
+    <li><strong>强化学习</strong>：以任务为核心的奖励函数进行策略细化，奖励信号覆盖首轮搜索广度、
+    多轮证据收集与引用精确性三个维度，并以补丁导出的真实修改位置作为评价标准。</li>
+  </ol>
+
+  <h3>3.4 主要结果</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>指标</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>端到端解决率</td><td>SWE-bench Pro 上 GPT-5.4 由 46.0% 提升至 51.5%（<strong>+5.5</strong>）；GLM-5.1 由 17.5% 提升至 22.5%（+5.0）</td></tr>
+      <tr><td>主模型 token</td><td>SWE-QA 上下降 <strong>60.3%</strong>；SWE-bench Multilingual 下降 14%–26%</td></tr>
+      <tr><td>子智能体开销</td><td>4B 探索模型的成本占增强系统总成本的 <strong>2.1%</strong></td></tr>
+      <tr><td>独立探索质量</td><td>4B-RL 的文件级 F1 为 <strong>0.694</strong>，接近 GPT-5.4 的 0.727，而参数量低两个数量级</td></tr>
+      <tr><td>训练消融</td><td>4B-RL 在多数指标上优于 30B-SFT，说明强化学习带来的增益大于规模增益</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 3　FastContext 的主要实验结论 <span class="src-tag t2">官方来源</span></p>
+
+  <h3>3.5 与 SeeRepo 的关系</h3>
+  <p>两篇工作针对同一瓶颈给出了互补而非竞争的答案。SeeRepo 通过提高单位上下文的信息密度降低成本，
+  属于<strong>推理时的信息效率优化</strong>，无需训练即可部署；
+  FastContext 通过隔离探索上下文并压缩其输出降低成本，属于<strong>训练时的固定成本投入</strong>，
+  但 token 节省幅度显著更大（26% 对 60%），且附带解决率提升。
+  值得注意的是，FastContext 在失效分析中提到，当子智能体返回范围过宽时主模型会不信任检索结果并重复全局检索，
+  这提示两条路线存在结合空间：<strong>若能以图结构约束子智能体的返回粒度，或可缓解该失效模式。</strong></p>
+</section>
+
+<!-- ===== 四 ===== -->
+<section id="s4">
+  <h2><span class="no">04</span>SeeRepo 的直接后继：RepoAtlas</h2>
+  <p class="lede">该工作把「给智能体看什么」形式化为可优化的视图构造问题，并对 SeeRepo 的视图可用性提出了量化的批评。是目前该方向最直接的后续工作。</p>
+
+  <div class="tw">
+  <table>
+    <tbody>
+      <tr><th style="width:180px">论文题名</th><td>RepoAtlas: Guiding Coding Agents via Evolving Multimodal Repository Views</td></tr>
+      <tr><th>作者</th><td>Yunxiang Zhang、Haiquan Wang、Jiawei Guo、Hanyang Xia、<strong>Yan Chen（通信作者）</strong>、Tong Chen、Zhang Zhiwei、Junchen Ye</td></tr>
+      <tr><th>单位</th><td>¹北京航空航天大学　²独立研究者</td></tr>
+      <tr><th>编号与日期</th><td class="mono">arXiv:2609.16936（v1 2026-09-15，共 9 页）</td></tr>
+      <tr><th>发表状态</th><td><strong>预印本</strong>，尚未见会议或期刊录用记录</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>4.1 问题定义：把「仓库视图」形式化</h3>
+  <p>该工作的一个主要贡献是把「给智能体看什么」这件事写成了可优化的形式化问题，
+  而不是停留在工程启发式上。其定义如下：</p>
+  <ul>
+    <li><strong>全局代码图</strong> <code>G</code>：由静态分析预先构建的仓库关系图；</li>
+    <li><strong>探索状态</strong> <code>s_t(F_t, C_t, G_{t−1}, φ_t)</code>：不保留完整交互历史，而是只归纳视图构建所需的信息——
+    <code>F_t</code> 为最近检查的文件集合，<code>C_t</code> 为累积观察中识别出的相关代码实体集合，
+    <code>G_{t−1}</code> 为上一次交付的仓库视图；</li>
+    <li><strong>阶段变量</strong> <code>φ_t ∈ {Localize, Edit, Test}</code>：对应「定位相关区域 / 构造修改补丁 / 执行测试并解读反馈」三个阶段；</li>
+    <li><strong>仓库视图</strong> <code>G_t = (V_t, E_t, M_t)</code>：在预算 <code>B = (B_V, B_E)</code> 约束下构造，
+    要求 <code>|V_t| ≤ B_V</code> 且 <code>|E_t| ≤ B_E</code>。
+    <code>(V_t, E_t)</code> 为选出的结构内容，<code>M_t</code> 为呈现规格（节点粒度、聚合方式、视觉与文本的表示形式）。</li>
+  </ul>
+  <p>定义中有一处值得注意的表述：作者指出 <code>G_t</code> <strong>未必是 <code>G</code> 的字面子图</strong>。
+  也就是说视图允许包含聚合出的「超节点」，而不必逐字对应原图——这一点为后续的粒度压缩留出了空间。
+  <span class="src-tag t1">原文核实</span></p>
+
+  <h3>4.2 对 SeeRepo 的批评：一个具体的量化证据</h3>
+  <p>上一小节引述的两点批评（全图过密、单次视图失效）之外，该论文在实验部分给出了一个更具冲击力的数字：</p>
+  <ul>
+    <li><strong>SeeRepo 的视图仅在智能体主动请求时才渲染，其复现实验中只有 40.5% 的实例获得了至少一个视图，多数轨迹实际上完全没有仓库结构上下文。</strong></li>
+    <li>作为对照，RepoAtlas <strong>保证在初始化时提供首个视图</strong>，并用固定预算约束每个视图，因此每次交互都在受控成本下带有结构信息。</li>
+    <li>在输入 token 开销上，LocAgent 因其「编辑前定位」流程与线性化的图事实，
+    token 用量达到 RepoAtlas 的 <strong>1.6–1.9 倍</strong>。</li>
+  </ul>
+  <p>该数字的意义在于：它把「视图何时可用」从一个隐含的实现细节提升为可度量的缺陷。
+  这也解释了为何 RepoAtlas 强调<strong>保证初始视图</strong>与<strong>刷新策略</strong>，
+  而不只是改进视图内容本身。<span class="src-tag t1">原文核实</span></p>
+
+  <div class="quote">
+    Code graphs expose non-local relations, but linear text interfaces obscure their topology;
+    rendering the full repository graph yields visual representations that are too dense to perceive reliably,
+    whereas a one-shot local view becomes <b>stale</b> as exploration proceeds. We present RepoAtlas, a training-free
+    module that maintains evolving multimodal repository views through a <b>select–project–refresh</b> loop over a repository code graph.
+  </div>
+  <span class="qsrc">RepoAtlas 摘要，arXiv:2609.16936 <span class="src-tag t1">原文核实</span></span>
+
+  <h3>4.3 方法：select–project–refresh 三阶段</h3>
+  <p>RepoAtlas 是一个<strong>无需训练</strong>的外挂模块，在离线构建的全局图 <code>G</code> 上迭代维护视图 <code>G_t</code>，
+  三个阶段构成闭环。</p>
+
+  <h4>阶段一 · Budgeted Structural Selection（受预算约束的结构选择）</h4>
+  <p>目标是在固定节点与边预算下，从全局图中选出<strong>连通的、任务条件化</strong>的区域。分两步：</p>
+  <ol>
+    <li><strong>任务条件化的相关性估计</strong>。每个节点的直接相关性由三类证据综合：
+    <strong>词汇证据</strong>（issue 描述与代码标识符/源文本的对应）、
+    <strong>语义证据</strong>（issue 与实体嵌入的相似度）、
+    <strong>轨迹证据</strong>（由 <code>s_t</code> 导出的智能体当前关注点，来自最近的仓库观察）。</li>
+    <li><strong>相关性传播与组织</strong>。以 PageRank 类的方式沿图传播相关性，
+    使依赖相连但缺乏直接证据的实体也能被纳入；然后把相关实体及其依赖组织成满足预算约束的连通表示。</li>
+  </ol>
+
+  <h4>阶段二 · Projection（投影）</h4>
+  <p>该阶段实例化呈现规格 <code>M_t</code>，决定视图形式、粒度、布局与模态组合。关键设计是<strong>随阶段切换表示</strong>：
+  在<strong>定位阶段</strong>，输出对齐的视觉拓扑 <em>加</em> 一个锚定源代码位置的文本索引；
+  一旦进入<strong>编辑阶段</strong>，则切换为以当前补丁区域为中心的<strong>聚焦文本视图</strong>（不再渲染图像）。
+  这与 SeeRepo 的实验结论（视觉信息在编辑阶段构成干扰）在机制上是一致的。</p>
+
+  <h4>阶段三 · Refresh（刷新）</h4>
+  <p>刷新由一个<strong>状态感知控制器</strong>决定：当上一版视图仍适用于当前阶段时直接复用，
+  只有当视图变得过时或信息不足时才重新执行选择与投影。
+  该设计的意义在于：每次刷新会用新图像<strong>替换</strong>旧图像，同时在文本索引中保留源代码位置，
+  从而避免视觉上下文随交互轮次累积。实测平均每个实例产生 <strong>2.43</strong> 个视图。</p>
+
+  <h3>4.4 实验设置</h3>
+  <div class="tw">
+  <table>
+    <tbody>
+      <tr><th style="width:180px">数据集</th><td>SWE-bench Verified（主实验）；LocBench（选择阶段的独立评测）</td></tr>
+      <tr><th>多模态模型</th><td>Qwen3.6-35B-A3B、MiMo-V2.5、Kimi-K2.5（三个不同系列与规模）</td></tr>
+      <tr><th>视图预算</th><td>固定 <code>B_V = 15</code> 个节点、<code>B_E = 20</code> 条边</td></tr>
+      <tr><th>对照设置</th><td>mini-SWE-agent（纯文本基线）、LocAgent、SeeRepo</td></tr>
+      <tr><th>重复次数</th><td>每组配置运行三次</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>说明：token、调用次数与成本均为<strong>单实例均值</strong>，且<strong>仅在同一模型内部可比</strong>，
+  不同模型间的绝对数值不可横向比较。</p>
+
+  <h3>4.5 主要结果</h3>
+  <p>RepoAtlas 在三个模型上均取得最高解决率，同时使用最少的输入 token 与模型调用。
+  下表列出各基线在 MiMo-V2.5 与 Kimi-K2.5 上的原始数值（对应论文 Table 2）。</p>
+
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>模型 / 方法</th><th class="num">解决率</th><th class="num">输入 token</th><th class="num">输出 token</th><th class="num">调用次数</th><th class="num">成本（美元）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="6" style="background:#f6f7fa;font-weight:700;font-size:12.3px;color:var(--ink2)">MiMo-V2.5（官方 API）</td></tr>
+      <tr><td>mini-SWE-agent</td><td class="num">65.4</td><td class="num">694.6K</td><td class="num">29.9K</td><td class="num">43.4</td><td class="num">0.0146</td></tr>
+      <tr><td>LocAgent</td><td class="num">66.1</td><td class="num">1219.4K</td><td class="num">40.0K</td><td class="num">63.0</td><td class="num">0.0247</td></tr>
+      <tr><td>SeeRepo</td><td class="num">66.9</td><td class="num">680.1K</td><td class="num">31.6K</td><td class="num">44.1</td><td class="num">0.0139</td></tr>
+      <tr class="hl"><td>RepoAtlas</td><td class="num">68.0</td><td class="num">647.0K</td><td class="num">30.3K</td><td class="num">42.4</td><td class="num">0.0135</td></tr>
+      <tr><td colspan="6" style="background:#f6f7fa;font-weight:700;font-size:12.3px;color:var(--ink2)">Kimi-K2.5（官方 API）</td></tr>
+      <tr><td>mini-SWE-agent</td><td class="num">68.0</td><td class="num">693.0K</td><td class="num">9.8K</td><td class="num">39.7</td><td class="num">0.1119</td></tr>
+      <tr><td>LocAgent</td><td class="num">69.4</td><td class="num">984.7K</td><td class="num">14.6K</td><td class="num">51.2</td><td class="num">0.1792</td></tr>
+      <tr><td>SeeRepo</td><td class="num">68.6</td><td class="num">660.1K</td><td class="num">9.9K</td><td class="num">41.3</td><td class="num">0.1098</td></tr>
+      <tr class="hl"><td>RepoAtlas</td><td class="num">72.4</td><td class="num">630.3K</td><td class="num">9.5K</td><td class="num">36.6</td><td class="num">0.1072</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 3　RepoAtlas 与基线在 SWE-bench Verified 上的逐项对比
+  <span class="src-tag t1">原文核实</span>　数据取自论文 Table 2；同模型内部可比，跨模型不可比。</p>
+
+  <p>各模型的相对增益为：Qwen3.6-35B-A3B 上解决率 <strong>63.1%</strong>，领先最强基线 1.6 分；
+  MiMo-V2.5 上 68.0%（+1.1 分）；Kimi-K2.5 上 72.4%（+3.0 分）。
+  输入 token 分别下降 7.9%、4.9%、4.5%，模型调用下降 8.2%、2.3%、7.8%，
+  按厂商公开定价估算的 API 成本下降 6.9%、2.9%、2.4%。
+  作者指出<strong>输出 token 是唯一未全面领先的指标</strong>，反映模型自身的推理与补丁生成差异。</p>
+
+  <h3>4.6 组件分析</h3>
+  <p><strong>阶段消融（论文 Table 3，共六组）。</strong>所有消融都会降低解决率，其中：</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>消融项</th><th>结果</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>移除节点预算</td><td>解决率 <strong>−3.3</strong> 分，token 与调用几乎不变</td><td>说明预算主要控制<strong>视觉密度</strong>而非交互成本</td></tr>
+      <tr><td>移除视觉通道</td><td>解决率 <strong>−1.9</strong> 分，输入 token <strong>+9.8%</strong>，调用 <strong>+8.1%</strong></td><td>失去拓扑表达能力</td></tr>
+      <tr><td>移除文本通道</td><td>解决率 <strong>−3.9</strong> 分，<strong>所有指标同时变差</strong></td><td>失去可操作的标识符与源位置</td></tr>
+      <tr><td>固定为力导向布局（去掉自适应布局）</td><td>解决率下降</td><td>自适应布局对每类视图形态均优于最强固定布局</td></tr>
+      <tr><td>全程不刷新 / 每次模型调用都刷新</td><td>解决率下降</td><td>两个极端均劣于状态感知控制器</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 4　阶段消融结果 <span class="src-tag t1">原文核实</span>；前两项的精确数值取自论文正文，后两项论文仅给出方向性结论。</p>
+  <p>作者的结论是<strong>两种模态互补</strong>：视觉通道暴露拓扑，文本索引提供可操作的标识符与源位置。
+  这一点与 SeeRepo 在「布局对比」中观察到的图布局（省 token）与表格式布局（准确率高）的分工相互印证。</p>
+
+  <p><strong>选择阶段的独立评测（论文 Table 4，LocBench，同为 15 节点预算）。</strong>
+  在与固定 k 跳扩展的对照中，RepoAtlas 的选择器把 FA@3 从 0.256 提升至 <strong>0.336</strong>、
+  FA@5 从 0.320 提升至 <strong>0.392</strong>、AC 从 0.412 提升至 <strong>0.494</strong>，
+  说明其更常覆盖完整的 gold 文件集合。两项组件消融：
+  移除 PageRank 相关性传播使 FA@3 / FA@5 / AC 分别下降 4.6 / 4.3 / 4.3 个百分点；
+  移除代表性节点暴露的降幅最大——FR 从 0.252 降至 0.102，FA@5 从 0.392 降至 0.254，AC 从 0.494 降至 0.343。
+  后者的含义是：若 gold 函数只保留在超节点内部而未被暴露为具体实体，智能体将无法据此行动。</p>
+
+  <h3>4.7 局限</h3>
+  <ul>
+    <li><strong>运行时依赖缺失</strong>：仅在运行时产生的依赖关系在静态图中并不存在。作者表示计划从执行轨迹中补充。</li>
+    <li><strong>增益幅度有限</strong>：解决率的提升为 1.1–3.0 分，token 节省为 4.5%–7.9%，
+    均显著小于 FastContext 在同等任务上的量级，作者未对此差异作出解释。</li>
+    <li><strong>依赖离线全局图</strong>：视图构建的前提是已构建好 <code>G</code>，未讨论图随代码演化的增量维护成本。</li>
+    <li><strong>语言与基准范围</strong>：仅 Python 与 SWE-bench Verified。</li>
+  </ul>
+
+  <div class="notebox warn">
+    <p class="h">对本方向后续选题的直接指示</p>
+    <p>作者明确指出下一步是<strong>从执行轨迹补充静态图缺失的依赖</strong>。
+    这意味着视觉表示路线将与动态分析合流，而该结合目前尚未有人完成——
+    轨迹抽取（RustForger）与图渲染（SeeRepo / RepoAtlas）两个环节均有现成实现，
+    缺口位于两者之间的表示设计。</p>
+  </div>
+</section>
+
+<!-- ===== 五 ===== -->
+<section id="s5">
+  <h2><span class="no">05</span>同赛道其他工作</h2>
+  <p class="lede">在「图增强检索」与「探索结构」两个子方向上，另有两条并行路线。</p>
+
+  <h3>5.1 LARGER：词法锚定的仓库图探索与检索</h3>
+
+  <div class="tw">
+  <table>
+    <tbody>
+      <tr><th style="width:180px">论文题名</th><td>LARGER: Lexically Anchored Repository Graph Exploration and Retrieval</td></tr>
+      <tr><th>作者</th><td>Yuntong Hu<sup>1,∗</sup>、Tongli Su<sup>1,∗</sup>、<strong>Liang Zhao<sup>1,2,†</sup></strong>、Bowen Zhu<sup>2</sup>、Hasibul Haque<sup>2</sup><br>
+        <span style="font-size:12.5px;color:var(--ink3)">∗ 共同一作　† 通信作者（liang.zhao@emory.edu）</span></td></tr>
+      <tr><th>单位</th><td>¹Emory University（埃默里大学）　²CausalDynamics.com</td></tr>
+      <tr><th>编号与日期</th><td class="mono">arXiv:2605.16352v1（2026-05-08，共 21 页）</td></tr>
+      <tr><th>学科分类</th><td class="mono">cs.IR（主）；cs.AI、cs.LG</td></tr>
+      <tr><th>发表状态</th><td><strong>预印本</strong>。论文页脚明确标注 "Preprint."；
+        DBLP 中该条目的类型为 <code>CoRR (abs/2605.16352)</code>，<strong>即仅被收录为 arXiv 预印本，未见会议或期刊的正式发表记录</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>5.1.1 问题定位与形式化</h4>
+  <p>该工作的出发点是对两种主流检索范式的取舍分析：</p>
+  <ul>
+    <li><strong>词法检索</strong>（现代命令行编码智能体如 Claude Code、Codex 的默认方式）：以 grep 等关键词工具驱动，
+    保留快速自适应的探索能力，但操作的是<strong>扁平化的仓库视图</strong>，
+    容易漏掉结构相关而词汇不匹配的证据（如导入、调用链、类型层次、代码—测试链接）；</li>
+    <li><strong>结构化检索</strong>：通过图遍历或外部记忆纳入仓库结构，召回率更高，
+    但往往引入可观的额外开销，并把智能体的交互循环<strong>割裂</strong>到独立的图工具、数据库或遍历阶段中。</li>
+  </ul>
+  <p>作者把这一问题形式化为 <strong>Lexically Anchored Structural Localization（词法锚定的结构化定位）</strong>：
+  其成功取决于两个条件——把词法匹配转化为<strong>高精度的结构入口点</strong>，
+  以及在智能体<strong>既有搜索循环内部</strong>暴露最有效的、经置信度过滤的局部邻域。</p>
+
+  <h4>5.1.2 方法</h4>
+  <p>LARGER 是一个「词法锚定的活动集（active-set）检索框架」，流程为：
+  从词法匹配出发 → 将其对齐到图中的锚点 → 在智能体既有搜索循环内执行置信度过滤的局部扩展。
+  其关键的工程约束是<strong>不依赖外部图数据库，也不引入专门的图查询接口</strong>，
+  因而可以直接嵌入现有的命令行编码智能体，而不改变其交互方式。
+  这一点与 CodexGraph 一类「把图数据库查询语言暴露为智能体工具」的做法形成对照。</p>
+
+  <h4>5.1.3 评测范围与结果</h4>
+  <p>该工作在四个基准上评测，覆盖定位、测试生成与代码库理解三类任务：</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>基准</th><th>任务类型</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>LocBench</td><td>文件 / 函数级定位</td><td>文件级 Acc@5 <strong>+13.9</strong> 分（调参后）；固定超参下仍 <strong>+11.8</strong> 分（均相对最强基线）</td></tr>
+      <tr><td>MuLocBench</td><td>多文件 issue 定位（46 个仓库）</td><td>取得一致增益</td></tr>
+      <tr><td>SWE-Atlas Test Writing</td><td>测试生成</td><td>取得一致增益</td></tr>
+      <tr><td>SWE-Atlas Codebase QA</td><td>代码库问答</td><td>取得一致增益</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 5　LARGER 的评测范围与主要结果。仅在 LocBench 上给出了具体增益幅度，其余三项论文表述为「一致的增益」。
+  <span class="src-tag t1">原文核实</span></p>
+
+  <p>作者特别强调了<strong>固定超参下的增益</strong>（+11.8），
+  这是一项方法学上值得肯定的控制：它说明增益并非来自针对基准的调参。</p>
+
+  <h4>5.1.4 效率对照</h4>
+  <p>该工作给出了完整的效率核算（单实例均值，MuLocBench）：</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>方法</th><th class="num">平均运行时间（秒）</th><th class="num">token / 实例</th><th class="num">API 调用</th><th class="num">成本 / 实例</th></tr></thead>
+    <tbody>
+      <tr><td>BM25</td><td class="num">6.4</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>Agentless</td><td class="num">39.3</td><td class="num">17.8K</td><td class="num">—</td><td class="num">$0.03</td></tr>
+      <tr><td>mini-swe-agent</td><td class="num">32.3</td><td class="num">—</td><td class="num">15.6</td><td class="num">$0.09</td></tr>
+      <tr><td>CoSIL</td><td class="num">109.7</td><td class="num">18.7K</td><td class="num">—</td><td class="num">$0.04</td></tr>
+      <tr><td>Codex</td><td class="num">139.9</td><td class="num">521.8K</td><td class="num">—</td><td class="num">$0.98</td></tr>
+      <tr><td>LocAgent</td><td class="num">263.4</td><td class="num">711.5K</td><td class="num">—</td><td class="num">$1.26</td></tr>
+      <tr class="hl"><td>LARGER</td><td class="num">99.9</td><td class="num">353K</td><td class="num">13.0</td><td class="num">$0.44</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 6　MuLocBench 上的效率对照 <span class="src-tag t1">原文核实</span>，数据取自论文 Table 6 与 Table 7。
+  作者注明：所有自研方法在同一硬件上以 GPT-5.2 运行，闭源基线按其原生接口报告。</p>
+
+  <p>由该表可读出三点：</p>
+  <ul>
+    <li><strong>无界全局图遍历被双轴支配</strong>：LocAgent 既最慢（263.4 秒）又最贵（$1.26、711.5K token），
+    作者称其「在精度与效率两个维度上均被 LARGER 支配」。</li>
+    <li><strong>轻量方案便宜但准确率低</strong>：Agentless 与 CoSIL 的成本仅 $0.03–$0.04，但定位指标明显偏低。</li>
+    <li><strong>LARGER 位于准确率—效率前沿</strong>：成本约为 LocAgent 的三分之一、Codex 的一半，
+    作者据此主张其占住了前沿的上边界。</li>
+  </ul>
+
+  <h4>5.1.5 与本方向其他工作的关系</h4>
+  <p>该工作的基线表中<strong>直接列出了 CoSIL 与 LocAgent</strong>，
+  说明「图增强的仓库定位」已形成相对固定的对照标准，新工作需在同一组基线上自证增益。
+  与 SeeRepo / RepoAtlas 的差别在于：后两者把图<strong>渲染出来</strong>交给模型，
+  而 LARGER 把图<strong>留在检索层内部</strong>，只把过滤后的邻域结果混入智能体原有的搜索输出。
+  两条路线共享同一个前提——结构关系需要被利用，分歧在于结构应在何处被消费。</p>
+
+  <div class="notebox warn">
+    <p class="h">一项待澄清的方法学问题</p>
+    <p>第三方评审意见指出：论文未明确说明底层图（导入、调用链、类型层次、代码—测试链接）
+    是通过<strong>循环之外的独立解析 / 索引阶段</strong>预先构建，
+    还是在<strong>循环内部动态构建</strong>。这一点关系到 +11.8 / +13.9 的增益能否归因于「锚定 + 扩展」机制本身，
+    而非辅助性的结构信息。若引用其结论，建议先回原文核对该细节。
+    <span class="src-tag t3">二手转述</span></p>
+  </div>
+
+  <h3>5.2 探索结构：线性探索的结构性错配</h3>
+  <p class="meta" style="font-size:12.5px;color:var(--ink3);font-family:var(--mono);margin:0 0 12px">2026 年 6 月预印本（arXiv cs.AI）</p>
+  <p>该工作提出一个较为锐利的假设：<strong>绝大多数智能体以线性方式探索仓库（每步访问一个目录或文件），
+  而这一方式与跨子系统变更之间存在结构性错配。</strong>
+  作者对比了线性顺序探索与「按领域划分的并行智能体探索」，
+  以 <code>ansible</code> 为案例，在 SWE-bench Pro 上基于同一基线提交构建持久会话评测。
+  对照组包括无直接仓库访问的基础模型、带持久 Python REPL 的递归语言模型基线，
+  以及使用 Codex 5.5 High 的外部命令行基线。</p>
+  <p>据第三方摘要转述，该方法的 micro F1 在同级模型中最高，在扩展数据集上仅次于规模更大的对照模型；
+  同时报告了两个反向发现：<strong>朴素的文件系统访问会因过度预测测试文件而损害定位精度</strong>，
+  以及<strong>强制多智能体协商未带来可测收益却增加了 token 成本</strong>。
+  上述数字尚未经原文核实，引用前需查证。<span class="src-tag t3">二手转述</span></p>
+</section>
+
+<!-- ===== 六 ===== -->
+<section id="s6">
+  <h2><span class="no">06</span>评测层面的反思：SWE-Cycle</h2>
+  <p class="lede">该工作虽为基准构建，但直接关系到本方向一批方法的效度边界。</p>
+
+  <p class="meta" style="font-size:12.5px;color:var(--ink3);font-family:var(--mono);margin:0 0 14px">
+    arXiv:2605.13139 &nbsp;·&nbsp; 上海交通大学 / 美团 &nbsp;·&nbsp; 489 条实例、9 种编程语言
+  </p>
+
+  <p>SWE-Cycle 指出，当前基准普遍存在两个问题：一是在<strong>预先配置好的环境</strong>中评测智能体，
+  从而掩盖了真实使用中的摩擦；二是静态评测流水线在解析全自主轨迹时频繁失效。
+  该工作将 issue 解决流程分解为三个孤立任务（环境重建、代码实现、验证测试生成）
+  与一个端到端任务（FullCycle），后者要求智能体在没有人工搭建脚手架的裸仓库中自主工作。
+  为保证评测可靠性，作者构建了名为 SWE-Judge 的评测智能体，
+  其可执行能力结合静态代码审查与动态测试执行。</p>
+
+  <div class="notebox warn">
+    <p class="h">对本方向的方法学要求</p>
+    <p>该工作报告称，从孤立任务切换到 FullCycle 时，各模型的解决率出现<strong>断崖式下降</strong>，
+    暴露出跨阶段依赖处理与代码质量维持方面的瓶颈。
+    这意味着包括 SeeRepo、FastContext、COSIL 在内，
+    在预配置环境中取得的评测结果可能<strong>系统性高估</strong>了方法的实际自主能力。
+    后续实验设计若仅报告 SWE-bench Verified 上的数字，
+    可能被质疑外部效度。<span class="src-tag t2">官方来源</span></p>
+  </div>
+</section>
+
+<!-- ===== 七 ===== -->
+<section id="s7">
+  <h2><span class="no">07</span>方法横向对比</h2>
+  <p class="lede">按统一口径汇总本方向各工作的定位、机制与结果。</p>
+
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>工作</th><th>应对策略</th><th>核心机制</th><th>是否需训练</th><th>主要结果</th><th>主要局限</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SeeRepo</strong><br><span style="font-size:12px;color:var(--ink3)">ASE 2026</span></td>
+        <td>改进表示形式</td>
+        <td>AST 构建依赖图，查询中心子图经 Graphviz 渲染为图像，作为文本接口的补充模态</td>
+        <td>否</td>
+        <td>输入 token −25%、成本 −26%，准确率 +0.4；定位阶段启用最优</td>
+        <td>仅 Python；未计入渲染开销；全图渲染不适用</td>
+      </tr>
+      <tr>
+        <td><strong>RepoAtlas</strong><br><span style="font-size:12px;color:var(--ink3)">预印本 2026-09</span></td>
+        <td>改进表示形式</td>
+        <td>在代码图上维护演化视图，select–project–refresh 循环刷新</td>
+        <td>否</td>
+        <td>解决率 +2.4，输入 token −5.8%，模型调用 −7.8%</td>
+        <td>运行时依赖缺失；增益幅度有限</td>
+      </tr>
+      <tr>
+        <td><strong>FastContext</strong><br><span style="font-size:12px;color:var(--ink3)">预印本 2026-06</span></td>
+        <td>分离探索职责</td>
+        <td>专职探索子智能体，并行只读工具，仅返回文件行号引用，内部日志不入主上下文</td>
+        <td><strong>是</strong>（SFT + RL）</td>
+        <td>解决率最高 +5.5%，主模型 token 最高 −60%，4B 模型成本占比 2.1%</td>
+        <td>仅集成单一框架；依赖训练数据与算力</td>
+      </tr>
+      <tr>
+        <td><strong>LARGER</strong><br><span style="font-size:12px;color:var(--ink3)">预印本 2026-05</span></td>
+        <td>改进检索机制</td>
+        <td>词法锚定的仓库图探索与检索，约束遍历范围</td>
+        <td>否</td>
+        <td>占据 MuLocBench / LocBench 的准确率—效率前沿</td>
+        <td>单实例成本 0.44 美元，高于轻量基线</td>
+      </tr>
+      <tr>
+        <td><strong>COSIL</strong><br><span style="font-size:12px;color:var(--ink3)">ASE 2025</span></td>
+        <td>改进检索机制</td>
+        <td>模块调用图与函数调用图两阶段搜索，配合剪枝与格式矫正</td>
+        <td>否</td>
+        <td>SWE-bench Verified Top-1 定位 44.6%</td>
+        <td>未使用静态分析求引用关系；仅 Python</td>
+      </tr>
+      <tr>
+        <td><strong>RustForger</strong><br><span style="font-size:12px;color:var(--ink3)">ICSE 2026</span></td>
+        <td>补充行为信息</td>
+        <td>元编程驱动的动态追踪，自动构建测试环境以复现 issue</td>
+        <td>否</td>
+        <td>Rust-SWE-bench 解决率 28.6%；71.3% 的解任务使用追踪命令</td>
+        <td>依赖可运行环境；插桩开销未量化</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="cap">表 4　本方向主要工作的横向对比。各工作的评测集与基线不同，结果不宜直接跨行比较。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 680 250" role="img" aria-label="SeeRepo 与 FastContext 两种方案的结构对比">
+      <title>两条技术路线的机制对比</title>
+      <desc>左侧为 SeeRepo 的混合模态方案，通过提高单位上下文信息密度降低成本；右侧为 FastContext 的职责分离方案，通过隔离探索上下文降低成本。</desc>
+      <rect x="24" y="30" width="300" height="196" rx="10" fill="#f7f9fe" stroke="#c4d3ee" stroke-width="0.6"/>
+      <text x="44" y="56" font-size="13.5" font-weight="600" fill="#2557c7">方案一：改进表示形式（SeeRepo）</text>
+      <text x="44" y="80" font-size="12" fill="#4e5566">仓库 → 依赖图 → 渲染为图像</text>
+      <text x="44" y="100" font-size="12" fill="#4e5566">图像 + 文本 同时进入主模型上下文</text>
+      <rect x="44" y="116" width="260" height="1" fill="#cbd1dd"/>
+      <text x="44" y="140" font-size="12" fill="#4e5566">成本下降来自：单位上下文信息密度提高</text>
+      <text x="44" y="162" font-size="12" fill="#4e5566">实现成本：无需训练</text>
+      <text x="44" y="184" font-size="12" fill="#4e5566">token −25%　成本 −26%</text>
+      <text x="44" y="206" font-size="12" fill="#4e5566">上限受限于图像可承载的信息量</text>
+
+      <rect x="356" y="30" width="300" height="196" rx="10" fill="#f6fbf9" stroke="#b4dcd2" stroke-width="0.6"/>
+      <text x="376" y="56" font-size="13.5" font-weight="600" fill="#0d6e5c">方案二：分离探索职责（FastContext）</text>
+      <text x="376" y="80" font-size="12" fill="#4e5566">主模型 → 委托 → 探索子智能体</text>
+      <text x="376" y="100" font-size="12" fill="#4e5566">仅返回文件行号引用，日志不外传</text>
+      <rect x="376" y="116" width="260" height="1" fill="#cbd1dd"/>
+      <text x="376" y="140" font-size="12" fill="#4e5566">成本下降来自：隔离探索产生的上下文</text>
+      <text x="376" y="162" font-size="12" fill="#4e5566">实现成本：需训练 4B–30B 模型</text>
+      <text x="376" y="184" font-size="12" fill="#4e5566">token −60%　解决率 +5.5%</text>
+      <text x="376" y="206" font-size="12" fill="#4e5566">上限受限于探索模型自身的定位能力</text>
+    </svg>
+    <p class="figcap">图 1　两条技术路线的机制与成本结构对比</p>
+  </div>
+</section>
+
+<!-- ===== 八 ===== -->
+<section id="s8">
+  <h2><span class="no">08</span>相关工作综述</h2>
+  <p class="lede">按技术路线分组，对本方向及相关领域的代表性工作进行介绍。</p>
+
+  <div class="rw" id="rw1">
+    <h3>8.1 基于图结构的仓库表示</h3>
+    <p>将仓库抽象为图结构并进行检索，是本方向目前成果最集中的路线。其共同做法是以静态分析提取符号及其关系，
+    构建依赖图或调用图，再以子图检索的方式为模型提供结构上下文。代表工作包括
+    <strong>CodexGraph</strong>（NAACL 2025），它把代码图数据库的查询语言直接暴露为智能体的操作原语，
+    由智能体自主构造查询；<strong>RepoGraph</strong>（ICLR 2025）则以代码行而非符号为节点，
+    仅保留调用与包含两类边，并主动过滤标准库与第三方库调用以抑制噪声，作为插件接入 SWE-bench 上的多种框架后带来约 32.8% 的相对提升；
+    <strong>LocAgent</strong>（ACL 2025）以文件、类、函数为节点，导入、调用、继承为边构建有向异构图，
+    支持智能体的多跳推理定位；<strong>GraphCoder</strong>（ASE 2024）围绕补全目标构建代码上下文图，
+    采用由粗到细的检索流程。</p>
+    <p>该路线的代表性瓶颈在于粒度选择：行级图构建简单、定位精细，但语义表达力弱；
+    符号级图表达力强，但需要类型推断支持。此外，无界的全局图遍历在精度与效率两个维度上均表现不佳，
+    这一现象在 LARGER 的对照实验中得到了量化确认。</p>
+  </div>
+
+  <div class="rw" id="rw2">
+    <h3>8.2 视觉与多模态仓库表示</h3>
+    <p>该路线直接源于一个经验观察：人类开发者理解陌生代码库时依赖空间性线索，
+    而现有智能体将这些线索全部序列化为线性文本。SeeRepo 首次对该设问进行了系统化考察，
+    其贡献不在于提出更优的图结构，而在于<strong>分离了两个此前被混同的问题</strong>：
+    结构信息是否有效，与结构信息应当以何种模态承载。
+    实验结果表明前者的答案是肯定的，而后者的答案取决于使用阶段——
+    结构信息在定位阶段具有收敛作用，在编辑阶段则构成干扰。</p>
+    <p>RepoAtlas 沿同一路线推进，将关注点从「视图的内容」转向「视图的生命周期」，
+    指出静态表示必然在探索过程中失效，因而需要引入刷新机制。
+    该路线当前的空白在于：现有工作均以静态依赖图为渲染对象，
+    而运行时才产生的依赖关系无法被表示，这一点已由 RepoAtlas 明确承认。</p>
+  </div>
+
+  <div class="rw" id="rw3">
+    <h3>8.3 探索职责的分离与工具使用训练</h3>
+    <p>与改进表示相对的另一思路，是不改变表示形式，而改变承担探索任务的主体。
+    <strong>FastContext</strong> 将仓库探索解耦为可独立训练与评测的组件，
+    以 4B 至 30B 规模的小模型承担检索职责；其结果表明探索质量并不需要与求解能力同规模，
+    4B 模型在文件级 F1 上已接近参数量高两个数量级的模型。</p>
+    <p>相关工作 <strong>ToolTrain</strong>（ICSE 2026）从另一角度切入同一问题：
+    不改变仓库的暴露方式，而是通过拒绝采样监督微调与工具交互强化学习，
+    提升模型对检索工具的调用能力，其 32B 模型在函数级定位任务上超过 Claude-3.7。
+    两者共同构成「以训练弥补表示不足」的路线，与 SeeRepo 所代表的「以表示弥补训练不足」形成对照。</p>
+  </div>
+
+  <div class="rw" id="rw4">
+    <h3>8.4 检索机制与探索结构</h3>
+    <p>该子方向关注探索过程的组织形式。<strong>COSIL</strong>（ASE 2025）指出线性探索在广度与深度之间存在失衡，
+    提出模块调用图与函数调用图的两阶段搜索策略，并引入剪枝智能体控制搜索方向、
+    以反射机制矫正工具调用格式；其消融实验显示迭代搜索的贡献约占总体性能影响的 20%。</p>
+    <p><strong>LARGER</strong> 以词法锚定约束图遍历范围，在同一组基线上给出了完整的效率核算，
+    包括单实例 token、API 调用次数、货币成本与墙钟时间，为该子方向提供了较为规范的对照口径。</p>
+    <p>关于探索结构本身，另有工作提出线性探索与跨子系统变更之间存在结构性错配，
+    主张按领域划分并行探索单元。该工作同时报告了两个具有警示意义的负向结果：
+    朴素的文件系统访问会因过度预测测试文件而损害定位精度；
+    强制多智能体协商未带来可测收益却增加成本。<span class="src-tag t3">二手转述</span></p>
+  </div>
+
+  <div class="rw" id="rw5">
+    <h3>8.5 执行行为的表示</h3>
+    <p>前述路线均以静态分析为信息源，而静态图无法表达条件分支的实际走向与运行时状态。
+    <strong>RustForger</strong>（ICSE 2026）以元编程驱动的动态追踪补足这一维度，
+    配套构建 Rust-SWE-bench 基准（500 条任务、34 个仓库），
+    并指出该基准的任务复杂度显著高于 Python 基准：平均需修改 9.8 个文件、139.9 行代码，
+    而 SWE-bench Verified 对应的数字为 1.25 个文件、14.32 行。
+    其结果表明，动态追踪在 71.3% 的已解任务中被实际使用。</p>
+    <p>在模型层面，Meta FAIR 提出的 Code World Model 将执行过程本身作为预测目标，
+    以「状态 + 动作 → 下一状态」的形式建模程序运行，训练数据包含 Python 解释器轨迹与容器化仓库中的智能体交互轨迹。
+    该模型以技术报告与开放权重形式发布，未见会议发表记录。<span class="src-tag t2">官方来源</span></p>
+  </div>
+
+  <div class="rw" id="rw6">
+    <h3>8.6 智能体记忆的表示</h3>
+    <p>与仓库表示并列的另一个维度是交互历史的表示。<strong>Mnemis</strong>（ACL 2026）提出以双层图组织长期记忆：
+    底层图存储原始对话片段与实体关系，支持基于相似度的检索；
+    上层图将实体抽象为多层类别，支持自顶向下的全局选择。
+    作者指出既有图增强检索方法虽以图组织记忆，但检索过程仍由相似度驱动，
+    在需要全局推理或完整覆盖的任务上存在局限。其消融实验表明性能增益主要来源于全局选择而非重排序模型。
+    需要说明的是，该工作的实验基于通用对话记忆基准（LoCoMo、LongMemEval-S），
+    <strong>并不针对代码仓库场景</strong>，其设计思路对本方向的迁移价值尚待验证。</p>
+  </div>
+
+  <div class="rw" id="rw7">
+    <h3>8.7 评测基准的演进</h3>
+    <p>本方向的实验设计高度依赖 SWE-bench 系列基准，包括 SWE-bench Verified（500 条实例）、
+    SWE-bench Multilingual、SWE-bench Pro 与 Rust-SWE-bench。
+    近期的基准工作开始对评测方式本身提出质疑：<strong>SWE-Cycle</strong>（489 条实例、9 种语言）
+    将流程分解为环境重建、代码实现、验证测试生成与端到端全流程四类任务，
+    并报告从孤立任务切换到全流程时解决率显著下降，说明跨阶段依赖处理与实际代码质量是当前的主要瓶颈。
+    此外，<strong>LoCoBench-Agent</strong> 提供了覆盖 1 万至 100 万 token 上下文长度的交互式评测框架，
+    用于考察长上下文条件下的多轮交互效率，可作为本方向在上下文预算维度上的补充评测手段。</p>
+  </div>
+</section>
+
+<!-- ===== 九 ===== -->
+<section id="s9">
+  <h2><span class="no">09</span>待验证问题与后续计划</h2>
+  <p class="lede">基于上述追踪结果，整理出三个可供讨论的技术问题与相应的后续工作方向。</p>
+
+  <h3>9.1 视觉表示收益的归因问题</h3>
+  <p>SeeRepo 观察到视觉结构带来成本下降，但未对其收益来源进行拆解。存在至少两种可能的解释：
+    其一，图像相较文本具有更高的单位信息密度；其二，双向遍历的子图渲染赋予了智能体对当前位置的感知能力，
+    即便信息量相同也会带来收益。二者指向完全不同的后续设计——
+    若为前者，应继续优化渲染的信息密度；若为后者，则应转向显式的探索状态建模。
+    目前尚未见到针对该问题的归因实验。</p>
+
+  <h3>9.2 静态结构与运行时依赖的融合</h3>
+  <p>RepoAtlas 已明确指出运行时依赖在静态图中缺失，并表示计划从执行轨迹中补足。
+    结合 RustForger 对动态追踪有效性的验证，将执行轨迹渲染为可视化表示
+    （如时序图或状态迁移图）并作为补充模态，是一个具备明确上游支撑的方向：
+    轨迹抽取与图渲染两个环节均有现成实现，缺口位于两者之间的表示设计。</p>
+
+  <h3>9.3 评测口径的统一</h3>
+  <p>当前各工作的评测集、基线与成本核算方式存在显著差异，
+    例如 SeeRepo 未计入渲染开销，FastContext 的成本节省不包含训练开销，
+    RepoAtlas 的相对提升基于特定的多模态基线。
+    这使得跨工作的定量比较缺乏依据。一个可行的后续工作是建立统一的评测方案，
+    在相同的基座与成本核算口径下对三条路线进行横向对照。</p>
+
+  <div class="notebox">
+    <p class="h">后续工作安排（建议）</p>
+    <ol style="margin-bottom:0">
+      <li>补充精读 FastContext 与 SeeRepo 的完整方法章节，核对本文中标注为「二手转述」的数据；</li>
+      <li>复现 SeeRepo 的开源实现，验证其在不同基座模型上的可迁移性；</li>
+      <li>针对 9.1 设计归因实验：在控制信息量不变的条件下对比图像与文本两种承载形式；</li>
+      <li>评估在 SWE-Cycle 的全流程任务上重测现有方法的可行性。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 十 ===== -->
+<section id="s10">
+  <h2><span class="no">10</span>参考文献</h2>
+  <p class="lede">按发表状态分组。预印本条目附 arXiv 编号以便核对最新版本。</p>
+
+  <h3>已正式发表</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="num">序号</th><th>文献</th><th>发表信息</th></tr></thead>
+    <tbody>
+      <tr><td class="num">[1]</td><td>Ma D, Chen S, Yang Y, Shi Y, Yan Y, Gu X. <em>LLM Agents Can See Code Repositories.</em></td>
+        <td>ASE 2026. DOI: 10.1145/3832783.3834363</td></tr>
+      <tr><td class="num">[2]</td><td>Xiang J, He W, Wang X, Tian H, Zhang Y. <em>Evaluating and Improving Automated Repository-Level Rust Issue Resolution with LLM-based Agents.</em></td>
+        <td>ICSE 2026, pp. 805–817</td></tr>
+      <tr><td class="num">[3]</td><td>Jiang Z, Ren X, Yan M, Jiang W, Li Y, Liu Z. <em>Issue Localization via LLM-Driven Iterative Code Graph Searching.</em></td>
+        <td>ASE 2025, pp. 3034–3045</td></tr>
+      <tr><td class="num">[4]</td><td>Ehsani R, Parra E, Haiduc S, Chatterjee P. <em>Hierarchical Knowledge Injection for Improving LLM-based Program Repair.</em></td>
+        <td>ASE 2025, pp. 1440–1452</td></tr>
+      <tr><td class="num">[5]</td><td>Ma Z, Peng C, Zeng Q, Gao P, Zou Y, Xie B. <em>Enhancing Issue Localization Agent with Tool-Interactive Training.</em></td>
+        <td>ICSE 2026, pp. 692–703</td></tr>
+      <tr><td class="num">[6]</td><td>Liu Y, Zhang L, Liu F, et al. <em>RepoScope: Leveraging Call Chain-Aware Multi-View Context for Repository-Level Code Generation.</em></td>
+        <td>ICSE 2026, pp. 374–386</td></tr>
+      <tr><td class="num">[7]</td><td>Chen Z, Tang X, Deng G, et al. <em>LocAgent: Graph-Guided LLM Agents for Code Localization.</em></td>
+        <td>ACL 2025, pp. 8697–8727</td></tr>
+      <tr><td class="num">[8]</td><td>Ouyang S, Yu W, Ma K, et al. <em>RepoGraph: Enhancing AI Software Engineering with Repository-level Code Graph.</em></td>
+        <td>ICLR 2025</td></tr>
+      <tr><td class="num">[9]</td><td>Liu X, Lan B, Hu Z, et al. <em>CodexGraph: Bridging Large Language Models and Code Repositories via Code Graph Databases.</em></td>
+        <td>NAACL 2025</td></tr>
+      <tr><td class="num">[10]</td><td>Liu W, Yu A, Zan D, et al. <em>GraphCoder: Enhancing Repository-Level Code Completion via Code Context Graph-based Retrieval and Language Model.</em></td>
+        <td>ASE 2024, pp. 570–581</td></tr>
+      <tr><td class="num">[11]</td><td>Tang Z, Yu X, Xiao Z, et al. <em>Mnemis: Dual-Route Retrieval on Hierarchical Graphs for Long-Term LLM Memory.</em></td>
+        <td>ACL 2026</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>预印本</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="num">序号</th><th>文献</th><th>编号与时间</th></tr></thead>
+    <tbody>
+      <tr><td class="num">[12]</td><td>Zhang Y, Wang H, Guo J, Xia H, Chen Y, Chen T, Zhang Z, Ye J. <em>RepoAtlas: Guiding Coding Agents via Evolving Multimodal Repository Views.</em><br>
+        <span style="font-size:12.2px;color:var(--ink3)">北京航空航天大学 / 独立研究者</span></td>
+        <td class="mono">arXiv:2609.16936v1<br>2026-09-15（9 页）<br>预印本</td></tr>
+      <tr><td class="num">[13]</td><td>Zhang S, Wang M, Shi Y, Wang Y, Gu X, Yao Y, Fu R, Fu S. <em>FastContext: Training Efficient Repository Explorer for Coding Agents.</em><br>
+        <span style="font-size:12.2px;color:var(--ink3)">微软 / 上海交通大学</span></td>
+        <td class="mono">arXiv:2606.14066v4<br>2026-06-12（34 页）<br>预印本</td></tr>
+      <tr><td class="num">[14]</td><td>Hu Y, Su T, Zhao L, Zhu B, Haque H. <em>LARGER: Lexically Anchored Repository Graph Exploration and Retrieval.</em><br>
+        <span style="font-size:12.2px;color:var(--ink3)">Emory University / CausalDynamics.com</span></td>
+        <td class="mono">arXiv:2605.16352v1<br>2026-05-08（21 页）<br>cs.IR；预印本<br>（DBLP 仅收录 CoRR 条目）</td></tr>
+      <tr><td class="num">[15]</td><td>Guan H, Fu L, Zhang S, Zhu Y, Zhang K, Qiu L, Cai X, Cao X, Liu W, Zhang W, Yu Y. <em>SWE-Cycle: Benchmarking Code Agents across the Complete Issue Resolution Cycle.</em><br>
+        <span style="font-size:12.2px;color:var(--ink3)">上海交通大学 / 美团</span></td>
+        <td class="mono">arXiv:2605.13139v1<br>2026-05-13（26 页）<br>预印本</td></tr>
+      <tr><td class="num">[16]</td><td><em>Exploration Structure in LLM Agents for Multi-File Change Localization.</em></td>
+        <td>2026-06（arXiv cs.AI，编号待补）</td></tr>
+      <tr><td class="num">[17]</td><td>Meta FAIR. <em>Code World Model.</em></td>
+        <td>技术报告与开放权重，未见会议发表记录</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <h4>来源等级说明</h4>
+  <p>
+    <span class="src-tag t1">原文核实</span>本次汇报中已获取论文原文并逐条核对措辞与数据的条目。<br>
+    <span class="src-tag t2">官方来源</span>引自 arXiv 摘要页、论文官方页面或项目主页，未逐段核对正文的条目。<br>
+    <span class="src-tag t3">二手转述</span>引自第三方摘要或分析站点，<strong>数据与结论可能存在偏差，引用前须核对原文</strong>。
+  </p>
+
+  <h4>引用规范</h4>
+  <p>本页所有标注「原文摘录」的灰框内容均为英文逐字原文，未修改标点与措辞，并标注来源位置。
+  中文翻译若与英文原文存在出入，一律以英文原文为准。
+  本页所有示意图均为依据论文文字描述重绘，非原文图片的复制。</p>
+
+  <h4>数据可比性提示</h4>
+  <p>表 4 中各工作的评测集、基线配置与成本核算口径存在差异，例如 SeeRepo 的效率统计未计入图像渲染开销，
+  FastContext 的成本节省不包含模型训练开销，RepoAtlas 的相对提升基于其自选的多模态基线。
+  <strong>因此横向读取时仅可作定性比较，不可直接比较数值大小。</strong></p>
+
+  <h4>待核实事项</h4>
+  <p>文献 [16] 的 arXiv 编号尚未取得；文献 [14] 与 [16] 的完整方法章节尚未获取，
+  相应数据标注为官方来源或二手转述。文献 [17] 尚无同行评审版本，
+  其基准测试数据在不同来源间存在表述差异，如需引用应查阅官方模型卡。</p>
+
+  <p style="margin-top:26px;border-top:1px solid var(--line);padding-top:16px">
+  追踪时间窗：2026 年 5 月 — 2026 年 9 月　·　整理日期：2026 年 9 月 29 日　·　文献总数：17
+  </p>
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 150, best = 0;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].offsetTop <= y) best = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('active', i === best); });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function(){
+    if (tick) return; tick = true;
+    requestAnimationFrame(function(){ spy(); tick = false; });
+  }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+})();
+</script>
+
+</body>
+</html>
