@@ -29,6 +29,7 @@ research/
 │   ├── <研究主题>/     # 每篇论文 / 子课题一个子目录（如 GraphLocator/）
 │   ├── ENV_SETUP.md    # 环境说明
 │   └── minutes/        # 会议纪要（命名见第 4 节）
+├── report/             # 阶段工作归档（月报 / 实验报告 / 排障手册；ArkChecker 模板检查相关）
 ├── src/                # 源码（当前：GraphLocator 复现环境）
 ├── test/               # 测试
 ├── utils/              # 团队后续开发的代码（公共模块 / 工具）
