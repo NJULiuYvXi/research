@@ -1,0 +1,100 @@
+<svg width="1080" height="800" viewBox="0 0 1080 800" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Source Han Sans SC',sans-serif">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="800" fill="#ffffff"/>
+  <text x="40" y="34" font-size="17" font-weight="700" fill="#1f2328">能力比较：把“模型觉得像”压成“引文对得上”</text>
+  <text x="40" y="56" font-size="12" fill="#57606a">MechanismRanker.rankByMechanism 的六段。整条链里最费 token、也最决定成败的就是这里。</text>
+
+  <!-- A -->
+  <g>
+    <rect x="60" y="80" width="570" height="86" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="76" y="104" font-size="13.5" font-weight="700" fill="#0a3069">① 需求抽取（同一个 query 只做一次）</text>
+    <text x="76" y="126" font-size="11.5" fill="#3b5a80">拆成 operation / mechanism / reportObject / explicitScope / essentialChecks / unknowns</text>
+    <text x="76" y="146" font-size="11.5" fill="#3b5a80">mechanism 与 essentialChecks 必须逐字出现在 query 里，否则整次抽取作废</text>
+  </g>
+  <!-- B -->
+  <g>
+    <rect x="60" y="198" width="570" height="96" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="76" y="222" font-size="13.5" font-weight="700" fill="#0a3069">② 初评：每批 3 个候选，批量并发</text>
+    <text x="76" y="244" font-size="11.5" fill="#3b5a80">候选只给：场景名、usage、slots，以及 predicate（从 collectFindings 出发的可达代码）</text>
+    <text x="76" y="264" font-size="11.5" fill="#3b5a80">模型每项只回一个 verdict 和一个 0~1 的分数，外加 operation / mechanism 两段引文</text>
+    <text x="76" y="284" font-size="11.5" fill="#3b5a80">缺字段的候选单独重问一次，仍坏就记 assessmentError，不拖累同批其他人</text>
+  </g>
+  <!-- C -->
+  <g>
+    <rect x="60" y="326" width="570" height="86" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="76" y="350" font-size="13.5" font-weight="700" fill="#1f2328">③ 引文核验（纯程序，不问模型）</text>
+    <text x="76" y="372" font-size="11.5" fill="#57606a">codeEvidence 必须是该候选 predicate 的子串；queryEvidence 必须是 query 的子串</text>
+    <text x="76" y="392" font-size="11.5" fill="#57606a">对不上就 evidenceVerified = false，并记一条 evidenceIssues</text>
+  </g>
+  <!-- D -->
+  <g>
+    <rect x="60" y="444" width="570" height="86" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="76" y="468" font-size="13.5" font-weight="700" fill="#0a3069">④ 复核：只挑可疑的，且只给一次机会</text>
+    <text x="76" y="490" font-size="11.5" fill="#3b5a80">conflict 要先试着构造“两边同时成立”的场景，构造得出来就降级</text>
+    <text x="76" y="510" font-size="11.5" fill="#3b5a80">missing_core 必须举出一个“会报告、但不满足需求”的反例，举不出不算数</text>
+  </g>
+  <!-- E -->
+  <g>
+    <rect x="60" y="562" width="570" height="86" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="76" y="586" font-size="13.5" font-weight="700" fill="#1f2328">⑤ 定级：finalizeAssessment</text>
+    <text x="76" y="608" font-size="11.5" fill="#57606a">supported / missing_core / conflict / uncertain 四档，由证据状态算出来</text>
+    <text x="76" y="628" font-size="11.5" fill="#57606a">没核实过的 matched 一律降成 unknown；确认冲突直接排除；其余封顶 0.45</text>
+  </g>
+  <!-- F -->
+  <g>
+    <rect x="60" y="680" width="570" height="86" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="76" y="704" font-size="13.5" font-weight="700" fill="#0a3069">⑥ 合格候选联合排序</text>
+    <text x="76" y="726" font-size="11.5" fill="#3b5a80">让模型给全部合格候选一个全序，并且为前两名逐字引用各自的代码</text>
+    <text x="76" y="746" font-size="11.5" fill="#3b5a80">引文借了别人的代码、或漏了候选，整个排序作废，退回初评分顺序</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="345" y1="166" x2="345" y2="194" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar3)"/>
+  <line x1="345" y1="294" x2="345" y2="322" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar3)"/>
+  <line x1="345" y1="412" x2="345" y2="440" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar3)"/>
+  <line x1="345" y1="530" x2="345" y2="558" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar3)"/>
+  <line x1="345" y1="648" x2="345" y2="676" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar3)"/>
+
+  <!-- side notes -->
+  <g>
+    <rect x="666" y="80" width="374" height="86" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="104" font-size="12" font-weight="700" fill="#1f2328">抽不出来也不会中断</text>
+    <text x="682" y="126" font-size="11.5" fill="#57606a">requirements 会带上 error 字段继续往下走，</text>
+    <text x="682" y="144" font-size="11.5" fill="#57606a">相当于“没有需求摘要，只有原话”。</text>
+  </g>
+  <g>
+    <rect x="666" y="198" width="374" height="96" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="222" font-size="12" font-weight="700" fill="#1f2328">模型不能自己宣布“我核实过了”</text>
+    <text x="682" y="244" font-size="11.5" fill="#57606a">evidenceVerified、exclusionReason、</text>
+    <text x="682" y="262" font-size="11.5" fill="#57606a">capabilityStatus 这三个字段，代码在解析时</text>
+    <text x="682" y="280" font-size="11.5" fill="#57606a">直接丢弃模型给的值，只保留引文。</text>
+  </g>
+  <g>
+    <rect x="666" y="326" width="374" height="86" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="350" font-size="12" font-weight="700" fill="#1f2328">这是整套设计里最聪明的一步</text>
+    <text x="682" y="372" font-size="11.5" fill="#57606a">它把“你凭什么这么说”变成可机械检查的</text>
+    <text x="682" y="390" font-size="11.5" fill="#57606a">子串包含关系，幻觉立刻现形。</text>
+  </g>
+  <g>
+    <rect x="666" y="444" width="374" height="86" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="468" font-size="12" font-weight="700" fill="#1f2328">为什么只复核一次</text>
+    <text x="682" y="490" font-size="11.5" fill="#57606a">复核本身也花钱，而且第二轮常常只是把</text>
+    <text x="682" y="508" font-size="11.5" fill="#57606a">结论换个说法。一次就够，失败就保留原判。</text>
+  </g>
+  <g>
+    <rect x="666" y="562" width="374" height="86" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="586" font-size="12" font-weight="700" fill="#1f2328">排除权只在程序手里</text>
+    <text x="682" y="608" font-size="11.5" fill="#57606a">模型说 conflict，但举不出互斥解释，那这条</text>
+    <text x="682" y="626" font-size="11.5" fill="#57606a">只能算 uncertain，不能把候选踢掉。</text>
+  </g>
+  <g>
+    <rect x="666" y="680" width="374" height="86" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="682" y="704" font-size="12" font-weight="700" fill="#1f2328">排序失败不是灾难</text>
+    <text x="682" y="726" font-size="11.5" fill="#57606a">initial_fallback 意味着按初评分排，分数上</text>
+    <text x="682" y="744" font-size="11.5" fill="#57606a">少了一点区分度，但流程不会断。</text>
+  </g>
+</svg>

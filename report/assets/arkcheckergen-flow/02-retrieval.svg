@@ -1,0 +1,100 @@
+<svg width="1080" height="600" viewBox="0 0 1080 600" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Source Han Sans SC',sans-serif">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="600" fill="#ffffff"/>
+  <text x="40" y="34" font-size="17" font-weight="700" fill="#1f2328">模板检索：五路召回，再按排名融合</text>
+  <text x="40" y="56" font-size="12" fill="#57606a">findSimilarModelsMulti 一次问 200 套模板。每路各取前 2k，谁也不是硬门槛。</text>
+
+  <!-- inputs -->
+  <g>
+    <rect x="40" y="150" width="210" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="145" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">query</text>
+    <text x="145" y="193" text-anchor="middle" font-size="11.5" fill="#57606a">用户原话，不做改写</text>
+  </g>
+  <g>
+    <rect x="40" y="240" width="210" height="86" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="145" y="264" text-anchor="middle" font-size="13" font-weight="600" fill="#0a3069">intent</text>
+    <text x="145" y="284" text-anchor="middle" font-size="11.5" fill="#3b5a80">大类 / 小类 / 关键词</text>
+    <text x="145" y="302" text-anchor="middle" font-size="11.5" fill="#3b5a80">显式对象（函数、类型、API）</text>
+  </g>
+
+  <!-- routes -->
+  <g>
+    <rect x="300" y="60" width="340" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="316" y="82" font-size="13" font-weight="600" fill="#1f2328">① 分类族 family</text>
+    <text x="316" y="101" font-size="11.5" fill="#57606a">按大类/小类取模板，先分档再按词法排序</text>
+  </g>
+  <g>
+    <rect x="300" y="128" width="340" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="316" y="150" font-size="13" font-weight="600" fill="#1f2328">② 词法 lexical</text>
+    <text x="316" y="169" font-size="11.5" fill="#57606a">原 query 与“关键词+对象”拼成的两个视图</text>
+  </g>
+  <g>
+    <rect x="300" y="196" width="340" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="316" y="218" font-size="13" font-weight="600" fill="#1f2328">③ 语义 sentence-transformer</text>
+    <text x="316" y="237" font-size="11.5" fill="#57606a">paraphrase-multilingual-MiniLM-L12-v2</text>
+  </g>
+  <g>
+    <rect x="300" y="264" width="340" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="316" y="286" font-size="13" font-weight="600" fill="#1f2328">④ 代码 codebert</text>
+    <text x="316" y="305" font-size="11.5" fill="#57606a">拿 query 直接比 predicate 代码，权重最低</text>
+  </g>
+  <g>
+    <rect x="300" y="332" width="340" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="316" y="354" font-size="13" font-weight="600" fill="#1f2328">⑤ 代码 unixcoder</text>
+    <text x="316" y="373" font-size="11.5" fill="#57606a">每批 8 条编码，避开冷启动超时</text>
+  </g>
+
+  <!-- weights -->
+  <text x="628" y="86" text-anchor="end" font-size="11.5" font-weight="600" fill="#0969da">w=1</text>
+  <text x="628" y="154" text-anchor="end" font-size="11.5" font-weight="600" fill="#0969da">w=2 / 0.75</text>
+  <text x="628" y="222" text-anchor="end" font-size="11.5" font-weight="600" fill="#0969da">w=2</text>
+  <text x="628" y="290" text-anchor="end" font-size="11.5" font-weight="600" fill="#0969da">w=0.5</text>
+  <text x="628" y="358" text-anchor="end" font-size="11.5" font-weight="600" fill="#0969da">w=1</text>
+
+  <!-- RRF -->
+  <g>
+    <rect x="700" y="150" width="180" height="150" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="790" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a3069">RRF 融合</text>
+    <text x="790" y="200" text-anchor="middle" font-size="12" fill="#3b5a80">score += w / (60+rank)</text>
+    <text x="790" y="224" text-anchor="middle" font-size="11" fill="#3b5a80">只比名次，不比原始分</text>
+    <text x="790" y="242" text-anchor="middle" font-size="11" fill="#3b5a80">三路嵌入的量纲本来</text>
+    <text x="790" y="258" text-anchor="middle" font-size="11" fill="#3b5a80">就没法直接相加</text>
+    <text x="790" y="284" text-anchor="middle" font-size="11" fill="#3b5a80">同 id 命中的路越多分越高</text>
+  </g>
+
+  <!-- output -->
+  <g>
+    <rect x="920" y="170" width="130" height="110" rx="8" fill="#eef7ee" stroke="#8ccf9f"/>
+    <text x="985" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#1a7f37">候选集</text>
+    <text x="985" y="220" text-anchor="middle" font-size="12" fill="#3f6b4a">首轮 k=5</text>
+    <text x="985" y="240" text-anchor="middle" font-size="12" fill="#3f6b4a">扩展 k=15</text>
+    <text x="985" y="262" text-anchor="middle" font-size="11" fill="#3f6b4a">按 source_path 去重</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="250" y1="200" x2="296" y2="88" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="250" y1="200" x2="296" y2="156" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="250" y1="200" x2="296" y2="224" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="250" y1="200" x2="296" y2="292" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="250" y1="200" x2="296" y2="360" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="640" y1="88" x2="696" y2="176" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="640" y1="156" x2="696" y2="200" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="640" y1="224" x2="696" y2="226" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="640" y1="292" x2="696" y2="254" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="640" y1="360" x2="696" y2="278" stroke="#57606a" stroke-width="1.2" marker-end="url(#ar2)"/>
+  <line x1="880" y1="225" x2="916" y2="225" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar2)"/>
+
+  <!-- notes -->
+  <g>
+    <rect x="40" y="410" width="1010" height="150" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="60" y="436" font-size="12.5" font-weight="700" fill="#1f2328">四个细节值得记一下</text>
+    <text x="60" y="462" font-size="11.5" fill="#57606a">1. 保留额度：family 和语义路各预留 ceil(k/3) 个位置，剩下才按融合分补齐。否则分类准的时候也会被语义路挤掉。</text>
+    <text x="60" y="486" font-size="11.5" fill="#57606a">2. resolveQueryFamily 会先信 intent 给出的小类（如果属于同一大类），词法只用来补“兄弟小类”，不再推翻模型自己的判断。</text>
+    <text x="60" y="510" font-size="11.5" fill="#57606a">3. 检索分数不参与最终定夺。它只决定“谁进补全”，真正拍板的是后面那轮机制能力比较——这点常被误解。</text>
+    <text x="60" y="534" font-size="11.5" fill="#57606a">4. 嵌入模型是 Python 子进程（embed_service.py），stdin/stdout 走 JSON，向量带 SQLite 缓存；模型权重不在仓库里。</text>
+  </g>
+</svg>

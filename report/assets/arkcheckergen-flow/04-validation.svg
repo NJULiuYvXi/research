@@ -1,0 +1,117 @@
+<svg width="1080" height="650" viewBox="0 0 1080 650" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Source Han Sans SC',sans-serif">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="650" fill="#ffffff"/>
+  <text x="40" y="34" font-size="17" font-weight="700" fill="#1f2328">验证链路：选择阶段看不到答案，执行阶段才碰答案</text>
+  <text x="40" y="56" font-size="12" fill="#57606a">run_validation.ts 对 105 个案例逐条跑。虚线以上是“盲测”，oracle 只在最后一步出现。</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="40" y="100" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="145" y="123" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">案例 case.json</text>
+    <text x="145" y="142" text-anchor="middle" font-size="11.5" fill="#57606a">query + files + oracle</text>
+  </g>
+  <g>
+    <rect x="290" y="100" width="210" height="58" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="395" y="123" text-anchor="middle" font-size="13" font-weight="600" fill="#0a3069">invokeArkCheckerGen</text>
+    <text x="395" y="142" text-anchor="middle" font-size="11.5" fill="#3b5a80">只喂 query 和公开文件列表</text>
+  </g>
+  <g>
+    <rect x="540" y="100" width="210" height="58" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="645" y="123" text-anchor="middle" font-size="13" font-weight="600" fill="#0a3069">selectedChecker</text>
+    <text x="645" y="142" text-anchor="middle" font-size="11.5" fill="#3b5a80">唯一一个，验证层不许换</text>
+  </g>
+  <g>
+    <rect x="790" y="100" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="895" y="123" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">JSON-lines 桥</text>
+    <text x="895" y="142" text-anchor="middle" font-size="11.5" fill="#57606a">常驻 Python 进程，一问一答</text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="40" y="250" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="145" y="273" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">编译成 check(scene)</text>
+    <text x="145" y="292" text-anchor="middle" font-size="11.5" fill="#57606a">镜像 ark-checker-validator</text>
+  </g>
+  <g>
+    <rect x="290" y="250" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="395" y="273" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">物化项目副本</text>
+    <text x="395" y="292" text-anchor="middle" font-size="11.5" fill="#57606a">拷 source + deps，抹掉 oracle</text>
+  </g>
+  <g>
+    <rect x="540" y="250" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="645" y="273" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">clang 取编译参数</text>
+    <text x="645" y="292" text-anchor="middle" font-size="11.5" fill="#57606a">compile_commands 或现场合成</text>
+  </g>
+  <g>
+    <rect x="790" y="250" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="895" y="273" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">ArkAnalyzer C++ 前端</text>
+    <text x="895" y="292" text-anchor="middle" font-size="11.5" fill="#57606a">AST 落成可查询的 Scene</text>
+  </g>
+
+  <!-- row 3 -->
+  <g>
+    <rect x="40" y="400" width="210" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="145" y="423" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2328">跑 check(scene)</text>
+    <text x="145" y="442" text-anchor="middle" font-size="11.5" fill="#57606a">拿回 reports 数组</text>
+  </g>
+  <g>
+    <rect x="290" y="400" width="210" height="58" rx="8" fill="#eef7ee" stroke="#8ccf9f"/>
+    <text x="395" y="423" text-anchor="middle" font-size="13" font-weight="600" fill="#1a7f37">对 oracle 逐条判</text>
+    <text x="395" y="442" text-anchor="middle" font-size="11.5" fill="#3f6b4a">file + line 是否命中</text>
+  </g>
+  <g>
+    <rect x="540" y="400" width="210" height="58" rx="8" fill="#eef7ee" stroke="#8ccf9f"/>
+    <text x="645" y="423" text-anchor="middle" font-size="13" font-weight="600" fill="#1a7f37">strictPass</text>
+    <text x="645" y="442" text-anchor="middle" font-size="11.5" fill="#3f6b4a">有报告 + 不漏 + 不误报</text>
+  </g>
+  <g>
+    <rect x="790" y="400" width="210" height="58" rx="8" fill="#eef7ee" stroke="#8ccf9f"/>
+    <text x="895" y="423" text-anchor="middle" font-size="13" font-weight="600" fill="#1a7f37">results.jsonl + summary</text>
+    <text x="895" y="442" text-anchor="middle" font-size="11.5" fill="#3f6b4a">逐例一行，汇总按大类</text>
+  </g>
+
+  <!-- arrows row1 -->
+  <line x1="250" y1="129" x2="286" y2="129" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="500" y1="129" x2="536" y2="129" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="750" y1="129" x2="786" y2="129" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+
+  <!-- snake 1 -->
+  <path d="M895,158 L895,204 L145,204 L145,246" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <text x="520" y="197" text-anchor="middle" font-size="11" fill="#8b949e">交给 Docker 执行环境</text>
+
+  <!-- arrows row2 -->
+  <line x1="250" y1="279" x2="286" y2="279" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="500" y1="279" x2="536" y2="279" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="750" y1="279" x2="786" y2="279" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+
+  <!-- snake 2 -->
+  <path d="M895,308 L895,354 L145,354 L145,396" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <text x="520" y="347" text-anchor="middle" font-size="11" fill="#8b949e">报告出来之后，才允许看答案</text>
+
+  <!-- arrows row3 -->
+  <line x1="250" y1="429" x2="286" y2="429" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="500" y1="429" x2="536" y2="429" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <line x1="750" y1="429" x2="786" y2="429" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar4)"/>
+
+  <!-- notes -->
+  <g>
+    <rect x="40" y="500" width="500" height="122" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="58" y="524" font-size="12.5" font-weight="700" fill="#1f2328">为什么要“盲”</text>
+    <text x="58" y="548" font-size="11.5" fill="#57606a">选择阶段拿到 oracle 就等于开卷考试，分数没有意义。</text>
+    <text x="58" y="568" font-size="11.5" fill="#57606a">所以 public_case 会把 oracle 字段整个剔掉，target 行号换成</text>
+    <text x="58" y="588" font-size="11.5" fill="#57606a">占位符，Scene worker 也拿不到缺陷位置。</text>
+    <text x="58" y="608" font-size="11.5" fill="#57606a">代码里甚至有注释专门强调：验证层不许重排、不许试备选。</text>
+  </g>
+  <g>
+    <rect x="560" y="500" width="480" height="122" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="578" y="524" font-size="12.5" font-weight="700" fill="#1f2328">strictPass 很严，严到有点残酷</text>
+    <text x="578" y="548" font-size="11.5" fill="#57606a">只要有 1 条误报（报告落到 oracle 以外的行），整例就不算过。</text>
+    <text x="578" y="568" font-size="11.5" fill="#57606a">这个口径意味着“多报”和“漏报”同样致命，实际跑下来</text>
+    <text x="578" y="588" font-size="11.5" fill="#57606a">105 例里有 18 例是 no_hit、1 例是误报。</text>
+    <text x="578" y="608" font-size="11.5" fill="#57606a">对静态检查工具来说，这个口径比 recall 更接近真实体验。</text>
+  </g>
+</svg>

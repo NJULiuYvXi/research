@@ -1,0 +1,124 @@
+<svg width="1080" height="840" viewBox="0 0 1080 840" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Source Han Sans SC',sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="840" fill="#ffffff"/>
+
+  <text x="40" y="32" font-size="17" font-weight="700" fill="#1f2328">ArkCheckerGen 选择流程：LangGraph 的 8 个节点与 3 条回边</text>
+  <text x="40" y="54" font-size="12" fill="#57606a">src/agent/graph.ts 编译出的图。灰 = 纯代码节点，蓝 = 调大模型，黄虚线 = 占位桩。</text>
+
+  <!-- START -->
+  <text x="470" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#57606a">START</text>
+
+  <!-- node 1 -->
+  <g>
+    <rect x="350" y="96" width="240" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="470" y="119" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">input_processing</text>
+    <text x="470" y="138" text-anchor="middle" font-size="12" fill="#57606a">取最后一条消息，trim 后放进 userInput</text>
+  </g>
+  <!-- node 2 -->
+  <g>
+    <rect x="350" y="186" width="240" height="56" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="470" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">intent_recognition</text>
+    <text x="470" y="228" text-anchor="middle" font-size="12" fill="#3b5a80">LLM 抽 Intent，最多重试 5 次</text>
+  </g>
+  <!-- node 3 stub -->
+  <g>
+    <rect x="350" y="276" width="240" height="56" rx="8" fill="#fff8e6" stroke="#e0c069" stroke-dasharray="6 4"/>
+    <text x="470" y="299" text-anchor="middle" font-size="15" font-weight="600" fill="#7a5a00">knowledge_retrieval</text>
+    <text x="470" y="318" text-anchor="middle" font-size="12" fill="#8a6d1f">写死的字典查表，没有真实知识库</text>
+  </g>
+  <!-- node 4 -->
+  <g>
+    <rect x="350" y="366" width="240" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="470" y="389" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">checker_retrieval</text>
+    <text x="470" y="408" text-anchor="middle" font-size="12" fill="#57606a">五路召回 + RRF 融合，k=5 / 15</text>
+  </g>
+  <!-- node 5 -->
+  <g>
+    <rect x="350" y="466" width="240" height="56" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="470" y="489" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">checker_completion</text>
+    <text x="470" y="508" text-anchor="middle" font-size="12" fill="#3b5a80">并行补槽位，失败率 &gt; 70% 回退</text>
+  </g>
+  <!-- node 6 -->
+  <g>
+    <rect x="350" y="620" width="240" height="56" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="470" y="643" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">checker_selection</text>
+    <text x="470" y="662" text-anchor="middle" font-size="12" fill="#3b5a80">机制能力比较，选出唯一的 Checker</text>
+  </g>
+  <!-- node 7 -->
+  <g>
+    <rect x="350" y="726" width="240" height="56" rx="8" fill="#eef7ee" stroke="#8ccf9f"/>
+    <text x="470" y="749" text-anchor="middle" font-size="15" font-weight="600" fill="#1a7f37">output_processing</text>
+    <text x="470" y="768" text-anchor="middle" font-size="12" fill="#3f6b4a">拼一句中文，把 Checker 源码塞进去</text>
+  </g>
+  <!-- node 8 -->
+  <g>
+    <rect x="742" y="556" width="252" height="56" rx="8" fill="#eef6ff" stroke="#9ec7f0"/>
+    <text x="868" y="579" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">checker_generate</text>
+    <text x="868" y="598" text-anchor="middle" font-size="12" fill="#3b5a80">兜底：让 LLM 从零写 collectFindings</text>
+  </g>
+
+  <!-- straight edges -->
+  <line x1="470" y1="88" x2="470" y2="94" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="470" y1="152" x2="470" y2="182" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="470" y1="242" x2="470" y2="272" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="470" y1="332" x2="470" y2="362" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="470" y1="422" x2="470" y2="462" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="470" y1="676" x2="470" y2="722" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- 5 -> 6 -->
+  <path d="M470,522 L470,616" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="484" y="566" font-size="12" fill="#0969da">补全失败率 ≤ 70%</text>
+
+  <!-- 5 -> 4 retry -->
+  <path d="M350,500 L306,500 L306,394 L346,394" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="298" y="452" font-size="11.5" fill="#0969da" text-anchor="middle" transform="rotate(-90 298 452)">失败率 &gt; 70%，未重试</text>
+
+  <!-- 5 -> 8 -->
+  <path d="M590,494 L700,494 L700,584 L738,584" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="600" y="470" font-size="11.5" fill="#0969da">失败率 &gt; 70% 且已重试</text>
+
+  <!-- 8 -> 6 -->
+  <path d="M868,612 L868,648 L594,648" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- 6 -> 4 retry -->
+  <path d="M350,648 L252,648 L252,380 L346,380" fill="none" stroke="#0969da" stroke-width="1.6" marker-end="url(#arb)"/>
+  <text x="244" y="520" font-size="11.5" fill="#0969da" text-anchor="middle" transform="rotate(-90 244 520)">没选出候选，未重试</text>
+
+  <!-- END -->
+  <text x="470" y="808" text-anchor="middle" font-size="12" font-weight="600" fill="#57606a">END</text>
+
+  <!-- 说明 -->
+  <g>
+    <rect x="742" y="96" width="298" height="180" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="758" y="120" font-size="12.5" font-weight="700" fill="#1f2328">图里只有两处条件边</text>
+    <text x="758" y="144" font-size="11.5" fill="#57606a">routeAfterCompletion：</text>
+    <text x="758" y="162" font-size="11.5" fill="#57606a">重试计数 &lt; 1 才回检索，否则去生成</text>
+    <text x="758" y="186" font-size="11.5" fill="#57606a">routeAfterSelection：</text>
+    <text x="758" y="204" font-size="11.5" fill="#57606a">没选中且 needRetryRetrieval 才回检索</text>
+    <text x="758" y="228" font-size="11.5" fill="#57606a">重试计数最多走到 1，所以回边最多</text>
+    <text x="758" y="246" font-size="11.5" fill="#57606a">各走一次，不会死循环。</text>
+  </g>
+
+  <g>
+    <rect x="742" y="296" width="298" height="132" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="758" y="320" font-size="12.5" font-weight="700" fill="#1f2328">checker_generate 很少真的被走到</text>
+    <text x="758" y="344" font-size="11.5" fill="#57606a">它只在“候选全部补全失败”时才触发，</text>
+    <text x="758" y="362" font-size="11.5" fill="#57606a">而 200 套模板里绝大多数槽位都有默认</text>
+    <text x="758" y="380" font-size="11.5" fill="#57606a">值，补全几乎不会全挂。实测 105 个案例</text>
+    <text x="758" y="398" font-size="11.5" fill="#57606a">里没有一条走生成分支。</text>
+  </g>
+
+  <g>
+    <rect x="742" y="452" width="298" height="76" rx="8" fill="#fafbfc" stroke="#e3e7ea"/>
+    <text x="758" y="476" font-size="12.5" font-weight="700" fill="#1f2328">知识节点是留在图里的死节点</text>
+    <text x="758" y="500" font-size="11.5" fill="#57606a">查不到就返回“未找到相关知识”，</text>
+    <text x="758" y="518" font-size="11.5" fill="#57606a">只有 generate 分支会读它。</text>
+  </g>
+</svg>
