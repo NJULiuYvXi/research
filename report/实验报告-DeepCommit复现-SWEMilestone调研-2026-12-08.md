@@ -11,6 +11,8 @@ SWE\-Milestone（原 EvoClaw，ICML 2026）
 DeepCommit 从真实 commit 历史重建里程碑级 DAG，agent 在同一仓库上按依赖顺序连续实现里程碑，F2P/P2P 自动评分。定位是“功能内聚 \+ 真实时间依赖”的中间粒度——比 commit 粗、比 release 细。
 
 
+SWE-Chain（NeurIPS 2026，CUHK）​
+链式发布级升级：9 个真实 Python 包（pytest、flask、urllib3、poetry、xarray…）12 条升级链、155 个版本过渡、1,660 个任务。核心设定是agent 上一步产出的代码就是下一步的起点——早期引入的 bug 会滚到后续版本。规格用 DecompSynth 管道从 release notes + 代码 diff 合成（干净、可实现）。最强配置 Claude Opus 4.7 也只有 60.8% 解决率。
 
 SlopCodeBench（NeurIPS 2026）​
 
