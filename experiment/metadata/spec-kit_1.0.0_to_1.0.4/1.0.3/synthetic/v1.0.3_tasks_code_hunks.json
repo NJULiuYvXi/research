@@ -1,0 +1,199 @@
+{
+  "task_1": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py",
+      "old_path": "a/src/specify_cli/workflows/catalog.py",
+      "new_path": "b/src/specify_cli/workflows/catalog.py",
+      "hunks": [
+        "@@ -1463,12 +1465,14 @@"
+      ]
+    }
+  ],
+  "task_2": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py",
+      "old_path": "a/src/specify_cli/workflows/catalog.py",
+      "new_path": "b/src/specify_cli/workflows/catalog.py",
+      "hunks": [
+        "@@ -784,12 +784,14 @@"
+      ]
+    }
+  ],
+  "task_3": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/events.py b/src/specify_cli/events.py",
+      "old_path": "a/src/specify_cli/events.py",
+      "new_path": "b/src/specify_cli/events.py",
+      "hunks": [
+        "@@ -1091,7 +1091,7 @@"
+      ]
+    }
+  ],
+  "task_4": [],
+  "task_5": [],
+  "task_6": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -107,7 +107,7 @@"
+      ]
+    }
+  ],
+  "task_7": [],
+  "task_8": [
+    {
+      "diff_header": "diff --git a/scripts/python/check_prerequisites.py b/scripts/python/check_prerequisites.py",
+      "old_path": "a/scripts/python/check_prerequisites.py",
+      "new_path": "b/scripts/python/check_prerequisites.py",
+      "hunks": [
+        "@@ -59,6 +60,7 @@",
+        "@@ -67,6 +69,7 @@",
+        "@@ -77,6 +80,8 @@",
+        "@@ -105,6 +110,7 @@",
+        "@@ -230,6 +236,14 @@"
+      ]
+    }
+  ],
+  "task_9": [],
+  "task_10": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/_github_http.py b/src/specify_cli/_github_http.py",
+      "old_path": "a/src/specify_cli/_github_http.py",
+      "new_path": "b/src/specify_cli/_github_http.py",
+      "hunks": [
+        "@@ -49,6 +50,8 @@"
+      ]
+    }
+  ],
+  "task_11": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/services/primitives.py b/src/specify_cli/bundler/services/primitives.py",
+      "old_path": "a/src/specify_cli/bundler/services/primitives.py",
+      "new_path": "b/src/specify_cli/bundler/services/primitives.py",
+      "hunks": [
+        "@@ -263,9 +263,10 @@",
+        "@@ -293,9 +294,10 @@"
+      ]
+    }
+  ],
+  "task_12": [
+    {
+      "diff_header": "diff --git a/scripts/python/setup_plan.py b/scripts/python/setup_plan.py",
+      "old_path": "a/scripts/python/setup_plan.py",
+      "new_path": "b/scripts/python/setup_plan.py",
+      "hunks": [
+        "@@ -42,7 +42,9 @@"
+      ]
+    }
+  ],
+  "task_13": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/docker_agent/__init__.py b/src/specify_cli/integrations/docker_agent/__init__.py",
+      "old_path": "/dev/null",
+      "new_path": "b/src/specify_cli/integrations/docker_agent/__init__.py",
+      "hunks": [
+        "@@ -0,0 +1,126 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/_utils.py b/src/specify_cli/_utils.py",
+      "old_path": "a/src/specify_cli/_utils.py",
+      "new_path": "b/src/specify_cli/_utils.py",
+      "hunks": [
+        "@@ -16,6 +16,45 @@",
+        "@@ -137,6 +176,8 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/__init__.py b/src/specify_cli/integrations/__init__.py",
+      "old_path": "a/src/specify_cli/integrations/__init__.py",
+      "new_path": "b/src/specify_cli/integrations/__init__.py",
+      "hunks": [
+        "@@ -60,6 +60,7 @@",
+        "@@ -100,6 +101,7 @@"
+      ]
+    }
+  ],
+  "task_14": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py",
+      "old_path": "a/src/specify_cli/workflows/expressions.py",
+      "new_path": "b/src/specify_cli/workflows/expressions.py",
+      "hunks": [
+        "@@ -785,6 +785,42 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/do_while/__init__.py b/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "hunks": [
+        "@@ -7,6 +7,7 @@",
+        "@@ -121,6 +122,21 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/if_then/__init__.py b/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "hunks": [
+        "@@ -7,6 +7,7 @@",
+        "@@ -112,6 +113,21 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/while_loop/__init__.py b/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "hunks": [
+        "@@ -7,6 +7,7 @@",
+        "@@ -130,6 +131,21 @@"
+      ]
+    }
+  ],
+  "task_15": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/services/primitives.py b/src/specify_cli/bundler/services/primitives.py",
+      "old_path": "a/src/specify_cli/bundler/services/primitives.py",
+      "new_path": "b/src/specify_cli/bundler/services/primitives.py",
+      "hunks": [
+        "@@ -337,7 +339,7 @@"
+      ]
+    }
+  ],
+  "task_16": [],
+  "task_17": [],
+  "task_18": [],
+  "task_19": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -4299,11 +4299,13 @@"
+      ]
+    }
+  ],
+  "task_20": [],
+  "doc": [
+    {
+      "diff_header": "diff --git a/scripts/python/check_prerequisites.py b/scripts/python/check_prerequisites.py",
+      "old_path": "a/scripts/python/check_prerequisites.py",
+      "new_path": "b/scripts/python/check_prerequisites.py",
+      "hunks": [
+        "@@ -37,6 +37,7 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/_github_http.py b/src/specify_cli/_github_http.py",
+      "old_path": "a/src/specify_cli/_github_http.py",
+      "new_path": "b/src/specify_cli/_github_http.py",
+      "hunks": [
+        "@@ -39,6 +39,7 @@"
+      ]
+    }
+  ],
+  "others": []
+}

@@ -1,0 +1,1060 @@
+diff --git a/src/specify_cli/_invocation_style.py b/src/specify_cli/_invocation_style.py
+index ec6ac0f..3233a6b 100644
+--- a/src/specify_cli/_invocation_style.py
++++ b/src/specify_cli/_invocation_style.py
+@@ -13,7 +13,7 @@ DOLLAR_SKILLS_AGENTS: frozenset[str] = frozenset({"codex", "zcode", "command-cod
+ 
+ # Agents that always render /speckit-<name>, regardless of ai_skills.
+ ALWAYS_SLASH_AGENTS: frozenset[str] = frozenset(
+-    {"devin", "droid", "grok", "qodercli", "trae", "zed"}
++    {"devin", "droid", "dsh", "grok", "qodercli", "trae", "zed"}
+ )
+ 
+ # Agents that render /speckit-<name> only when ai_skills is enabled.
+
+diff --git a/src/specify_cli/authentication/config.py b/src/specify_cli/authentication/config.py
+index b4a1753..95b8ff9 100644
+--- a/src/specify_cli/authentication/config.py
++++ b/src/specify_cli/authentication/config.py
+@@ -112,7 +112,10 @@ def load_auth_config(
+         except OSError:
+             pass  # stat failed — skip permission check
+ 
+-    raw = json.loads(config_path.read_text(encoding="utf-8"))
++    try:
++        raw = json.loads(config_path.read_text(encoding="utf-8"))
++    except json.JSONDecodeError as exc:
++        raise ValueError(f"{config_path} contains invalid JSON: {exc}") from exc
+ 
+     if not isinstance(raw, dict):
+         raise ValueError(f"auth.json must be a JSON object, got {type(raw).__name__}")
+
+diff --git a/src/specify_cli/bundler/models/catalog.py b/src/specify_cli/bundler/models/catalog.py
+index 59a45bc..2ef882d 100644
+--- a/src/specify_cli/bundler/models/catalog.py
++++ b/src/specify_cli/bundler/models/catalog.py
+@@ -20,6 +20,7 @@ CONFIG_FILENAME = "bundle-catalogs.yml"
+ # reject an unsupported major version so a file written by a newer/incompatible
+ # Spec Kit fails fast instead of being parsed under the wrong assumptions.
+ CONFIG_SCHEMA_VERSION = "1.0"
++CATALOG_SCHEMA_VERSION = "1.0"
+ 
+ 
+ class InstallPolicy(str, Enum):
+@@ -220,6 +221,16 @@ def load_catalog_payload(data: Any) -> dict[str, CatalogEntry]:
+     """Parse a catalog JSON payload into ``{bundle_id: CatalogEntry}``."""
+     if not isinstance(data, dict):
+         raise BundlerError("Catalog payload must be a JSON object.")
++    schema_version = data.get("schema_version")
++    if schema_version is not None and (
++        str(schema_version).strip().split(".")[0]
++        != CATALOG_SCHEMA_VERSION.split(".")[0]
++    ):
++        raise BundlerError(
++            f"Unsupported catalog schema version "
++            f"'{str(schema_version).strip()}'; this Spec Kit understands "
++            f"version {CATALOG_SCHEMA_VERSION}."
++        )
+     bundles_raw = data.get("bundles")
+     if not isinstance(bundles_raw, dict):
+         raise BundlerError("Catalog payload is missing a 'bundles' object.")
+
+diff --git a/src/specify_cli/bundler/models/records.py b/src/specify_cli/bundler/models/records.py
+index 2d0c8b7..748b237 100644
+--- a/src/specify_cli/bundler/models/records.py
++++ b/src/specify_cli/bundler/models/records.py
+@@ -13,7 +13,7 @@ from typing import Any
+ 
+ from .. import BundlerError
+ from ..lib.yamlio import dump_json, ensure_within, load_json
+-from .manifest import COMPONENT_KINDS, ComponentRef
++from .manifest import COMPONENT_KINDS, ComponentRef, _text
+ 
+ RECORDS_FILENAME = "bundle-records.json"
+ RECORDS_SCHEMA_VERSION = "1.0"
+@@ -65,8 +65,14 @@ class InstalledBundleRecord:
+             raise BundlerError(
+                 "Corrupt record: 'contributed_components' must be a list."
+             )
+-        bundle_id = str(data.get("bundle_id", "")).strip()
+-        version = str(data.get("version", "")).strip()
++        # ``.get(key, "")`` defaults only a *missing* key. A key that is
++        # present but null -- how a hand-edited or corrupt record spells an
++        # empty field -- yields ``None``, and ``str(None)`` is the non-empty
++        # literal ``"None"``, which sails past the required-field checks
++        # below. Reuse the manifest's ``_text`` so records and bundle.yml
++        # agree on what an explicit null means.
++        bundle_id = _text(data.get("bundle_id"))
++        version = _text(data.get("version"))
+         if not bundle_id:
+             raise BundlerError(
+                 "Corrupt records file: an installed-bundle record is missing "
+@@ -80,7 +86,7 @@ class InstalledBundleRecord:
+         return cls(
+             bundle_id=bundle_id,
+             version=version,
+-            installed_at=str(data.get("installed_at", "")).strip(),
++            installed_at=_text(data.get("installed_at")),
+             contributed_components=tuple(
+                 _component_from_dict(c) for c in components_raw
+             ),
+@@ -201,8 +207,8 @@ def _component_to_dict(ref: ComponentRef) -> dict[str, Any]:
+ def _component_from_dict(data: Any) -> ComponentRef:
+     if not isinstance(data, dict):
+         raise BundlerError("Each contributed component must be a mapping.")
+-    kind = str(data.get("kind", "")).strip()
+-    cid = str(data.get("id", "")).strip()
++    kind = _text(data.get("kind"))
++    cid = _text(data.get("id"))
+     if kind not in COMPONENT_KINDS:
+         raise BundlerError(
+             f"Corrupt records file: component 'kind' must be one of "
+
+diff --git a/src/specify_cli/commands/init.py b/src/specify_cli/commands/init.py
+index 4af9427..2f686e2 100644
+--- a/src/specify_cli/commands/init.py
++++ b/src/specify_cli/commands/init.py
+@@ -1013,6 +1013,7 @@ def register(app: typer.Typer) -> None:
+         devin_skill_mode = selected_ai == "devin"
+         zed_skill_mode = selected_ai == "zed" and _is_skills_integration
+         grok_skill_mode = selected_ai == "grok" and _is_skills_integration
++        dsh_skill_mode = selected_ai == "dsh" and _is_skills_integration
+         cline_skill_mode = selected_ai == "cline"
+         forge_skill_mode = selected_ai == "forge"
+         bob_skill_mode = selected_ai == "bob" and _is_skills_integration
+@@ -1028,6 +1029,7 @@ def register(app: typer.Typer) -> None:
+             or devin_skill_mode
+             or zed_skill_mode
+             or grok_skill_mode
++            or dsh_skill_mode
+             or bob_skill_mode
+         )
+ 
+@@ -1066,6 +1068,11 @@ def register(app: typer.Typer) -> None:
+                 f"{step_num}. Start Grok Build in this project directory; spec-kit skills were installed to [cyan].grok/skills[/cyan]"
+             )
+             step_num += 1
++        if dsh_skill_mode:
++            steps_lines.append(
++                f"{step_num}. Start DSH ([cyan]dsh web[/cyan]) in this project directory; spec-kit skills were installed to [cyan].dsh/skills[/cyan]"
++            )
++            step_num += 1
+         if bob_skill_mode:
+             steps_lines.append(
+                 f"{step_num}. Start Bob in this project directory; spec-kit skills were installed to [cyan].bob/skills[/cyan]"
+
+diff --git a/src/specify_cli/extensions/_commands.py b/src/specify_cli/extensions/_commands.py
+index 7f7933e..11ab503 100644
+--- a/src/specify_cli/extensions/_commands.py
++++ b/src/specify_cli/extensions/_commands.py
+@@ -15,9 +15,12 @@ import shutil
+ import stat
+ import tempfile
+ from pathlib import Path
+-from typing import Optional
++from typing import Optional, TYPE_CHECKING
+ from uuid import uuid4
+ 
++if TYPE_CHECKING:
++    from packaging.version import Version
++
+ import typer
+ import yaml
+ from rich.markup import escape as _escape_markup
+@@ -106,6 +109,58 @@ def _command_safe_id(raw_id: object, placeholder: str = "<extension-id>") -> str
+     return placeholder
+ 
+ 
++def _bundled_update_source(ext_id: str) -> tuple[Path, Version] | tuple[None, None]:
++    """Locate the local bundled copy of *ext_id* and its parsed version.
++
++    Bundled extensions have no download URL, so an update can only come
++    from the copy shipped with the running spec-kit release — which may
++    lag the version the catalog on main advertises. Returns
++    ``(path, Version)`` when a valid local copy exists, ``(None, None)``
++    otherwise.
++    """
++    from . import ExtensionManifest, ValidationError
++    from packaging import version as pkg_version
++
++    bundled_dir = _locate_bundled_extension(ext_id)
++    if bundled_dir is None:
++        return None, None
++    try:
++        manifest = ExtensionManifest(bundled_dir / "extension.yml")
++        return bundled_dir, pkg_version.Version(manifest.version)
++    except (ValidationError, pkg_version.InvalidVersion, OSError):
++        return None, None
++
++
++def _archive_extension_directory(source_dir: Path) -> Path:
++    """Package an extension directory as a ZIP archive for the update flow.
++
++    The update pipeline validates and installs archives (bounded
++    extraction, manifest preflight, ID/version checks, backup/rollback),
++    so a locally bundled extension is fed through that identical hardened
++    path rather than growing a second install code path. The caller
++    deletes the archive after the update, the same as a downloaded one.
++    """
++    import zipfile
++
++    fd, tmp_name = tempfile.mkstemp(prefix="speckit-bundled-update-", suffix=".zip")
++    try:
++        with os.fdopen(fd, "wb") as archive_file:
++            with zipfile.ZipFile(archive_file, "w", zipfile.ZIP_DEFLATED) as zf:
++                for path in sorted(source_dir.rglob("*")):
++                    # Never follow symlinks: is_file() follows the target
++                    # and ZipFile.write() reads its bytes, which would turn
++                    # an out-of-tree target into a regular archive member
++                    # before the hardened extractor ever sees it.
++                    if path.is_symlink():
++                        continue
++                    if path.is_file():
++                        zf.write(path, path.relative_to(source_dir).as_posix())
++    except BaseException:
++        Path(tmp_name).unlink(missing_ok=True)
++        raise
++    return Path(tmp_name)
++
++
+ def _refresh_events_and_warn(project_root: Path) -> None:
+     """Refresh native event config and surface failures (R3).
+ 
+@@ -1089,8 +1144,7 @@ def extension_add(
+                                 force=force,
+                             )
+                         finally:
+-                            if archive_path.exists():
+-                                archive_path.unlink()
++                            archive_path.unlink(missing_ok=True)
+ 
+         console.print("\n[green]✓[/green] Extension installed successfully!")
+         console.print(f"\n[bold]{_escape_markup(str(manifest.name))}[/bold] (v{_escape_markup(str(manifest.version))})")
+@@ -1622,6 +1676,7 @@ def extension_update(
+         console.print("🔄 Checking for updates...\n")
+ 
+         updates_available = []
++        blocked_updates = []
+ 
+         for ext_id in extensions_to_update:
+             safe_ext_id = _escape_markup(str(ext_id))
+@@ -1658,20 +1713,55 @@ def extension_update(
+                 continue
+ 
+             if catalog_version > installed_version:
++                download_url = ext_info.get("download_url")
++                bundled_dir = None
++                available_version = catalog_version
++                if ext_info.get("bundled") and not download_url:
++                    # Bundled extensions cannot be downloaded; the update has
++                    # to come from the copy shipped with the running spec-kit
++                    # release, which may lag the catalog on main (#4345).
++                    bundled_dir, bundled_version = _bundled_update_source(ext_id)
++                    # Block whenever the local copy lags the catalog, not
++                    # just when it lags the installation: installing an
++                    # intermediate version would leave the project behind
++                    # the catalog while reporting success, contrary to the
++                    # documented "upgrade spec-kit first" behavior.
++                    if bundled_dir is None or bundled_version < catalog_version:
++                        local_desc = (
++                            f"only ships v{bundled_version}"
++                            if bundled_dir is not None
++                            else "does not ship a local copy"
++                        )
++                        console.print(
++                            f"⚠  {safe_ext_id}: v{catalog_version} is available, but this "
++                            f"spec-kit release {local_desc} — upgrade spec-kit, then rerun "
++                            f"'specify extension update'"
++                        )
++                        blocked_updates.append(ext_id)
++                        continue
++                    available_version = bundled_version
+                 updates_available.append(
+                     {
+                         "id": ext_id,
+                         "name": ext_info.get("name", ext_id),  # Display name for status messages
+                         "installed": str(installed_version),
+-                        "available": str(catalog_version),
+-                        "download_url": ext_info.get("download_url"),
++                        "available": str(available_version),
++                        "download_url": download_url,
++                        "bundled_dir": bundled_dir,
+                     }
+                 )
+             else:
+                 console.print(f"✓ {safe_ext_id}: Up to date (v{installed_version})")
+ 
+         if not updates_available:
+-            console.print("\n[green]All extensions are up to date![/green]")
++            if blocked_updates:
++                console.print(
++                    "\n[yellow]Update(s) exist but require a newer spec-kit "
++                    "release — upgrade spec-kit, then rerun "
++                    "'specify extension update'.[/yellow]"
++                )
++            else:
++                console.print("\n[green]All extensions are up to date![/green]")
+             raise typer.Exit(0)
+ 
+         # Show available updates
+@@ -1968,8 +2058,15 @@ def extension_update(
+                         if ext_hooks:
+                             backup_hooks[hook_name] = ext_hooks
+ 
+-                # 5. Download new version
+-                archive_path = catalog.download_extension(extension_id)
++                # 5. Acquire the new version. Bundled extensions install from
++                # the copy shipped with the running spec-kit release (they
++                # have no download URL); everything else downloads. Both are
++                # packaged as archives so the identical validation,
++                # backup/rollback, and install pipeline below applies.
++                if update.get("bundled_dir") is not None:
++                    archive_path = _archive_extension_directory(update["bundled_dir"])
++                else:
++                    archive_path = catalog.download_extension(extension_id)
+                 try:
+                     # 6. Validate the archive and extension ID before modifying
+                     # the existing installation. The shared extractor applies
+@@ -2312,11 +2409,10 @@ def extension_update(
+                     # Archive cleanup is housekeeping: never replace an install
+                     # error or roll back an already committed update because a
+                     # scanner temporarily locks the download on Windows.
+-                    if archive_path.exists():
+-                        try:
+-                            archive_path.unlink()
+-                        except OSError as error:
+-                            zip_cleanup_error = error
++                    try:
++                        archive_path.unlink(missing_ok=True)
++                    except OSError as error:
++                        zip_cleanup_error = error
+ 
+                 # 10. Clean up backup on success. The update has committed at
+                 # this point, so a locked backup file must not trigger rollback
+
+diff --git a/src/specify_cli/integrations/__init__.py b/src/specify_cli/integrations/__init__.py
+index 041c27f..d3e58c9 100644
+--- a/src/specify_cli/integrations/__init__.py
++++ b/src/specify_cli/integrations/__init__.py
+@@ -62,6 +62,7 @@ def _register_builtins() -> None:
+     from .devin import DevinIntegration
+     from .docker_agent import DockerAgentIntegration
+     from .droid import DroidIntegration
++    from .dsh import DshIntegration
+     from .firebender import FirebenderIntegration
+     from .forge import ForgeIntegration
+     from .gemini import GeminiIntegration
+@@ -103,6 +104,7 @@ def _register_builtins() -> None:
+     _register(DevinIntegration())
+     _register(DockerAgentIntegration())
+     _register(DroidIntegration())
++    _register(DshIntegration())
+     _register(FirebenderIntegration())
+     _register(ForgeIntegration())
+     _register(GeminiIntegration())
+
+diff --git a/src/specify_cli/integrations/dsh/__init__.py b/src/specify_cli/integrations/dsh/__init__.py
+new file mode 100644
+index 0000000..9b533de
+--- /dev/null
++++ b/src/specify_cli/integrations/dsh/__init__.py
+@@ -0,0 +1,64 @@
++"""DeepSeek Harness (DSH) integration — skills-based agent.
++
++DSH discovers project skills from ``.dsh/skills`` (its native root, highest
++provider rank) and from the shared ``.agents/skills`` root, one level deep,
++using ``<name>/SKILL.md`` directory bundles with ``name``/``description``
++frontmatter — the same agentskills.io layout Spec Kit scaffolds for other
++skills-based agents. Skills are user-invocable through the ``/``-trigger
++input in the DSH Web GUI (and any TUI/ACP front end): typing
++``/speckit-specify <feature description>`` ships the literal token plus the
++user text, and the harness injects the skill's ``<skill_content>`` into the
++turn. Project guidance in ``AGENTS.md`` at the repo root is loaded
++automatically by DSH, so no context-file handling is needed here.
++
++See: https://github.com/deepseek-ai/deepseek-harness
++"""
++
++from __future__ import annotations
++
++from ..base import SkillsIntegration
++
++
++class DshIntegration(SkillsIntegration):
++    """Integration for the DeepSeek Harness (DSH) agent."""
++
++    key = "dsh"
++    config = {
++        "name": "DeepSeek Harness",
++        "folder": ".dsh/",
++        "commands_subdir": "skills",
++        "install_url": "https://github.com/deepseek-ai/deepseek-harness",
++        "requires_cli": True,
++    }
++    registrar_config = {
++        "dir": ".dsh/skills",
++        "format": "markdown",
++        "args": "$ARGUMENTS",
++        "extension": "/SKILL.md",
++    }
++    # ``.dsh/`` is a static, unique agent root that no other integration
++    # writes into, so co-installing DSH alongside other agents is safe.
++    multi_install_safe = True
++
++    def build_exec_args(
++        self,
++        prompt: str,
++        *,
++        model: str | None = None,
++        output_json: bool = True,
++    ) -> list[str] | None:
++        """Build non-interactive CLI args for DSH.
++
++        DSH's one-shot mode is ``dsh --profile headless "<task>"``: the
++        runner submits the task as an ordinary user message, waits for
++        quiescence, and prints the last assistant message to stdout. The
++        headless profile recognizes whitespace-bounded ``/name`` tokens
++        naming user-invocable skills, so a slash-command prompt such as
++        ``/speckit-specify build photo albums`` loads the skill exactly as
++        an interactive session would. The CLI has no structured-JSON output
++        flag, so ``output_json`` and ``model`` are ignored.
++        """
++        args = [self._resolve_executable(), "--profile", "headless"]
++        self._apply_extra_args_env_var(args)
++        args.append(prompt)
++        return args
+
+diff --git a/src/specify_cli/integrations/rovodev/__init__.py b/src/specify_cli/integrations/rovodev/__init__.py
+index 01aa870..fe0fcb3 100644
+--- a/src/specify_cli/integrations/rovodev/__init__.py
++++ b/src/specify_cli/integrations/rovodev/__init__.py
+@@ -179,6 +179,17 @@ class RovodevIntegration(SkillsIntegration):
+ 
+         for entry in existing:
+             name = entry.get("name", "")
++            # ``prompts.yml`` is user-editable, and ``_read_prompts_yml`` only
++            # filters at the entry level -- it never validates the entry's
++            # ``name``. A YAML sequence or mapping there is unhashable, so this
++            # dict-membership test raised a raw ``TypeError`` out of ``setup()``
++            # and aborted every ``specify init`` / ``integration install`` for
++            # rovodev on that project, leaving prompts.yml unwritten. A
++            # non-string name can never match a generated entry, so treat it
++            # like any other unmatched entry and preserve it verbatim.
++            if not isinstance(name, str):
++                merged.append(entry)
++                continue
+             if name in generated_by_name:
+                 merged.append(generated_by_name[name])
+                 seen.add(name)
+
+diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py
+index 2d23e06..6b80b4f 100644
+--- a/src/specify_cli/presets/__init__.py
++++ b/src/specify_cli/presets/__init__.py
+@@ -63,6 +63,20 @@ def _content_sha256(content: bytes) -> str:
+     return hashlib.sha256(content).hexdigest()
+ 
+ 
++def _is_comparable_version(value: str) -> bool:
++    """Return whether a recorded version can be evaluated against a specifier.
++
++    ``version_satisfies()`` answers "does not satisfy" for an unparseable
++    version, which is indistinguishable from a genuine mismatch. Callers that
++    need to tell those apart check here first.
++    """
++    try:
++        pkg_version.Version(value)
++    except pkg_version.InvalidVersion:
++        return False
++    return True
++
++
+ def _constitution_is_generated(
+     project_root: Path,
+     memory_constitution: Path,
+@@ -381,6 +395,14 @@ class PresetManifest:
+                 f"got {type(requires['speckit_version']).__name__}"
+             )
+ 
++        # Validate the optional extension dependency list. A preset that
++        # overrides commands calling into an extension is inert without it, and
++        # until now the only place that could be said was the README -- see
++        # issue #4231. Absent means "no dependencies", so every existing preset
++        # stays valid.
++        if "extensions" in requires:
++            self._validate_requires_extensions(requires["extensions"])
++
+         # Validate provides section
+         provides = self.data["provides"]
+         if "templates" not in provides:
+@@ -524,11 +546,121 @@ class PresetManifest:
+         """Get preset author."""
+         return self.data["preset"].get("author", "")
+ 
++    @staticmethod
++    def _validate_requires_extensions(declared: Any) -> None:
++        """Validate the optional ``requires.extensions`` list.
++
++        Accepts either a bare extension id or a mapping carrying an optional
++        version specifier and an optional ``required`` flag:
++
++        .. code-block:: yaml
++
++            requires:
++              extensions:
++                - speckit-inventory
++                - id: other-ext
++                  version: ">=1.2.0"
++                  required: false
++
++        Raises:
++            PresetValidationError: If the list or any entry is malformed.
++        """
++        if not isinstance(declared, list):
++            raise PresetValidationError(
++                "Invalid requires.extensions: expected a list, "
++                f"got {type(declared).__name__}"
++            )
++
++        for index, entry in enumerate(declared):
++            label = f"requires.extensions[{index}]"
++
++            if isinstance(entry, str):
++                entry = {"id": entry}
++            elif not isinstance(entry, dict):
++                raise PresetValidationError(
++                    f"Invalid {label}: expected a string or a mapping, "
++                    f"got {type(entry).__name__}"
++                )
++
++            if "id" not in entry:
++                raise PresetValidationError(f"Missing {label}.id")
++            extension_id = entry["id"]
++            if not isinstance(extension_id, str):
++                raise PresetValidationError(
++                    f"Invalid {label}.id: expected a string, "
++                    f"got {type(extension_id).__name__}"
++                )
++            # Same id shape the extension loader enforces, so a dependency can
++            # never name something that could not be installed in the first
++            # place. fullmatch rather than match with an anchored pattern: `$`
++            # also matches before a trailing newline, so "demo-ext\n" would
++            # otherwise validate here while PresetResolver._is_safe_registry_id
++            # (which uses fullmatch) rejects it, and the newline would land in
++            # a suggested command.
++            if not re.fullmatch(r'[a-z0-9-]+', extension_id):
++                raise PresetValidationError(
++                    f"Invalid {label}.id {extension_id!r}: "
++                    "must be lowercase alphanumeric with hyphens only"
++                )
++
++            if "version" in entry:
++                constraint = entry["version"]
++                # Mirrors the requires.speckit_version reasoning: a non-string
++                # escapes InvalidSpecifier two ways -- scalars raise TypeError
++                # from the constructor, and a list/dict is iterable so it
++                # constructs and only fails later inside .contains().
++                if not isinstance(constraint, str) or not constraint.strip():
++                    raise PresetValidationError(
++                        f"Invalid {label}.version: expected a non-empty string, "
++                        f"got {type(constraint).__name__}"
++                    )
++                try:
++                    SpecifierSet(constraint)
++                except InvalidSpecifier:
++                    raise PresetValidationError(
++                        f"Invalid {label}.version '{constraint}': "
++                        "not a valid version specifier"
++                    )
++
++            if "required" in entry and not isinstance(entry["required"], bool):
++                raise PresetValidationError(
++                    f"Invalid {label}.required: expected a boolean, "
++                    f"got {type(entry['required']).__name__}"
++                )
++
+     @property
+     def requires_speckit_version(self) -> str:
+         """Get required spec-kit version range."""
+         return self.data["requires"]["speckit_version"]
+ 
++    @property
++    def requires_extensions(self) -> List[Dict[str, Any]]:
++        """Get declared extension dependencies, normalized to mappings.
++
++        Returns:
++            One entry per dependency with ``id``, ``version`` (``None`` when
++            unconstrained), and ``required`` (defaulting to ``True``). Empty
++            when the manifest declares no dependencies.
++        """
++        declared = self.data["requires"].get("extensions")
++        if not isinstance(declared, list):
++            return []
++
++        normalized: List[Dict[str, Any]] = []
++        for entry in declared:
++            if isinstance(entry, str):
++                entry = {"id": entry}
++            if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
++                continue
++            normalized.append(
++                {
++                    "id": entry["id"],
++                    "version": entry.get("version"),
++                    "required": entry.get("required", True),
++                }
++            )
++        return normalized
++
+     @property
+     def templates(self) -> List[Dict[str, Any]]:
+         """Get list of provided templates."""
+@@ -841,6 +973,153 @@ class PresetManager:
+ 
+         return True
+ 
++    def find_unmet_extension_dependencies(
++        self,
++        manifest: PresetManifest
++    ) -> List[Dict[str, Any]]:
++        """Find declared extension dependencies that are not satisfied.
++
++        Reports rather than raises. A preset whose overrides call into an
++        extension is written to degrade safely -- without the extension the
++        core workflow still runs -- so a missing dependency is a warning, not
++        an install failure. See issue #4231.
++
++        Args:
++            manifest: Preset manifest to inspect
++
++        Returns:
++            One entry per unsatisfied dependency, each with ``id``, the
++            requested ``version`` specifier (``None`` when unconstrained), the
++            ``installed`` version (``None`` when absent or unusable), and a
++            ``reason`` of ``"missing"``, ``"corrupt"``, ``"stale"``,
++            ``"disabled"``, or ``"version"``. Optional dependencies
++            (``required: false``) are never reported.
++
++            An unreadable registry yields no results rather than raising, since
++            this runs after the install has already succeeded.
++
++            A registry version that cannot be parsed is treated as
++            uncomparable, not as a mismatch: the extension is installed and
++            usable, and only its recorded version is unreadable. An extension
++            present on disk but absent from the registry is likewise treated as
++            satisfied, because resolution admits unregistered directories.
++        """
++        # Defense in depth, mirroring check_compatibility(): this method is
++        # public and also reachable with a hand-built manifest object that
++        # predates this field. A manifest without it declares nothing.
++        candidates = getattr(manifest, "requires_extensions", None)
++        if not isinstance(candidates, list):
++            return []
++
++        # Collapse exact repeats so a manifest naming the same dependency twice
++        # warns once. Two entries for one id with *different* constraints are
++        # kept, since both genuinely have to hold.
++        declared: List[Dict[str, Any]] = []
++        seen: Set[tuple] = set()
++        for dep in candidates:
++            if not isinstance(dep, dict) or not dep.get("required", True):
++                continue
++            key = (dep.get("id"), dep.get("version"))
++            if key in seen:
++                continue
++            seen.add(key)
++            declared.append(dep)
++        if not declared:
++            return []
++
++        extensions_dir = self.project_root / ".specify" / "extensions"
++        try:
++            registry = ExtensionRegistry(extensions_dir)
++            registered_ids = registry.keys()
++            registry_corrupt = registry.is_corrupt()
++        except OSError:
++            # Both reads can raise: _load() recovers from malformed content but
++            # deliberately lets OSError through, and is_corrupt() re-reads the
++            # file. This check runs *after* the install has completed, and
++            # preset_add only handles preset-domain errors, so letting that
++            # escape would turn a finished install into a traceback over a
++            # warning. An unreadable registry simply cannot be inspected.
++            return []
++
++        unmet: List[Dict[str, Any]] = []
++
++        for dep in declared:
++            metadata = registry.get(dep["id"])
++            if metadata is None:
++                # An absent registry entry does not mean the extension is
++                # unusable. _get_all_extensions_by_priority() admits a safe
++                # on-disk directory as an unregistered extension at implicit
++                # priority 10, so it resolves and the preset works -- but only
++                # when the registry is readable, since a corrupt one makes that
++                # path fail closed and contribute nothing.
++                #
++                # get() returns None for a corrupted (non-dict) entry as well as
++                # an absent one, but keys() retains corrupted ids -- both so
++                # resolution does not re-admit their directories as
++                # unregistered, and because is_installed() still counts them, so
++                # a plain `extension add` would be refused as already installed.
++                # That is a different state from absent, and needs a different
++                # remedy.
++                if dep["id"] in registered_ids:
++                    unmet.append({**dep, "installed": None, "reason": "corrupt"})
++                    continue
++                if (
++                    (extensions_dir / dep["id"]).is_dir()
++                    and PresetResolver._is_safe_registry_id(dep["id"])
++                    and not registry_corrupt
++                ):
++                    # Unregistered means no recorded version, so a constraint
++                    # cannot be evaluated -- uncomparable, not unsatisfied.
++                    continue
++                unmet.append({**dep, "installed": None, "reason": "missing"})
++                continue
++
++            installed_version = metadata.get("version")
++            installed_version = (
++                installed_version if isinstance(installed_version, str) else None
++            )
++
++            # A registry entry is not proof the extension can contribute. If
++            # its directory is gone, PresetResolver skips it outright (both
++            # template lookup and layer collection guard on ``is_dir()``), so
++            # the preset is as inert as if it were never installed -- but the
++            # surviving entry would otherwise read as satisfied.
++            if not (extensions_dir / dep["id"]).is_dir():
++                unmet.append(
++                    {**dep, "installed": installed_version, "reason": "stale"}
++                )
++                continue
++
++            # A disabled extension is registered but contributes nothing:
++            # resolution skips it (see _collect_extension_layers), so the
++            # preset is just as inert as if it were absent. Report it before
++            # any version check -- enabling it is the prerequisite, and the
++            # version may well be fine once it is.
++            if not metadata.get("enabled", True):
++                unmet.append(
++                    {**dep, "installed": installed_version, "reason": "disabled"}
++                )
++                continue
++
++            constraint = dep["version"]
++            if not constraint:
++                continue
++
++            # A version that cannot be compared is not a mismatch. Absent or
++            # non-string is one way to be unusable; an unparseable string such
++            # as "unknown" is another, and version_satisfies() cannot tell them
++            # apart -- it catches InvalidVersion and returns False, which would
++            # report a mismatch against a version nobody can evaluate. Check
++            # parseability up front so only real comparisons reach the warning.
++            if installed_version is None or not _is_comparable_version(installed_version):
++                continue
++            if not version_satisfies(installed_version, constraint):
++                unmet.append(
++                    {**dep, "installed": installed_version, "reason": "version"}
++                )
++
++        return unmet
++
+     def _register_commands(
+         self,
+         manifest: PresetManifest,
+@@ -1818,7 +2097,7 @@ class PresetManager:
+                                     )
+                                     record_written(written)
+                                     registered = True
+-                            except Exception:
++                            except (ImportError, FileNotFoundError, OSError):
+                                 # Extension registration failed; fall back to
+                                 # generic path-based registration below.
+                                 pass
+
+diff --git a/src/specify_cli/presets/_commands.py b/src/specify_cli/presets/_commands.py
+index 90c0ff1..ab74a8e 100644
+--- a/src/specify_cli/presets/_commands.py
++++ b/src/specify_cli/presets/_commands.py
+@@ -40,6 +40,112 @@ preset_catalog_app = typer.Typer(
+ preset_app.add_typer(preset_catalog_app, name="catalog")
+ 
+ 
++def _warn_unmet_extension_dependencies(manager, manifest) -> None:
++    """Warn when a preset's declared extension dependencies are unsatisfied.
++
++    A preset whose command overrides call into an extension is inert without
++    it, but the overrides still fall through to the core workflow, so nothing
++    breaks -- it just silently does less than the user expects. Naming the
++    missing extension and the command that installs it turns that silence into
++    something actionable. See issue #4231.
++    """
++    from ..extensions._commands import _command_safe_id
++
++    unmet = manager.find_unmet_extension_dependencies(manifest)
++    if not unmet:
++        return
++
++    console.print()
++    console.print("[yellow]![/yellow]  This preset depends on extensions that are not satisfied:")
++    needs_catalog = False
++    for dep in unmet:
++        uses_catalog = False
++        extension_id = _escape_markup(dep["id"])
++        # The displayed id only needs Rich escaping, but a suggested command
++        # has to survive Typer's parser: `^[a-z0-9-]+$` admits a leading
++        # hyphen, so an id like `--force` would render as an option rather
++        # than the positional argument. _command_safe_id substitutes a
++        # placeholder in that case, the same way extension commands do.
++        command_id = _command_safe_id(dep["id"])
++        reason = dep["reason"]
++        # The remediation has to match the reason. `extension add` refuses an
++        # already-installed extension without --force, and `extension update`
++        # only moves forward to the catalog release. A general PEP 440
++        # constraint may require an exact version, an upper bound, or a
++        # downgrade, so do not promise that update will satisfy it.
++        if reason == "missing":
++            console.print(f"    [yellow]{extension_id}[/yellow] is not installed")
++            label, remedy = "Install with", f"specify extension add {command_id}"
++            uses_catalog = True
++        elif reason == "corrupt":
++            console.print(
++                f"    [yellow]{extension_id}[/yellow] has an unreadable "
++                "registry entry"
++            )
++            # is_installed() still counts the key, so a plain add is refused.
++            label = "Reinstall with"
++            remedy = f"specify extension add {command_id} --force"
++            uses_catalog = True
++        elif reason == "stale":
++            console.print(
++                f"    [yellow]{extension_id}[/yellow] is registered but its "
++                "files are missing"
++            )
++            label = "Reinstall with"
++            remedy = f"specify extension add {command_id} --force"
++            uses_catalog = True
++        elif reason == "disabled":
++            console.print(f"    [yellow]{extension_id}[/yellow] is installed but disabled")
++            label, remedy = "Enable with", f"specify extension enable {command_id}"
++        else:
++            console.print(
++                f"    [yellow]{extension_id}[/yellow] "
++                f"{_escape_markup(dep['installed'])} does not satisfy "
++                f"{_escape_markup(dep['version'])}"
++            )
++            label = "Needs"
++            remedy = (
++                f"a release of {command_id} satisfying "
++                f"{_escape_markup(dep['version'])}"
++            )
++        console.print(f"      {label}: {remedy}")
++        needs_catalog = needs_catalog or uses_catalog
++    console.print()
++    # The consequence differs by reason and must not be overstated. An
++    # unavailable extension contributes nothing, so those features are simply
++    # inert. A version mismatch is the opposite: the extension is installed and
++    # enabled, so the preset does invoke it -- the combination is just untested
++    # against the declared constraint, which is not the same as "safe".
++    console.print("[dim]The preset is installed.[/dim]")
++    if any(
++        dep["reason"] in ("missing", "corrupt", "stale", "disabled")
++        for dep in unmet
++    ):
++        console.print(
++            "[dim]Anything relying on an unavailable extension does nothing "
++            "until that is resolved.[/dim]"
++        )
++    if any(dep["reason"] == "version" for dep in unmet):
++        console.print(
++            "[dim]Where only a version constraint is unmet the extension is "
++            "still used, so it may not behave as the preset expects.[/dim]"
++        )
++    if needs_catalog:
++        # `extension add <id>` resolves through the catalogs, and the default
++        # community catalog is discovery-only, so installing by id is refused
++        # for anything listed only there -- true of every extension motivating
++        # this feature. Knowing which applies would mean a catalog fetch, and
++        # this runs on an install path that touches no network, so describe
++        # the outcome instead of asserting the command succeeds. The rejection
++        # itself prints the exact --from form, so this is a signpost rather
++        # than a dead end.
++        console.print(
++            "[dim]If an extension is listed only in a discovery-only catalog, "
++            "that command is refused and prints the "
++            "--from <archive-url> form to use instead.[/dim]"
++        )
++
++
+ # ===== Preset Commands =====
+ 
+ 
+@@ -283,6 +389,12 @@ def preset_add(
+             console.print("[red]Error:[/red] Specify a preset ID, --from URL, or --dev path")
+             raise typer.Exit(1)
+ 
++        # Every install path above binds `manifest` and the no-source branch
++        # exits, so one call here covers --dev, --from, and catalog installs
++        # alike. Warns rather than fails: the preset is installed and its
++        # overrides fall through to the core workflow without the extension.
++        _warn_unmet_extension_dependencies(manager, manifest)
++
+     except PresetCompatibilityError as e:
+         console.print(f"[red]Compatibility Error:[/red] {_escape_markup(str(e))}")
+         raise typer.Exit(1)
+
+diff --git a/src/specify_cli/workflows/_commands.py b/src/specify_cli/workflows/_commands.py
+index 5e40569..716b6c8 100644
+--- a/src/specify_cli/workflows/_commands.py
++++ b/src/specify_cli/workflows/_commands.py
+@@ -1383,7 +1383,7 @@ def workflow_run(
+         err.print(f"[red]Error:[/red] Workflow not found: {source}")
+         raise typer.Exit(1)
+     except ValueError as exc:
+-        err.print(f"[red]Error:[/red] Invalid workflow: {exc}")
++        err.print(f"[red]Error:[/red] Invalid workflow: {_escape_markup(str(exc))}")
+         raise typer.Exit(1)
+ 
+     # Validate
+@@ -1424,10 +1424,10 @@ def workflow_run(
+                 ),
+             )
+     except ValueError as exc:
+-        err.print(f"[red]Error:[/red] {exc}")
++        err.print(f"[red]Error:[/red] {_escape_markup(str(exc))}")
+         raise typer.Exit(1)
+     except Exception as exc:
+-        err.print(f"[red]Workflow failed:[/red] {exc}")
++        err.print(f"[red]Workflow failed:[/red] {_escape_markup(str(exc))}")
+         raise typer.Exit(1)
+ 
+     if json_output:
+
+diff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py
+index f494848..5fffa4b 100644
+--- a/src/specify_cli/workflows/catalog.py
++++ b/src/specify_cli/workflows/catalog.py
+@@ -1396,12 +1396,14 @@ class StepCatalog:
+         data: dict[str, Any] = {"catalogs": []}
+         if config_path.exists():
+             try:
+-                raw = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
++                raw = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+             except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:
+                 raise StepValidationError(
+                     f"Catalog config file is unreadable or malformed: {exc}"
+                 ) from exc
+-            if not isinstance(raw, dict):
++            if raw is None:
++                raw = {}
++            elif not isinstance(raw, dict):
+                 raise StepValidationError(
+                     "Catalog config file is corrupted (expected a mapping)."
+                 )
+
+diff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py
+index 980d9f7..1980108 100644
+--- a/src/specify_cli/workflows/expressions.py
++++ b/src/specify_cli/workflows/expressions.py
+@@ -511,7 +511,40 @@ def _evaluate_simple_expression(expr: str, namespace: dict[str, Any]) -> Any:
+     pipe_idx = _find_top_level(expr, "|")
+     if pipe_idx != -1:
+         segments = _split_top_level(expr, "|")
+-        value = _evaluate_simple_expression(segments[0].strip(), namespace)
++        # The pipe is detected before the operators below, so a filter written on
++        # the right-hand operand of a comparison was applied to the comparison's
++        # BOOLEAN RESULT instead: `count > limit | default(5)` evaluated
++        # `count > limit` first and then `default` on the bool, which is a no-op,
++        # so the expression silently returned the comparison against the
++        # *unfiltered* operand. This is the mirror of a filter followed by a
++        # comparison (`default('7') > '5'`), which this module already refuses
++        # rather than guessing at the intended precedence. Refuse both the same
++        # way, so an ambiguous expression is reported instead of quietly
++        # producing the answer the author did not ask for.
++        head = segments[0].strip()
++        # Unary ``not`` is a leading prefix, not an infix token, so it has no
++        # surrounding space for the scan below to match -- it has to be checked
++        # the same way the parser itself does (``expr.startswith("not ")``).
++        # Without this, ``not inputs.missing | default(1)`` still evaluated
++        # ``not inputs.missing`` first and applied the filter to that boolean,
++        # which is the exact mis-binding this guard exists to reject.
++        # (A ``not`` that follows ``and``/``or`` is already caught by those
++        # tokens below.)
++        _ambiguous_op = "not" if head.startswith("not ") else None
++        if _ambiguous_op is None:
++            for _op in ("!=", "==", ">=", "<=", ">", "<", " not in ", " in ",
++                        " or ", " and "):
++                if _find_top_level(head, _op) != -1:
++                    _ambiguous_op = _op.strip()
++                    break
++        if _ambiguous_op is not None:
++            raise ValueError(
++                f"ambiguous filter precedence in '{expr}': "
++                f"'| {segments[1].strip()}' would apply to the result of "
++                f"'{head}', not to an operand of '{_ambiguous_op}'. Filter the "
++                f"operand in its own expression instead."
++            )
++        value = _evaluate_simple_expression(head, namespace)
+         for segment in segments[1:]:
+             value = _apply_filter(value, segment.strip(), namespace)
+         return value
+
+diff --git a/src/specify_cli/workflows/overlays/_commands.py b/src/specify_cli/workflows/overlays/_commands.py
+index 549f1ea..06c4dca 100644
+--- a/src/specify_cli/workflows/overlays/_commands.py
++++ b/src/specify_cli/workflows/overlays/_commands.py
+@@ -214,7 +214,15 @@ def workflow_overlay_add(
+         existed_before = target_path.exists()
+         staged = _stage_workflow_file(target_path.parent)
+         try:
+-            staged.write_bytes(yaml.safe_dump(data, sort_keys=False).encode("utf-8"))
++            # ``allow_unicode=True`` matches every other YAML writer in the
++            # repo. Without it every non-ASCII character in a hand-authored
++            # overlay is rewritten as a ``\uXXXX`` escape, so merely toggling
++            # an overlay makes the user's own file unreadable.
++            staged.write_bytes(
++                yaml.safe_dump(data, sort_keys=False, allow_unicode=True).encode(
++                    "utf-8"
++                )
++            )
+             backup = _commit_workflow_file(staged, target_path, existed_before)
+         except BaseException:
+             _safe_discard_staged_workflow_file(
+@@ -267,7 +275,15 @@ def _update_overlay_field(
+         existed_before = path.exists()
+         staged = _stage_workflow_file(path.parent)
+         try:
+-            staged.write_bytes(yaml.safe_dump(data, sort_keys=False).encode("utf-8"))
++            # ``allow_unicode=True`` matches every other YAML writer in the
++            # repo. Without it every non-ASCII character in a hand-authored
++            # overlay is rewritten as a ``\uXXXX`` escape, so merely toggling
++            # an overlay makes the user's own file unreadable.
++            staged.write_bytes(
++                yaml.safe_dump(data, sort_keys=False, allow_unicode=True).encode(
++                    "utf-8"
++                )
++            )
+             backup = _commit_workflow_file(staged, path, existed_before)
+         except BaseException:
+             _safe_discard_staged_workflow_file(staged, path.parent, existed_before)
+
+diff --git a/src/specify_cli/workflows/overlays/schema.py b/src/specify_cli/workflows/overlays/schema.py
+index 0a018b7..969bbd9 100644
+--- a/src/specify_cli/workflows/overlays/schema.py
++++ b/src/specify_cli/workflows/overlays/schema.py
+@@ -60,7 +60,13 @@ def _validate_safe_id(
+ 
+ def _parse_edit(edit_raw: dict[str, Any], idx: int) -> tuple[OverlayEdit | None, str | None]:
+     """Parse a single edit dict into an OverlayEdit or an error string."""
+-    shorthand_keys = [key for key in _SHORTHAND_OPERATION_KEYS if key in edit_raw]
++    # Iterate ``edit_raw`` rather than ``_SHORTHAND_OPERATION_KEYS``: the latter
++    # is a frozenset, whose iteration order varies between processes with
++    # string-hash randomization, so the error messages built from this list
++    # named the offending keys in a different order on every run for the very
++    # same overlay file. Dict keys are always hashable, so the membership test
++    # is safe in this direction too.
++    shorthand_keys = [key for key in edit_raw if key in _SHORTHAND_OPERATION_KEYS]
+     has_operation = "operation" in edit_raw
+ 
+     operation: str | None = None

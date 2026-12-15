@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "task_1",
+    "content": "[extension] Add Jira Mirror extension to community catalog (#4376)"
+  },
+  {
+    "task_id": "task_2",
+    "content": "[extension] Add AgentDocx SpecKit V2 extension to community catalog (#4369)"
+  },
+  {
+    "task_id": "task_3",
+    "content": "fix(bundler): reject non-string catalog entry tag members (#4318)"
+  },
+  {
+    "task_id": "task_4",
+    "content": "fix(auth): reject malformed URL ports before credential matching (#4362)"
+  },
+  {
+    "task_id": "task_5",
+    "content": "fix: decode feature.json as UTF-8 in Windows PowerShell (#4359)"
+  },
+  {
+    "task_id": "task_6",
+    "content": "fix(events): stop falling back to a fake \"pwsh\" argv when no launcher exists (#4340)"
+  },
+  {
+    "task_id": "task_7",
+    "content": "Add Pre-Spec Cards extension to community catalog (#4365)"
+  },
+  {
+    "task_id": "task_8",
+    "content": "docs(workflows): document Python init script support (#4331)"
+  },
+  {
+    "task_id": "task_9",
+    "content": "fix(presets): validate catalog URL port, not just hostname (#4341)"
+  },
+  {
+    "task_id": "task_10",
+    "content": "Add Verified Codebase Context preset to community catalog (#4344)"
+  },
+  {
+    "task_id": "task_11",
+    "content": "fix(events): stop `event run` crashing on every piped stdin payload (#4326)"
+  },
+  {
+    "task_id": "task_12",
+    "content": "Add Taco Review extension to community catalog (#4322)"
+  },
+  {
+    "task_id": "task_13",
+    "content": "Update SpecKit Grill Me extension to v1.0.1 (#4317)"
+  },
+  {
+    "task_id": "task_14",
+    "content": "[extension] Update BDD extension to v1.0.3 (#4299)"
+  },
+  {
+    "task_id": "task_15",
+    "content": "Update Parallel Autonomous Run Governance preset to v0.2.6 (#4304)"
+  },
+  {
+    "task_id": "task_16",
+    "content": "Update SpecAssay bundle to v0.4.12 (#4257)"
+  },
+  {
+    "task_id": "task_17",
+    "content": "Update SpecAssay preset to v0.4.12 (#4256)"
+  },
+  {
+    "task_id": "task_18",
+    "content": "Update Archive Extension to v1.3.0 (#4298)"
+  },
+  {
+    "task_id": "task_19",
+    "content": "Update Reconcile extension to v1.2.1 (#4297)"
+  },
+  {
+    "task_id": "task_20",
+    "content": "chore: release 1.0.1, begin 1.0.2.dev0 development (#4266)"
+  }
+]

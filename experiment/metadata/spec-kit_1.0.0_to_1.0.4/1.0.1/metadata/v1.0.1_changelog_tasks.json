@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "task_1",
+    "content": "docs: flatten project history navigation (#4265)"
+  },
+  {
+    "task_id": "task_2",
+    "content": "docs: use Spec Kit branding on documentation site (#4264)"
+  },
+  {
+    "task_id": "task_3",
+    "content": "docs: add existing project adoption guide (#4263)"
+  },
+  {
+    "task_id": "task_4",
+    "content": "docs: add project history page (#4262)"
+  },
+  {
+    "task_id": "task_5",
+    "content": "docs: mark Spec Kit's first anniversary (#4260)"
+  },
+  {
+    "task_id": "task_6",
+    "content": "docs: add workflow quickstarts (#4258)"
+  },
+  {
+    "task_id": "task_7",
+    "content": "chore(deps): bump astral-sh/setup-uv from 9.0.0 to 10.0.1 (#4244)"
+  },
+  {
+    "task_id": "task_8",
+    "content": "Update SpecAssay Check extension to v0.4.12 (#4254)"
+  },
+  {
+    "task_id": "task_9",
+    "content": "fix(workflows): require a 'cases' block on switch steps (#4144)"
+  },
+  {
+    "task_id": "task_10",
+    "content": "fix(workflows): strip the resolved value before matching switch cases (#4143)"
+  },
+  {
+    "task_id": "task_11",
+    "content": "fix(bundler): reject non-string manifest list members (#4091)"
+  },
+  {
+    "task_id": "task_12",
+    "content": "fix(presets): reject non-mapping catalog mutations (#4094)"
+  },
+  {
+    "task_id": "task_13",
+    "content": "fix(workflows): stop offering a condition correction that inverts it (#4230)"
+  },
+  {
+    "task_id": "task_14",
+    "content": "fix: use chunked read for integration and preset manifest hash (#3843)"
+  },
+  {
+    "task_id": "task_15",
+    "content": "docs: update landing page stats for 1.0.0 (#4251)"
+  },
+  {
+    "task_id": "task_16",
+    "content": "Add Azure Cosmos DB extension to community catalog (#4247)"
+  },
+  {
+    "task_id": "task_17",
+    "content": "chore(deps): bump actions/checkout from 6.0.3 to 7.0.1 (#4243)"
+  },
+  {
+    "task_id": "task_18",
+    "content": "chore(deps): bump actions/setup-node from 6.4.0 to 7.0.0 (#4242)"
+  },
+  {
+    "task_id": "task_19",
+    "content": "chore(deps): bump the codeql-action group with 2 updates (#4241)"
+  },
+  {
+    "task_id": "task_20",
+    "content": "chore: release 1.0.0, begin 1.0.1.dev0 development (#4246)"
+  }
+]

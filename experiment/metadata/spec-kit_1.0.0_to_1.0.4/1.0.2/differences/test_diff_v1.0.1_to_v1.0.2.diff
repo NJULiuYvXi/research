@@ -1,0 +1,329 @@
+diff --git a/tests/contract/test_catalog_schema.py b/tests/contract/test_catalog_schema.py
+index 15a8441..0e360ac 100644
+--- a/tests/contract/test_catalog_schema.py
++++ b/tests/contract/test_catalog_schema.py
+@@ -238,6 +238,15 @@ def test_catalog_entry_rejects_string_tags():
+         CatalogEntry.from_dict(data)
+ 
+ 
++def test_catalog_entry_rejects_non_string_tag_members():
++    from specify_cli.bundler.models.catalog import CatalogEntry
++
++    data = catalog_entry_dict("demo")
++    data["tags"] = ["valid", 1]
++    with pytest.raises(BundlerError, match="'tags' must be a list of strings"):
++        CatalogEntry.from_dict(data)
++
++
+ def test_catalog_entry_rejects_non_boolean_verified():
+     from specify_cli.bundler.models.catalog import CatalogEntry
+ 
+
+diff --git a/tests/integrations/test_events.py b/tests/integrations/test_events.py
+index f74aeaa..ba6deb1 100644
+--- a/tests/integrations/test_events.py
++++ b/tests/integrations/test_events.py
+@@ -1340,6 +1340,37 @@ class TestCommandRunner:
+         assert argv[1] == "-File"
+         assert PurePath(argv[2]).as_posix().endswith(".specify/scripts/powershell/boot.ps1")
+ 
++    def test_ps_variant_returns_none_when_no_launcher_available(self, tmp_path, monkeypatch):
++        """When NEITHER pwsh nor powershell is on PATH, the resolver must
++        degrade to "no argv" like every other failure branch in this
++        function — not fall back to a bare "pwsh" string, which would make
++        subprocess.run() raise FileNotFoundError instead of the caller's
++        clean "No script found for event command" warning.
++
++        The generated dispatcher's documented stdlib mirror, `_resolve_argv`,
++        already does this correctly (`if not launcher: return None`).
++        """
++        from specify_cli.events import _resolve_event_command_argv
++        import shutil as _shutil
++
++        cmd_dir = tmp_path / ".specify" / "templates" / "commands"
++        cmd_dir.mkdir(parents=True)
++        (cmd_dir / "boot.md").write_text(
++            "---\n"
++            "description: \"Boot\"\n"
++            "scripts:\n"
++            "  ps: scripts/powershell/boot.ps1\n"
++            "---\nBody\n",
++            encoding="utf-8",
++        )
++        ps_dir = tmp_path / ".specify" / "scripts" / "powershell"
++        ps_dir.mkdir(parents=True)
++        (ps_dir / "boot.ps1").write_text("exit 0\n", encoding="utf-8")
++
++        monkeypatch.setattr(_shutil, "which", lambda name: None)
++        argv = _resolve_event_command_argv(cmd_dir / "boot.md", tmp_path, None)
++        assert argv is None
++
+     def test_run_command_executes_with_project_root_cwd(self, tmp_path):
+         """R1: the event command runs with cwd set to the project root, not the
+         caller's arbitrary working directory, so project-relative script logic
+
+diff --git a/tests/test_authentication.py b/tests/test_authentication.py
+index 6711334..97ca1c6 100644
+--- a/tests/test_authentication.py
++++ b/tests/test_authentication.py
+@@ -345,7 +345,7 @@ class TestLoadAuthConfig:
+ class TestFindEntriesForUrl:
+     def test_exact_match(self):
+         entry = _github_entry()
+-        result = find_entries_for_url("https://github.com/org/repo", [entry])
++        result = find_entries_for_url("https://github.com:443/org/repo", [entry])
+         assert result == [entry]
+ 
+     def test_wildcard_match(self):
+@@ -409,10 +409,12 @@ class TestFindEntriesForUrl:
+         [
+             "https://[::1",                 # unterminated ipv6 bracket
+             "https://[not-an-ip]/file",     # bracketed non-ip host
++            "https://github.com:notaport/x", # non-numeric port
++            "https://github.com:99999/x",   # out-of-range port
+         ],
+     )
+     def test_malformed_url_returns_empty(self, url):
+-        # A malformed authority makes urlparse/hostname raise ValueError.
++        # A malformed authority makes urlparse, hostname, or port raise ValueError.
+         # Since no entry can match such a URL, this must return no matches
+         # (like a host-less URL) rather than leaking a raw ValueError out of
+         # the shared HTTP client.
+
+diff --git a/tests/test_check_prerequisites_paths_only.py b/tests/test_check_prerequisites_paths_only.py
+index 3331cf9..dc2ee23 100644
+--- a/tests/test_check_prerequisites_paths_only.py
++++ b/tests/test_check_prerequisites_paths_only.py
+@@ -38,7 +38,7 @@ def _write_feature_json(
+     repo: Path, feature_directory: str = "specs/001-my-feature"
+ ) -> None:
+     (repo / ".specify" / "feature.json").write_text(
+-        json.dumps({"feature_directory": feature_directory}),
++        json.dumps({"feature_directory": feature_directory}, ensure_ascii=False),
+         encoding="utf-8",
+     )
+ 
+@@ -288,6 +288,40 @@ def test_ps_paths_only_succeeds_on_non_spec_branch(prereq_repo: Path) -> None:
+     assert "FEATURE_DIR" in data
+ 
+ 
++@pytest.mark.skipif(
++    not _WINDOWS_POWERSHELL, reason="Windows PowerShell 5.1 not available"
++)
++def test_windows_powershell_reads_bomless_utf8_feature_json(
++    prereq_repo: Path,
++) -> None:
++    """Windows PowerShell must decode non-ASCII feature paths as UTF-8 (#4333)."""
++    feature_directory = "specs/001-后台信息架构"
++    feature_path = prereq_repo / feature_directory
++    feature_path.mkdir(parents=True)
++    _write_feature_json(prereq_repo, feature_directory)
++
++    resolved_path = prereq_repo / "resolved-feature-path.txt"
++    common_ps = prereq_repo / ".specify" / "scripts" / "powershell" / "common.ps1"
++    ps_command = (
++        f". '{common_ps}'; "
++        "$resolved = Get-FeaturePathsEnv -NoPersist; "
++        "$utf8NoBom = New-Object System.Text.UTF8Encoding($false); "
++        f"[System.IO.File]::WriteAllText('{resolved_path}', "
++        "[string]$resolved.FEATURE_DIR, $utf8NoBom)"
++    )
++    result = subprocess.run(
++        [_WINDOWS_POWERSHELL, "-NoProfile", "-Command", ps_command],
++        cwd=prereq_repo,
++        capture_output=True,
++        text=True,
++        check=False,
++        env=_clean_env(),
++    )
++
++    assert result.returncode == 0, result.stderr
++    assert resolved_path.read_text(encoding="utf-8") == str(feature_path)
++
++
+ @pytest.mark.skipif(not (HAS_PWSH or _WINDOWS_POWERSHELL), reason="no PowerShell available")
+ @pytest.mark.parametrize(
+     ("use_env_var", "specify_feature", "expected_branch"),
+
+diff --git a/tests/test_event_command.py b/tests/test_event_command.py
+new file mode 100644
+index 0000000..0a431fb
+--- /dev/null
++++ b/tests/test_event_command.py
+@@ -0,0 +1,145 @@
++"""`specify event run` must read piped stdin without crashing.
++
++`event_run` (src/specify_cli/commands/event.py) capped its stdin read at 1
++MiB to prevent a DoS (#3857), but the truncation check read a `.eof`
++attribute that does not exist on any Python file-like object (including
++`sys.stdin`) — every piped-stdin invocation raised `AttributeError` instead
++of running, regardless of payload size. Piped stdin is the command's
++documented primary use case (it is how a native hook feeds it a JSON
++payload), so this broke the feature entirely rather than only rejecting
++oversized payloads. Even the intended oversized-payload branch was broken a
++second way: `typer.Exit(code=1, message=...)` — `typer.Exit` accepts no
++`message` keyword argument, so that path raised `TypeError` instead of a
++clean CLI error.
++"""
++
++from __future__ import annotations
++
++from unittest.mock import patch
++
++import pytest
++import typer
++from typer.testing import CliRunner
++
++from specify_cli import app
++from specify_cli.commands.event import event_run
++
++
++def test_event_run_reads_piped_stdin_payload():
++    """A normal, under-the-cap piped payload must reach the handler intact."""
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        result = CliRunner().invoke(
++            app,
++            ["event", "run", "some-command", "session_start"],
++            input='{"key": "value"}',
++        )
++
++    assert result.exit_code == 0, result.output
++    assert mock_run.called
++    payload_arg = mock_run.call_args[0][2]
++    assert payload_arg == '{"key": "value"}'
++
++
++def test_event_run_empty_pipe_reads_empty_payload():
++    """An empty (but non-TTY) piped stream must not crash; it forwards `""`.
++
++    CliRunner always provides a non-TTY stdin, even when no `input=` is
++    given, so this exercises the piped-input branch with zero bytes — not
++    the TTY fallback. See `test_event_run_tty_uses_empty_object` below for
++    the actual TTY case.
++    """
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        result = CliRunner().invoke(
++            app,
++            ["event", "run", "some-command", "session_start"],
++        )
++
++    assert result.exit_code == 0, result.output
++    assert mock_run.called
++    payload_arg = mock_run.call_args[0][2]
++    assert payload_arg == ""
++
++
++def test_event_run_tty_uses_empty_object(monkeypatch):
++    """A real TTY (no piped input at all) must fall back to `"{}"`."""
++
++    class FakeTtyStdin:
++        def isatty(self):
++            return True
++
++    monkeypatch.setattr("specify_cli.commands.event.sys.stdin", FakeTtyStdin())
++
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        with pytest.raises(typer.Exit):
++            event_run(command_name="some-command", event_name="session_start", timeout=120)
++
++    assert mock_run.called
++    payload_arg = mock_run.call_args[0][2]
++    assert payload_arg == "{}"
++
++
++def test_event_run_oversized_stdin_reports_clean_error():
++    """A payload exceeding the 1 MiB cap must exit 1 with the limit message,
++    not crash with AttributeError (missing `.eof`) or TypeError (`typer.Exit`
++    does not accept `message=`)."""
++    oversized = "x" * (1 * 1024 * 1024 + 10)
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        result = CliRunner().invoke(
++            app,
++            ["event", "run", "some-command", "session_start"],
++            input=oversized,
++        )
++
++    assert result.exit_code == 1, result.output
++    assert "1 MiB limit" in result.output
++    assert not mock_run.called
++
++
++def test_event_run_invalid_utf8_reports_clean_error():
++    """A piped payload that isn't valid UTF-8 must exit 1 with the encoding
++    error message, not propagate a raw `UnicodeDecodeError`, and the handler
++    must never be invoked with undecodable data."""
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        result = CliRunner().invoke(
++            app,
++            ["event", "run", "some-command", "session_start"],
++            input=b"\xff\xfe",
++        )
++
++    assert result.exit_code == 1, result.output
++    assert "must be valid UTF-8" in result.output
++    assert not mock_run.called
++
++
++def test_event_run_multibyte_payload_enforces_byte_limit():
++    """The 1 MiB cap must be enforced in encoded bytes, not decoded characters.
++
++    300,000 emoji is ~1.14 MiB of UTF-8 (4 bytes each) but only 300,000
++    *characters* — comfortably under the 1,048,576 character cap a text-mode
++    `sys.stdin.read(MAX_STDIN_BYTES)` would have applied. Reading from the
++    binary buffer instead must still reject it.
++    """
++    oversized = "\U0001F600" * 300_000  # 😀, 4 bytes each in UTF-8
++    assert len(oversized) < 1 * 1024 * 1024  # under the old, wrong character cap
++    with patch(
++        "specify_cli.events.resolve_and_run_event_command", return_value=0
++    ) as mock_run:
++        result = CliRunner().invoke(
++            app,
++            ["event", "run", "some-command", "session_start"],
++            input=oversized,
++        )
++
++    assert result.exit_code == 1, result.output
++    assert "1 MiB limit" in result.output
++    assert not mock_run.called
+
+diff --git a/tests/test_presets.py b/tests/test_presets.py
+index f30ab49..8f9a2e3 100644
+--- a/tests/test_presets.py
++++ b/tests/test_presets.py
+@@ -2086,6 +2086,25 @@ class TestPresetCatalog:
+         with pytest.raises(PresetValidationError, match="malformed"):
+             catalog._validate_catalog_url("https://[::1")
+ 
++    def test_validate_catalog_url_out_of_range_port_rejected(self, project_dir):
++        """An out-of-range port raises ValueError lazily on ``.port`` access.
++
++        ``urlparse(...).hostname`` alone does not validate the port, so
++        without a ``_ = parsed.port`` probe inside the try/except, a URL like
++        ``https://example.com:99999/catalog.json`` sails through this
++        validator and only fails later, at fetch time, with a raw
++        untranslated error instead of a clean ``PresetValidationError``. The
++        sibling ``preset add --from <url>`` download-URL guard already
++        catches this shape (see
++        ``test_preset_add_from_url_out_of_range_port_exits_cleanly``); this
++        catalog-source-URL validator had drifted from it and from the
++        original guard in ``specify_cli.catalogs``/
++        ``bundler/services/adapters.py``.
++        """
++        catalog = PresetCatalog(project_dir)
++        with pytest.raises(PresetValidationError, match="malformed"):
++            catalog._validate_catalog_url("https://example.com:99999/catalog.json")
++
+     def test_env_var_catalog_url(self, project_dir, monkeypatch):
+         """Test catalog URL from environment variable."""
+         monkeypatch.setenv("SPECKIT_PRESET_CATALOG_URL", "https://custom.example.com/catalog.json")

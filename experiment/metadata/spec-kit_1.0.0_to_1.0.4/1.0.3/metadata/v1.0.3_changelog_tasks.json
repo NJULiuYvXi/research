@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "task_1",
+    "content": "fix(workflows): reject malformed step config on remove (#4095)"
+  },
+  {
+    "task_id": "task_2",
+    "content": "fix(workflows): reject malformed workflow config on remove (#4096)"
+  },
+  {
+    "task_id": "task_3",
+    "content": "fix(events): skip unreadable extension manifests (#4089)"
+  },
+  {
+    "task_id": "task_4",
+    "content": "docs(extensions): fix private catalog FAQ command (#4373)"
+  },
+  {
+    "task_id": "task_5",
+    "content": "[extension] Add Vurnix Honest Gate extension to community catalog (#4388)"
+  },
+  {
+    "task_id": "task_6",
+    "content": "fix(presets): fail closed on unreadable provenance (#4092)"
+  },
+  {
+    "task_id": "task_7",
+    "content": "docs: explain how Spec Kit dogfoods itself (#4381)"
+  },
+  {
+    "task_id": "task_8",
+    "content": "add --require-spec to check-prerequisites (#4367)"
+  },
+  {
+    "task_id": "task_9",
+    "content": "fix(ci): harden PyPI release tag handling (#4386)"
+  },
+  {
+    "task_id": "task_10",
+    "content": "fix(github-http): reject malformed explicit URL ports (#4372)"
+  },
+  {
+    "task_id": "task_11",
+    "content": "fix: scaffold extension config when installing via bundler (#4285)"
+  },
+  {
+    "task_id": "task_12",
+    "content": "fix: reject unknown setup-plan arguments (#4371)"
+  },
+  {
+    "task_id": "task_13",
+    "content": "feat(docker-agent): add Docker Agent integration (#4302)"
+  },
+  {
+    "task_id": "task_14",
+    "content": "fix(workflows): reject a condition that is spliced into text, not evaluated (#4292)"
+  },
+  {
+    "task_id": "task_15",
+    "content": "fix(bundler): pass explicit workflow_add options from bundle install (#4284)"
+  },
+  {
+    "task_id": "task_16",
+    "content": "test(bundle): join across wrap points in the build output-path assertion (#4280)"
+  },
+  {
+    "task_id": "task_17",
+    "content": "chore(deps): bump the codeql-action group with 2 updates (#4357)"
+  },
+  {
+    "task_id": "task_18",
+    "content": "[extension] Update Spec Kit Figma extension to v3.1.1 (#4377)"
+  },
+  {
+    "task_id": "task_19",
+    "content": "fix(presets): reject falsy non-mapping catalog roots (#4088)"
+  },
+  {
+    "task_id": "task_20",
+    "content": "chore: release 1.0.2, begin 1.0.3.dev0 development (#4379)"
+  }
+]

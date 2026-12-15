@@ -1,0 +1,585 @@
+diff --git a/scripts/python/check_prerequisites.py b/scripts/python/check_prerequisites.py
+index a5dc3e7..e025b4d 100644
+--- a/scripts/python/check_prerequisites.py
++++ b/scripts/python/check_prerequisites.py
+@@ -37,6 +37,7 @@ Consolidated prerequisite checking for Spec-Driven Development workflow.
+ 
+ OPTIONS:
+   --json              Output in JSON format
++  --require-spec      Require spec.md to exist (for analysis phase)
+   --require-tasks     Require tasks.md to exist (for implementation phase)
+   --include-tasks     Include tasks.md in AVAILABLE_DOCS list
+   --paths-only        Only output path variables (no prerequisite validation)
+@@ -59,6 +60,7 @@ EXAMPLES:
+ @dataclass(frozen=True)
+ class Args:
+     json_mode: bool = False
++    require_spec: bool = False
+     require_tasks: bool = False
+     include_tasks: bool = False
+     paths_only: bool = False
+@@ -67,6 +69,7 @@ class Args:
+ 
+ def _parse_args(argv: list[str]) -> Args:
+     json_mode = False
++    require_spec = False
+     require_tasks = False
+     include_tasks = False
+     paths_only = False
+@@ -77,6 +80,8 @@ def _parse_args(argv: list[str]) -> Args:
+         arg = argv[index]
+         if arg == "--json":
+             json_mode = True
++        elif arg == "--require-spec":
++            require_spec = True
+         elif arg == "--require-tasks":
+             require_tasks = True
+         elif arg == "--include-tasks":
+@@ -105,6 +110,7 @@ def _parse_args(argv: list[str]) -> Args:
+ 
+     return Args(
+         json_mode=json_mode,
++        require_spec=require_spec,
+         require_tasks=require_tasks,
+         include_tasks=include_tasks,
+         paths_only=paths_only,
+@@ -230,6 +236,14 @@ def main(argv: list[str] | None = None) -> int:
+         )
+         return 1
+ 
++    if args.require_spec and not paths.feature_spec.is_file():
++        print(f"ERROR: spec.md not found in {paths.feature_dir}", file=sys.stderr)
++        print(
++            f"Run {format_speckit_command('specify', paths.repo_root)} first to create the feature specification.",
++            file=sys.stderr,
++        )
++        return 1
++
+     if args.require_tasks and not paths.tasks.is_file():
+         print(f"ERROR: tasks.md not found in {paths.feature_dir}", file=sys.stderr)
+         print(
+
+diff --git a/scripts/python/setup_plan.py b/scripts/python/setup_plan.py
+index d25fdd7..3b8acc4 100644
+--- a/scripts/python/setup_plan.py
++++ b/scripts/python/setup_plan.py
+@@ -42,7 +42,9 @@ def main(argv: list[str] | None = None) -> int:
+         elif arg in {"--help", "-h"}:
+             sys.stdout.write(_help_text(sys.argv[0]))
+             return 0
+-        # Other arguments are accepted and silently ignored, matching setup-plan.sh.
++        else:
++            print(f"ERROR: Unknown option '{arg}'", file=sys.stderr)
++            return 1
+ 
+     try:
+         paths = get_feature_paths(script_file=Path(__file__))
+
+diff --git a/src/specify_cli/_github_http.py b/src/specify_cli/_github_http.py
+index 017f50b..8734528 100644
+--- a/src/specify_cli/_github_http.py
++++ b/src/specify_cli/_github_http.py
+@@ -39,6 +39,7 @@ def build_github_request(url: str) -> urllib.request.Request:
+         ValueError: If ``url`` is empty or whitespace-only.
+         ValueError: If ``url`` does not use the ``http`` or ``https`` scheme.
+         ValueError: If ``url`` does not include a hostname.
++        ValueError: If ``url`` includes a malformed explicit port.
+     """
+     headers: Dict[str, str] = {}
+     url = url.strip()
+@@ -49,6 +50,8 @@ def build_github_request(url: str) -> urllib.request.Request:
+         raise ValueError(f"url must start with http:// or https://, got: {url!r}")
+     if not parsed.hostname:
+         raise ValueError(f"url must include a hostname, got: {url!r}")
++    # Accessing ``port`` validates any explicit port before request construction.
++    parsed.port
+     github_token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+     gh_token = (os.environ.get("GH_TOKEN") or "").strip()
+     token = github_token or gh_token or None
+
+diff --git a/src/specify_cli/_utils.py b/src/specify_cli/_utils.py
+index 0562ea0..300ca4f 100644
+--- a/src/specify_cli/_utils.py
++++ b/src/specify_cli/_utils.py
+@@ -16,6 +16,45 @@ from ._download_security import normalize_zip_member_name
+ 
+ CLAUDE_LOCAL_PATH = Path.home() / ".claude" / "local" / "claude"
+ CLAUDE_NPM_LOCAL_PATH = Path.home() / ".claude" / "local" / "node_modules" / ".bin" / "claude"
++DOCKER_AGENT_CHECK_TIMEOUT = 5
++
++
++def docker_agent_command(executable: str | None = None) -> list[str] | None:
++    """Return a runnable Docker Agent command, or ``None`` if unavailable.
++
++    Docker Agent is distributed either as the standalone ``docker-agent``
++    executable or as the ``docker agent`` Docker CLI plugin. The plugin form
++    is verified with a bounded, read-only version probe so a plain Docker CLI
++    is not mistaken for an installed Docker Agent.
++    """
++    resolved_from_path = executable is None
++    if executable is None:
++        if shutil.which("docker-agent"):
++            return ["docker-agent", "run"]
++        executable = shutil.which("docker")
++        if executable is None:
++            return None
++
++    executable_name = Path(executable).name.lower()
++    if executable_name in {"docker", "docker.exe"}:
++        command = [executable, "agent", "version"]
++        run_command = [executable, "agent", "run"]
++    else:
++        # An explicit non-Docker executable is an operator override. Preserve
++        # the existing override contract without probing a custom binary.
++        return [executable, "run"]
++    try:
++        result = subprocess.run(
++            command,
++            capture_output=True,
++            check=False,
++            timeout=DOCKER_AGENT_CHECK_TIMEOUT,
++        )
++    except (OSError, subprocess.TimeoutExpired):
++        return None
++    if result.returncode != 0:
++        return None
++    return ["docker", "agent", "run"] if resolved_from_path else run_command
+ 
+ 
+ def relative_extension_path_violation(value: Any) -> str | None:
+@@ -137,6 +176,8 @@ def check_tool(tool: str, tracker=None) -> bool:
+         found = shutil.which("kiro-cli") is not None or shutil.which("kiro") is not None
+     elif tool == "rovodev":
+         found = shutil.which("acli") is not None
++    elif tool == "docker-agent":
++        found = docker_agent_command() is not None
+     else:
+         found = shutil.which(tool) is not None
+ 
+
+diff --git a/src/specify_cli/bundler/services/primitives.py b/src/specify_cli/bundler/services/primitives.py
+index 31b1126..01fa147 100644
+--- a/src/specify_cli/bundler/services/primitives.py
++++ b/src/specify_cli/bundler/services/primitives.py
+@@ -263,9 +263,10 @@ class _ExtensionKindManager:
+                 component.version,
+                 _bundled_manifest_version(bundled / "extension.yml", "extension"),
+             )
+-            self._manager.install_from_directory(
++            manifest = self._manager.install_from_directory(
+                 bundled, speckit_version, priority=priority, force=force
+             )
++            self._manager.scaffold_config(manifest.id)
+             return
+ 
+         if not self._allow_network:
+@@ -293,9 +294,10 @@ class _ExtensionKindManager:
+         )
+         zip_path = catalog.download_extension(component.id)
+         try:
+-            self._manager.install_from_zip(
++            manifest = self._manager.install_from_zip(
+                 zip_path, speckit_version, priority=priority, force=force
+             )
++            self._manager.scaffold_config(manifest.id)
+         finally:
+             with contextlib.suppress(Exception):
+                 if zip_path.exists():
+@@ -337,7 +339,7 @@ class _WorkflowKindManager:
+         with _chdir(self._root):
+             _delegate_command(
+                 "install", f"workflow '{component.id}'",
+-                lambda: workflow_add(component.id),
++                lambda: workflow_add(component.id, dev=False, from_url=None),
+             )
+ 
+     def refresh(self, component: ComponentRef) -> None:
+
+diff --git a/src/specify_cli/events.py b/src/specify_cli/events.py
+index ef298e8..ba0a4f6 100644
+--- a/src/specify_cli/events.py
++++ b/src/specify_cli/events.py
+@@ -1091,7 +1091,7 @@ def collect_extension_events(project_root: Path) -> ResolvedEvents:
+                 continue
+             try:
+                 data = yaml.safe_load(ext_yml.read_text(encoding="utf-8")) or {}
+-            except (UnicodeDecodeError, yaml.YAMLError):
++            except (OSError, UnicodeDecodeError, yaml.YAMLError):
+                 continue
+             if not isinstance(data, dict):
+                 continue
+
+diff --git a/src/specify_cli/integrations/__init__.py b/src/specify_cli/integrations/__init__.py
+index 75c2f9d..041c27f 100644
+--- a/src/specify_cli/integrations/__init__.py
++++ b/src/specify_cli/integrations/__init__.py
+@@ -60,6 +60,7 @@ def _register_builtins() -> None:
+     from .copilot import CopilotIntegration
+     from .cursor_agent import CursorAgentIntegration
+     from .devin import DevinIntegration
++    from .docker_agent import DockerAgentIntegration
+     from .droid import DroidIntegration
+     from .firebender import FirebenderIntegration
+     from .forge import ForgeIntegration
+@@ -100,6 +101,7 @@ def _register_builtins() -> None:
+     _register(CopilotIntegration())
+     _register(CursorAgentIntegration())
+     _register(DevinIntegration())
++    _register(DockerAgentIntegration())
+     _register(DroidIntegration())
+     _register(FirebenderIntegration())
+     _register(ForgeIntegration())
+
+diff --git a/src/specify_cli/integrations/docker_agent/__init__.py b/src/specify_cli/integrations/docker_agent/__init__.py
+new file mode 100644
+index 0000000..d962f1f
+--- /dev/null
++++ b/src/specify_cli/integrations/docker_agent/__init__.py
+@@ -0,0 +1,126 @@
++"""Docker Agent integration — skills-based Docker CLI agent.
++
++Docker Agent discovers project skills from ``.agents/skills`` when the selected
++agent configuration enables local skills and filesystem reads. Runtime
++configuration is owned by Docker Agent and is not managed by Spec Kit.
++"""
++
++from __future__ import annotations
++
++import os
++import shlex
++
++from specify_cli._utils import docker_agent_command
++
++from ..base import IntegrationOption, SkillsIntegration
++
++
++class DockerAgentIntegration(SkillsIntegration):
++    """Integration for Docker Agent."""
++
++    key = "docker-agent"
++    config = {
++        "name": "Docker Agent",
++        "folder": ".agents/",
++        "commands_subdir": "skills",
++        "install_url": "https://docs.docker.com/ai/docker-agent/getting-started/installation/",
++        # Docker Agent is exposed as either `docker-agent` or `docker agent`.
++        "requires_cli": True,
++    }
++    registrar_config = {
++        "dir": ".agents/skills",
++        "format": "markdown",
++        "args": "$ARGUMENTS",
++        "extension": "/SKILL.md",
++    }
++    # Docker Agent shares the ``.agents/skills`` layout with Codex and Zed.
++    # Keep co-installation opt-in until shared manifest ownership is supported.
++    multi_install_safe = False
++
++    # Docker Agent hooks are configured in the selected agent YAML under
++    # ``agents.<name>.hooks``. Spec Kit does not edit that user-owned file, so
++    # hooks are intentionally not exposed through the integration event system.
++
++    def _agent_command(self) -> list[str]:
++        """Return the available Docker Agent command form."""
++
++        # The shared executable override supports both a standalone
++        # ``docker-agent`` binary and the Docker CLI plugin form.
++        executable = self._resolve_executable()
++        command = docker_agent_command(
++            None if executable == self.key else executable
++        )
++        if command is None:
++            # Preserve the normal executable-shaped argv for dispatch callers;
++            # preflight and the subprocess runner report the unavailable CLI.
++            return [executable, "run"]
++        return command
++
++
++    @classmethod
++    def options(cls) -> list[IntegrationOption]:
++        opts = super().options()
++        opts.append(
++            IntegrationOption(
++                "--skills",
++                is_flag=True,
++                default=True,
++                help="Install as agent skills (default for Docker Agent)",
++            )
++        )
++        return opts
++
++    def build_exec_args(
++        self,
++        prompt: str,
++        *,
++        model: str | None = None,
++        output_json: bool = True,
++    ) -> list[str] | None:
++        """Build a headless Docker Agent invocation with an agent config."""
++        extra_env_name = "SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS"
++        extra_args = os.environ.get(extra_env_name, "").strip()
++        if not extra_args:
++            raise ValueError(
++                "Docker Agent requires an agent configuration reference. "
++                f"Set {extra_env_name}, for example: "
++                f"{extra_env_name}=./agent.yaml"
++            )
++        # Validate only the argument shape here: require a first positional
++        # agent reference and reject malformed quoting or a leading option.
++        # The reference may be a local file or a registry reference, so its
++        # existence and validity are intentionally left to Docker Agent.
++        try:
++            first_arg = shlex.split(extra_args)[0]
++        except (IndexError, ValueError) as exc:
++            raise ValueError(
++                f"{extra_env_name} must start with an agent configuration reference, "
++                "for example ./agent.yaml"
++            ) from exc
++        if first_arg.startswith("-"):
++            raise ValueError(
++                f"{extra_env_name} must start with an agent configuration reference, "
++                "for example ./agent.yaml"
++            )
++
++        args = [*self._agent_command(), "--exec"]
++
++        # Extra args carry the required agent source (for example
++        # ``./agent.yaml``) and any Docker Agent CLI flags. The shared helper
++        # also preserves shell-style quoting when splitting multiple args.
++        self._apply_extra_args_env_var(args)
++
++        if output_json:
++            args.append("--json")
++        if model:
++            args.extend(["--model", model])
++
++        # Stop Cobra flag parsing before the user prompt so values such as
++        # ``--help`` or ``--json`` are passed as messages, not CLI options.
++        # For example, the complete argv is
++        # ``docker-agent run --exec ./agent.yaml --agent root -- --help``;
++        # everything before ``--`` is parsed by Docker Agent, while ``--help``
++        # is passed to the configured agent as the user message.
++        args.extend(["--", prompt])
++
++        return args
+
+diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py
+index b8c8f39..2d23e06 100644
+--- a/src/specify_cli/presets/__init__.py
++++ b/src/specify_cli/presets/__init__.py
+@@ -107,7 +107,7 @@ def _constitution_provenance_matches_preset(
+         return False
+     try:
+         metadata = json.loads(provenance.read_text(encoding="utf-8"))
+-    except (json.JSONDecodeError, UnicodeDecodeError):
++    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+         return False
+     return (
+         isinstance(metadata, dict)
+@@ -4299,11 +4299,13 @@ class PresetCatalog:
+         if not config_path.exists():
+             return None
+         try:
+-            data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
++            data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+         except (yaml.YAMLError, OSError, UnicodeError) as e:
+             raise PresetValidationError(
+                 f"Failed to read catalog config {config_path}: {e}"
+             )
++        if data is None:
++            return None
+         if not isinstance(data, dict):
+             raise PresetValidationError(
+                 f"Invalid catalog config {config_path}: expected a mapping at root, got {type(data).__name__}"
+
+diff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py
+index 61f4906..f494848 100644
+--- a/src/specify_cli/workflows/catalog.py
++++ b/src/specify_cli/workflows/catalog.py
+@@ -784,12 +784,14 @@ class WorkflowCatalog:
+             raise WorkflowValidationError("No catalog config file found.")
+ 
+         try:
+-            data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
++            data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:
+             raise WorkflowValidationError(
+                 f"Catalog config file is unreadable or malformed: {exc}"
+             ) from exc
+-        if not isinstance(data, dict):
++        if data is None:
++            data = {}
++        elif not isinstance(data, dict):
+             raise WorkflowValidationError(
+                 "Catalog config file is corrupted (expected a mapping)."
+             )
+@@ -1463,12 +1465,14 @@ class StepCatalog:
+             raise StepValidationError("No step catalog config file found.")
+ 
+         try:
+-            data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
++            data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:
+             raise StepValidationError(
+                 f"Catalog config file is unreadable or malformed: {exc}"
+             ) from exc
+-        if not isinstance(data, dict):
++        if data is None:
++            data = {}
++        elif not isinstance(data, dict):
+             raise StepValidationError(
+                 "Catalog config file is corrupted (expected a mapping)."
+             )
+
+diff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py
+index 78b57f8..980d9f7 100644
+--- a/src/specify_cli/workflows/expressions.py
++++ b/src/specify_cli/workflows/expressions.py
+@@ -785,6 +785,42 @@ def condition_is_never_evaluated(condition: Any) -> bool:
+     return _first_unclosable_block(stripped) == "verbatim"
+ 
+ 
++def condition_is_interpolated_to_text(condition: Any) -> bool:
++    """True when *condition* holds ``{{ }}`` blocks but is spliced into text, not evaluated.
++
++    ``evaluate_expression`` takes its typed fast path only when the whole string is
++    exactly one ``{{ ... }}`` block (``_is_single_expression``). Anything else — two
++    blocks, or one block with any text around it — goes to ``_interpolate_expressions``,
++    which substitutes each block into the surrounding string and returns a *string*.
++    ``evaluate_condition`` then coerces that with ``bool()``, so the result is true for
++    every rendering except ``""``, ``"true"`` and ``"false"``::
++
++        {{ inputs.ready }} and {{ inputs.count > 100 }}   ->  "False and False"  ->  True
++        not {{ inputs.ready }}                            ->  "not False"        ->  True
++        {{ inputs.count }} > 100                          ->  "0 > 100"          ->  True
++
++    Each of those reads as a real expression and is always true, which is the same
++    silent-truthiness fault ``condition_is_never_evaluated`` reports one layer out: there
++    the braces are missing, here they are present but do not cover the whole condition.
++    The operators belong *inside* one block, and the validators already tell authors the
++    condition must be "a single complete '{{ }}' block" -- this is the check behind that
++    sentence.
++
++    Deliberately derived from ``_is_single_expression`` rather than restated, so this
++    cannot drift from the fast path it is predicting.
++    """
++    if not isinstance(condition, str):
++        return False
++    stripped = condition.strip()
++    if not stripped or "{{" not in stripped:
++        return False
++    # Leave both of the faults that already have their own message and advice: a block
++    # the substituter cannot close is not an interpolation problem.
++    if condition_is_never_evaluated(condition) or condition_has_malformed_expression_block(condition):
++        return False
++    return not _is_single_expression(stripped)
++
++
+ def condition_has_malformed_expression_block(condition: Any) -> bool:
+     """True when *condition* holds a ``{{`` block the quote-aware scan cannot close,
+     but which ``_interpolate_expressions`` still evaluates through its raw-close
+
+diff --git a/src/specify_cli/workflows/steps/do_while/__init__.py b/src/specify_cli/workflows/steps/do_while/__init__.py
+index 783fe44..09c5763 100644
+--- a/src/specify_cli/workflows/steps/do_while/__init__.py
++++ b/src/specify_cli/workflows/steps/do_while/__init__.py
+@@ -7,6 +7,7 @@ from typing import Any
+ from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus
+ from specify_cli.workflows.expressions import (
+     condition_has_malformed_expression_block,
++    condition_is_interpolated_to_text,
+     condition_is_never_evaluated,
+     format_condition_remediation,
+ )
+@@ -121,6 +122,21 @@ class DoWhileStep(StepBase):
+                 "truncated expression instead of the one written. Balance the "
+                 "delimiters and quotes."
+             )
++        elif condition_is_interpolated_to_text(config["condition"]):
++            # Third fault, third message. The braces are here and they close, but they
++            # do not cover the whole condition, so evaluate_expression takes its text
++            # path rather than the typed one: each block is substituted into the
++            # surrounding string and the result is coerced by bool(). Two blocks joined
++            # by `and` render "False and False", which is true. No paste-ready
++            # correction is offered: there is no single right rewrite, because only the
++            # author knows which grouping the operators were meant to have.
++            errors.append(
++                f"Do-while step {config.get('id', '?')!r}: 'condition' "
++                f"{config['condition']!r} holds more than one '{{{{ }}}}' block, or "
++                "text around one, so it is substituted into a string and coerced by "
++                "bool() instead of being evaluated. Put the whole expression inside a "
++                "single '{{ }}' block."
++            )
+         max_iter = config.get("max_iterations")
+         if max_iter is not None:
+             # bool is a subclass of int, so isinstance(True, int) is True and
+
+diff --git a/src/specify_cli/workflows/steps/if_then/__init__.py b/src/specify_cli/workflows/steps/if_then/__init__.py
+index 4ad2d5c..0573785 100644
+--- a/src/specify_cli/workflows/steps/if_then/__init__.py
++++ b/src/specify_cli/workflows/steps/if_then/__init__.py
+@@ -7,6 +7,7 @@ from typing import Any
+ from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus
+ from specify_cli.workflows.expressions import (
+     condition_has_malformed_expression_block,
++    condition_is_interpolated_to_text,
+     condition_is_never_evaluated,
+     format_condition_remediation,
+     evaluate_condition,
+@@ -112,6 +113,21 @@ class IfThenStep(StepBase):
+                 "truncated expression instead of the one written. Balance the "
+                 "delimiters and quotes."
+             )
++        elif condition_is_interpolated_to_text(config["condition"]):
++            # Third fault, third message. The braces are here and they close, but they
++            # do not cover the whole condition, so evaluate_expression takes its text
++            # path rather than the typed one: each block is substituted into the
++            # surrounding string and the result is coerced by bool(). Two blocks joined
++            # by `and` render "False and False", which is true. No paste-ready
++            # correction is offered: there is no single right rewrite, because only the
++            # author knows which grouping the operators were meant to have.
++            errors.append(
++                f"If step {config.get('id', '?')!r}: 'condition' "
++                f"{config['condition']!r} holds more than one '{{{{ }}}}' block, or "
++                "text around one, so it is substituted into a string and coerced by "
++                "bool() instead of being evaluated. Put the whole expression inside a "
++                "single '{{ }}' block."
++            )
+         if "then" not in config:
+             errors.append(
+                 f"If step {config.get('id', '?')!r} is missing 'then' field."
+
+diff --git a/src/specify_cli/workflows/steps/while_loop/__init__.py b/src/specify_cli/workflows/steps/while_loop/__init__.py
+index 85cd97c..8238917 100644
+--- a/src/specify_cli/workflows/steps/while_loop/__init__.py
++++ b/src/specify_cli/workflows/steps/while_loop/__init__.py
+@@ -7,6 +7,7 @@ from typing import Any
+ from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus
+ from specify_cli.workflows.expressions import (
+     condition_has_malformed_expression_block,
++    condition_is_interpolated_to_text,
+     condition_is_never_evaluated,
+     format_condition_remediation,
+     evaluate_condition,
+@@ -130,6 +131,21 @@ class WhileStep(StepBase):
+                 "truncated expression instead of the one written. Balance the "
+                 "delimiters and quotes."
+             )
++        elif condition_is_interpolated_to_text(config["condition"]):
++            # Third fault, third message. The braces are here and they close, but they
++            # do not cover the whole condition, so evaluate_expression takes its text
++            # path rather than the typed one: each block is substituted into the
++            # surrounding string and the result is coerced by bool(). Two blocks joined
++            # by `and` render "False and False", which is true. No paste-ready
++            # correction is offered: there is no single right rewrite, because only the
++            # author knows which grouping the operators were meant to have.
++            errors.append(
++                f"While step {config.get('id', '?')!r}: 'condition' "
++                f"{config['condition']!r} holds more than one '{{{{ }}}}' block, or "
++                "text around one, so it is substituted into a string and coerced by "
++                "bool() instead of being evaluated. Put the whole expression inside a "
++                "single '{{ }}' block."
++            )
+         max_iter = config.get("max_iterations")
+         if max_iter is not None:
+             # bool is a subclass of int, so isinstance(True, int) is True and

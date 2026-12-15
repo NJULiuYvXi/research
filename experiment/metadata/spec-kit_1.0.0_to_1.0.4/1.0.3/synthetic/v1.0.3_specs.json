@@ -1,0 +1,687 @@
+{
+  "task_20": {
+    "task_id": "task_20",
+    "title": "Version bump to 1.0.3.dev0 with no recorded code changes",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note records a chore commit that releases 1.0.2 and begins 1.0.3.dev0 development. The supplied code diff is empty, so no concrete 1.0.3 behavior change can be identified. This update is recorded as version metadata only, pending a populated code diff.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the move from 1.0.2 to the 1.0.3 development line is treated as a version-only update, with no user-visible behavior change identified in the provided release note or code diff.",
+      "expectation": {
+        "grounded": "The release note records a release of 1.0.2 and the start of 1.0.3.dev0 development. The code diff supplied for this task contains no changes, so no public API name, return value, raised error, or runtime signal is expected to change based on available evidence.",
+        "conceptual": "Moving the library onto the 1.0.3 development line is version bookkeeping. Based on the available information, users should see no new or altered behavior from this update."
+      },
+      "constraints": {
+        "grounded": "No public API, return value, raised error, or runtime behavior should change as part of this update, because no code changes are recorded. Any behavior change must be specified from a populated code diff before it is treated as a requirement.",
+        "conceptual": "The update must not change how the library behaves for existing users. Any behavior change is out of scope until it is supported by evidence."
+      },
+      "behavior": [
+        "The release note identifies a chore commit that releases 1.0.2 and begins 1.0.3.dev0 development.",
+        "The supplied code diff contains no modifications.",
+        "No new features, fixes, or removed interfaces are identified for 1.0.3."
+      ],
+      "acceptance_criteria": [
+        "When the release note and code diff are reviewed, the update is classified as version metadata only and runtime_impact is false.",
+        "When the code diff is empty, no runtime behavior requirement is derived from it.",
+        "When the library is upgraded from 1.0.2 to 1.0.3, existing public behavior remains unchanged because no behavior change is recorded."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_16": {
+    "task_id": "task_16",
+    "title": "No user-facing runtime change in 1.0.2 to 1.0.3",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note and supplied code diff show no user-facing runtime change for the 1.0.2 to 1.0.3 update. The code diff is empty, and the release note records only a test-side change. The version identifiers do not appear in the supplied materials, so the version pairing is unverified.",
+    "synthesized_requirement": {
+      "problem_statement": "Confirm that upgrading from 1.0.2 to 1.0.3 does not change user-visible behavior. The supplied release note and code diff describe no feature, fix, API change, or error change that users need to act on.",
+      "expectation": {
+        "grounded": "No public API name, module, function, class, return value, raised error type, or warning is introduced or altered by this update. Existing calls are expected to return and raise as they did in the prior version.",
+        "conceptual": "Users upgrading to this version should see no change in how the library behaves. Existing workflows keep working without new configuration, code changes, or migration steps."
+      },
+      "constraints": {
+        "grounded": "Public API signatures, return values, raised errors, and warnings must remain unchanged by this update, since the supplied code diff contains no source modifications.",
+        "conceptual": "The upgrade must not alter existing behavior that users depend on, and must not add user-facing behavior that the release note does not describe."
+      },
+      "behavior": [
+        "The supplied code diff contains no source changes, so no runtime code path is altered.",
+        "The release note records one entry, and it does not describe a user-facing feature, fix, or API change.",
+        "No new public API, configuration option, or error type is introduced by this update."
+      ],
+      "acceptance_criteria": [
+        "When the library is upgraded from 1.0.2 to 1.0.3, existing public API calls return the same results and raise the same errors as in 1.0.2.",
+        "When a user follows an existing workflow after upgrading, no new configuration or migration step is required.",
+        "When the release note and code diff are reviewed, no user-facing behavior change is found that requires action."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_12": {
+    "task_id": "task_12",
+    "title": "Reject unknown arguments in Python setup-plan",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The Python setup-plan entry point previously accepted and silently ignored any argument it did not recognize. It now treats an unrecognized argument as an error: it reports the offending argument on standard error, exits with status 1, and skips plan setup. Invocations that passed extra arguments and relied on them being ignored will now fail, so this is a compatibility-sensitive tightening of argument handling.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the Python setup-plan command rejects arguments it does not recognize instead of silently dropping them, so that mistyped or unsupported options are reported to the user rather than quietly ignored while the command appears to succeed.",
+      "expectation": {
+        "grounded": "The Python setup-plan entry point (main, which takes an optional argv list) must treat any argument that is not one of its recognized options as an error. When such an argument is encountered, main returns exit status 1 and writes an error naming the unrecognized argument to standard error. Feature path resolution and plan setup do not run. Arguments are checked one at a time, so the first unrecognized argument ends processing; a help flag (--help or -h) encountered earlier still prints help to standard output and returns 0. Recognized options keep their existing behavior, and successful runs still return 0.",
+        "conceptual": "When a user runs the Python setup-plan command with an option or argument it does not understand, the command should stop immediately, report which argument it could not understand, and signal failure to the calling shell. It should not quietly proceed as if the argument had never been given, and it should not create or change any plan. Help requests and supported options keep working as before."
+      },
+      "constraints": {
+        "grounded": "Scope is the Python setup-plan entry point; this change does not alter other script variants. Recognized options, the help output and its exit status, and successful-run behavior must remain unchanged. Rejection must happen before any feature setup work. The error goes to standard error, not standard output. Callers that relied on extra arguments being ignored will now receive a failure; this tightening is intentional.",
+        "conceptual": "Only this command is affected. Existing valid usage, help output, and successful results must keep working exactly as before. A rejected argument must be caught before any setup work begins, and it must be reported as an error rather than as normal output. Users who depended on stray arguments being ignored will now see failures, which is an intentional change."
+      },
+      "behavior": [
+        "An unrecognized argument causes the Python setup-plan entry point to return exit status 1.",
+        "The entry point writes an error identifying the unrecognized argument to standard error.",
+        "The rejection happens before feature path resolution and plan setup, so no plan is produced.",
+        "Each argument is checked in turn; the first unrecognized argument returns status 1 immediately.",
+        "A help flag (--help or -h) reached before any unrecognized argument prints help to standard output and returns 0.",
+        "Arguments that were previously ignored no longer lead to success; invocations with only recognized arguments behave as before."
+      ],
+      "acceptance_criteria": [
+        "When the Python setup-plan command is run with an unrecognized argument, it should exit with status 1.",
+        "When it rejects an argument, it should write an error that names that argument to standard error.",
+        "When it rejects an argument, it should not resolve feature paths or create or modify any plan files.",
+        "When it is run with only recognized options, it should behave as it did before this change and return 0 on success.",
+        "When --help or -h appears before any unrecognized argument, it should print help to standard output and exit with status 0."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_5": {
+    "task_id": "task_5",
+    "title": "Add Vurnix Honest Gate extension to community catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The release note reports that the Vurnix Honest Gate extension was added to the community catalog (#4388). The code diff is empty, and the release note does not describe a 1.0.2 to 1.0.3 library update, so the library-update scope could not be verified from these inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the Vurnix Honest Gate extension is listed in the community extension catalog.",
+      "expectation": {
+        "grounded": "Release note entry #4388 adds the Vurnix Honest Gate extension to the community catalog. No code diff evidence is available to confirm public API names or observable runtime behavior.",
+        "conceptual": "Users can find the Vurnix Honest Gate extension when they browse the community catalog of extensions."
+      },
+      "constraints": {
+        "grounded": "No constraints can be derived because the code diff and test diff are empty.",
+        "conceptual": "No constraints can be determined from the available inputs."
+      },
+      "behavior": [
+        "The community extension catalog includes an entry for the Vurnix Honest Gate extension.",
+        "No other behavioral changes are identified in the available inputs."
+      ],
+      "acceptance_criteria": [
+        "When a user browses the community extension catalog, the Vurnix Honest Gate extension should be listed."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_11": {
+    "task_id": "task_11",
+    "title": "Scaffold extension config after bundler installs",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Extensions installed through the bundler did not get their configuration scaffolded as part of installation. After a successful install, whether from a bundled local copy or a catalog download, the bundler now scaffolds the installed extension's configuration as part of the install, without a separate step. Installation behavior is otherwise unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that extensions installed through the bundler, whether from a bundled local copy or downloaded from a catalog as a zip, have their configuration scaffolded once the installation succeeds.",
+      "expectation": {
+        "grounded": "When the bundler's extension installation completes through install_from_directory (bundled copy) or install_from_zip (catalog download) and returns a manifest, the manager's scaffold_config is invoked with that manifest's id before the bundler call returns. Scaffolding is an added step after installation; the bundler's return behavior and the installed extension's identity are unchanged.",
+        "conceptual": "After the bundler installs an extension from either source, the extension's configuration is set up automatically as part of the install, so the user does not need a separate step to set up the extension's configuration. Installs that fail produce no configuration setup."
+      },
+      "constraints": {
+        "grounded": "Speckit version, priority, and force arguments continue to be passed through unchanged to the install calls. Scaffolding runs only after the install call returns successfully; if the install raises, scaffold_config is not called. If scaffold_config raises, the exception propagates to the caller rather than being suppressed. On the zip path, the downloaded zip is still removed in all cases, including when scaffolding fails. The existing network gating for the catalog path is unchanged.",
+        "conceptual": "Installing extensions should behave as before apart from the added configuration setup. A failed installation must not leave configuration set up. Errors raised during the setup step must be reported rather than hidden. Temporary downloaded packages must still be cleaned up regardless of outcome. Offline restrictions still apply."
+      },
+      "behavior": [
+        "For a bundled local copy, the bundler installs the extension, takes the returned manifest, and scaffolds configuration for that manifest's id before returning.",
+        "For a catalog download, the bundler installs the zip, scaffolds configuration for the returned manifest's id, and still removes the temporary zip afterward.",
+        "Configuration scaffolding is skipped when the install itself fails.",
+        "Errors from configuration scaffolding are not caught by the bundler and reach the caller.",
+        "The version, priority, and force options passed to the install calls are unchanged."
+      ],
+      "acceptance_criteria": [
+        "When the bundler installs a bundled local extension successfully, its configuration is scaffolded for that extension's id.",
+        "When the bundler installs an extension downloaded from a catalog successfully, its configuration is scaffolded and the temporary zip is removed.",
+        "When an install fails, no configuration scaffolding is performed for that install.",
+        "When configuration scaffolding raises an error during a bundler install, the error is raised to the caller.",
+        "When configuration scaffolding fails during a catalog install, the temporary download is still removed.",
+        "When an extension is installed through the bundler, the installed extension is otherwise unchanged and its configuration is additionally set up."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "medium",
+    "difficulty": "easy"
+  },
+  "task_4": {
+    "task_id": "task_4",
+    "title": "Correct private catalog FAQ command in extensions docs",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records a documentation fix to the extensions FAQ entry about private catalogs, where the command shown was wrong and has been corrected (PR #4373). The code diff supplied for this task is empty, and the materials do not state the 1.0.2 to 1.0.3 version range, so the exact command change could not be verified against a diff.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users who follow the extensions FAQ entry for private catalogs are given the correct command, so the documented steps work as described.",
+      "expectation": {
+        "grounded": "The extensions FAQ entry for private catalogs shows the corrected command referenced by PR #4373. No public API names, return values, raised errors, or warnings are indicated by the release note or the supplied code diff.",
+        "conceptual": "A user reading the FAQ about private extension catalogs finds the correct command to run, and that command matches how the tool actually behaves."
+      },
+      "constraints": {
+        "grounded": "The change is limited to the documented FAQ guidance for private catalogs. No runtime behavior, public interfaces, or existing command semantics are changed by this update.",
+        "conceptual": "Only the written guidance for private catalogs is corrected. Existing tool behavior and other documentation stay as they are."
+      },
+      "behavior": [
+        "The FAQ guidance for private extension catalogs presents a corrected command in place of the previously incorrect one.",
+        "No observable runtime behavior change is evidenced in the provided materials."
+      ],
+      "acceptance_criteria": [
+        "When a user reads the FAQ entry for private catalogs, the command shown is the correct command for that task.",
+        "When a user runs the tool's existing commands after this update, their behavior is unchanged."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_18": {
+    "task_id": "task_18",
+    "title": "Insufficient inputs for 1.0.2 to 1.0.3 update",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The inputs for task_18 do not describe a 1.0.2 to 1.0.3 library update. The release note covers an update of the Spec Kit Figma extension to v3.1.1 (#4377), and the code diff is empty, so no library behavior change can be derived. This record is a low-confidence placeholder that needs the correct release note and code diff.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure the 1.0.2 to 1.0.3 update for task_18 is specified from a release note and code diff that describe that update. The provided inputs contain neither.",
+      "expectation": {
+        "grounded": "The release note names an update of the Spec Kit Figma extension to v3.1.1 (#4377). The code diff is empty, so no public API names, error types, or edge-case triggers can be confirmed.",
+        "conceptual": "No user-facing behavior change for a 1.0.2 to 1.0.3 library update can be specified from the available inputs."
+      },
+      "constraints": {
+        "grounded": "No constraints can be derived because the code diff is empty.",
+        "conceptual": "No constraints can be derived because the supporting change details are missing."
+      },
+      "behavior": [],
+      "acceptance_criteria": []
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "medium"
+  },
+  "task_8": {
+    "task_id": "task_8",
+    "title": "Add opt-in spec existence check to check-prerequisites",
+    "type": "FEATURE",
+    "runtime_impact": true,
+    "description": "The check-prerequisites command gains an opt-in option that requires a feature's specification file to exist before the check passes. Previously, callers could require the task list but had no equivalent way to require the specification. The option defaults to off, so existing invocations behave as before.",
+    "synthesized_requirement": {
+      "problem_statement": "Users who run the prerequisites check for a feature have no way to make it fail when the feature's specification is missing. They can require the task list but not the specification, so a workflow that depends on the specification can pass the check while the specification is absent.",
+      "expectation": {
+        "grounded": "Running the check-prerequisites command with the new --require-spec option, which defaults to off, should cause the command to exit with status 1 and write an error to standard error when the feature's spec.md is missing or is not a regular file. The error should identify the feature directory and advise running the specify command first. When spec.md is present as a regular file, the option has no effect on the outcome, and the command continues with its remaining checks and normal output.",
+        "conceptual": "Users can ask the prerequisites check to also confirm that the feature specification has been written. If it has not, the check fails with an error that says what is missing and how to create it. If the specification exists, or the option is not used, the check behaves as it did before."
+      },
+      "constraints": {
+        "grounded": "The option is opt-in, so invocations without it must keep their current exit status and output even when spec.md is absent. Existence is judged by whether the path is a regular file, so a directory named spec.md counts as missing. The spec check runs before the existing tasks-file check, so when both files are missing and both options are given, the reported failure concerns spec.md. The failure is reported on standard error with exit status 1, and the option must not alter the results of other flags.",
+        "conceptual": "The new check is strictly opt-in, so existing usage is unaffected. A specification that is missing or is not an ordinary file is treated as missing. When both the specification and the task list are absent and both checks are requested, the user is told about the specification first. The check only adds a failure condition and does not change any other result the command produces."
+      },
+      "behavior": [
+        "A new boolean option, --require-spec, is accepted by the check-prerequisites command and defaults to off.",
+        "With the option and a missing spec.md in the feature directory, the command prints an error to standard error that names spec.md and the feature directory, suggests running the specify command first, and exits with status 1.",
+        "With the option and spec.md present as a regular file, the command proceeds unchanged to its remaining checks and output.",
+        "Without the option, a missing spec.md does not cause the command to fail.",
+        "When the option is set, a path named spec.md that is a directory or other non-regular file is treated as missing.",
+        "The spec check is evaluated before the --require-tasks check, so a missing specification is reported first when both checks would fail.",
+        "The option combines with other flags such as --require-tasks and --json without changing their individual meanings."
+      ],
+      "acceptance_criteria": [
+        "Given a feature directory with a task list and no spec.md, when check-prerequisites runs with --require-spec, then it exits with status 1 and reports on standard error that spec.md is missing from that feature directory.",
+        "Given the same feature directory, when check-prerequisites runs without --require-spec, then the missing spec.md alone does not cause a failure.",
+        "Given a feature directory with spec.md present as a file, when check-prerequisites runs with --require-spec, then it succeeds and its output matches a run without the option.",
+        "Given spec.md is a directory rather than a file, when check-prerequisites runs with --require-spec, then it fails as if spec.md were missing.",
+        "Given both spec.md and the task list are missing, when check-prerequisites runs with --require-spec and --require-tasks, then the reported error concerns spec.md and the command exits with status 1.",
+        "Given spec.md is missing, when check-prerequisites runs with --require-spec, then the error advises running the specify command to create the specification first."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_7": {
+    "task_id": "task_7",
+    "title": "Document how Spec Kit dogfoods itself",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The 1.0.2 to 1.0.3 update adds documentation that explains how the Spec Kit project applies its own tooling to its own development (dogfooding). The release note is the only usable evidence: the accompanying code diff is empty, so no runtime behavior change is identified.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the Spec Kit documentation explains how the project uses Spec Kit on itself, so that users and contributors can understand the project's self-application of its tooling.",
+      "expectation": {
+        "grounded": "The project documentation should include an explanation of Spec Kit's self-use (dogfooding) of its own tooling, as introduced by the change referenced as #4381. No public API, return value, raised error, or warning is expected to change.",
+        "conceptual": "Readers of the documentation can learn how the Spec Kit project uses its own tooling on itself. No new features or changed behavior are expected."
+      },
+      "constraints": {
+        "grounded": "Existing public interfaces and runtime behavior of the library must remain unchanged; the update should only add or clarify explanatory documentation.",
+        "conceptual": "The update should only add or clarify explanatory material and must not change how the tool behaves for users."
+      },
+      "behavior": [
+        "Documentation describes how Spec Kit is applied to the Spec Kit project itself (dogfooding).",
+        "No runtime API change, return value, error, or warning is evidenced by the release note.",
+        "The code diff provided for this task is empty, so the release note is the only evidence of this release's content."
+      ],
+      "acceptance_criteria": [
+        "When a reader opens the Spec Kit documentation after the update, it should explain how the project applies Spec Kit to its own development.",
+        "When the library is used after the update, its runtime behavior should match version 1.0.2."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_14": {
+    "task_id": "task_14",
+    "title": "Reject conditions spliced into text in workflow control steps",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Do-while, if-then, and while step conditions may contain expression blocks, but only a condition that is exactly one block is evaluated as an expression. A condition with several blocks, or with text around a block, is instead substituted into a string and judged by truthiness, so it is almost always true regardless of the intended logic. The update makes workflow validation report such conditions as errors and tells authors to place the whole expression inside a single block. Expression evaluation itself is unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that workflow validation rejects do-while, if-then, and while step conditions that contain several expression blocks, or text placed around a block, because such conditions are turned into a string and almost always evaluate as true, silently making the step behave as if its condition were met.",
+      "expectation": {
+        "grounded": "For do-while, if-then, and while step configurations, validation reports an error when the condition is a string that contains a double-brace opener, is not exactly one complete expression block once surrounding whitespace is stripped, and is not already flagged by the existing never-evaluated or malformed-block checks. The detection is exposed as the public predicate condition_is_interpolated_to_text in the specify_cli.workflows.expressions module. It returns True for such strings and False for non-string values, empty or whitespace-only strings, strings without a double-brace opener, and strings already covered by the two existing checks. The reported error names the step by its id, quotes the offending condition, advises placing the whole expression inside a single block, and offers no automatic rewrite.",
+        "conceptual": "When a do-while, if-then, or while step has a condition that combines several expression blocks, or places text outside a single block, validation reports an error. The error explains that the condition would be treated as text and judged for truth, and asks the author to write the whole expression inside one block. Conditions already reported as never evaluated or as containing an unclosable block keep only their existing error. Well-formed single-block conditions are not flagged, and no corrected condition is suggested."
+      },
+      "constraints": {
+        "grounded": "The new check runs only after the existing never-evaluated and malformed-block checks and never duplicates their errors. Its single-block determination must agree with the evaluator's typed-path decision, so validation and evaluation never disagree about whether a condition is a single expression. Exactly-one-block conditions, with optional surrounding whitespace, produce no new error. Non-string, empty, and brace-free conditions are never flagged. Expression evaluation results for every condition remain unchanged; only validation outcomes for flagged conditions differ. Step types other than do-while, if-then, and while are not affected.",
+        "conceptual": "Existing errors for never-evaluated and unclosable-block conditions keep their precedence and wording. Valid single-block conditions stay accepted without any new message. Non-string, empty, and brace-free conditions are not newly rejected. Runtime evaluation outcomes do not change; only validation results differ for the flagged conditions. No automatic correction is produced."
+      },
+      "behavior": [
+        "A do-while, if-then, or while step whose condition is a string with two or more expression blocks is reported as a validation error.",
+        "A condition with text before, after, or between its blocks, such as a block followed by a comparison written outside the braces, is reported as a validation error in the same way.",
+        "A condition that is exactly one complete expression block, ignoring surrounding whitespace, is not flagged.",
+        "A condition already reported as never evaluated or as containing an unclosable block receives only its existing error, with no duplicate.",
+        "Non-string conditions, empty or whitespace-only conditions, and conditions with no double-brace opener are not flagged by the new check.",
+        "The new error identifies the step by its id, quotes the condition, and advises wrapping the whole expression in one block without offering a rewrite.",
+        "Other step types are not affected by this change."
+      ],
+      "acceptance_criteria": [
+        "Given a do-while step whose condition joins two expression blocks with a logical operator, when the workflow is validated, then a validation error is reported for that step.",
+        "Given an if-then step whose condition is one block followed by a comparison written outside the braces, when the workflow is validated, then a validation error is reported that tells the author to put the whole expression inside a single block.",
+        "Given a while step whose condition is one complete expression block with surrounding whitespace, when the workflow is validated, then no error from this check is reported.",
+        "Given a step whose condition is already flagged as never evaluated, when the workflow is validated, then only the existing error is reported and the new error is not added.",
+        "Given a step whose condition contains an unclosable block, when the workflow is validated, then only the existing malformed-block error appears.",
+        "Given a step whose condition is a non-string value, when the workflow is validated, then this check adds no error.",
+        "Given a flagged step, when its error is read, then it names the step id and does not propose a corrected expression.",
+        "Given a valid single-block condition, when the workflow runs, then its evaluation result is the same as before this update.",
+        "Given a step type other than do-while, if-then, or while, when the workflow is validated, then this check does not apply to it."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "medium"
+  },
+  "task_1": {
+    "task_id": "task_1",
+    "title": "Reject falsy non-mapping step catalog config on removal",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Removing a step catalog entry silently accepted a catalog config file whose content was a falsy non-mapping YAML value, such as an empty list, false, zero, or an empty string. Those values were treated as an empty config, which hid a malformed file. Removal now rejects them as a corrupted config. An empty file or an explicit null is still treated as an empty config, and the existing handling for unreadable or unparseable files is unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that removing a step catalog entry rejects a catalog config whose content is a falsy value that is not a mapping, such as an empty list, false, zero, or an empty string, instead of silently treating it as an empty config.",
+      "expectation": {
+        "grounded": "The catalog-removal operation of StepCatalog must raise StepValidationError when the loaded catalog config is a Python-falsy value that is not a mapping. A YAML document that loads as None (an empty file or an explicit null) must still be normalized to an empty mapping and must not be rejected. Non-falsy non-mapping content keeps raising StepValidationError, and read, decoding, or YAML parse failures keep their existing StepValidationError handling.",
+        "conceptual": "When a user removes a step catalog entry, a catalog config whose content is a falsy value that is not a key-value mapping, such as an empty list, false, zero, or an empty string, should be reported as corrupted through a validation error rather than silently accepted. An empty config file or an explicit null should still be treated as an empty config. Other error behavior should stay as it is."
+      },
+      "constraints": {
+        "grounded": "Documents that load as None must continue to map to an empty mapping. Valid mapping configs must behave exactly as before. Non-falsy non-mapping values must keep raising StepValidationError. Read, decoding, and YAML parse failures must keep their existing StepValidationError handling. No new exception types may be introduced.",
+        "conceptual": "Valid catalog configs and empty catalog configs must behave exactly as before. Malformed-file errors and non-mapping values that were already rejected must still be reported the same way. The change must not introduce new error categories."
+      },
+      "behavior": [
+        "Removing a catalog entry when the config loads to a falsy non-mapping value (empty list, false, zero, or empty string) raises StepValidationError instead of proceeding as if the config were empty.",
+        "A config file that is empty or loads to null is still normalized to an empty mapping and does not trigger the corruption error.",
+        "Non-falsy non-mapping values, such as a non-empty list or non-empty string, continue to raise StepValidationError as before.",
+        "Mapping-shaped configs are unaffected by the change.",
+        "Unreadable files, decoding failures, and YAML parse errors continue to raise StepValidationError through the existing handling."
+      ],
+      "acceptance_criteria": [
+        "Given a step catalog config whose content is an empty list, when a catalog entry is removed, then a StepValidationError is raised that reports the config as corrupted.",
+        "Given a step catalog config whose content is false, zero, or an empty string, when a catalog entry is removed, then a StepValidationError is raised rather than the config being treated as empty.",
+        "Given an empty step catalog config file, when a catalog entry is removed, then no corruption error is raised and the config is handled as an empty mapping.",
+        "Given a step catalog config whose content is an explicit null, when a catalog entry is removed, then it is handled as an empty mapping without a corruption error.",
+        "Given a step catalog config whose content is a non-empty list or non-empty string, when a catalog entry is removed, then a StepValidationError is raised as before.",
+        "Given a step catalog config that is a valid YAML mapping, when a catalog entry is removed, then the behavior is unchanged.",
+        "Given a step catalog config file that cannot be read or parsed, when a catalog entry is removed, then a StepValidationError is raised through the existing handling."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_13": {
+    "task_id": "task_13",
+    "title": "Add Docker Agent integration with dual CLI detection",
+    "type": "FEATURE",
+    "runtime_impact": true,
+    "description": "Adds Docker Agent as a built-in AI agent option. Its skills are installed into the project's agent skills folder, its CLI is detected either as a standalone executable or as the agent plugin of the Docker command line tool, and headless prompt runs require an agent configuration reference supplied through an environment variable. Other agent integrations and tool availability checks keep their existing behavior.",
+    "synthesized_requirement": {
+      "problem_statement": "Teams that use Docker Agent cannot have Spec Kit's agent skills set up for it or run prompts through it headlessly. Ensure that Docker Agent is selectable as an AI agent with its skills installed for it, that its availability is detected whether it ships as a standalone executable or as a Docker CLI plugin, and that headless prompt execution is built only from a required agent configuration reference, without changing the behavior of other agent integrations.",
+      "expectation": {
+        "grounded": "Registers a built-in integration named Docker Agent with key `docker-agent`, implemented as a skills-based integration. Its skills are written under `.agents/skills` as SKILL.md files, and its `--skills` option defaults to enabled. Its `multi_install_safe` attribute is False, so it is not co-installable with other agents sharing that folder unless explicitly opted in. The shared `check_tool` helper returns True for `docker-agent` exactly when the new `docker_agent_command()` helper in `specify_cli._utils` returns a command rather than None. `docker_agent_command()` returns the `docker-agent run` form when a standalone `docker-agent` executable is on PATH. Otherwise, when `docker` is on PATH, it runs `docker agent version` with a 5-second timeout and returns the `docker agent run` form on exit code 0, or None on non-zero exit, timeout, or OS error. An explicit executable override whose basename is `docker` or `docker.exe` (case-insensitive) is probed the same way and yields `<override> agent run`. Any other explicit override is returned as `<override> run` without probing. `DockerAgentIntegration.build_exec_args(prompt, model, output_json)` returns an argv list beginning with the agent command and `--exec`, followed by the agent reference and extra CLI arguments read from the SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS environment variable, then `--json` when output_json is true, then `--model <model>` when a model is given, then `--` and the prompt. It raises ValueError when that environment variable is empty or whitespace, when its shell-style quoting is malformed, or when its first token begins with a dash. It does not verify that the referenced agent file or registry entry exists. When the CLI is not detected, `build_exec_args` still returns the argv using the fallback `run` form and does not raise.",
+        "conceptual": "Users can choose Docker Agent as an AI agent when setting up a project, and its skills are installed for it by default. Spec Kit recognizes Docker Agent whether it was installed as its own program or as a plugin of the Docker command line tool, and does not mistake a plain Docker installation for it. When Spec Kit runs a prompt through Docker Agent non-interactively, the user must name an agent configuration, either a local file or a registry reference. A missing, blank, malformed, or option-like reference is rejected before anything runs. The prompt is always passed so that text beginning with dashes is treated as a message rather than a flag. Whether the named agent configuration actually exists is left to Docker Agent."
+      },
+      "constraints": {
+        "grounded": "The integration is additive: registration, keys, and behavior of existing integrations are unchanged, and `check_tool` results for other tool names keep their current logic. Docker availability probing is read-only, limited to a version query whose only result used is the exit status, and bounded to 5 seconds. Non-Docker explicit executable overrides are never probed. Spec Kit does not edit the user-owned agent YAML configuration, and Docker Agent hooks are not exposed through the integration event system. Co-installation with other agents sharing the `.agents/skills` location remains opt-in.",
+        "conceptual": "Adding Docker Agent must not change how existing agents are installed or detected. Detecting Docker Agent must finish quickly and only report whether it is available. Spec Kit must not modify the user's Docker Agent configuration or decide whether that configuration is valid. Docker Agent skills must not be installed alongside other agents that share the same skills location unless the user explicitly opts in, because shared ownership of that location is not yet supported."
+      },
+      "behavior": [
+        "Docker Agent appears as a built-in integration with key `docker-agent` and display name Docker Agent.",
+        "Skills are installed under `.agents/skills` in SKILL.md files, and the `--skills` option defaults to enabled.",
+        "`multi_install_safe` is False, so co-installation with other `.agents/skills` agents is opt-in.",
+        "`docker_agent_command()` prefers a standalone `docker-agent` executable found on PATH and returns `docker-agent run` for it.",
+        "When only `docker` is on PATH, availability requires `docker agent version` to exit with code 0 within 5 seconds, and the returned command is `docker agent run`.",
+        "A failed, timed-out, or unlaunchable Docker version probe makes Docker Agent report as unavailable.",
+        "An explicit override named `docker` or `docker.exe` is probed with `agent version`; other explicit overrides are used as `<override> run` without any probe.",
+        "`check_tool(\"docker-agent\")` reports True only when `docker_agent_command()` returns a command.",
+        "`build_exec_args` builds argv as: agent command, `--exec`, configured agent reference and extra args, optional `--json`, optional `--model <model>`, `--`, then the prompt.",
+        "`build_exec_args` raises ValueError when the extra-args environment variable is missing, blank, malformed, or starts with a dash.",
+        "`build_exec_args` does not check CLI availability; when Docker Agent is not detected it still returns argv using the fallback `run` form.",
+        "`--json` is included in the argv by default and omitted when output_json is false."
+      ],
+      "acceptance_criteria": [
+        "Given Docker Agent is chosen during setup, when skills are installed, then they are written under `.agents/skills` as SKILL.md files with the `--skills` option enabled by default.",
+        "Given a standalone `docker-agent` executable is on PATH and `docker` is also present, when availability is checked, then Docker Agent is reported as available using the `docker-agent run` form without probing Docker.",
+        "Given only the Docker CLI is on PATH and `docker agent version` exits with code 0, when availability is checked, then Docker Agent is reported as available and the headless command uses `docker agent run`.",
+        "Given only the Docker CLI is on PATH and `docker agent version` exits non-zero, when availability is checked, then Docker Agent is reported as unavailable.",
+        "Given the Docker version probe does not finish within 5 seconds, when availability is checked, then Docker Agent is reported as unavailable.",
+        "Given the extra-args environment variable is unset, empty, or whitespace, when building headless arguments, then a ValueError is raised.",
+        "Given the configured reference begins with a dash, when building headless arguments, then a ValueError is raised.",
+        "Given a prompt beginning with `--help`, when building headless arguments, then the prompt appears after `--` so it is treated as the message.",
+        "Given a model value is provided, when building headless arguments, then `--model` and that value appear before `--`.",
+        "Given an explicit non-Docker executable override, when building headless arguments, then no version probe runs and the command uses the `run` form."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "medium",
+    "difficulty": "medium"
+  },
+  "task_6": {
+    "task_id": "task_6",
+    "title": "Fail closed on unreadable constitution provenance",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The preset check that decides whether the project constitution matches a preset's provenance record now treats an operating-system-level read failure of that record as a non-match. Previously only malformed JSON and undecodable text were handled, so an unreadable provenance file (for example, one blocked by permissions or an I/O problem) could surface as an unhandled error instead of a safe 'no match' answer. The release note frames this as failing closed on unreadable provenance (#4092).",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that when the constitution provenance record exists but cannot be read due to a system-level error, the preset-match check reports no match instead of raising an unhandled error. Ensure that the check's answers for malformed or readable records are unchanged.",
+      "expectation": {
+        "grounded": "In the preset module, the private helper _constitution_provenance_matches_preset must return False when reading the provenance file raises OSError, handling it the same way it already handles json.JSONDecodeError and UnicodeDecodeError, so the caller receives a boolean result rather than an exception.",
+        "conceptual": "When the project's constitution provenance record is present but cannot be read because of a system-level problem, the check that decides whether the constitution came from a given preset answers 'no match' and does not raise an error. Every other provenance outcome keeps its current answer."
+      },
+      "constraints": {
+        "grounded": "Only OSError raised while reading the provenance file changes behavior. Malformed JSON, undecodable text, and non-dict metadata continue to return False as before. A read failure must never produce True. Readable and valid provenance records continue to be evaluated by the existing comparison logic. The module's public API and exception types are not changed.",
+        "conceptual": "A failure to read the provenance record must never be taken as evidence that the constitution matches a preset, and must not leak as an unhandled error. Behavior for readable records and for malformed records stays as it was. No new outcomes or error types are introduced for users."
+      },
+      "behavior": [
+        "An OSError raised while reading the constitution provenance file makes the match check return False instead of propagating the exception.",
+        "A provenance file containing malformed JSON still makes the match check return False.",
+        "A provenance file whose bytes cannot be decoded as text still makes the match check return False.",
+        "A readable provenance file is evaluated by the same comparison logic as before, so its match result is unchanged."
+      ],
+      "acceptance_criteria": [
+        "Given a constitution provenance file that exists but cannot be read due to an OS-level error, when the preset-match check runs, then it returns False and does not raise.",
+        "Given a provenance file with malformed JSON, when the preset-match check runs, then it returns False, as it did before this change.",
+        "Given a provenance file whose content is not valid text, when the preset-match check runs, then it returns False, as it did before this change.",
+        "Given a readable provenance record that matches the preset being checked, when the preset-match check runs, then its result is the same as before this change."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_3": {
+    "task_id": "task_3",
+    "title": "Skip unreadable extension event manifests",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Event collection for installed extensions stopped with an error when an extension's manifest file could not be read at the operating-system level, such as a permission or I/O failure. Only manifests that failed UTF-8 decoding or YAML parsing were treated as skippable. Unreadable manifests are now skipped the same way malformed ones are, so event collection completes and still returns events from the extensions that can be read.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that event collection for installed extensions does not abort when one extension's manifest cannot be read from disk because of an operating-system-level error. Ensure that such an extension is skipped the same way a malformed manifest is, and that the events of the remaining extensions are still returned.",
+      "expectation": {
+        "grounded": "The public function collect_extension_events should, for each extension manifest it reads, skip that extension when reading the manifest raises OSError, in addition to the existing skip cases for UnicodeDecodeError and yaml.YAMLError. It should return the resolved events built from the remaining extensions instead of propagating OSError to the caller.",
+        "conceptual": "When an installed extension's event manifest exists but cannot be read from disk, event collection should skip that extension without raising an error to the caller, and should still return the events from all other extensions."
+      },
+      "constraints": {
+        "grounded": "Manifests that fail UTF-8 decoding, fail YAML parsing, or parse to a non-mapping value must keep being skipped exactly as before. Manifests that read successfully must be processed with unchanged results. Exceptions outside the OSError, UnicodeDecodeError, and yaml.YAMLError set must continue to propagate.",
+        "conceptual": "Extensions with malformed or non-mapping manifests must keep being skipped as before, successfully readable extensions must produce the same results as before, and any error outside the unreadable-file and malformed-manifest cases must still surface to the caller."
+      },
+      "behavior": [
+        "collect_extension_events skips an extension whose manifest read raises OSError, such as a permission-denied or I/O failure, and continues processing the remaining extensions.",
+        "Before this change, an OSError raised while reading an extension manifest propagated out of collect_extension_events; after this change it does not.",
+        "Manifests raising UnicodeDecodeError or yaml.YAMLError are still skipped without affecting other extensions.",
+        "Manifests that parse to a non-mapping value are still skipped; empty manifests are treated as empty mappings and are not skipped by the non-mapping check.",
+        "Readable, valid manifests continue to contribute their events to the resolved result."
+      ],
+      "acceptance_criteria": [
+        "Given an installed extension whose manifest exists but raises OSError on read, when event collection runs, it should complete without raising and should omit that extension's events.",
+        "Given one extension with an unreadable manifest and another with a valid readable manifest, when event collection runs, it should return the events from the readable extension.",
+        "Given an extension whose manifest fails UTF-8 decoding or YAML parsing, when event collection runs, it should skip that extension as before without raising.",
+        "Given an extension whose manifest parses to a non-mapping value, when event collection runs, it should skip that extension as before.",
+        "Given only readable and valid manifests, when event collection runs, the returned events should be identical to the behavior prior to this change."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_10": {
+    "task_id": "task_10",
+    "title": "Reject malformed explicit ports in GitHub request URLs",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The release note says malformed explicit URL ports are now rejected in the GitHub HTTP helper. Before this change, the explicit port of a request URL was not validated when the request was built, so a malformed value such as a non-numeric port or one above 65535 was not caught at that stage. The request builder now validates any explicit port up front and raises ValueError before a request object is built. URLs without a port or with a valid port keep their existing behavior.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that building a GitHub request from a URL with a malformed explicit port fails immediately with a ValueError. Ensure that URLs with a valid explicit port, or with no port, continue to build requests as before.",
+      "expectation": {
+        "grounded": "The public function build_github_request must raise ValueError when the URL has an explicit port that is not an integer or that falls outside 0-65535, and it must do so before any urllib Request object is created. A URL with a valid explicit port such as 8443 must still return a Request whose full URL keeps that port. A URL with no port, or with an empty port field, must not be rejected by this check.",
+        "conceptual": "When a caller passes a GitHub URL with a broken port number, the request builder should refuse it right away with a ValueError and produce no request object. When the port is valid or absent, the request should be built exactly as it was before this change."
+      },
+      "constraints": {
+        "grounded": "The existing checks on the URL scheme (http or https) and on the presence of a hostname must remain unchanged and still run first. Token selection must keep its current precedence (GITHUB_TOKEN, then GH_TOKEN, otherwise no Authorization header) and must not change for valid URLs. The returned request for well-formed inputs without a malformed port must be identical to the one produced before this change.",
+        "conceptual": "Scheme and host checks keep working as they do today. Authentication behavior for valid URLs stays the same, with the same token priority. Ordinary URLs with no port, or with a correct port, produce the same result as before. The change only affects URLs that have a malformed explicit port."
+      },
+      "behavior": [
+        "A URL whose explicit port is non-numeric (for example letters after the colon) causes build_github_request to raise ValueError.",
+        "A URL whose explicit port is greater than 65535 causes build_github_request to raise ValueError.",
+        "The port check runs after the scheme and hostname checks and before any token or Authorization header is determined.",
+        "Because the port is rejected before request construction, no Request object is returned for a rejected URL.",
+        "A URL with a valid explicit port returns a Request whose full URL includes that port, and the existing GITHUB_TOKEN or GH_TOKEN Authorization behavior is unchanged.",
+        "A URL with no port, or with a colon followed by nothing, is not rejected by the new check and builds as before."
+      ],
+      "acceptance_criteria": [
+        "When build_github_request is called with an https GitHub URL whose port is non-numeric, it should raise ValueError.",
+        "When build_github_request is called with a URL whose explicit port is 65536, it should raise ValueError.",
+        "When a malformed port causes a rejection, it should not return a Request object to the caller.",
+        "When build_github_request is called with a valid explicit port such as 8443, it should return a request whose full URL still contains that port.",
+        "When build_github_request is called with a valid explicit port and GITHUB_TOKEN is set, the returned request should carry the same Authorization header it would carry for the same URL without a port.",
+        "When build_github_request is called with a URL that has no explicit port, its result should be the same as before this fix.",
+        "When build_github_request is called with a URL that has a non-http(s) scheme or no hostname, it should still raise ValueError with the same validation as before."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_15": {
+    "task_id": "task_15",
+    "title": "Pin workflow install options during bundle install",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Installing a workflow component from a bundle now passes explicit workflow-add options: development mode is off and no source URL is supplied. Previously the install passed only the workflow identifier and relied on the operation's defaults for these two options. The release note describes this as a bundler fix that passes explicit workflow_add options from bundle install (#4284), so bundled workflow installs no longer depend on those defaults.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that installing a workflow from a bundle always installs it as a standard, non-development workflow with no custom source URL, regardless of the default settings of the workflow-add operation.",
+      "expectation": {
+        "grounded": "During bundle install of a workflow component, the workflow_add operation is called with the component identifier as its first argument, the dev option set to false, and the from_url option set to None. The install label and component identifier used for the workflow install remain unchanged; only the two options become explicit.",
+        "conceptual": "When a user installs a bundle that includes workflows, each workflow should be installed as a regular (non-development) workflow that is not pointed at a custom URL. The outcome should be the same no matter how the tool's default workflow-install settings are configured."
+      },
+      "constraints": {
+        "grounded": "Only the workflow install action during bundle install changes; the workflow refresh action and installs of other bundle component kinds are unchanged. The identifier used to install a bundled workflow must remain the bundle component's id. The change must not add new user-facing options to bundle install and must not switch bundled workflows to development or URL-based sources.",
+        "conceptual": "Bundled workflows must still be installed under their existing identifiers. Users should not gain new install options, and bundle components other than workflows should behave as before. Bundled workflows should not be installed from development or custom-URL sources as a side effect."
+      },
+      "behavior": [
+        "Bundle install of a workflow component calls workflow_add with the component id as the first argument.",
+        "For bundle installs, the dev option passed to workflow_add is always false.",
+        "For bundle installs, the from_url option passed to workflow_add is always None.",
+        "Before this change, workflow_add received only the component id, so dev and from_url took whatever values the operation defaulted to.",
+        "The refresh action for workflow components is not modified by this change."
+      ],
+      "acceptance_criteria": [
+        "When a bundle containing a workflow component is installed, the workflow is installed using its component id as the identifier.",
+        "When a bundle containing a workflow component is installed, the workflow is installed as a non-development workflow.",
+        "When a bundle containing a workflow component is installed, no custom source URL is applied to that workflow.",
+        "Given workflow_add defaults to values other than false and None, when a bundle installs a workflow, the install still uses false and None.",
+        "When a bundle contains non-workflow components, their install behavior is unchanged.",
+        "When a workflow component from a bundle is refreshed, its behavior is unchanged."
+      ]
+    },
+    "significance": "low",
+    "confidence": "medium",
+    "difficulty": "easy"
+  },
+  "task_9": {
+    "task_id": "task_9",
+    "title": "Harden PyPI release tag handling in CI",
+    "type": "FIX",
+    "runtime_impact": false,
+    "description": "The release note (#4386) describes a CI fix that hardens how release tags are handled when publishing to PyPI. The code diff in this workspace is empty, so the specific tag checks and their outcomes could not be confirmed. The stated scope is the release publishing process, not library runtime code.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the PyPI release process handles the release tag defensively, so that a tag supplied for publishing is checked before it is used.",
+      "expectation": {
+        "grounded": "Release tags supplied to the PyPI publishing workflow receive hardened handling, per the release note for #4386. The exact accepted and rejected tag forms, the failure signal, and any edge-case triggers are unconfirmed because the code diff is empty.",
+        "conceptual": "When a release is published to PyPI from a tag, the release process should check that tag before publishing and should not proceed on input it cannot accept. The precise rules are not confirmed by the available material."
+      },
+      "constraints": {
+        "grounded": "The change is limited to release tag handling for PyPI publishing. No public library API or runtime behavior is expected to change. Releases using valid tags must continue to publish as before.",
+        "conceptual": "Library users should see no change in runtime behavior. Only the release publishing process is affected, and valid releases must still publish successfully."
+      },
+      "behavior": [
+        "The release note classifies the change as a CI fix covering PyPI release tag handling (#4386).",
+        "No code-level behavior change could be derived because the code diff is empty.",
+        "Tag handling in the PyPI publishing process is hardened relative to the prior release."
+      ],
+      "acceptance_criteria": [
+        "When a release is published to PyPI with a valid tag, the release should complete as it did before this change.",
+        "When the publishing process receives a tag it cannot accept, the publish should not proceed. The exact rejection behavior is unconfirmed because the code diff is empty.",
+        "When the change is reviewed, no library runtime API or behavior should differ from the prior release."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_17": {
+    "task_id": "task_17",
+    "title": "Bump codeql-action dependency group",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "The release note records a chore(deps) update to the codeql-action dependency group with two updates (PR #4357). The code diff is empty, and neither the release note nor the diff names a library, a 1.0.2 or 1.0.3 version, or any behavioral change. The supplied inputs do not confirm the 1.0.2 to 1.0.3 library update described in the task, so this requirement is provisional.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure the CodeQL action dependency group is updated by the two dependency updates referenced in the release note, and that the CodeQL security scanning workflow keeps working afterward.",
+      "expectation": {
+        "grounded": "Two dependency updates within the codeql-action group, referenced by PR #4357, are applied. The release note does not identify the target versions, and the code diff is empty, so no public API, return value, exception, or state change is evidenced.",
+        "conceptual": "The project's automated CodeQL security scanning tooling is moved forward by two dependency updates. The supplied inputs show no change to end-user library behavior."
+      },
+      "constraints": {
+        "grounded": "Do not infer public API, return value, exception, or state changes from this update, since the code diff provides no evidence of them. The existing CodeQL analysis must still run successfully after the update.",
+        "conceptual": "Security scanning must keep working after the upgrade, and no user-facing library behavior should be changed on the basis of these inputs."
+      },
+      "behavior": [
+        "The release note describes a chore(deps) update to the codeql-action group with two updates, referenced as PR #4357.",
+        "The code diff is empty, so the inputs show no source, API, or runtime behavior change.",
+        "The release note does not state the 1.0.2 or 1.0.3 versions named in the task."
+      ],
+      "acceptance_criteria": [
+        "When the CodeQL analysis workflow runs after the update, it should complete without failing due to the upgraded action.",
+        "When the update is reviewed, it should contain only the two codeql-action group dependency updates referenced in the release note.",
+        "When the library and version range are checked against the source of truth, the 1.0.2 to 1.0.3 claim should be confirmed or this requirement should be replaced."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_2": {
+    "task_id": "task_2",
+    "title": "Reject non-mapping catalog config on workflow catalog removal",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Removing a workflow catalog previously treated several falsy non-mapping values in the catalog config file (an empty list, false, zero, or an empty string) as an empty configuration, so a malformed file was silently accepted. Only a truly empty or null document is now treated as an empty configuration. Other non-mapping content is rejected with a workflow validation error, matching the existing rejection of other non-mapping content (release note reference #4096).",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that removing a workflow catalog reports a validation error when the catalog config file holds a falsy value that is not a mapping (such as an empty list, `false`, `0`, or an empty string), instead of silently treating the file as empty. An empty or null config file must still be accepted as an empty configuration.",
+      "expectation": {
+        "grounded": "The catalog removal operation of `WorkflowCatalog` raises `WorkflowValidationError` when the catalog config parses to a falsy value that is not a dictionary (an empty sequence, `False`, `0`, or an empty string). A config that parses to `None` (an empty or null document) is converted to an empty mapping and removal proceeds without a mapping error. Truthy non-mapping content still raises `WorkflowValidationError`. A missing config still raises `WorkflowValidationError`.",
+        "conceptual": "When a user removes a workflow catalog and the catalog settings file contains a value that is neither a settings mapping nor an empty document (for example an empty list, `false`, zero, or an empty string), the removal is refused with a workflow validation error instead of quietly proceeding as if the file were empty. A genuinely empty settings file still counts as an empty configuration."
+      },
+      "constraints": {
+        "grounded": "Valid mapping-shaped catalog configs must load exactly as before. Empty and null documents must still be coerced to an empty mapping. Truthy non-mapping content, missing files, unreadable files, undecodable content, and YAML parse errors must keep raising `WorkflowValidationError`, with the underlying exception preserved as the cause. No new exception types are introduced.",
+        "conceptual": "Well-formed catalog settings must behave exactly as before. Empty settings must still be treated as having no catalogs. Existing error categories (missing, unreadable, malformed, corrupted) keep their current error type, and no new kinds of errors are introduced."
+      },
+      "behavior": [
+        "A catalog config that parses to a falsy non-mapping value (empty list, `False`, `0`, or empty string) now raises `WorkflowValidationError` during catalog removal. Previously these values were silently converted to an empty mapping.",
+        "A catalog config that parses to `None` (empty or null document) is still converted to an empty mapping, and processing continues.",
+        "A catalog config that parses to a truthy non-mapping value (for example a non-empty list or string) continues to raise `WorkflowValidationError`.",
+        "An unreadable, undecodable, or YAML-invalid config file continues to raise `WorkflowValidationError`, with the original exception attached as its cause.",
+        "A missing config file continues to raise `WorkflowValidationError`."
+      ],
+      "acceptance_criteria": [
+        "When the catalog config contains an empty YAML list and a catalog removal is requested, it should raise `WorkflowValidationError` instead of treating the file as empty.",
+        "When the catalog config contains `false`, `0`, or an empty string and a catalog removal is requested, it should raise `WorkflowValidationError`.",
+        "When the catalog config file is empty or contains only a YAML null, it should proceed as it would for an empty catalog configuration, with no mapping-type validation error.",
+        "When the catalog config contains a non-empty list or a non-empty string and a catalog removal is requested, it should raise `WorkflowValidationError` as before.",
+        "When the catalog config is a valid mapping, it should produce the same removal behavior as before this change.",
+        "When the catalog config is not valid YAML or cannot be decoded as UTF-8, it should raise `WorkflowValidationError`."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_19": {
+    "task_id": "task_19",
+    "title": "Reject falsy non-mapping preset catalog config roots",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Preset catalog config loading turned any falsy YAML document into an empty mapping, so a top-level value such as an empty list, false, zero, or an empty string was silently accepted as valid configuration. The loader now treats only a null or empty document as having no configuration and rejects other falsy non-mapping roots with a validation error, so malformed catalog config files are no longer silently ignored.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a preset catalog config file whose top-level YAML value is a falsy non-mapping, such as an empty list, false, zero, or an empty string, is rejected with a validation error instead of being silently loaded as an empty configuration. Ensure that a config file containing only an empty or null document is treated as having no catalog configuration, and that mapping-based config files keep loading as before.",
+      "expectation": {
+        "grounded": "Loading the preset catalog config through the config loader of PresetCatalog should raise PresetValidationError when the parsed root is a falsy non-mapping value (empty list, false, 0, or empty string). When the parsed root is null, it should return None, the same result as a missing config file. Truthy non-mapping roots keep raising PresetValidationError, and mapping roots keep loading as before.",
+        "conceptual": "An empty or null-only catalog config file should be treated as if no catalog config exists. A config file whose top-level content is a falsy value other than an empty document, such as an empty list, false, zero, or an empty string, should fail with a PresetValidationError instead of quietly loading as an empty configuration. Config files whose top-level content is a mapping should load as they do today."
+      },
+      "constraints": {
+        "grounded": "A missing config file still returns None. YAML parse errors and OSError or UnicodeError raised while reading the file still surface as PresetValidationError. Empty mapping roots are still accepted. Truthy non-mapping roots are still rejected with PresetValidationError. The requirement is limited to preset catalog config loading in PresetCatalog; other catalog types are out of scope.",
+        "conceptual": "Valid mapping-based config files and missing config files must keep working as they do today. Failures to read or parse a config file must still surface as validation errors. Non-empty non-mapping content must remain rejected. The requirement covers only preset catalog config loading."
+      },
+      "behavior": [
+        "A top-level YAML value that is falsy and not a mapping (empty list, false, 0, or empty string) raises PresetValidationError from preset catalog config loading instead of being coerced to an empty mapping.",
+        "A top-level null document (an empty file or a file containing only a null value) returns None instead of being normalized to an empty mapping.",
+        "A non-empty list, a non-empty string, true, or a non-zero number at the root raises PresetValidationError, as before.",
+        "An empty mapping at the root is accepted, as before.",
+        "A missing config file returns None, as before.",
+        "YAML parse errors, OS read errors, and Unicode decoding errors raise PresetValidationError, as before."
+      ],
+      "acceptance_criteria": [
+        "Given a preset catalog config file whose entire content is an empty YAML list, when the config is loaded, then PresetValidationError is raised.",
+        "Given a preset catalog config file whose entire content is false, 0, or an empty string, when the config is loaded, then PresetValidationError is raised and no empty configuration is returned.",
+        "Given a preset catalog config file that is empty or contains only null, when the config is loaded, then None is returned.",
+        "Given no preset catalog config file exists, when the config is loaded, then None is returned.",
+        "Given a preset catalog config file containing a mapping, including an empty mapping, when the config is loaded, then no validation error is raised.",
+        "Given a preset catalog config file whose root is a non-empty list, a non-empty string, or a number, when the config is loaded, then PresetValidationError is raised.",
+        "Given a preset catalog config file that is malformed YAML or cannot be read or decoded, when the config is loaded, then PresetValidationError is raised."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  }
+}

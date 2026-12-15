@@ -1,0 +1,89 @@
+{
+  "old_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.1",
+  "new_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.2",
+  "extracted_at": "2026-12-14T10:59:45.141269",
+  "diff_file": "/Users/s/SWE-Chain/metadata/spec-kit_1.0.0_to_1.0.4/1.0.2/differences/code_diff_v1.0.1_to_v1.0.2_py.diff",
+  "diff_content": "diff --git a/src/specify_cli/authentication/config.py b/src/specify_cli/authentication/config.py\nindex 9f19fbc..b4a1753 100644\n--- a/src/specify_cli/authentication/config.py\n+++ b/src/specify_cli/authentication/config.py\n@@ -221,12 +221,14 @@ def find_entries_for_url(\n ) -> list[AuthConfigEntry]:\n     \"\"\"Return entries whose ``hosts`` match the hostname of *url*.\"\"\"\n     # A malformed authority (e.g. an unterminated IPv6 bracket \"https://[::1\")\n-    # makes urlparse/hostname raise ValueError. Treat that the same as a\n+    # makes urlparse, hostname, or port raise ValueError. Treat that the same as a\n     # host-less URL: no entry can match, so return no matches rather than\n     # leaking a raw ValueError out of the shared HTTP client (build_request /\n     # open_url call this before any URL validation).\n     try:\n-        hostname = (urlparse(url).hostname or \"\").lower()\n+        parsed = urlparse(url)\n+        hostname = (parsed.hostname or \"\").lower()\n+        _ = parsed.port\n     except ValueError:\n         return []\n     if not hostname:\n\ndiff --git a/src/specify_cli/bundler/models/catalog.py b/src/specify_cli/bundler/models/catalog.py\nindex 53e83a5..59a45bc 100644\n--- a/src/specify_cli/bundler/models/catalog.py\n+++ b/src/specify_cli/bundler/models/catalog.py\n@@ -106,10 +106,11 @@ class CatalogSource:\n \n \n def _parse_tags(value: Any, entry_id: str) -> tuple[str, ...]:\n-    \"\"\"Coerce a catalog entry's ``tags`` into a tuple of strings.\n+    \"\"\"Parse a catalog entry's ``tags`` into a tuple of strings.\n \n     Catalogs are untrusted input: a bare string would otherwise be iterated\n-    character-by-character, so reject anything that is not a list/tuple.\n+    character-by-character, so reject anything that is not a list/tuple, and\n+    reject any non-string member instead of silently coercing it.\n     \"\"\"\n     if value is None:\n         return ()\n@@ -117,7 +118,11 @@ def _parse_tags(value: Any, entry_id: str) -> tuple[str, ...]:\n         raise BundlerError(\n             f\"Catalog entry '{entry_id}': 'tags' must be a list of strings.\"\n         )\n-    return tuple(str(t) for t in value)\n+    if any(not isinstance(item, str) for item in value):\n+        raise BundlerError(\n+            f\"Catalog entry '{entry_id}': 'tags' must be a list of strings.\"\n+        )\n+    return tuple(value)\n \n \n def _parse_verified(value: Any, entry_id: str) -> bool:\n\ndiff --git a/src/specify_cli/commands/event.py b/src/specify_cli/commands/event.py\nindex d1576c2..47bcf86 100644\n--- a/src/specify_cli/commands/event.py\n+++ b/src/specify_cli/commands/event.py\n@@ -27,14 +27,25 @@ def event_run(\n     # Read payload from stdin if available (capped at 1 MiB to prevent DoS).\n     MAX_STDIN_BYTES = 1 * 1024 * 1024\n     if not sys.stdin.isatty():\n-        raw = sys.stdin.read(MAX_STDIN_BYTES)\n-        if not sys.stdin.eof:\n-            raise typer.Exit(\n-                code=1,\n-                message=\"stdin payload exceeds 1 MiB limit; \"\n+        # Read from the underlying binary buffer so the cap counts encoded\n+        # bytes, not decoded characters — `sys.stdin.read()` on a text stream\n+        # counts Unicode characters, which lets multibyte payloads (e.g. a\n+        # few hundred thousand emoji) exceed 1 MiB on the wire while still\n+        # passing the length check. Reading one byte past the cap tells us\n+        # whether more data was waiting beyond it.\n+        raw = sys.stdin.buffer.read(MAX_STDIN_BYTES + 1)\n+        if len(raw) > MAX_STDIN_BYTES:\n+            typer.echo(\n+                \"stdin payload exceeds 1 MiB limit; \"\n                 \"truncate or pipe a smaller payload\",\n+                err=True,\n             )\n-        payload = raw\n+            raise typer.Exit(code=1)\n+        try:\n+            payload = raw.decode(\"utf-8\")\n+        except UnicodeDecodeError:\n+            typer.echo(\"stdin payload must be valid UTF-8\", err=True)\n+            raise typer.Exit(code=1) from None\n     else:\n         payload = \"{}\"\n \n\ndiff --git a/src/specify_cli/events.py b/src/specify_cli/events.py\nindex 83da04d..ef298e8 100644\n--- a/src/specify_cli/events.py\n+++ b/src/specify_cli/events.py\n@@ -677,7 +677,16 @@ def _resolve_event_command_argv(\n         # subprocess.run(shell=False); invoke via `pwsh -File` (PowerShell 7+),\n         # falling back to `powershell -File` (Windows PowerShell) when pwsh is\n         # absent (S6). The default Windows script type would otherwise fail.\n-        launcher = shutil.which(\"pwsh\") or shutil.which(\"powershell\") or \"pwsh\"\n+        # When NEITHER is on PATH, degrade to \"no argv\" like every other\n+        # failure branch in this resolver (and its documented stdlib mirror,\n+        # the generated dispatcher's `_resolve_argv`) — a bare \"pwsh\" here\n+        # would make subprocess.run() raise FileNotFoundError, surfacing as a\n+        # confusing \"[Errno 2] No such file or directory: 'pwsh'\" instead of\n+        # the clean \"No script found for event command\" the caller reports\n+        # for a genuinely missing script.\n+        launcher = shutil.which(\"pwsh\") or shutil.which(\"powershell\")\n+        if not launcher:\n+            return None\n         return [launcher, \"-File\", str(script_abs), *rest_args]\n \n     # sh: the script is chmod'd executable during install on POSIX. On Windows\n\ndiff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py\nindex a5cea4f..b8c8f39 100644\n--- a/src/specify_cli/presets/__init__.py\n+++ b/src/specify_cli/presets/__init__.py\n@@ -4165,6 +4165,13 @@ class PresetCatalog:\n         try:\n             parsed = urlparse(url)\n             hostname = parsed.hostname\n+            # Accessing ``port`` performs urllib's syntax/range validation;\n+            # ``hostname`` alone does not, so a non-numeric or out-of-range\n+            # port would otherwise pass validation here and only fail later,\n+            # at fetch time, as a raw error this function does not translate\n+            # into PresetValidationError. Mirrors specify_cli.catalogs and\n+            # bundler/services/adapters.py's copy of this same guard.\n+            _ = parsed.port\n         except ValueError:\n             raise PresetValidationError(f\"Catalog URL is malformed: {url}\") from None\n         is_localhost = hostname in (\"localhost\", \"127.0.0.1\", \"::1\")\n",
+  "structured_diff": {
+    "src/specify_cli/authentication/config.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -221,12 +221,14 @@",
+          "snippet": " def find_entries_for_url(\n ) -> list[AuthConfigEntry]:\n     \"\"\"Return entries whose ``hosts`` match the hostname of *url*.\"\"\"\n     # A malformed authority (e.g. an unterminated IPv6 bracket \"https://[::1\")\n-    # makes urlparse/hostname raise ValueError. Treat that the same as a\n+    # makes urlparse, hostname, or port raise ValueError. Treat that the same as a\n     # host-less URL: no entry can match, so return no matches rather than\n     # leaking a raw ValueError out of the shared HTTP client (build_request /\n     # open_url call this before any URL validation).\n     try:\n-        hostname = (urlparse(url).hostname or \"\").lower()\n+        parsed = urlparse(url)\n+        hostname = (parsed.hostname or \"\").lower()\n+        _ = parsed.port\n     except ValueError:\n         return []\n     if not hostname:\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/authentication/config.py::find_entries_for_url"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/bundler/models/catalog.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -106,10 +106,11 @@",
+          "snippet": " class CatalogSource:\n \n \n def _parse_tags(value: Any, entry_id: str) -> tuple[str, ...]:\n-    \"\"\"Coerce a catalog entry's ``tags`` into a tuple of strings.\n+    \"\"\"Parse a catalog entry's ``tags`` into a tuple of strings.\n \n     Catalogs are untrusted input: a bare string would otherwise be iterated\n-    character-by-character, so reject anything that is not a list/tuple.\n+    character-by-character, so reject anything that is not a list/tuple, and\n+    reject any non-string member instead of silently coercing it.\n     \"\"\"\n     if value is None:\n         return ()",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/bundler/models/catalog.py::_parse_tags"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -117,7 +118,11 @@",
+          "snippet": " def _parse_tags(value: Any, entry_id: str) -> tuple[str, ...]:\n         raise BundlerError(\n             f\"Catalog entry '{entry_id}': 'tags' must be a list of strings.\"\n         )\n-    return tuple(str(t) for t in value)\n+    if any(not isinstance(item, str) for item in value):\n+        raise BundlerError(\n+            f\"Catalog entry '{entry_id}': 'tags' must be a list of strings.\"\n+        )\n+    return tuple(value)\n \n \n def _parse_verified(value: Any, entry_id: str) -> bool:\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/bundler/models/catalog.py::_parse_tags"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/commands/event.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -27,14 +27,25 @@",
+          "snippet": " def event_run(\n     # Read payload from stdin if available (capped at 1 MiB to prevent DoS).\n     MAX_STDIN_BYTES = 1 * 1024 * 1024\n     if not sys.stdin.isatty():\n-        raw = sys.stdin.read(MAX_STDIN_BYTES)\n-        if not sys.stdin.eof:\n-            raise typer.Exit(\n-                code=1,\n-                message=\"stdin payload exceeds 1 MiB limit; \"\n+        # Read from the underlying binary buffer so the cap counts encoded\n+        # bytes, not decoded characters — `sys.stdin.read()` on a text stream\n+        # counts Unicode characters, which lets multibyte payloads (e.g. a\n+        # few hundred thousand emoji) exceed 1 MiB on the wire while still\n+        # passing the length check. Reading one byte past the cap tells us\n+        # whether more data was waiting beyond it.\n+        raw = sys.stdin.buffer.read(MAX_STDIN_BYTES + 1)\n+        if len(raw) > MAX_STDIN_BYTES:\n+            typer.echo(\n+                \"stdin payload exceeds 1 MiB limit; \"\n                 \"truncate or pipe a smaller payload\",\n+                err=True,\n             )\n-        payload = raw\n+            raise typer.Exit(code=1)\n+        try:\n+            payload = raw.decode(\"utf-8\")\n+        except UnicodeDecodeError:\n+            typer.echo(\"stdin payload must be valid UTF-8\", err=True)\n+            raise typer.Exit(code=1) from None\n     else:\n         payload = \"{}\"\n \n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/commands/event.py::event_run"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/events.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -677,7 +677,16 @@",
+          "snippet": " def _resolve_event_command_argv(\n         # subprocess.run(shell=False); invoke via `pwsh -File` (PowerShell 7+),\n         # falling back to `powershell -File` (Windows PowerShell) when pwsh is\n         # absent (S6). The default Windows script type would otherwise fail.\n-        launcher = shutil.which(\"pwsh\") or shutil.which(\"powershell\") or \"pwsh\"\n+        # When NEITHER is on PATH, degrade to \"no argv\" like every other\n+        # failure branch in this resolver (and its documented stdlib mirror,\n+        # the generated dispatcher's `_resolve_argv`) — a bare \"pwsh\" here\n+        # would make subprocess.run() raise FileNotFoundError, surfacing as a\n+        # confusing \"[Errno 2] No such file or directory: 'pwsh'\" instead of\n+        # the clean \"No script found for event command\" the caller reports\n+        # for a genuinely missing script.\n+        launcher = shutil.which(\"pwsh\") or shutil.which(\"powershell\")\n+        if not launcher:\n+            return None\n         return [launcher, \"-File\", str(script_abs), *rest_args]\n \n     # sh: the script is chmod'd executable during install on POSIX. On Windows\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/events.py::_resolve_event_command_argv"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/presets/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -4165,6 +4165,13 @@",
+          "snippet": " class PresetCatalog:\n         try:\n             parsed = urlparse(url)\n             hostname = parsed.hostname\n+            # Accessing ``port`` performs urllib's syntax/range validation;\n+            # ``hostname`` alone does not, so a non-numeric or out-of-range\n+            # port would otherwise pass validation here and only fail later,\n+            # at fetch time, as a raw error this function does not translate\n+            # into PresetValidationError. Mirrors specify_cli.catalogs and\n+            # bundler/services/adapters.py's copy of this same guard.\n+            _ = parsed.port\n         except ValueError:\n             raise PresetValidationError(f\"Catalog URL is malformed: {url}\") from None\n         is_localhost = hostname in (\"localhost\", \"127.0.0.1\", \"::1\")",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/presets/__init__.py::PresetCatalog::_validate_catalog_url"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

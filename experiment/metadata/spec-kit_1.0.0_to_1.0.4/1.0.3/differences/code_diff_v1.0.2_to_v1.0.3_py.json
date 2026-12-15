@@ -1,0 +1,390 @@
+{
+  "old_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.2",
+  "new_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.3",
+  "extracted_at": "2026-12-14T10:59:46.120214",
+  "diff_file": "/Users/s/SWE-Chain/metadata/spec-kit_1.0.0_to_1.0.4/1.0.3/differences/code_diff_v1.0.2_to_v1.0.3_py.diff",
+  "diff_content": "diff --git a/scripts/python/check_prerequisites.py b/scripts/python/check_prerequisites.py\nindex a5dc3e7..e025b4d 100644\n--- a/scripts/python/check_prerequisites.py\n+++ b/scripts/python/check_prerequisites.py\n@@ -37,6 +37,7 @@ Consolidated prerequisite checking for Spec-Driven Development workflow.\n \n OPTIONS:\n   --json              Output in JSON format\n+  --require-spec      Require spec.md to exist (for analysis phase)\n   --require-tasks     Require tasks.md to exist (for implementation phase)\n   --include-tasks     Include tasks.md in AVAILABLE_DOCS list\n   --paths-only        Only output path variables (no prerequisite validation)\n@@ -59,6 +60,7 @@ EXAMPLES:\n @dataclass(frozen=True)\n class Args:\n     json_mode: bool = False\n+    require_spec: bool = False\n     require_tasks: bool = False\n     include_tasks: bool = False\n     paths_only: bool = False\n@@ -67,6 +69,7 @@ class Args:\n \n def _parse_args(argv: list[str]) -> Args:\n     json_mode = False\n+    require_spec = False\n     require_tasks = False\n     include_tasks = False\n     paths_only = False\n@@ -77,6 +80,8 @@ def _parse_args(argv: list[str]) -> Args:\n         arg = argv[index]\n         if arg == \"--json\":\n             json_mode = True\n+        elif arg == \"--require-spec\":\n+            require_spec = True\n         elif arg == \"--require-tasks\":\n             require_tasks = True\n         elif arg == \"--include-tasks\":\n@@ -105,6 +110,7 @@ def _parse_args(argv: list[str]) -> Args:\n \n     return Args(\n         json_mode=json_mode,\n+        require_spec=require_spec,\n         require_tasks=require_tasks,\n         include_tasks=include_tasks,\n         paths_only=paths_only,\n@@ -230,6 +236,14 @@ def main(argv: list[str] | None = None) -> int:\n         )\n         return 1\n \n+    if args.require_spec and not paths.feature_spec.is_file():\n+        print(f\"ERROR: spec.md not found in {paths.feature_dir}\", file=sys.stderr)\n+        print(\n+            f\"Run {format_speckit_command('specify', paths.repo_root)} first to create the feature specification.\",\n+            file=sys.stderr,\n+        )\n+        return 1\n+\n     if args.require_tasks and not paths.tasks.is_file():\n         print(f\"ERROR: tasks.md not found in {paths.feature_dir}\", file=sys.stderr)\n         print(\n\ndiff --git a/scripts/python/setup_plan.py b/scripts/python/setup_plan.py\nindex d25fdd7..3b8acc4 100644\n--- a/scripts/python/setup_plan.py\n+++ b/scripts/python/setup_plan.py\n@@ -42,7 +42,9 @@ def main(argv: list[str] | None = None) -> int:\n         elif arg in {\"--help\", \"-h\"}:\n             sys.stdout.write(_help_text(sys.argv[0]))\n             return 0\n-        # Other arguments are accepted and silently ignored, matching setup-plan.sh.\n+        else:\n+            print(f\"ERROR: Unknown option '{arg}'\", file=sys.stderr)\n+            return 1\n \n     try:\n         paths = get_feature_paths(script_file=Path(__file__))\n\ndiff --git a/src/specify_cli/_github_http.py b/src/specify_cli/_github_http.py\nindex 017f50b..8734528 100644\n--- a/src/specify_cli/_github_http.py\n+++ b/src/specify_cli/_github_http.py\n@@ -39,6 +39,7 @@ def build_github_request(url: str) -> urllib.request.Request:\n         ValueError: If ``url`` is empty or whitespace-only.\n         ValueError: If ``url`` does not use the ``http`` or ``https`` scheme.\n         ValueError: If ``url`` does not include a hostname.\n+        ValueError: If ``url`` includes a malformed explicit port.\n     \"\"\"\n     headers: Dict[str, str] = {}\n     url = url.strip()\n@@ -49,6 +50,8 @@ def build_github_request(url: str) -> urllib.request.Request:\n         raise ValueError(f\"url must start with http:// or https://, got: {url!r}\")\n     if not parsed.hostname:\n         raise ValueError(f\"url must include a hostname, got: {url!r}\")\n+    # Accessing ``port`` validates any explicit port before request construction.\n+    parsed.port\n     github_token = (os.environ.get(\"GITHUB_TOKEN\") or \"\").strip()\n     gh_token = (os.environ.get(\"GH_TOKEN\") or \"\").strip()\n     token = github_token or gh_token or None\n\ndiff --git a/src/specify_cli/_utils.py b/src/specify_cli/_utils.py\nindex 0562ea0..300ca4f 100644\n--- a/src/specify_cli/_utils.py\n+++ b/src/specify_cli/_utils.py\n@@ -16,6 +16,45 @@ from ._download_security import normalize_zip_member_name\n \n CLAUDE_LOCAL_PATH = Path.home() / \".claude\" / \"local\" / \"claude\"\n CLAUDE_NPM_LOCAL_PATH = Path.home() / \".claude\" / \"local\" / \"node_modules\" / \".bin\" / \"claude\"\n+DOCKER_AGENT_CHECK_TIMEOUT = 5\n+\n+\n+def docker_agent_command(executable: str | None = None) -> list[str] | None:\n+    \"\"\"Return a runnable Docker Agent command, or ``None`` if unavailable.\n+\n+    Docker Agent is distributed either as the standalone ``docker-agent``\n+    executable or as the ``docker agent`` Docker CLI plugin. The plugin form\n+    is verified with a bounded, read-only version probe so a plain Docker CLI\n+    is not mistaken for an installed Docker Agent.\n+    \"\"\"\n+    resolved_from_path = executable is None\n+    if executable is None:\n+        if shutil.which(\"docker-agent\"):\n+            return [\"docker-agent\", \"run\"]\n+        executable = shutil.which(\"docker\")\n+        if executable is None:\n+            return None\n+\n+    executable_name = Path(executable).name.lower()\n+    if executable_name in {\"docker\", \"docker.exe\"}:\n+        command = [executable, \"agent\", \"version\"]\n+        run_command = [executable, \"agent\", \"run\"]\n+    else:\n+        # An explicit non-Docker executable is an operator override. Preserve\n+        # the existing override contract without probing a custom binary.\n+        return [executable, \"run\"]\n+    try:\n+        result = subprocess.run(\n+            command,\n+            capture_output=True,\n+            check=False,\n+            timeout=DOCKER_AGENT_CHECK_TIMEOUT,\n+        )\n+    except (OSError, subprocess.TimeoutExpired):\n+        return None\n+    if result.returncode != 0:\n+        return None\n+    return [\"docker\", \"agent\", \"run\"] if resolved_from_path else run_command\n \n \n def relative_extension_path_violation(value: Any) -> str | None:\n@@ -137,6 +176,8 @@ def check_tool(tool: str, tracker=None) -> bool:\n         found = shutil.which(\"kiro-cli\") is not None or shutil.which(\"kiro\") is not None\n     elif tool == \"rovodev\":\n         found = shutil.which(\"acli\") is not None\n+    elif tool == \"docker-agent\":\n+        found = docker_agent_command() is not None\n     else:\n         found = shutil.which(tool) is not None\n \n\ndiff --git a/src/specify_cli/bundler/services/primitives.py b/src/specify_cli/bundler/services/primitives.py\nindex 31b1126..01fa147 100644\n--- a/src/specify_cli/bundler/services/primitives.py\n+++ b/src/specify_cli/bundler/services/primitives.py\n@@ -263,9 +263,10 @@ class _ExtensionKindManager:\n                 component.version,\n                 _bundled_manifest_version(bundled / \"extension.yml\", \"extension\"),\n             )\n-            self._manager.install_from_directory(\n+            manifest = self._manager.install_from_directory(\n                 bundled, speckit_version, priority=priority, force=force\n             )\n+            self._manager.scaffold_config(manifest.id)\n             return\n \n         if not self._allow_network:\n@@ -293,9 +294,10 @@ class _ExtensionKindManager:\n         )\n         zip_path = catalog.download_extension(component.id)\n         try:\n-            self._manager.install_from_zip(\n+            manifest = self._manager.install_from_zip(\n                 zip_path, speckit_version, priority=priority, force=force\n             )\n+            self._manager.scaffold_config(manifest.id)\n         finally:\n             with contextlib.suppress(Exception):\n                 if zip_path.exists():\n@@ -337,7 +339,7 @@ class _WorkflowKindManager:\n         with _chdir(self._root):\n             _delegate_command(\n                 \"install\", f\"workflow '{component.id}'\",\n-                lambda: workflow_add(component.id),\n+                lambda: workflow_add(component.id, dev=False, from_url=None),\n             )\n \n     def refresh(self, component: ComponentRef) -> None:\n\ndiff --git a/src/specify_cli/events.py b/src/specify_cli/events.py\nindex ef298e8..ba0a4f6 100644\n--- a/src/specify_cli/events.py\n+++ b/src/specify_cli/events.py\n@@ -1091,7 +1091,7 @@ def collect_extension_events(project_root: Path) -> ResolvedEvents:\n                 continue\n             try:\n                 data = yaml.safe_load(ext_yml.read_text(encoding=\"utf-8\")) or {}\n-            except (UnicodeDecodeError, yaml.YAMLError):\n+            except (OSError, UnicodeDecodeError, yaml.YAMLError):\n                 continue\n             if not isinstance(data, dict):\n                 continue\n\ndiff --git a/src/specify_cli/integrations/__init__.py b/src/specify_cli/integrations/__init__.py\nindex 75c2f9d..041c27f 100644\n--- a/src/specify_cli/integrations/__init__.py\n+++ b/src/specify_cli/integrations/__init__.py\n@@ -60,6 +60,7 @@ def _register_builtins() -> None:\n     from .copilot import CopilotIntegration\n     from .cursor_agent import CursorAgentIntegration\n     from .devin import DevinIntegration\n+    from .docker_agent import DockerAgentIntegration\n     from .droid import DroidIntegration\n     from .firebender import FirebenderIntegration\n     from .forge import ForgeIntegration\n@@ -100,6 +101,7 @@ def _register_builtins() -> None:\n     _register(CopilotIntegration())\n     _register(CursorAgentIntegration())\n     _register(DevinIntegration())\n+    _register(DockerAgentIntegration())\n     _register(DroidIntegration())\n     _register(FirebenderIntegration())\n     _register(ForgeIntegration())\n\ndiff --git a/src/specify_cli/integrations/docker_agent/__init__.py b/src/specify_cli/integrations/docker_agent/__init__.py\nnew file mode 100644\nindex 0000000..d962f1f\n--- /dev/null\n+++ b/src/specify_cli/integrations/docker_agent/__init__.py\n@@ -0,0 +1,126 @@\n+\"\"\"Docker Agent integration — skills-based Docker CLI agent.\n+\n+Docker Agent discovers project skills from ``.agents/skills`` when the selected\n+agent configuration enables local skills and filesystem reads. Runtime\n+configuration is owned by Docker Agent and is not managed by Spec Kit.\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+import os\n+import shlex\n+\n+from specify_cli._utils import docker_agent_command\n+\n+from ..base import IntegrationOption, SkillsIntegration\n+\n+\n+class DockerAgentIntegration(SkillsIntegration):\n+    \"\"\"Integration for Docker Agent.\"\"\"\n+\n+    key = \"docker-agent\"\n+    config = {\n+        \"name\": \"Docker Agent\",\n+        \"folder\": \".agents/\",\n+        \"commands_subdir\": \"skills\",\n+        \"install_url\": \"https://docs.docker.com/ai/docker-agent/getting-started/installation/\",\n+        # Docker Agent is exposed as either `docker-agent` or `docker agent`.\n+        \"requires_cli\": True,\n+    }\n+    registrar_config = {\n+        \"dir\": \".agents/skills\",\n+        \"format\": \"markdown\",\n+        \"args\": \"$ARGUMENTS\",\n+        \"extension\": \"/SKILL.md\",\n+    }\n+    # Docker Agent shares the ``.agents/skills`` layout with Codex and Zed.\n+    # Keep co-installation opt-in until shared manifest ownership is supported.\n+    multi_install_safe = False\n+\n+    # Docker Agent hooks are configured in the selected agent YAML under\n+    # ``agents.<name>.hooks``. Spec Kit does not edit that user-owned file, so\n+    # hooks are intentionally not exposed through the integration event system.\n+\n+    def _agent_command(self) -> list[str]:\n+        \"\"\"Return the available Docker Agent command form.\"\"\"\n+\n+        # The shared executable override supports both a standalone\n+        # ``docker-agent`` binary and the Docker CLI plugin form.\n+        executable = self._resolve_executable()\n+        command = docker_agent_command(\n+            None if executable == self.key else executable\n+        )\n+        if command is None:\n+            # Preserve the normal executable-shaped argv for dispatch callers;\n+            # preflight and the subprocess runner report the unavailable CLI.\n+            return [executable, \"run\"]\n+        return command\n+\n+\n+    @classmethod\n+    def options(cls) -> list[IntegrationOption]:\n+        opts = super().options()\n+        opts.append(\n+            IntegrationOption(\n+                \"--skills\",\n+                is_flag=True,\n+                default=True,\n+                help=\"Install as agent skills (default for Docker Agent)\",\n+            )\n+        )\n+        return opts\n+\n+    def build_exec_args(\n+        self,\n+        prompt: str,\n+        *,\n+        model: str | None = None,\n+        output_json: bool = True,\n+    ) -> list[str] | None:\n+        \"\"\"Build a headless Docker Agent invocation with an agent config.\"\"\"\n+        extra_env_name = \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\"\n+        extra_args = os.environ.get(extra_env_name, \"\").strip()\n+        if not extra_args:\n+            raise ValueError(\n+                \"Docker Agent requires an agent configuration reference. \"\n+                f\"Set {extra_env_name}, for example: \"\n+                f\"{extra_env_name}=./agent.yaml\"\n+            )\n+        # Validate only the argument shape here: require a first positional\n+        # agent reference and reject malformed quoting or a leading option.\n+        # The reference may be a local file or a registry reference, so its\n+        # existence and validity are intentionally left to Docker Agent.\n+        try:\n+            first_arg = shlex.split(extra_args)[0]\n+        except (IndexError, ValueError) as exc:\n+            raise ValueError(\n+                f\"{extra_env_name} must start with an agent configuration reference, \"\n+                \"for example ./agent.yaml\"\n+            ) from exc\n+        if first_arg.startswith(\"-\"):\n+            raise ValueError(\n+                f\"{extra_env_name} must start with an agent configuration reference, \"\n+                \"for example ./agent.yaml\"\n+            )\n+\n+        args = [*self._agent_command(), \"--exec\"]\n+\n+        # Extra args carry the required agent source (for example\n+        # ``./agent.yaml``) and any Docker Agent CLI flags. The shared helper\n+        # also preserves shell-style quoting when splitting multiple args.\n+        self._apply_extra_args_env_var(args)\n+\n+        if output_json:\n+            args.append(\"--json\")\n+        if model:\n+            args.extend([\"--model\", model])\n+\n+        # Stop Cobra flag parsing before the user prompt so values such as\n+        # ``--help`` or ``--json`` are passed as messages, not CLI options.\n+        # For example, the complete argv is\n+        # ``docker-agent run --exec ./agent.yaml --agent root -- --help``;\n+        # everything before ``--`` is parsed by Docker Agent, while ``--help``\n+        # is passed to the configured agent as the user message.\n+        args.extend([\"--\", prompt])\n+\n+        return args\n\ndiff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py\nindex b8c8f39..2d23e06 100644\n--- a/src/specify_cli/presets/__init__.py\n+++ b/src/specify_cli/presets/__init__.py\n@@ -107,7 +107,7 @@ def _constitution_provenance_matches_preset(\n         return False\n     try:\n         metadata = json.loads(provenance.read_text(encoding=\"utf-8\"))\n-    except (json.JSONDecodeError, UnicodeDecodeError):\n+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):\n         return False\n     return (\n         isinstance(metadata, dict)\n@@ -4299,11 +4299,13 @@ class PresetCatalog:\n         if not config_path.exists():\n             return None\n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeError) as e:\n             raise PresetValidationError(\n                 f\"Failed to read catalog config {config_path}: {e}\"\n             )\n+        if data is None:\n+            return None\n         if not isinstance(data, dict):\n             raise PresetValidationError(\n                 f\"Invalid catalog config {config_path}: expected a mapping at root, got {type(data).__name__}\"\n\ndiff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py\nindex 61f4906..f494848 100644\n--- a/src/specify_cli/workflows/catalog.py\n+++ b/src/specify_cli/workflows/catalog.py\n@@ -784,12 +784,14 @@ class WorkflowCatalog:\n             raise WorkflowValidationError(\"No catalog config file found.\")\n \n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:\n             raise WorkflowValidationError(\n                 f\"Catalog config file is unreadable or malformed: {exc}\"\n             ) from exc\n-        if not isinstance(data, dict):\n+        if data is None:\n+            data = {}\n+        elif not isinstance(data, dict):\n             raise WorkflowValidationError(\n                 \"Catalog config file is corrupted (expected a mapping).\"\n             )\n@@ -1463,12 +1465,14 @@ class StepCatalog:\n             raise StepValidationError(\"No step catalog config file found.\")\n \n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:\n             raise StepValidationError(\n                 f\"Catalog config file is unreadable or malformed: {exc}\"\n             ) from exc\n-        if not isinstance(data, dict):\n+        if data is None:\n+            data = {}\n+        elif not isinstance(data, dict):\n             raise StepValidationError(\n                 \"Catalog config file is corrupted (expected a mapping).\"\n             )\n\ndiff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py\nindex 78b57f8..980d9f7 100644\n--- a/src/specify_cli/workflows/expressions.py\n+++ b/src/specify_cli/workflows/expressions.py\n@@ -785,6 +785,42 @@ def condition_is_never_evaluated(condition: Any) -> bool:\n     return _first_unclosable_block(stripped) == \"verbatim\"\n \n \n+def condition_is_interpolated_to_text(condition: Any) -> bool:\n+    \"\"\"True when *condition* holds ``{{ }}`` blocks but is spliced into text, not evaluated.\n+\n+    ``evaluate_expression`` takes its typed fast path only when the whole string is\n+    exactly one ``{{ ... }}`` block (``_is_single_expression``). Anything else — two\n+    blocks, or one block with any text around it — goes to ``_interpolate_expressions``,\n+    which substitutes each block into the surrounding string and returns a *string*.\n+    ``evaluate_condition`` then coerces that with ``bool()``, so the result is true for\n+    every rendering except ``\"\"``, ``\"true\"`` and ``\"false\"``::\n+\n+        {{ inputs.ready }} and {{ inputs.count > 100 }}   ->  \"False and False\"  ->  True\n+        not {{ inputs.ready }}                            ->  \"not False\"        ->  True\n+        {{ inputs.count }} > 100                          ->  \"0 > 100\"          ->  True\n+\n+    Each of those reads as a real expression and is always true, which is the same\n+    silent-truthiness fault ``condition_is_never_evaluated`` reports one layer out: there\n+    the braces are missing, here they are present but do not cover the whole condition.\n+    The operators belong *inside* one block, and the validators already tell authors the\n+    condition must be \"a single complete '{{ }}' block\" -- this is the check behind that\n+    sentence.\n+\n+    Deliberately derived from ``_is_single_expression`` rather than restated, so this\n+    cannot drift from the fast path it is predicting.\n+    \"\"\"\n+    if not isinstance(condition, str):\n+        return False\n+    stripped = condition.strip()\n+    if not stripped or \"{{\" not in stripped:\n+        return False\n+    # Leave both of the faults that already have their own message and advice: a block\n+    # the substituter cannot close is not an interpolation problem.\n+    if condition_is_never_evaluated(condition) or condition_has_malformed_expression_block(condition):\n+        return False\n+    return not _is_single_expression(stripped)\n+\n+\n def condition_has_malformed_expression_block(condition: Any) -> bool:\n     \"\"\"True when *condition* holds a ``{{`` block the quote-aware scan cannot close,\n     but which ``_interpolate_expressions`` still evaluates through its raw-close\n\ndiff --git a/src/specify_cli/workflows/steps/do_while/__init__.py b/src/specify_cli/workflows/steps/do_while/__init__.py\nindex 783fe44..09c5763 100644\n--- a/src/specify_cli/workflows/steps/do_while/__init__.py\n+++ b/src/specify_cli/workflows/steps/do_while/__init__.py\n@@ -7,6 +7,7 @@ from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n )\n@@ -121,6 +122,21 @@ class DoWhileStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"Do-while step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         max_iter = config.get(\"max_iterations\")\n         if max_iter is not None:\n             # bool is a subclass of int, so isinstance(True, int) is True and\n\ndiff --git a/src/specify_cli/workflows/steps/if_then/__init__.py b/src/specify_cli/workflows/steps/if_then/__init__.py\nindex 4ad2d5c..0573785 100644\n--- a/src/specify_cli/workflows/steps/if_then/__init__.py\n+++ b/src/specify_cli/workflows/steps/if_then/__init__.py\n@@ -7,6 +7,7 @@ from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n     evaluate_condition,\n@@ -112,6 +113,21 @@ class IfThenStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"If step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         if \"then\" not in config:\n             errors.append(\n                 f\"If step {config.get('id', '?')!r} is missing 'then' field.\"\n\ndiff --git a/src/specify_cli/workflows/steps/while_loop/__init__.py b/src/specify_cli/workflows/steps/while_loop/__init__.py\nindex 85cd97c..8238917 100644\n--- a/src/specify_cli/workflows/steps/while_loop/__init__.py\n+++ b/src/specify_cli/workflows/steps/while_loop/__init__.py\n@@ -7,6 +7,7 @@ from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n     evaluate_condition,\n@@ -130,6 +131,21 @@ class WhileStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"While step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         max_iter = config.get(\"max_iterations\")\n         if max_iter is not None:\n             # bool is a subclass of int, so isinstance(True, int) is True and\n",
+  "structured_diff": {
+    "scripts/python/check_prerequisites.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -37,6 +37,7 @@",
+          "snippet": " Consolidated prerequisite checking for Spec-Driven Development workflow.\n \n OPTIONS:\n   --json              Output in JSON format\n+  --require-spec      Require spec.md to exist (for analysis phase)\n   --require-tasks     Require tasks.md to exist (for implementation phase)\n   --include-tasks     Include tasks.md in AVAILABLE_DOCS list\n   --paths-only        Only output path variables (no prerequisite validation)",
+          "affect": [
+            {
+              "kind": "variable",
+              "node": "scripts/python/check_prerequisites.py::HELP_TEXT"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -59,6 +60,7 @@",
+          "snippet": " EXAMPLES:\n @dataclass(frozen=True)\n class Args:\n     json_mode: bool = False\n+    require_spec: bool = False\n     require_tasks: bool = False\n     include_tasks: bool = False\n     paths_only: bool = False",
+          "affect": [
+            {
+              "kind": "attribute",
+              "node": "scripts/python/check_prerequisites.py::Args::require_spec"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -67,6 +69,7 @@",
+          "snippet": " class Args:\n \n def _parse_args(argv: list[str]) -> Args:\n     json_mode = False\n+    require_spec = False\n     require_tasks = False\n     include_tasks = False\n     paths_only = False",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "scripts/python/check_prerequisites.py::_parse_args"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -77,6 +80,8 @@",
+          "snippet": " def _parse_args(argv: list[str]) -> Args:\n         arg = argv[index]\n         if arg == \"--json\":\n             json_mode = True\n+        elif arg == \"--require-spec\":\n+            require_spec = True\n         elif arg == \"--require-tasks\":\n             require_tasks = True\n         elif arg == \"--include-tasks\":",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "scripts/python/check_prerequisites.py::_parse_args"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -105,6 +110,7 @@",
+          "snippet": " def _parse_args(argv: list[str]) -> Args:\n \n     return Args(\n         json_mode=json_mode,\n+        require_spec=require_spec,\n         require_tasks=require_tasks,\n         include_tasks=include_tasks,\n         paths_only=paths_only,",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "scripts/python/check_prerequisites.py::_parse_args"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -230,6 +236,14 @@",
+          "snippet": " def main(argv: list[str] | None = None) -> int:\n         )\n         return 1\n \n+    if args.require_spec and not paths.feature_spec.is_file():\n+        print(f\"ERROR: spec.md not found in {paths.feature_dir}\", file=sys.stderr)\n+        print(\n+            f\"Run {format_speckit_command('specify', paths.repo_root)} first to create the feature specification.\",\n+            file=sys.stderr,\n+        )\n+        return 1\n+\n     if args.require_tasks and not paths.tasks.is_file():\n         print(f\"ERROR: tasks.md not found in {paths.feature_dir}\", file=sys.stderr)\n         print(\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "scripts/python/check_prerequisites.py::main"
+            }
+          ]
+        }
+      ]
+    },
+    "scripts/python/setup_plan.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -42,7 +42,9 @@",
+          "snippet": " def main(argv: list[str] | None = None) -> int:\n         elif arg in {\"--help\", \"-h\"}:\n             sys.stdout.write(_help_text(sys.argv[0]))\n             return 0\n-        # Other arguments are accepted and silently ignored, matching setup-plan.sh.\n+        else:\n+            print(f\"ERROR: Unknown option '{arg}'\", file=sys.stderr)\n+            return 1\n \n     try:\n         paths = get_feature_paths(script_file=Path(__file__))\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "scripts/python/setup_plan.py::main"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/_github_http.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -39,6 +39,7 @@",
+          "snippet": " def build_github_request(url: str) -> urllib.request.Request:\n         ValueError: If ``url`` is empty or whitespace-only.\n         ValueError: If ``url`` does not use the ``http`` or ``https`` scheme.\n         ValueError: If ``url`` does not include a hostname.\n+        ValueError: If ``url`` includes a malformed explicit port.\n     \"\"\"\n     headers: Dict[str, str] = {}\n     url = url.strip()",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/_github_http.py::build_github_request"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -49,6 +50,8 @@",
+          "snippet": " def build_github_request(url: str) -> urllib.request.Request:\n         raise ValueError(f\"url must start with http:// or https://, got: {url!r}\")\n     if not parsed.hostname:\n         raise ValueError(f\"url must include a hostname, got: {url!r}\")\n+    # Accessing ``port`` validates any explicit port before request construction.\n+    parsed.port\n     github_token = (os.environ.get(\"GITHUB_TOKEN\") or \"\").strip()\n     gh_token = (os.environ.get(\"GH_TOKEN\") or \"\").strip()\n     token = github_token or gh_token or None\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/_github_http.py::build_github_request"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/_utils.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -16,6 +16,45 @@",
+          "snippet": " from ._download_security import normalize_zip_member_name\n \n CLAUDE_LOCAL_PATH = Path.home() / \".claude\" / \"local\" / \"claude\"\n CLAUDE_NPM_LOCAL_PATH = Path.home() / \".claude\" / \"local\" / \"node_modules\" / \".bin\" / \"claude\"\n+DOCKER_AGENT_CHECK_TIMEOUT = 5\n+\n+\n+def docker_agent_command(executable: str | None = None) -> list[str] | None:\n+    \"\"\"Return a runnable Docker Agent command, or ``None`` if unavailable.\n+\n+    Docker Agent is distributed either as the standalone ``docker-agent``\n+    executable or as the ``docker agent`` Docker CLI plugin. The plugin form\n+    is verified with a bounded, read-only version probe so a plain Docker CLI\n+    is not mistaken for an installed Docker Agent.\n+    \"\"\"\n+    resolved_from_path = executable is None\n+    if executable is None:\n+        if shutil.which(\"docker-agent\"):\n+            return [\"docker-agent\", \"run\"]\n+        executable = shutil.which(\"docker\")\n+        if executable is None:\n+            return None\n+\n+    executable_name = Path(executable).name.lower()\n+    if executable_name in {\"docker\", \"docker.exe\"}:\n+        command = [executable, \"agent\", \"version\"]\n+        run_command = [executable, \"agent\", \"run\"]\n+    else:\n+        # An explicit non-Docker executable is an operator override. Preserve\n+        # the existing override contract without probing a custom binary.\n+        return [executable, \"run\"]\n+    try:\n+        result = subprocess.run(\n+            command,\n+            capture_output=True,\n+            check=False,\n+            timeout=DOCKER_AGENT_CHECK_TIMEOUT,\n+        )\n+    except (OSError, subprocess.TimeoutExpired):\n+        return None\n+    if result.returncode != 0:\n+        return None\n+    return [\"docker\", \"agent\", \"run\"] if resolved_from_path else run_command\n \n \n def relative_extension_path_violation(value: Any) -> str | None:",
+          "affect": [
+            {
+              "kind": "variable",
+              "node": "src/specify_cli/_utils.py::DOCKER_AGENT_CHECK_TIMEOUT"
+            },
+            {
+              "kind": "function",
+              "node": "src/specify_cli/_utils.py::docker_agent_command"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -137,6 +176,8 @@",
+          "snippet": " def check_tool(tool: str, tracker=None) -> bool:\n         found = shutil.which(\"kiro-cli\") is not None or shutil.which(\"kiro\") is not None\n     elif tool == \"rovodev\":\n         found = shutil.which(\"acli\") is not None\n+    elif tool == \"docker-agent\":\n+        found = docker_agent_command() is not None\n     else:\n         found = shutil.which(tool) is not None\n \n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/_utils.py::check_tool"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/bundler/services/primitives.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -263,9 +263,10 @@",
+          "snippet": " class _ExtensionKindManager:\n                 component.version,\n                 _bundled_manifest_version(bundled / \"extension.yml\", \"extension\"),\n             )\n-            self._manager.install_from_directory(\n+            manifest = self._manager.install_from_directory(\n                 bundled, speckit_version, priority=priority, force=force\n             )\n+            self._manager.scaffold_config(manifest.id)\n             return\n \n         if not self._allow_network:",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/bundler/services/primitives.py::_ExtensionKindManager::_do_install"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -293,9 +294,10 @@",
+          "snippet": " class _ExtensionKindManager:\n         )\n         zip_path = catalog.download_extension(component.id)\n         try:\n-            self._manager.install_from_zip(\n+            manifest = self._manager.install_from_zip(\n                 zip_path, speckit_version, priority=priority, force=force\n             )\n+            self._manager.scaffold_config(manifest.id)\n         finally:\n             with contextlib.suppress(Exception):\n                 if zip_path.exists():",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/bundler/services/primitives.py::_ExtensionKindManager::_do_install"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -337,7 +339,7 @@",
+          "snippet": " class _WorkflowKindManager:\n         with _chdir(self._root):\n             _delegate_command(\n                 \"install\", f\"workflow '{component.id}'\",\n-                lambda: workflow_add(component.id),\n+                lambda: workflow_add(component.id, dev=False, from_url=None),\n             )\n \n     def refresh(self, component: ComponentRef) -> None:\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/bundler/services/primitives.py::_WorkflowKindManager::install"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/events.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -1091,7 +1091,7 @@",
+          "snippet": " def collect_extension_events(project_root: Path) -> ResolvedEvents:\n                 continue\n             try:\n                 data = yaml.safe_load(ext_yml.read_text(encoding=\"utf-8\")) or {}\n-            except (UnicodeDecodeError, yaml.YAMLError):\n+            except (OSError, UnicodeDecodeError, yaml.YAMLError):\n                 continue\n             if not isinstance(data, dict):\n                 continue\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/events.py::collect_extension_events"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/integrations/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -60,6 +60,7 @@",
+          "snippet": " def _register_builtins() -> None:\n     from .copilot import CopilotIntegration\n     from .cursor_agent import CursorAgentIntegration\n     from .devin import DevinIntegration\n+    from .docker_agent import DockerAgentIntegration\n     from .droid import DroidIntegration\n     from .firebender import FirebenderIntegration\n     from .forge import ForgeIntegration",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/integrations/__init__.py::_register_builtins"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -100,6 +101,7 @@",
+          "snippet": " def _register_builtins() -> None:\n     _register(CopilotIntegration())\n     _register(CursorAgentIntegration())\n     _register(DevinIntegration())\n+    _register(DockerAgentIntegration())\n     _register(DroidIntegration())\n     _register(FirebenderIntegration())\n     _register(ForgeIntegration())\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/integrations/__init__.py::_register_builtins"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/integrations/docker_agent/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -0,0 +1,126 @@",
+          "snippet": "+\"\"\"Docker Agent integration — skills-based Docker CLI agent.\n+\n+Docker Agent discovers project skills from ``.agents/skills`` when the selected\n+agent configuration enables local skills and filesystem reads. Runtime\n+configuration is owned by Docker Agent and is not managed by Spec Kit.\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+import os\n+import shlex\n+\n+from specify_cli._utils import docker_agent_command\n+\n+from ..base import IntegrationOption, SkillsIntegration\n+\n+\n+class DockerAgentIntegration(SkillsIntegration):\n+    \"\"\"Integration for Docker Agent.\"\"\"\n+\n+    key = \"docker-agent\"\n+    config = {\n+        \"name\": \"Docker Agent\",\n+        \"folder\": \".agents/\",\n+        \"commands_subdir\": \"skills\",\n+        \"install_url\": \"https://docs.docker.com/ai/docker-agent/getting-started/installation/\",\n+        # Docker Agent is exposed as either `docker-agent` or `docker agent`.\n+        \"requires_cli\": True,\n+    }\n+    registrar_config = {\n+        \"dir\": \".agents/skills\",\n+        \"format\": \"markdown\",\n+        \"args\": \"$ARGUMENTS\",\n+        \"extension\": \"/SKILL.md\",\n+    }\n+    # Docker Agent shares the ``.agents/skills`` layout with Codex and Zed.\n+    # Keep co-installation opt-in until shared manifest ownership is supported.\n+    multi_install_safe = False\n+\n+    # Docker Agent hooks are configured in the selected agent YAML under\n+    # ``agents.<name>.hooks``. Spec Kit does not edit that user-owned file, so\n+    # hooks are intentionally not exposed through the integration event system.\n+\n+    def _agent_command(self) -> list[str]:\n+        \"\"\"Return the available Docker Agent command form.\"\"\"\n+\n+        # The shared executable override supports both a standalone\n+        # ``docker-agent`` binary and the Docker CLI plugin form.\n+        executable = self._resolve_executable()\n+        command = docker_agent_command(\n+            None if executable == self.key else executable\n+        )\n+        if command is None:\n+            # Preserve the normal executable-shaped argv for dispatch callers;\n+            # preflight and the subprocess runner report the unavailable CLI.\n+            return [executable, \"run\"]\n+        return command\n+\n+\n+    @classmethod\n+    def options(cls) -> list[IntegrationOption]:\n+        opts = super().options()\n+        opts.append(\n+            IntegrationOption(\n+                \"--skills\",\n+                is_flag=True,\n+                default=True,\n+                help=\"Install as agent skills (default for Docker Agent)\",\n+            )\n+        )\n+        return opts\n+\n+    def build_exec_args(\n+        self,\n+        prompt: str,\n+        *,\n+        model: str | None = None,\n+        output_json: bool = True,\n+    ) -> list[str] | None:\n+        \"\"\"Build a headless Docker Agent invocation with an agent config.\"\"\"\n+        extra_env_name = \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\"\n+        extra_args = os.environ.get(extra_env_name, \"\").strip()\n+        if not extra_args:\n+            raise ValueError(\n+                \"Docker Agent requires an agent configuration reference. \"\n+                f\"Set {extra_env_name}, for example: \"\n+                f\"{extra_env_name}=./agent.yaml\"\n+            )\n+        # Validate only the argument shape here: require a first positional\n+        # agent reference and reject malformed quoting or a leading option.\n+        # The reference may be a local file or a registry reference, so its\n+        # existence and validity are intentionally left to Docker Agent.\n+        try:\n+            first_arg = shlex.split(extra_args)[0]\n+        except (IndexError, ValueError) as exc:\n+            raise ValueError(\n+                f\"{extra_env_name} must start with an agent configuration reference, \"\n+                \"for example ./agent.yaml\"\n+            ) from exc\n+        if first_arg.startswith(\"-\"):\n+            raise ValueError(\n+                f\"{extra_env_name} must start with an agent configuration reference, \"\n+                \"for example ./agent.yaml\"\n+            )\n+\n+        args = [*self._agent_command(), \"--exec\"]\n+\n+        # Extra args carry the required agent source (for example\n+        # ``./agent.yaml``) and any Docker Agent CLI flags. The shared helper\n+        # also preserves shell-style quoting when splitting multiple args.\n+        self._apply_extra_args_env_var(args)\n+\n+        if output_json:\n+            args.append(\"--json\")\n+        if model:\n+            args.extend([\"--model\", model])\n+\n+        # Stop Cobra flag parsing before the user prompt so values such as\n+        # ``--help`` or ``--json`` are passed as messages, not CLI options.\n+        # For example, the complete argv is\n+        # ``docker-agent run --exec ./agent.yaml --agent root -- --help``;\n+        # everything before ``--`` is parsed by Docker Agent, while ``--help``\n+        # is passed to the configured agent as the user message.\n+        args.extend([\"--\", prompt])\n+\n+        return args\n",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration"
+            },
+            {
+              "kind": "attribute",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::key"
+            },
+            {
+              "kind": "attribute",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::config"
+            },
+            {
+              "kind": "attribute",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::registrar_config"
+            },
+            {
+              "kind": "attribute",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::multi_install_safe"
+            },
+            {
+              "kind": "method",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::_agent_command"
+            },
+            {
+              "kind": "method",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::options"
+            },
+            {
+              "kind": "method",
+              "node": "src/specify_cli/integrations/docker_agent/__init__.py::DockerAgentIntegration::build_exec_args"
+            }
+          ]
+        }
+      ],
+      "messages": [
+        "new file mode 100644"
+      ]
+    },
+    "src/specify_cli/presets/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -107,7 +107,7 @@",
+          "snippet": " def _constitution_provenance_matches_preset(\n         return False\n     try:\n         metadata = json.loads(provenance.read_text(encoding=\"utf-8\"))\n-    except (json.JSONDecodeError, UnicodeDecodeError):\n+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):\n         return False\n     return (\n         isinstance(metadata, dict)",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/presets/__init__.py::_constitution_provenance_matches_preset"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -4299,11 +4299,13 @@",
+          "snippet": " class PresetCatalog:\n         if not config_path.exists():\n             return None\n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeError) as e:\n             raise PresetValidationError(\n                 f\"Failed to read catalog config {config_path}: {e}\"\n             )\n+        if data is None:\n+            return None\n         if not isinstance(data, dict):\n             raise PresetValidationError(\n                 f\"Invalid catalog config {config_path}: expected a mapping at root, got {type(data).__name__}\"\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/presets/__init__.py::PresetCatalog::_load_catalog_config"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/workflows/catalog.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -784,12 +784,14 @@",
+          "snippet": " class WorkflowCatalog:\n             raise WorkflowValidationError(\"No catalog config file found.\")\n \n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:\n             raise WorkflowValidationError(\n                 f\"Catalog config file is unreadable or malformed: {exc}\"\n             ) from exc\n-        if not isinstance(data, dict):\n+        if data is None:\n+            data = {}\n+        elif not isinstance(data, dict):\n             raise WorkflowValidationError(\n                 \"Catalog config file is corrupted (expected a mapping).\"\n             )",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/workflows/catalog.py::WorkflowCatalog::remove_catalog"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -1463,12 +1465,14 @@",
+          "snippet": " class StepCatalog:\n             raise StepValidationError(\"No step catalog config file found.\")\n \n         try:\n-            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\")) or {}\n+            data = yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n         except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:\n             raise StepValidationError(\n                 f\"Catalog config file is unreadable or malformed: {exc}\"\n             ) from exc\n-        if not isinstance(data, dict):\n+        if data is None:\n+            data = {}\n+        elif not isinstance(data, dict):\n             raise StepValidationError(\n                 \"Catalog config file is corrupted (expected a mapping).\"\n             )\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/workflows/catalog.py::StepCatalog::remove_catalog"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/workflows/expressions.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -785,6 +785,42 @@",
+          "snippet": " def condition_is_never_evaluated(condition: Any) -> bool:\n     return _first_unclosable_block(stripped) == \"verbatim\"\n \n \n+def condition_is_interpolated_to_text(condition: Any) -> bool:\n+    \"\"\"True when *condition* holds ``{{ }}`` blocks but is spliced into text, not evaluated.\n+\n+    ``evaluate_expression`` takes its typed fast path only when the whole string is\n+    exactly one ``{{ ... }}`` block (``_is_single_expression``). Anything else — two\n+    blocks, or one block with any text around it — goes to ``_interpolate_expressions``,\n+    which substitutes each block into the surrounding string and returns a *string*.\n+    ``evaluate_condition`` then coerces that with ``bool()``, so the result is true for\n+    every rendering except ``\"\"``, ``\"true\"`` and ``\"false\"``::\n+\n+        {{ inputs.ready }} and {{ inputs.count > 100 }}   ->  \"False and False\"  ->  True\n+        not {{ inputs.ready }}                            ->  \"not False\"        ->  True\n+        {{ inputs.count }} > 100                          ->  \"0 > 100\"          ->  True\n+\n+    Each of those reads as a real expression and is always true, which is the same\n+    silent-truthiness fault ``condition_is_never_evaluated`` reports one layer out: there\n+    the braces are missing, here they are present but do not cover the whole condition.\n+    The operators belong *inside* one block, and the validators already tell authors the\n+    condition must be \"a single complete '{{ }}' block\" -- this is the check behind that\n+    sentence.\n+\n+    Deliberately derived from ``_is_single_expression`` rather than restated, so this\n+    cannot drift from the fast path it is predicting.\n+    \"\"\"\n+    if not isinstance(condition, str):\n+        return False\n+    stripped = condition.strip()\n+    if not stripped or \"{{\" not in stripped:\n+        return False\n+    # Leave both of the faults that already have their own message and advice: a block\n+    # the substituter cannot close is not an interpolation problem.\n+    if condition_is_never_evaluated(condition) or condition_has_malformed_expression_block(condition):\n+        return False\n+    return not _is_single_expression(stripped)\n+\n+\n def condition_has_malformed_expression_block(condition: Any) -> bool:\n     \"\"\"True when *condition* holds a ``{{`` block the quote-aware scan cannot close,\n     but which ``_interpolate_expressions`` still evaluates through its raw-close\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "src/specify_cli/workflows/expressions.py::condition_is_interpolated_to_text"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/workflows/steps/do_while/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -7,6 +7,7 @@",
+          "snippet": " from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n )",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "src/specify_cli/workflows/steps/do_while/__init__.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -121,6 +122,21 @@",
+          "snippet": " class DoWhileStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"Do-while step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         max_iter = config.get(\"max_iterations\")\n         if max_iter is not None:\n             # bool is a subclass of int, so isinstance(True, int) is True and\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/workflows/steps/do_while/__init__.py::DoWhileStep::validate"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/workflows/steps/if_then/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -7,6 +7,7 @@",
+          "snippet": " from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n     evaluate_condition,",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "src/specify_cli/workflows/steps/if_then/__init__.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -112,6 +113,21 @@",
+          "snippet": " class IfThenStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"If step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         if \"then\" not in config:\n             errors.append(\n                 f\"If step {config.get('id', '?')!r} is missing 'then' field.\"\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/workflows/steps/if_then/__init__.py::IfThenStep::validate"
+            }
+          ]
+        }
+      ]
+    },
+    "src/specify_cli/workflows/steps/while_loop/__init__.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -7,6 +7,7 @@",
+          "snippet": " from typing import Any\n from specify_cli.workflows.base import StepBase, StepContext, StepResult, StepStatus\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     format_condition_remediation,\n     evaluate_condition,",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "src/specify_cli/workflows/steps/while_loop/__init__.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -130,6 +131,21 @@",
+          "snippet": " class WhileStep(StepBase):\n                 \"truncated expression instead of the one written. Balance the \"\n                 \"delimiters and quotes.\"\n             )\n+        elif condition_is_interpolated_to_text(config[\"condition\"]):\n+            # Third fault, third message. The braces are here and they close, but they\n+            # do not cover the whole condition, so evaluate_expression takes its text\n+            # path rather than the typed one: each block is substituted into the\n+            # surrounding string and the result is coerced by bool(). Two blocks joined\n+            # by `and` render \"False and False\", which is true. No paste-ready\n+            # correction is offered: there is no single right rewrite, because only the\n+            # author knows which grouping the operators were meant to have.\n+            errors.append(\n+                f\"While step {config.get('id', '?')!r}: 'condition' \"\n+                f\"{config['condition']!r} holds more than one '{{{{ }}}}' block, or \"\n+                \"text around one, so it is substituted into a string and coerced by \"\n+                \"bool() instead of being evaluated. Put the whole expression inside a \"\n+                \"single '{{ }}' block.\"\n+            )\n         max_iter = config.get(\"max_iterations\")\n         if max_iter is not None:\n             # bool is a subclass of int, so isinstance(True, int) is True and",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "src/specify_cli/workflows/steps/while_loop/__init__.py::WhileStep::validate"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

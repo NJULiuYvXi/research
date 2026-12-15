@@ -1,0 +1,621 @@
+{
+  "task_11": {
+    "task_id": "task_11",
+    "title": "Fix event run crash on piped stdin payloads",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Piping a payload into the event run command crashed the command every time. The fix makes piped input work, counts the 1 MiB size limit by encoded bytes instead of characters, and refuses oversized or non-UTF-8 input with an error message and exit status 1. Interactive use without piped input is unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that piping a payload into the event run command no longer crashes the command. Ensure that the 1 MiB stdin limit is enforced by encoded byte size, and that oversized or non-UTF-8 input is refused with a clear error and exit status 1.",
+      "expectation": {
+        "grounded": "Piped stdin to the event run command is read as raw bytes and capped at 1 MiB (1,048,576 bytes): exactly 1 MiB is accepted and any byte beyond that is rejected. Accepted bytes are decoded as UTF-8 and used as the event payload. Oversized input or input that is not valid UTF-8 causes the command to write a human-readable error to stderr and exit with status code 1 instead of crashing. When stdin is an interactive terminal, the payload defaults to an empty JSON object and stdin is not read.",
+        "conceptual": "Running event run with a piped payload should work instead of crashing. Payloads of up to exactly 1 MiB are accepted. Larger payloads are refused with an error that explains the limit, and the command exits with failure. The limit is measured in bytes as sent, so multibyte text uses up the limit faster than its character count suggests. Payloads that are not valid UTF-8 are refused with an error. Interactive use with no piped input keeps its empty default payload."
+      },
+      "constraints": {
+        "grounded": "The 1 MiB cap must stay in force for piped input and must be applied to encoded byte length, never to character count. Oversized or undecodable input must not be partially processed or silently truncated; it must fail with exit status 1 and report on stderr. The interactive-terminal path keeps defaulting to an empty JSON object and must not read from stdin. Valid payloads must be used as decoded text without alteration.",
+        "conceptual": "The size limit stays at 1 MiB for piped input and is measured in bytes. Oversized or invalid input is refused outright rather than cut short or partly used, and the failure is reported on the error stream with a failure exit. Interactive terminal use keeps its existing default behavior. Valid payloads are used as they were received."
+      },
+      "behavior": [
+        "Piping any payload into event run no longer crashes the command; before this fix, every piped invocation crashed.",
+        "Piped input is read as raw bytes, and the 1 MiB cap counts encoded bytes rather than Unicode characters.",
+        "A piped payload of exactly 1,048,576 bytes is accepted; a payload of 1,048,577 bytes or more is rejected.",
+        "A payload with fewer than 1 MiB of characters but more than 1 MiB of UTF-8 bytes is rejected.",
+        "Rejected oversized input writes an error to stderr and exits with code 1.",
+        "Input that is not valid UTF-8 writes an error to stderr and exits with code 1.",
+        "Valid UTF-8 input is decoded to text and used as the event payload.",
+        "When stdin is a terminal, the payload defaults to an empty JSON object and no input is read."
+      ],
+      "acceptance_criteria": [
+        "Given a small JSON payload piped into event run, when the command runs, then it completes without crashing and uses that payload.",
+        "Given a piped payload of exactly 1 MiB, when event run runs, then the payload is accepted.",
+        "Given a piped payload that is one byte larger than 1 MiB, when event run runs, then it exits with code 1 and writes a limit error to stderr.",
+        "Given a piped payload of multibyte characters whose UTF-8 size exceeds 1 MiB while its character count does not, when event run runs, then it exits with code 1 and is rejected.",
+        "Given piped bytes within the size limit that are not valid UTF-8, when event run runs, then it exits with code 1 and writes a UTF-8 error to stderr.",
+        "Given no piped input and stdin attached to a terminal, when event run runs, then it uses an empty JSON object as the payload without reading stdin."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_16": {
+    "task_id": "task_16",
+    "title": "No requirement derivable from provided inputs",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The code diff and test diff for task_16 are empty (0 bytes). The release note describes an update of the SpecAssay bundle to v0.4.12 (#4257), not a library update from 1.0.1 to 1.0.2. No user-facing or behavioral change can be verified from these inputs, so no requirement was synthesized. The significance, confidence, and difficulty values are placeholders. Re-run with the correct code diff and release note.",
+    "synthesized_requirement": {
+      "problem_statement": "Not available: the provided code diff is empty and the release note does not describe a 1.0.1 to 1.0.2 update.",
+      "expectation": {
+        "grounded": "Not available from the provided inputs.",
+        "conceptual": "Not available from the provided inputs."
+      },
+      "constraints": {
+        "grounded": "Not available from the provided inputs.",
+        "conceptual": "Not available from the provided inputs."
+      },
+      "behavior": [],
+      "acceptance_criteria": []
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_20": {
+    "task_id": "task_20",
+    "title": "Advance development version to 1.0.2.dev0 after 1.0.1 release",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note records only the 1.0.1 release and the start of 1.0.2.dev0 development, which is a version-number bump. The code diff provided for this task is empty, so no functional change can be identified. No user-facing behavior change is evidenced in the provided materials.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the library's version identifier moves past the 1.0.1 release to a 1.0.2 development version. No user-visible feature or fix is described in the provided materials.",
+      "expectation": {
+        "grounded": "The version identifier reads 1.0.2.dev0 after the 1.0.1 release. No public API name, return value, raised error, or warning is evidenced as changed.",
+        "conceptual": "The library's version label advances from the 1.0.1 release to a 1.0.2 development version. Users should observe no new or changed behavior from this step alone."
+      },
+      "constraints": {
+        "grounded": "Existing public APIs, return values, and error behavior from release 1.0.1 must remain unchanged, since the provided release note and code diff give no evidence of any functional change.",
+        "conceptual": "Existing behavior stays as it was in 1.0.1; the change is limited to the version label."
+      },
+      "behavior": [
+        "The version identifier reads 1.0.2.dev0 after the 1.0.1 release.",
+        "No functional behavior change is identified, because the provided code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When the library's version is read after this change, it should indicate the 1.0.2.dev0 development version.",
+        "When existing functionality is exercised after this change, it should behave the same as in release 1.0.1."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_12": {
+    "task_id": "task_12",
+    "title": "Add Taco Review extension to community catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The release note says the Taco Review extension was added to the community catalog (#4322). The code diff is empty, and the release note does not mention a 1.0.1 to 1.0.2 library update, so this record relies only on the release note and has low confidence.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users can find the Taco Review extension in the community catalog.",
+      "expectation": {
+        "grounded": "The community catalog should include a Taco Review extension entry, as recorded by pull request #4322. Entry fields and lookup behavior cannot be confirmed because the code diff is empty.",
+        "conceptual": "Users browsing the community catalog should see a Taco Review extension listed."
+      },
+      "constraints": {
+        "grounded": "The change should add the Taco Review entry only. The provided sources describe no other catalog behavior.",
+        "conceptual": "Only the Taco Review extension should be added. Nothing else about the catalog is implied by the provided material."
+      },
+      "behavior": [
+        "The release note reports that the Taco Review extension is added to the community catalog.",
+        "No code-level behavior can be derived because the code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When the community catalog is browsed after this change, it should include a Taco Review extension entry."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_8": {
+    "task_id": "task_8",
+    "title": "Document Python init script support in workflows",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records a documentation change that documents Python init script support in workflows (PR #4331). The code diff is empty, and the release note does not state the 1.0.1 to 1.0.2 version range, so this requirement is derived only from the release note. No runtime behavior change can be confirmed from the available inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Users of workflows need documentation that explains Python init script support. Ensure that the workflow documentation covers Python init script support so users can find and understand it.",
+      "expectation": {
+        "grounded": "The workflow documentation covers Python init script support, as referenced by the release note entry for PR #4331. No public API, error type, or runtime signal change is identified in the available inputs.",
+        "conceptual": "Readers of the workflow documentation can learn that Python initialization scripts are supported in workflows."
+      },
+      "constraints": {
+        "grounded": "The change is documentation-only per the release note. Existing workflow execution behavior, public interfaces, and error signals must remain unchanged.",
+        "conceptual": "Documenting this support must not change how existing workflows run and must not introduce behavior beyond what the release note describes."
+      },
+      "behavior": [
+        "The release note records a documentation change covering Python init script support in workflows (PR #4331).",
+        "No code diff was available, so no runtime behavior change is identified."
+      ],
+      "acceptance_criteria": [
+        "When a user reads the workflow documentation, it should describe support for Python init scripts.",
+        "When existing workflows run after this change, their behavior should be the same as before."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_5": {
+    "task_id": "task_5",
+    "title": "Decode feature metadata as UTF-8 in Windows PowerShell",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Windows PowerShell did not decode the feature metadata JSON file as UTF-8, so feature directory names containing non-ASCII characters could be read incorrectly. The fix makes Windows PowerShell decode this file as UTF-8 so such names resolve to the intended directory. Released as PR #4359.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that Windows PowerShell reads feature metadata whose feature directory name contains non-ASCII characters, so that the resolved feature directory keeps those characters intact instead of being garbled.",
+      "expectation": {
+        "grounded": "When Windows PowerShell feature path resolution reads the feature metadata JSON file, it decodes the file as UTF-8, so a feature directory value containing non-ASCII characters is returned with its characters preserved. Feature path resolution returns the same kind of result as before, with no new error conditions.",
+        "conceptual": "A Windows PowerShell user whose feature directory name contains non-ASCII characters should get the correct feature directory back, with the characters intact, just as users with ASCII-only names already do."
+      },
+      "constraints": {
+        "grounded": "Decoding of the feature metadata JSON file must be UTF-8 for Windows PowerShell. Feature metadata containing only ASCII characters must resolve exactly as before. The feature metadata content and format must remain unchanged, and existing metadata files must work without edits. The change is scoped to Windows PowerShell.",
+        "conceptual": "Existing feature metadata files must keep working without any edits, and ordinary ASCII feature names must behave exactly as they did before. The fix should be limited to how Windows PowerShell reads this file, without changing what the file contains."
+      },
+      "behavior": [
+        "Windows PowerShell decodes the feature metadata JSON file as UTF-8 during feature path resolution.",
+        "Non-ASCII characters in the feature directory value are preserved in the resolved feature directory path.",
+        "Feature directory values made only of ASCII characters resolve to the same result as before the change.",
+        "Feature path resolution in Windows PowerShell no longer depends on the session's default code page for reading this file."
+      ],
+      "acceptance_criteria": [
+        "Given a feature metadata file whose feature directory value contains non-ASCII characters and is saved as UTF-8, when Windows PowerShell resolves feature paths, then the returned feature directory contains the same characters with no corruption.",
+        "Given a feature metadata file whose feature directory value contains only ASCII characters, when Windows PowerShell resolves feature paths, then the result matches the behavior before this change.",
+        "Given an existing feature metadata file that needs no edits, when Windows PowerShell resolves feature paths after the update, then it succeeds without the user modifying the file."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_18": {
+    "task_id": "task_18",
+    "title": "Upgrade Archive Extension to v1.3.0",
+    "type": "DEPENDENCY",
+    "runtime_impact": true,
+    "description": "The release note records an update that moves the Archive Extension to v1.3.0 (#4298). The requested 1.0.1 to 1.0.2 library update does not match this release note, and the code diff is empty (0 bytes), so no code-level behavior change could be verified. This record is based only on the release note and should be re-synthesized once the correct release note and code diff are available.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the Archive Extension dependency is upgraded to v1.3.0, the version named in the release note.",
+      "expectation": {
+        "grounded": "After the upgrade, the Archive Extension dependency should resolve to version 1.3.0, as referenced by pull request #4298. No public API, error type, or edge-case change can be confirmed because the code diff is empty.",
+        "conceptual": "After the upgrade, the project should work with version 1.3.0 of the Archive Extension. Any behavior change beyond the version bump cannot be confirmed from the available material."
+      },
+      "constraints": {
+        "grounded": "Existing archive handling should not regress as a result of the version bump. Behavioral changes introduced by v1.3.0 are unverified.",
+        "conceptual": "The upgrade should not break existing archive handling. Differences introduced by the new version are not confirmed here."
+      },
+      "behavior": [
+        "The Archive Extension dependency moves to version 1.3.0, as stated in the release note (#4298).",
+        "No code-level behavior changes can be listed because the code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When the project is built with the upgraded dependency, it should resolve the Archive Extension at version 1.3.0."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_13": {
+    "task_id": "task_13",
+    "title": "Update SpecKit Grill Me extension to v1.0.1",
+    "type": "DEPENDENCY",
+    "runtime_impact": true,
+    "description": "The release note states that the SpecKit Grill Me extension is updated to v1.0.1 (PR 4317). The provided code diff is empty, so the concrete changes in the extension cannot be confirmed from the materials. The task brief describes a 1.0.1 to 1.0.2 update, but the release note's target version is 1.0.1; this discrepancy is unresolved.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the SpecKit Grill Me extension is upgraded to version 1.0.1 as part of this library update.",
+      "expectation": {
+        "grounded": "After the update, the SpecKit Grill Me extension is at version 1.0.1. The available code diff is empty, so no public API names, error types, or edge-case behaviors can be confirmed.",
+        "conceptual": "After this update, the SpecKit Grill Me extension runs at version 1.0.1."
+      },
+      "constraints": {
+        "grounded": "Behavior beyond the version change to 1.0.1 is not specified in the available materials and must not be assumed to change.",
+        "conceptual": "The update should not introduce behavior changes that the version bump does not describe; anything beyond the version change cannot be confirmed from the provided materials."
+      },
+      "behavior": [
+        "The SpecKit Grill Me extension is updated to version 1.0.1.",
+        "The update is associated with pull request 4317.",
+        "No code-level behavioral changes can be identified because the code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "Given the update is applied, when the SpecKit Grill Me extension version is checked, it should be 1.0.1.",
+        "Given the update is applied, when the extension is used, it should not change behavior beyond what the version 1.0.1 release describes."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_4": {
+    "task_id": "task_4",
+    "title": "Reject malformed URL ports during credential matching",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Version 1.0.2 tightens how stored credentials are matched to a request URL. In 1.0.1 only hostname parsing failures were guarded; the port was never validated, so a URL with a malformed port could still match a credential entry by its hostname. In 1.0.2 the port is validated inside the same guarded lookup, so such URLs yield no matches and no parsing error reaches callers. Well-formed URLs are unaffected. Tracked as fix #4362.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a URL carrying a malformed port does not match any stored credential entry through its hostname and does not surface a raw parsing error, while URLs with a valid or absent port keep their existing credential matching.",
+      "expectation": {
+        "grounded": "`find_entries_for_url` should return an empty list of `AuthConfigEntry` objects when the port of the supplied URL is not a valid port number (non-numeric, or outside 0-65535), even if the hostname parses and matches an entry's `hosts`. It should not propagate `ValueError` for such input. The existing empty-list result for unparsable hostnames and host-less URLs is retained. For URLs with a valid or absent port, hostname matching against `hosts` is unchanged.",
+        "conceptual": "Looking up saved credentials for a web address whose port is invalid should find nothing: the lookup reports no matching credentials and does not fail with an error, even when the host name matches a configured host. Addresses with a valid port or no port keep matching exactly as they do today."
+      },
+      "constraints": {
+        "grounded": "Results for well-formed URLs (valid port or no port) must be identical to 1.0.1, including case-insensitive hostname comparison. Host-less URLs and URLs whose hostname cannot be parsed still return an empty list. The lookup must not raise any new exception type for malformed input, and its signature and return type remain unchanged.",
+        "conceptual": "Credential matching for valid addresses must not change. Malformed port input must never cause a crash or raw error during credential lookup and must never cause stored credentials to be matched. Behavior for all other inputs stays as it was."
+      },
+      "behavior": [
+        "A URL with a non-numeric port returns an empty list from `find_entries_for_url` even when its hostname matches an entry's `hosts`; in 1.0.1 the hostname alone could produce a match.",
+        "A URL with an out-of-range port (above 65535 or negative) returns an empty list even when its hostname matches; in 1.0.1 the port was never checked.",
+        "Port validation failures are handled by the same guard that covers hostname parsing failures, so no `ValueError` reaches callers of the lookup.",
+        "URLs with no port or a valid port continue to match entries by hostname exactly as before.",
+        "Host-less URLs and URLs with an unterminated IPv6 bracket continue to return an empty list."
+      ],
+      "acceptance_criteria": [
+        "When a URL with a non-numeric port is looked up and its hostname matches a stored entry, the lookup returns an empty list and raises no error.",
+        "When a URL with a port above 65535 is looked up and its hostname matches a stored entry, the lookup returns an empty list and raises no error.",
+        "When a URL with a valid port (for example 8443) is looked up and its hostname matches a stored entry, the matching entry is returned as before.",
+        "When a URL with no port is looked up and its hostname matches a stored entry, the matching entry is returned as before.",
+        "When a host-less URL or a URL with an unterminated IPv6 bracket is looked up, the lookup returns an empty list and raises no error."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_7": {
+    "task_id": "task_7",
+    "title": "Add Pre-Spec Cards to community extension catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The community extension catalog gains a Pre-Spec Cards extension entry, per the release note (#4365). The code diff for this task is empty, so this record rests on the release note alone; no behavioral change beyond the catalog listing can be confirmed.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the community extension catalog lists the Pre-Spec Cards extension so that users can find it there.",
+      "expectation": {
+        "grounded": "The community catalog data should include a Pre-Spec Cards extension entry (release note reference #4365). No public API names, return values, or error signals can be identified because the code diff is empty.",
+        "conceptual": "Users who browse the community extension catalog can find a Pre-Spec Cards extension listed among the available community extensions."
+      },
+      "constraints": {
+        "grounded": "Existing community catalog entries should remain listed and unchanged; the release note describes only the addition of the Pre-Spec Cards entry.",
+        "conceptual": "Adding the new extension should not change or remove other community catalog entries."
+      },
+      "behavior": [
+        "After this change, the community catalog includes a Pre-Spec Cards extension entry.",
+        "The release note describes no other changes to catalog behavior."
+      ],
+      "acceptance_criteria": [
+        "When a user browses the community extension catalog, it should include a Pre-Spec Cards extension entry.",
+        "When a user browses the community extension catalog, previously listed community extensions should still appear."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_1": {
+    "task_id": "task_1",
+    "title": "Add Jira Mirror extension to community catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The release note reports that the Jira Mirror extension (#4376) was added to the community extension catalog. The supplied code diff is empty, and the inputs contain no 1.0.1 to 1.0.2 version information, so no library behavior change can be confirmed. This record is based only on the release note.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users can find a Jira Mirror entry in the community extension catalog.",
+      "expectation": {
+        "grounded": "The community extension catalog should list the Jira Mirror extension as a community entry, referenced by release note item #4376. No public API change is evidenced.",
+        "conceptual": "Users browsing the community extension catalog should see a Jira Mirror entry. No other capability change is expected."
+      },
+      "constraints": {
+        "grounded": "Existing catalog entries and their listing behavior must remain unchanged. The inputs evidence no runtime library behavior change.",
+        "conceptual": "Adding this entry must not change how existing extensions are listed or found."
+      },
+      "behavior": [],
+      "acceptance_criteria": [
+        "When a user browses the community extension catalog, it should include a Jira Mirror extension entry.",
+        "When a user browses the community extension catalog after this change, existing entries should appear as they did before."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_6": {
+    "task_id": "task_6",
+    "title": "Stop falling back to a bare pwsh launcher when no PowerShell exists",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Event commands that run PowerShell scripts fell back to a bare pwsh command name when neither pwsh nor powershell was available on the system. Launching that name failed with a low-level file-not-found error instead of the normal missing-script outcome. Resolution now yields no command in that case, so the caller reports the standard missing-script result, consistent with the other resolution failure paths.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a PowerShell-based event command whose launcher cannot be found (neither pwsh nor powershell is installed) is reported as a missing script, not as a low-level process launch failure naming pwsh.",
+      "expectation": {
+        "grounded": "When a PowerShell script event command is resolved and neither pwsh nor powershell is found on the PATH, the event command resolver returns no argv (an absent result) instead of a pwsh fallback, so the caller's existing missing-script handling applies and no subprocess launch is attempted. When a launcher is present, pwsh is preferred over powershell, and the resolved argv is the launcher followed by the file-execution option, the absolute script path, and the forwarded arguments.",
+        "conceptual": "If a PowerShell script event command is configured but the machine has no PowerShell interpreter available, the command is treated like any other unresolvable command: nothing is run, and the user receives the standard script-not-found style outcome rather than an error saying the program pwsh does not exist. When a PowerShell interpreter is available, behavior is unchanged."
+      },
+      "constraints": {
+        "grounded": "The preference order of pwsh before powershell must be preserved. The bare pwsh fallback is removed only for the case where no launcher is found. Resolution for POSIX shell scripts and all other successful resolution branches must remain unchanged. The resolver signals absence by returning no value rather than by raising an error for this case.",
+        "conceptual": "Existing PowerShell behavior on machines that do have a launcher must not change. Non-PowerShell event commands must not change. The fix must not expose a raw process-not-found error to users for this case and must not introduce new failure modes."
+      },
+      "behavior": [
+        "PowerShell script event commands use pwsh when it is on the PATH, otherwise powershell, and are launched with the file-execution option and the script path.",
+        "When neither pwsh nor powershell is on the PATH, the event command resolver returns no argv instead of a bare pwsh entry.",
+        "Because no argv is returned, the caller reports the same missing-script outcome it uses for genuinely missing scripts, and no subprocess is started.",
+        "The file-not-found error for the pwsh name no longer occurs for this case.",
+        "Resolution for POSIX shell scripts and PowerShell resolution when a launcher exists are unchanged."
+      ],
+      "acceptance_criteria": [
+        "Given a PowerShell script event command and neither pwsh nor powershell on the PATH, when the event command is resolved, it should yield no command.",
+        "Given a PowerShell script event command and neither pwsh nor powershell on the PATH, when the event command is run, it should report the standard missing-script outcome and should not raise a file-not-found error for pwsh.",
+        "Given pwsh is on the PATH, when a PowerShell script event command is resolved, it should use pwsh as the launcher.",
+        "Given only powershell is on the PATH, when a PowerShell script event command is resolved, it should use powershell as the launcher.",
+        "Given a POSIX shell script event command, when it is resolved, it should produce the same result as before this change."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_14": {
+    "task_id": "task_14",
+    "title": "Update BDD extension listing to v1.0.3",
+    "type": "DEPENDENCY",
+    "runtime_impact": true,
+    "description": "Spec Kit 1.0.2 ships the community BDD extension at version 1.0.3, up from 1.0.2 (#4299). The release note's v1.0.3 refers to the extension's own release, not the Spec Kit version. In the community catalog, the BDD entry now reports the newer version, points its download to that release, and shows a shorter name, a reworded description, and new documentation links. Compatibility requirements, optional tools, capability counts, category, license, and tags are unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users who browse or install the community BDD extension through Spec Kit 1.0.2 receive the 1.0.3 release, and that its listing reflects the updated name, description, and documentation links instead of the 1.0.2 listing.",
+      "expectation": {
+        "grounded": "The community extension catalog entry with id bdd should report version 1.0.3, with its download reference resolving to the 1.0.3 release, its display name set to BDD, its description reworded without the ATDD/BDD prefix, and its homepage and documentation fields pointing to the extension's documentation site. Its last-updated timestamp should be later than before, while its creation timestamp stays the same.",
+        "conceptual": "Spec Kit's community catalog should list the BDD extension at its newer 1.0.3 release, so installing it provides that release. The listing should show the extension under the plain name BDD with a shorter description and links to its documentation site. The extension's purpose, compatibility, and capabilities are not expected to change in this update."
+      },
+      "constraints": {
+        "grounded": "Only the bdd entry's version, download reference, display name, description, homepage, documentation, and last-updated timestamp may change. Its license, category, effect, speckit_version requirement, optional tool requirements, provides counts, tags, verification flag, download and star counters, and creation timestamp must remain as they were. No other community catalog entry is in scope for this requirement.",
+        "conceptual": "Only the BDD listing's version, name, description, links, and update date change. Its license, category, compatibility requirement, optional tool requirements, capability counts, tags, and creation date stay the same. Listings for other extensions are out of scope."
+      },
+      "behavior": [
+        "The bdd catalog entry reports version 1.0.3 instead of 1.0.2.",
+        "The bdd entry's download reference points to the 1.0.3 release archive instead of the 1.0.2 archive.",
+        "The display name changes from Spec-Kit BDD to BDD.",
+        "The description drops the ATDD/BDD extension lead-in and states the capabilities directly: converting specs to Gherkin scenarios, scaffolding step definitions, and verifying acceptance test coverage.",
+        "The homepage and documentation fields point to the extension's documentation site instead of its repository.",
+        "The last-updated timestamp moves forward while the creation timestamp is unchanged.",
+        "The compatibility requirement (speckit_version >=0.2.0), optional tool list, provides counts (3 commands, 2 hooks), category process, effect read-write, tags, and MIT license are unchanged."
+      ],
+      "acceptance_criteria": [
+        "When a user looks up the bdd extension in the community catalog, it should report version 1.0.3.",
+        "When a user installs the bdd extension from the community catalog, the download should be the 1.0.3 release rather than 1.0.2.",
+        "When the bdd entry is displayed, its name should read BDD rather than Spec-Kit BDD.",
+        "When the bdd entry is displayed, its description should state that it converts specs to Gherkin scenarios, scaffolds step definitions, and verifies acceptance test coverage, without the ATDD/BDD prefix.",
+        "When a user follows the homepage or documentation link of the bdd entry, it should lead to the extension's documentation site.",
+        "When the bdd entry's license, category, compatibility requirement, optional tools, capability counts, and tags are inspected, they should match their values before the update."
+      ]
+    },
+    "significance": "low",
+    "confidence": "medium",
+    "difficulty": "easy"
+  },
+  "task_3": {
+    "task_id": "task_3",
+    "title": "Reject non-string catalog tag members",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Bundler catalog entries previously accepted a tags list containing non-string members by converting every member to text. The update removes that silent conversion: if any member of a tags list is not a string, the entry is rejected with a bundler error that names the offending catalog entry. Text-only tag lists and the existing rejection of tags values that are not lists are unchanged. The goal is to surface malformed catalog data instead of quietly rewriting it. This task covers the library update from 1.0.1 to 1.0.2.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a bundler catalog entry whose tags list contains any non-text member is rejected with a bundler error for that entry, instead of having those members silently converted to text and accepted.",
+      "expectation": {
+        "grounded": "Parsing the tags field of a bundler catalog entry must raise BundlerError whenever the tags value is a list containing at least one item that is not a string, and the error must identify the entry by its ID. Parsing a list whose members are all strings must return those strings as a tuple in their original order and values. Non-string members, for example numbers, must no longer be coerced into string form.",
+        "conceptual": "Catalog entries should accept tags only when every tag is text. If any tag in the list is not text, the entry is refused with a clear bundler error that names that entry, rather than being quietly changed to text and loaded. Text-only tags behave exactly as before."
+      },
+      "constraints": {
+        "grounded": "Lists containing only strings must keep their values and order and produce the same result as in version 1.0.1. The existing BundlerError rejection for tags values that are not lists must remain unchanged. Other catalog entry fields must not be affected. No new error types may be introduced; failures remain BundlerError.",
+        "conceptual": "Text-only tag lists keep working exactly as before. Tags values that are not lists are still refused as before. Only the handling of non-text members changes, and the failure is reported with the same error category as other bundler validation failures."
+      },
+      "behavior": [
+        "A tags list containing a non-string member causes BundlerError for that catalog entry.",
+        "The BundlerError identifies the catalog entry by its ID.",
+        "Non-string members such as numbers are no longer converted to their text form; the whole entry is rejected.",
+        "A tags list of only strings returns a tuple of those same strings in the original order.",
+        "A tags value that is not a list still raises BundlerError through the existing check."
+      ],
+      "acceptance_criteria": [
+        "Given a catalog entry whose tags are all text values, when its tags are parsed, then they are returned as a tuple in the original order.",
+        "Given a catalog entry whose tags list mixes text with a number, when its tags are parsed, then a BundlerError is raised that names that entry's ID.",
+        "Given a catalog entry whose tags list contains a boolean or other non-text member, when its tags are parsed, then the entry is rejected and the member is not converted to text.",
+        "Given a catalog entry whose tags value is not a list, when its tags are parsed, then a BundlerError is raised as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_10": {
+    "task_id": "task_10",
+    "title": "Add Verified Codebase Context preset to community catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The 1.0.1 to 1.0.2 update adds a Verified Codebase Context preset to the community catalog, per the release note (pull request 4344). The code diff is empty and the release note is a single line, so the preset's mechanics and any runtime effect could not be verified. This requirement covers only the catalog addition the release note states.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users can find and select a Verified Codebase Context preset in the community catalog.",
+      "expectation": {
+        "grounded": "The release note adds a Verified Codebase Context preset to the community catalog. The provided inputs do not evidence any public API names, functions, classes, return values, or error types for this change.",
+        "conceptual": "Users who browse the community catalog should see a Verified Codebase Context preset listed alongside the existing community presets."
+      },
+      "constraints": {
+        "grounded": "Existing community catalog presets must remain available and unchanged by the addition of the Verified Codebase Context preset.",
+        "conceptual": "Adding this preset must not remove, rename, or alter other presets in the community catalog."
+      },
+      "behavior": [
+        "The community catalog includes a new preset entry named Verified Codebase Context."
+      ],
+      "acceptance_criteria": [
+        "When a user browses the community catalog, it should list a Verified Codebase Context preset.",
+        "When a user views the community catalog, the presets that were already listed should still appear."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_15": {
+    "task_id": "task_15",
+    "title": "Upgrade Parallel Autonomous Run Governance preset to v0.2.6",
+    "type": "DEPENDENCY",
+    "runtime_impact": true,
+    "description": "The release note records a single change: the Parallel Autonomous Run Governance preset is updated to v0.2.6 (PR #4304). The brief refers to a library update from 1.0.1 to 1.0.2, but the release note does not mention that version range and the code diff is empty (0 bytes), so no further behavioral changes can be verified. This requirement covers only the preset version update stated in the release note. Runtime impact is marked true on the assumption that a governance preset applies to autonomous runs; this is not confirmed by the code diff.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the Parallel Autonomous Run Governance preset is updated to v0.2.6.",
+      "expectation": {
+        "grounded": "After the update, the Parallel Autonomous Run Governance preset is at version v0.2.6, as stated in the release note (PR #4304). No public API names, error types, or edge-case triggers can be identified because the code diff is empty.",
+        "conceptual": "After the update, the governance preset used for parallel autonomous runs is at version v0.2.6. No other behavioral change can be identified from the available inputs."
+      },
+      "constraints": {
+        "grounded": "The change is limited to the preset version stated in the release note. The prior preset version is not stated, so no regression baseline can be specified beyond keeping unrelated behavior unchanged.",
+        "conceptual": "The update should change only the governance preset version. Behavior unrelated to that preset should remain unchanged."
+      },
+      "behavior": [
+        "The Parallel Autonomous Run Governance preset version is updated to v0.2.6 (PR #4304).",
+        "The prior preset version is not stated in the release note."
+      ],
+      "acceptance_criteria": [
+        "When the Parallel Autonomous Run Governance preset is loaded after the update, it should be at version v0.2.6.",
+        "When work that does not use the governance preset runs after the update, its behavior should be unchanged from before the update."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_2": {
+    "task_id": "task_2",
+    "title": "Add AgentDocx SpecKit V2 extension to community catalog",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note reports that the AgentDocx SpecKit V2 extension was added to the community extension catalog (PR #4369). The supplied code diff is empty, and the release note does not describe a library update from 1.0.1 to 1.0.2, so no runtime behavior change can be derived from the supplied inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users can discover the AgentDocx SpecKit V2 extension through the community extension catalog.",
+      "expectation": {
+        "grounded": "The community extension catalog should include an entry for the AgentDocx SpecKit V2 extension, referenced by PR #4369 in the release note, so that it is listed alongside other community extensions.",
+        "conceptual": "Users browsing the community extension catalog should find an entry for the AgentDocx SpecKit V2 extension."
+      },
+      "constraints": {
+        "grounded": "No existing catalog entries should be removed or altered by this change. No runtime library behavior is evidenced by the supplied inputs, so none should be assumed.",
+        "conceptual": "Existing catalog entries should remain unchanged, and no runtime behavior should be assumed beyond the catalog listing."
+      },
+      "behavior": [
+        "The community extension catalog gains an entry for the AgentDocx SpecKit V2 extension.",
+        "No code-level behavior change is evidenced, because the supplied code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When a user views the community extension catalog, it should list the AgentDocx SpecKit V2 extension.",
+        "When a user views the community extension catalog, previously listed extensions should still be listed."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_9": {
+    "task_id": "task_9",
+    "title": "Reject invalid preset catalog URL ports during validation",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Preset catalog URL validation only inspected the hostname, so a catalog URL with a non-numeric or out-of-range port passed validation and then failed later at fetch time with an error the validator did not translate into its own validation error. Validation now also checks the port, so these URLs are rejected up front with the standard preset validation error.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a preset catalog URL with a non-numeric or out-of-range port is rejected during catalog URL validation with the standard preset validation error. Ensure that such a URL is not accepted by validation and left to fail later at fetch time with an untranslated error.",
+      "expectation": {
+        "grounded": "Catalog URL validation in PresetCatalog must check the port of the URL in addition to its hostname, using the port parsing of the standard URL parsing library. A port that is non-numeric or outside 0-65535 raises PresetValidationError during validation, and the error identifies the catalog URL as malformed. Catalog URLs with a valid in-range numeric port, or with no port, continue to validate successfully.",
+        "conceptual": "When a preset catalog URL includes a port that is not a number or falls outside the valid network port range, the catalog should be refused immediately with a validation error that says the URL is malformed, rather than being accepted and failing later when the catalog is fetched."
+      },
+      "constraints": {
+        "grounded": "Well-formed catalog URLs, including those with a valid in-range port or no port, must keep their current validation outcome. Port problems must never surface as raw URL-parsing exceptions; they must be reported as PresetValidationError. Hostname-based handling, including the localhost exemption, must behave as before. The port check is local and must not add any network request during validation.",
+        "conceptual": "Catalog URLs that are valid today must keep validating the same way. Port problems must not leak as low-level errors. Existing hostname and localhost handling does not change, and validating a catalog URL should still not contact the catalog server."
+      },
+      "behavior": [
+        "Catalog URL validation evaluates the URL's port as well as its hostname.",
+        "A non-numeric port in a catalog URL causes validation to raise PresetValidationError.",
+        "A port above 65535 in a catalog URL causes validation to raise PresetValidationError.",
+        "A catalog URL with a valid in-range numeric port proceeds through the remaining existing checks unchanged.",
+        "A catalog URL without a port is unaffected by the new port check.",
+        "The port failure is detected at validation time, before any fetch of the catalog is attempted."
+      ],
+      "acceptance_criteria": [
+        "Given a preset catalog URL with a non-numeric port, when it is validated, then PresetValidationError is raised and no fetch is attempted.",
+        "Given a preset catalog URL with a port greater than 65535, when it is validated, then PresetValidationError is raised and no fetch is attempted.",
+        "Given a preset catalog URL with a valid numeric port in range, when it is validated, then validation succeeds as it did before this change.",
+        "Given a preset catalog URL with no explicit port, when it is validated, then its outcome is unchanged.",
+        "Given a URL that the standard URL parser already rejects, when it is validated, then PresetValidationError is still raised."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_17": {
+    "task_id": "task_17",
+    "title": "Update SpecAssay preset to v0.4.12",
+    "type": "DEPENDENCY",
+    "runtime_impact": true,
+    "description": "The release note records an update of the SpecAssay preset to v0.4.12 (PR #4256). The code diff for this task is empty, and the release note does not mention a 1.0.1 to 1.0.2 library update. Only the version bump is known, so the record is incomplete and low confidence until the correct release note and code diff are provided.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the SpecAssay preset is upgraded to v0.4.12.",
+      "expectation": {
+        "grounded": "The SpecAssay preset is updated to v0.4.12 as recorded in the release note under PR #4256. No further behavior is grounded because the code diff is empty.",
+        "conceptual": "The SpecAssay preset should be upgraded to version 0.4.12. Other behavioral changes cannot be determined from the available material."
+      },
+      "constraints": {
+        "grounded": "No behavior beyond the SpecAssay preset version change is established by the available evidence, so nothing else should be altered on the basis of this task.",
+        "conceptual": "Only the SpecAssay preset version is in scope; unrelated behavior should not change."
+      },
+      "behavior": [
+        "The SpecAssay preset version changes to v0.4.12."
+      ],
+      "acceptance_criteria": [
+        "When the SpecAssay preset is resolved, it should report version v0.4.12."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_19": {
+    "task_id": "task_19",
+    "title": "Update Reconcile extension catalog entry to v1.2.1",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "The community extension catalog entry for the Reconcile extension moves from v1.1.0 to v1.2.1 in the 1.0.2 release. Its minimum spec-kit version rises from 0.1.0 to 0.16.2, it now declares two hooks instead of none, and its download reference points to the new release archive. This item changes catalog metadata only; no library code changes are part of it.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the community catalog lists the current Reconcile extension release, v1.2.1, so users who discover or install the extension see the newer version, its compatibility requirement, and its hook count instead of the outdated v1.1.0 details.",
+      "expectation": {
+        "grounded": "The catalog entry with identifier reconcile reports version 1.2.1, its download reference points to the v1.2.1 release archive, its requires speckit_version value is >=0.16.2, its provides hooks count is 2, and its entry-level updated_at value is 2026-08-24. Its name, description, author, category, effect, tags, repository, homepage, documentation, changelog, license, and created_at values are unchanged.",
+        "conceptual": "Users who browse or install the Reconcile extension from the community catalog should be shown the current v1.2.1 release, with its newer minimum spec-kit requirement and hook count reported accurately. The extension's identity and descriptive details should stay the same."
+      },
+      "constraints": {
+        "grounded": "Only the reconcile entry's version, download reference, speckit_version requirement, hooks count, and updated_at value change; its identifier and all other descriptive fields remain identical; other extension, preset, and bundle catalog entries are not modified by this item; no Python library behavior changes.",
+        "conceptual": "Only the version-related details of the Reconcile entry change. Its identity and descriptive information remain the same, other catalog entries are left untouched, and the library's runtime behavior is not altered by this item."
+      },
+      "behavior": [
+        "The reconcile entry's version changes from 1.1.0 to 1.2.1.",
+        "The reconcile entry's download reference changes to the v1.2.1 release archive.",
+        "The reconcile entry's requires speckit_version value changes from >=0.1.0 to >=0.16.2.",
+        "The reconcile entry's provides hooks count changes from 0 to 2, while its commands count stays at 1.",
+        "The reconcile entry's updated_at value changes from 2026-08-10 to 2026-08-24."
+      ],
+      "acceptance_criteria": [
+        "Given the community catalog, when a user looks up the reconcile extension, it should report version 1.2.1 instead of 1.1.0.",
+        "Given the community catalog, when a user installs reconcile, the download should reference the v1.2.1 release archive.",
+        "Given the community catalog, when a user inspects the reconcile entry, it should declare a minimum spec-kit version of 0.16.2 and two hooks.",
+        "Given the community catalog, when a user looks up reconcile by its identifier, its name, author, description, tags, and repository details should be unchanged from the previous release.",
+        "Given the community catalog, when a user browses other extension, preset, or bundle entries, none of them should change as a result of this update."
+      ]
+    },
+    "significance": "low",
+    "confidence": "medium",
+    "difficulty": "easy"
+  }
+}

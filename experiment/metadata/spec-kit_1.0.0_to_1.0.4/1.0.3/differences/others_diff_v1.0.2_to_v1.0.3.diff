@@ -1,0 +1,510 @@
+diff --git a/.github/ISSUE_TEMPLATE/agent_request.yml b/.github/ISSUE_TEMPLATE/agent_request.yml
+index 785f919..377cc92 100644
+--- a/.github/ISSUE_TEMPLATE/agent_request.yml
++++ b/.github/ISSUE_TEMPLATE/agent_request.yml
+@@ -8,7 +8,7 @@ body:
+       value: |
+         Thanks for requesting a new agent! Before submitting, please check if the agent is already supported.
+ 
+-        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Factory Droid, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed
++        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Docker Agent, Factory Droid, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed
+ 
+   - type: input
+     id: agent-name
+
+diff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml
+index 03fa6c1..f5b701a 100644
+--- a/.github/ISSUE_TEMPLATE/bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/bug_report.yml
+@@ -73,6 +73,7 @@ body:
+         - Command Code
+         - Cursor
+         - Devin for Terminal
++        - Docker Agent
+         - Factory Droid
+         - Firebender
+         - Forge
+
+diff --git a/.github/ISSUE_TEMPLATE/feature_request.yml b/.github/ISSUE_TEMPLATE/feature_request.yml
+index 4613c8e..e4abc5c 100644
+--- a/.github/ISSUE_TEMPLATE/feature_request.yml
++++ b/.github/ISSUE_TEMPLATE/feature_request.yml
+@@ -67,6 +67,7 @@ body:
+         - Command Code
+         - Cursor
+         - Devin for Terminal
++        - Docker Agent
+         - Factory Droid
+         - Firebender
+         - Forge
+
+diff --git a/.github/workflows/codeql.yml b/.github/workflows/codeql.yml
+index 8940117..2cc1232 100644
+--- a/.github/workflows/codeql.yml
++++ b/.github/workflows/codeql.yml
+@@ -22,11 +22,11 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd # v4
++        uses: github/codeql-action/init@db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28 # v4
+         with:
+           languages: ${{ matrix.language }}
+ 
+       - name: Perform CodeQL Analysis
+-        uses: github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd # v4
++        uses: github/codeql-action/analyze@db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28 # v4
+         with:
+           category: "/language:${{ matrix.language }}"
+
+diff --git a/.github/workflows/publish-pypi.yml b/.github/workflows/publish-pypi.yml
+index f0fb828..028565b 100644
+--- a/.github/workflows/publish-pypi.yml
++++ b/.github/workflows/publish-pypi.yml
+@@ -19,8 +19,9 @@ jobs:
+       actions: write
+     steps:
+       - name: Verify tag format
++        env:
++          TAG: ${{ inputs.tag }}
+         run: |
+-          TAG="${{ inputs.tag }}"
+           if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+             echo "Error: '$TAG' is not a valid release tag (expected vX.Y.Z)"
+             exit 1
+@@ -40,9 +41,10 @@ jobs:
+           python-version: "3.13"
+ 
+       - name: Verify tag matches package version
++        env:
++          TAG: ${{ inputs.tag }}
+         run: |
+-          TAG_VERSION="${{ inputs.tag }}"
+-          TAG_VERSION="${TAG_VERSION#v}"
++          TAG_VERSION="${TAG#v}"
+           PROJECT_VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+           if [[ "$TAG_VERSION" != "$PROJECT_VERSION" ]]; then
+             echo "Error: Tag version ($TAG_VERSION) does not match pyproject.toml version ($PROJECT_VERSION)"
+
+diff --git a/AGENTS.md b/AGENTS.md
+index b697533..0a6fd11 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -41,6 +41,8 @@ src/specify_cli/integrations/
+ │   └── __init__.py
+ ├── copilot/               # Example: IntegrationBase subclass (custom setup)
+ │   └── __init__.py
++├── docker_agent/          # Example: Docker Agent SkillsIntegration subclass
++│   └── __init__.py
+ └── ...                    # One subpackage per supported agent
+ ```
+ 
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d3e0fa5..3948a9f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,31 @@
+ 
+ <!-- insert new changelog below this comment -->
+ 
++## [1.0.3] - 2026-09-01
++
++### Changed
++
++- fix(workflows): reject malformed step config on remove (#4095)
++- fix(workflows): reject malformed workflow config on remove (#4096)
++- fix(events): skip unreadable extension manifests (#4089)
++- docs(extensions): fix private catalog FAQ command (#4373)
++- [extension] Add Vurnix Honest Gate extension to community catalog (#4388)
++- fix(presets): fail closed on unreadable provenance (#4092)
++- docs: explain how Spec Kit dogfoods itself (#4381)
++- add --require-spec to check-prerequisites (#4367)
++- fix(ci): harden PyPI release tag handling (#4386)
++- fix(github-http): reject malformed explicit URL ports (#4372)
++- fix: scaffold extension config when installing via bundler (#4285)
++- fix: reject unknown setup-plan arguments (#4371)
++- feat(docker-agent): add Docker Agent integration (#4302)
++- fix(workflows): reject a condition that is spliced into text, not evaluated (#4292)
++- fix(bundler): pass explicit workflow_add options from bundle install (#4284)
++- test(bundle): join across wrap points in the build output-path assertion (#4280)
++- chore(deps): bump the codeql-action group with 2 updates (#4357)
++- [extension] Update Spec Kit Figma extension to v3.1.1 (#4377)
++- fix(presets): reject falsy non-mapping catalog roots (#4088)
++- chore: release 1.0.2, begin 1.0.3.dev0 development (#4379)
++
+ ## [1.0.2] - 2026-08-31
+ 
+ ### Changed
+
+diff --git a/README.md b/README.md
+index b9b3243..a4e7fda 100644
+--- a/README.md
++++ b/README.md
+@@ -44,6 +44,7 @@
+ - [🧩 Making Spec Kit Your Own: Extensions & Presets](#-making-spec-kit-your-own-extensions--presets)
+ - [📦 Bundles: Role-Based Setups](#-bundles-role-based-setups)
+ - [📚 Core Philosophy](#-core-philosophy)
++- [🪞 Does Spec Kit Use Spec Kit?](#-does-spec-kit-use-spec-kit)
+ - [🌟 Development Phases](#-development-phases)
+ - [🎯 Experimental Goals](#-experimental-goals)
+ - [🔧 Prerequisites](#-prerequisites)
+@@ -401,6 +402,26 @@ Spec-Driven Development is a structured process that emphasizes:
+ - **Multi-step refinement** rather than one-shot code generation from prompts
+ - **Heavy reliance** on advanced AI model capabilities for specification interpretation
+ 
++## 🪞 Does Spec Kit Use Spec Kit?
++
++Yes — we dogfood Spec Kit while developing Spec Kit, especially for substantial
++features and changes to the development workflow. Contributors are asked to test
++relevant changes through the Spec-Driven Development commands. The
++[feature assessment workflow](./.github/workflows/feature-assess.md) is currently
++the automated dogfooding path: its setup uses the CLI from the current checkout
++to initialize Copilot and install the `assess` extension, after which Copilot
++follows the generated assessment skills against feature requests. The other
++agentic workflows currently operate independently of the Specify CLI.
++
++This does not mean every change goes through the full workflow. Small fixes can
++use the normal issue, pull request, review, and test process. Dogfooding
++scaffolding and artifacts under `.github/agents/`, `.github/prompts/`,
++`.github/copilot-instructions.md`, `.grok/`, `.specify/`, and `specs/` are
++intentionally gitignored. The automated assessment workflow is ephemeral and
++neither commits nor pushes its generated Copilot skills, so its output does not
++enter repository history. See the [contributor development
++workflow](./CONTRIBUTING.md#development-workflow) for the validation expectations.
++
+ ## 🌟 Development Phases
+ 
+ | Phase                                    | Focus                    | Key Activities                                                                                                                                                     |
+
+diff --git a/extensions/EXTENSION-PUBLISHING-GUIDE.md b/extensions/EXTENSION-PUBLISHING-GUIDE.md
+index f0eff54..0cbe93a 100644
+--- a/extensions/EXTENSION-PUBLISHING-GUIDE.md
++++ b/extensions/EXTENSION-PUBLISHING-GUIDE.md
+@@ -274,8 +274,7 @@ When releasing a new version:
+ A: The main catalog is for public extensions only. For private extensions:
+ 
+ - Host your own catalog.json file
+-- Users add your catalog: `specify extension add-catalog https://your-domain.com/catalog.json`
+-- Not yet implemented - coming in Phase 4
++- In a Spec Kit project, users add your catalog: `specify extension catalog add https://your-domain.com/catalog.json --name private-catalog`
+ 
+ ### Q: How long does review take?
+ 
+
+diff --git a/extensions/catalog.community.json b/extensions/catalog.community.json
+index 6ea476a..6044a2e 100644
+--- a/extensions/catalog.community.json
++++ b/extensions/catalog.community.json
+@@ -1,6 +1,6 @@
+ {
+   "schema_version": "1.0",
+-  "updated_at": "2026-08-31T00:00:00Z",
++  "updated_at": "2026-09-01T00:00:00Z",
+   "catalog_url": "https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json",
+   "extensions": {
+     "adrkit": {
+@@ -1783,10 +1783,10 @@
+     "figma": {
+       "name": "Spec Kit Figma",
+       "id": "figma",
+-      "description": "Agent-agnostic SpecKit extension that grounds spec, plan & task generation in Figma design context — REST + optional MCP, single/mono/multi-repo, macOS/Linux/Windows.",
++      "description": "Grounds SpecKit spec/plan/tasks in Figma design context via REST or MCP, on macOS/Linux/Windows.",
+       "author": "Fyloss",
+-      "version": "1.6.0",
+-      "download_url": "https://github.com/Fyloss/spec-kit-figma/archive/refs/tags/v1.6.0.zip",
++      "version": "3.1.1",
++      "download_url": "https://github.com/Fyloss/spec-kit-figma/archive/refs/tags/v3.1.1.zip",
+       "repository": "https://github.com/Fyloss/spec-kit-figma",
+       "homepage": "https://github.com/Fyloss/spec-kit-figma",
+       "documentation": "https://github.com/Fyloss/spec-kit-figma/blob/main/docs/INSTALL.md",
+@@ -1795,7 +1795,7 @@
+       "category": "integration",
+       "effect": "read-write",
+       "requires": {
+-        "speckit_version": ">=0.1.0",
++        "speckit_version": ">=0.11.2",
+         "tools": [
+           {
+             "name": "git",
+@@ -1820,8 +1820,8 @@
+         ]
+       },
+       "provides": {
+-        "commands": 5,
+-        "hooks": 6
++        "commands": 7,
++        "hooks": 11
+       },
+       "tags": [
+         "figma",
+@@ -1834,7 +1834,7 @@
+       "downloads": 0,
+       "stars": 0,
+       "created_at": "2026-07-08T00:00:00Z",
+-      "updated_at": "2026-07-08T00:00:00Z"
++      "updated_at": "2026-08-31T00:00:00Z"
+     },
+     "figma-starter": {
+       "name": "Figma Starter",
+@@ -5796,6 +5796,45 @@
+       "created_at": "2026-04-20T00:00:00Z",
+       "updated_at": "2026-04-22T21:10:00Z"
+     },
++    "vurnix": {
++      "name": "Vurnix Honest Gate",
++      "id": "vurnix",
++      "description": "Deterministic three-state honest gate for AI-written code: compile + phantom-import + honest test count, executed as code — not agent self-review. PASS/BLOCK/UNPROVEN by exit code.",
++      "author": "shiersa",
++      "version": "0.1.1",
++      "download_url": "https://github.com/shiersa/vurnix-spec-kit/releases/download/v0.1.1/vurnix-0.1.1.zip",
++      "repository": "https://github.com/shiersa/vurnix-spec-kit",
++      "homepage": "https://vurnix.dev",
++      "documentation": "https://github.com/shiersa/vurnix-spec-kit#readme",
++      "changelog": "",
++      "license": "MIT",
++      "category": "process",
++      "effect": "read-only",
++      "requires": {
++        "speckit_version": ">=0.16.2",
++        "tools": [
++          { "name": "python3", "version": ">=3.10", "required": true },
++          { "name": "vurnix", "version": ">=0.3.0", "required": true },
++          { "name": "bash", "required": true }
++        ]
++      },
++      "provides": {
++        "commands": 1,
++        "hooks": 1
++      },
++      "tags": [
++        "deterministic",
++        "honest-gate",
++        "test-integrity",
++        "quality",
++        "fail-closed"
++      ],
++      "verified": false,
++      "downloads": 0,
++      "stars": 0,
++      "created_at": "2026-09-01T00:00:00Z",
++      "updated_at": "2026-09-01T00:00:00Z"
++    },
+     "whatif": {
+       "name": "What-if Analysis",
+       "id": "whatif",
+
+diff --git a/integrations/catalog.json b/integrations/catalog.json
+index f3f7a7f..a3f4e7c 100644
+--- a/integrations/catalog.json
++++ b/integrations/catalog.json
+@@ -1,6 +1,6 @@
+ {
+   "schema_version": "1.0",
+-  "updated_at": "2026-07-27T00:00:00Z",
++  "updated_at": "2026-08-26T00:00:00Z",
+   "catalog_url": "https://raw.githubusercontent.com/github/spec-kit/main/integrations/catalog.json",
+   "integrations": {
+     "alquimia": {
+@@ -102,6 +102,15 @@
+       "repository": "https://github.com/github/spec-kit",
+       "tags": ["cli", "skills"]
+     },
++    "docker-agent": {
++      "id": "docker-agent",
++      "name": "Docker Agent",
++      "version": "1.0.0",
++      "description": "Docker Agent skills-based integration",
++      "author": "spec-kit-core",
++      "repository": "https://github.com/github/spec-kit",
++      "tags": ["cli", "skills", "docker"]
++    },
+     "qwen": {
+       "id": "qwen",
+       "name": "Qwen Code",
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 134f685..52eed45 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,6 +1,6 @@
+ [project]
+ name = "specify-cli"
+-version = "1.0.2"
++version = "1.0.3"
+ description = "Specify CLI, part of GitHub Spec Kit. A tool to bootstrap your projects for Spec-Driven Development (SDD)."
+ readme = "README.md"
+ requires-python = ">=3.11"
+
+diff --git a/scripts/bash/check-prerequisites.sh b/scripts/bash/check-prerequisites.sh
+index c21edc4..7d6dba1 100644
+--- a/scripts/bash/check-prerequisites.sh
++++ b/scripts/bash/check-prerequisites.sh
+@@ -9,6 +9,7 @@
+ #
+ # OPTIONS:
+ #   --json              Output in JSON format
++#   --require-spec      Require spec.md to exist (for analysis phase)
+ #   --require-tasks     Require tasks.md to exist (for implementation phase)
+ #   --include-tasks     Include tasks.md in AVAILABLE_DOCS list
+ #   --paths-only        Only output path variables (no validation)
+@@ -24,6 +25,7 @@ set -e
+ 
+ # Parse command line arguments
+ JSON_MODE=false
++REQUIRE_SPEC=false
+ REQUIRE_TASKS=false
+ INCLUDE_TASKS=false
+ PATHS_ONLY=false
+@@ -34,6 +36,9 @@ while [[ $# -gt 0 ]]; do
+         --json)
+             JSON_MODE=true
+             ;;
++        --require-spec)
++            REQUIRE_SPEC=true
++            ;;
+         --require-tasks)
+             REQUIRE_TASKS=true
+             ;;
+@@ -59,6 +64,7 @@ Consolidated prerequisite checking for Spec-Driven Development workflow.
+ 
+ OPTIONS:
+   --json              Output in JSON format
++  --require-spec      Require spec.md to exist (for analysis phase)
+   --require-tasks     Require tasks.md to exist (for implementation phase)
+   --include-tasks     Include tasks.md in AVAILABLE_DOCS list
+   --paths-only        Only output path variables (no prerequisite validation)
+@@ -142,6 +148,13 @@ if [[ ! -f "$IMPL_PLAN" ]]; then
+     exit 1
+ fi
+ 
++# Check for spec.md if required
++if $REQUIRE_SPEC && [[ ! -f "$FEATURE_SPEC" ]]; then
++    echo "ERROR: spec.md not found in $FEATURE_DIR" >&2
++    echo "Run $(format_speckit_command specify "$REPO_ROOT") first to create the feature specification." >&2
++    exit 1
++fi
++
+ # Check for tasks.md if required
+ if $REQUIRE_TASKS && [[ ! -f "$TASKS" ]]; then
+     echo "ERROR: tasks.md not found in $FEATURE_DIR" >&2
+
+diff --git a/scripts/bash/setup-plan.sh b/scripts/bash/setup-plan.sh
+index 03eaf71..f3edb3d 100644
+--- a/scripts/bash/setup-plan.sh
++++ b/scripts/bash/setup-plan.sh
+@@ -4,7 +4,6 @@ set -e
+ 
+ # Parse command line arguments
+ JSON_MODE=false
+-ARGS=()
+ 
+ for arg in "$@"; do
+     case "$arg" in
+@@ -18,7 +17,8 @@ for arg in "$@"; do
+             exit 0
+             ;;
+         *)
+-            ARGS+=("$arg")
++            echo "ERROR: Unknown option '$arg'" >&2
++            exit 1
+             ;;
+     esac
+ done
+
+diff --git a/scripts/powershell/check-prerequisites.ps1 b/scripts/powershell/check-prerequisites.ps1
+index 27c87d6..0e9434d 100644
+--- a/scripts/powershell/check-prerequisites.ps1
++++ b/scripts/powershell/check-prerequisites.ps1
+@@ -9,6 +9,7 @@
+ #
+ # OPTIONS:
+ #   -Json               Output in JSON format
++#   -RequireSpec        Require spec.md to exist (for analysis phase)
+ #   -RequireTasks       Require tasks.md to exist (for implementation phase)
+ #   -IncludeTasks       Include tasks.md in AVAILABLE_DOCS list
+ #   -PathsOnly          Only output path variables (no validation)
+@@ -18,6 +19,7 @@
+ [CmdletBinding()]
+ param(
+     [switch]$Json,
++    [switch]$RequireSpec,
+     [switch]$RequireTasks,
+     [switch]$IncludeTasks,
+     [switch]$PathsOnly,
+@@ -36,6 +38,7 @@ Consolidated prerequisite checking for Spec-Driven Development workflow.
+ 
+ OPTIONS:
+   -Json               Output in JSON format
++  -RequireSpec        Require spec.md to exist (for analysis phase)
+   -RequireTasks       Require tasks.md to exist (for implementation phase)
+   -IncludeTasks       Include tasks.md in AVAILABLE_DOCS list
+   -PathsOnly          Only output path variables (no prerequisite validation)
+@@ -105,6 +108,14 @@ if (-not (Test-Path $paths.IMPL_PLAN -PathType Leaf)) {
+     exit 1
+ }
+ 
++# Check for spec.md if required
++if ($RequireSpec -and -not (Test-Path $paths.FEATURE_SPEC -PathType Leaf)) {
++    [Console]::Error.WriteLine("ERROR: spec.md not found in $($paths.FEATURE_DIR)")
++    $specifyCommand = Format-SpecKitCommand -CommandName 'specify' -RepoRoot $paths.REPO_ROOT
++    [Console]::Error.WriteLine("Run $specifyCommand first to create the feature specification.")
++    exit 1
++}
++
+ # Check for tasks.md if required
+ if ($RequireTasks -and -not (Test-Path $paths.TASKS -PathType Leaf)) {
+     [Console]::Error.WriteLine("ERROR: tasks.md not found in $($paths.FEATURE_DIR)")
+
+diff --git a/scripts/powershell/setup-plan.ps1 b/scripts/powershell/setup-plan.ps1
+index 52f615a..300582d 100644
+--- a/scripts/powershell/setup-plan.ps1
++++ b/scripts/powershell/setup-plan.ps1
+@@ -20,6 +20,11 @@ if ($Help) {
+     exit 0
+ }
+ 
++if ($RemainingArgs.Count -gt 0) {
++    [Console]::Error.WriteLine("ERROR: Unknown option '$($RemainingArgs[0])'")
++    exit 1
++}
++
+ # Load common functions
+ . "$PSScriptRoot/common.ps1"
+ 
+
+diff --git a/templates/commands/analyze.md b/templates/commands/analyze.md
+index 2cd83bd..2e13af5 100644
+--- a/templates/commands/analyze.md
++++ b/templates/commands/analyze.md
+@@ -1,9 +1,9 @@
+ ---
+ description: Perform a non-destructive cross-artifact consistency and quality analysis across spec.md, plan.md, and tasks.md after task generation.
+ scripts:
+-  sh: scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks
+-  ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks
+-  py: scripts/python/check_prerequisites.py --json --require-tasks --include-tasks
++  sh: scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks
++  ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireSpec -RequireTasks -IncludeTasks
++  py: scripts/python/check_prerequisites.py --json --require-spec --require-tasks --include-tasks
+ ---
+ 
+ ## User Input
+
+diff --git a/templates/commands/converge.md b/templates/commands/converge.md
+index eadb96e..a177c31 100644
+--- a/templates/commands/converge.md
++++ b/templates/commands/converge.md
+@@ -1,9 +1,9 @@
+ ---
+ description: Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it.
+ scripts:
+-  sh: scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks
+-  ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks
+-  py: scripts/python/check_prerequisites.py --json --require-tasks --include-tasks
++  sh: scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks
++  ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireSpec -RequireTasks -IncludeTasks
++  py: scripts/python/check_prerequisites.py --json --require-spec --require-tasks --include-tasks
+ ---
+ 
+ ## User Input

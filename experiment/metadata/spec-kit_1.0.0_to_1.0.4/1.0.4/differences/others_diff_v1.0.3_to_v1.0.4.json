@@ -1,0 +1,203 @@
+{
+  "old_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.3",
+  "new_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.4",
+  "extracted_at": "2026-12-14T10:59:48.594707",
+  "diff_file": "/Users/s/SWE-Chain/metadata/spec-kit_1.0.0_to_1.0.4/1.0.4/differences/others_diff_v1.0.3_to_v1.0.4.diff",
+  "diff_content": "diff --git a/.github/ISSUE_TEMPLATE/agent_request.yml b/.github/ISSUE_TEMPLATE/agent_request.yml\nindex 377cc92..344b1c9 100644\n--- a/.github/ISSUE_TEMPLATE/agent_request.yml\n+++ b/.github/ISSUE_TEMPLATE/agent_request.yml\n@@ -8,7 +8,7 @@ body:\n       value: |\n         Thanks for requesting a new agent! Before submitting, please check if the agent is already supported.\n \n-        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Docker Agent, Factory Droid, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed\n+        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Docker Agent, Factory Droid, DeepSeek Harness, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed\n \n   - type: input\n     id: agent-name\n\ndiff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml\nindex f5b701a..a89e441 100644\n--- a/.github/ISSUE_TEMPLATE/bug_report.yml\n+++ b/.github/ISSUE_TEMPLATE/bug_report.yml\n@@ -75,6 +75,7 @@ body:\n         - Devin for Terminal\n         - Docker Agent\n         - Factory Droid\n+        - DeepSeek Harness\n         - Firebender\n         - Forge\n         - Gemini CLI\n\ndiff --git a/.github/ISSUE_TEMPLATE/feature_request.yml b/.github/ISSUE_TEMPLATE/feature_request.yml\nindex e4abc5c..f80040e 100644\n--- a/.github/ISSUE_TEMPLATE/feature_request.yml\n+++ b/.github/ISSUE_TEMPLATE/feature_request.yml\n@@ -69,6 +69,7 @@ body:\n         - Devin for Terminal\n         - Docker Agent\n         - Factory Droid\n+        - DeepSeek Harness\n         - Firebender\n         - Forge\n         - Gemini CLI\n\ndiff --git a/AGENTS.md b/AGENTS.md\nindex 0a6fd11..17ef40d 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -506,7 +506,7 @@ Disclosure is **continuous**, not a one-time event. A single AI-disclosure parag\n ### Opening pull requests\n \n - Before opening a pull request, check whether the account that will file it already has three open pull requests in this repository.\n-- If so, alert the user that additional submissions may receive lower review priority and ask for explicit permission to proceed. Do not assume consent.\n+- If so, alert the user that additional submissions may receive lower review priority and ask for explicit permission to proceed. Do not assume consent. If the user is unavailable to provide that permission, including during autonomous or non-interactive operation, do not open the pull request. Preserve the work on a branch and report that confirmation is required.\n \n ### Commits\n \n\ndiff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 3948a9f..bfa0e2e 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,6 +2,31 @@\n \n <!-- insert new changelog below this comment -->\n \n+## [1.0.4] - 2026-09-02\n+\n+### Changed\n+\n+- fix(scripts): stop wrap composition looping on a token in core content (#4396)\n+- [extension] Update Charter extension to v0.6.1 (#4409)\n+- fix(workflows): keep non-ASCII text readable in written overlay files (#4148)\n+- fix(workflows): report overlay operation keys in declaration order (#4146)\n+- fix: skip corrupted state.json in list_runs() instead of aborting (#3904)\n+- fix(rovodev): guard non-string prompt names when merging prompts.yml (#4145)\n+- fix: narrow bare except Exception in preset command reconciliation (#3842)\n+- fix(workflows): refuse a filter mixed with a comparison operator instead of silently mis-binding it (#3894)\n+- fix: escape Rich markup in workflow error output (#3837)\n+- fix: add JSON error handling to auth config loader (#3836)\n+- fix: use missing_ok=True in extension ZIP cleanup (#3870)\n+- feat(presets): let a preset declare a required extension (#4250)\n+- fix(bundler): reject unsupported catalog payload versions (#4090)\n+- fix(extensions): install bundled extension updates from the local package (#4351)\n+- docs: clarify autonomous PR handling (#4392)\n+- fix(workflows): reject malformed step config on add (#4087)\n+- fix(powershell): stop create-new-feature crashing on a non-Latin description (#4138)\n+- fix(bundler): treat an explicit-null records field as missing, not \"None\" (#4136)\n+- Add DeepSeek Harness (DSH) integration (#4336)\n+- chore: release 1.0.3, begin 1.0.4.dev0 development (#4391)\n+\n ## [1.0.3] - 2026-09-01\n \n ### Changed\n\ndiff --git a/extensions/catalog.community.json b/extensions/catalog.community.json\nindex 6044a2e..0f918c1 100644\n--- a/extensions/catalog.community.json\n+++ b/extensions/catalog.community.json\n@@ -1,6 +1,6 @@\n {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-09-01T00:00:00Z\",\n+  \"updated_at\": \"2026-09-02T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json\",\n   \"extensions\": {\n     \"adrkit\": {\n@@ -1039,13 +1039,13 @@\n     \"charter\": {\n       \"name\": \"Charter\",\n       \"id\": \"charter\",\n-      \"description\": \"Compose modular project constitutions from shared fragment registries. Centralize governance rules, select per-project fragments, track upstream changes, and keep multi-project setups consistent.\",\n+      \"description\": \"Compose project constitutions from shared fragment registries\",\n       \"author\": \"Fyloss\",\n-      \"version\": \"0.5.1\",\n-      \"download_url\": \"https://github.com/Fyloss/spec-kit-charter/archive/refs/tags/v0.5.1.zip\",\n+      \"version\": \"0.6.1\",\n+      \"download_url\": \"https://github.com/Fyloss/spec-kit-charter/archive/refs/tags/v0.6.1.zip\",\n       \"repository\": \"https://github.com/Fyloss/spec-kit-charter\",\n       \"homepage\": \"https://github.com/Fyloss/spec-kit-charter\",\n-      \"documentation\": \"https://github.com/Fyloss/spec-kit-charter/tree/master/docs\",\n+      \"documentation\": \"https://github.com/Fyloss/spec-kit-charter/blob/master/README.md\",\n       \"changelog\": \"https://github.com/Fyloss/spec-kit-charter/blob/master/CHANGELOG.md\",\n       \"license\": \"MIT\",\n       \"category\": \"process\",\n@@ -1066,15 +1066,15 @@\n       \"tags\": [\n         \"constitution\",\n         \"governance\",\n-        \"modular\",\n-        \"fragments\",\n-        \"registry\"\n+        \"multi-repo\",\n+        \"composition\",\n+        \"fragments\"\n       ],\n       \"verified\": false,\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-07-06T00:00:00Z\",\n-      \"updated_at\": \"2026-08-04T00:00:00Z\"\n+      \"updated_at\": \"2026-09-02T00:00:00Z\"\n     },\n     \"ci-guard\": {\n       \"name\": \"CI Guard\",\n\ndiff --git a/integrations/catalog.json b/integrations/catalog.json\nindex a3f4e7c..d4dbb16 100644\n--- a/integrations/catalog.json\n+++ b/integrations/catalog.json\n@@ -1,6 +1,6 @@\n {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-26T00:00:00Z\",\n+  \"updated_at\": \"2026-08-31T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/integrations/catalog.json\",\n   \"integrations\": {\n     \"alquimia\": {\n@@ -66,6 +66,15 @@\n       \"repository\": \"https://github.com/github/spec-kit\",\n       \"tags\": [\"cli\", \"skills\", \"factory\"]\n     },\n+    \"dsh\": {\n+      \"id\": \"dsh\",\n+      \"name\": \"DeepSeek Harness\",\n+      \"version\": \"1.0.0\",\n+      \"description\": \"DeepSeek Harness (DSH) CLI skills-based integration\",\n+      \"author\": \"spec-kit-core\",\n+      \"repository\": \"https://github.com/github/spec-kit\",\n+      \"tags\": [\"cli\", \"skills\"]\n+    },\n     \"amp\": {\n       \"id\": \"amp\",\n       \"name\": \"Amp\",\n\ndiff --git a/presets/PUBLISHING.md b/presets/PUBLISHING.md\nindex f71c1f4..ece79bf 100644\n--- a/presets/PUBLISHING.md\n+++ b/presets/PUBLISHING.md\n@@ -68,6 +68,8 @@ preset:\n \n requires:\n   speckit_version: \">=0.1.0\"      # Required spec-kit version\n+  extensions:                      # Optional: extensions this preset needs\n+    - \"companion-extension\"\n \n provides:\n   templates:\n@@ -93,6 +95,41 @@ tags:                              # 2-5 relevant tags\n - ✅ Command names use dot notation (e.g. `speckit.specify`)\n - ✅ Tags are lowercase and descriptive\n \n+#### Declaring extension dependencies\n+\n+If your preset overrides commands that call into an extension, declare it in\n+`requires.extensions`. Without the extension the preset still installs and the\n+overrides fall through to the core workflow, so nothing errors — the feature\n+just silently does less than the user expects. Declaring the dependency makes\n+`specify preset add` say so, and spell out how to resolve it.\n+\n+Use a bare id, or a mapping when you need a version constraint or an optional\n+dependency:\n+\n+```yaml\n+requires:\n+  speckit_version: \">=0.9.0\"\n+  extensions:\n+    - \"companion-extension\"              # required, any version\n+    - id: \"other-extension\"\n+      version: \">=1.2.0,<2\"              # optional PEP 440 specifier\n+      required: false                    # optional, defaults to true\n+```\n+\n+`version` accepts any PEP 440 specifier, not just a lower bound — upper bounds\n+(`<2`), exact pins (`==1.2.0`), and exclusions (`!=1.3.0`) all work.\n+\n+Notes:\n+\n+- The field is optional. A preset that declares nothing behaves exactly as before.\n+- A dependency that is missing, stale, disabled, or version-unsatisfied produces a **warning, not a failure** — the install still succeeds.\n+- A disabled extension counts as unmet, and so does one whose registry entry survives after its files were removed. Resolution skips both, so the preset is just as inert as if the extension were absent.\n+- The warning names an exact command for the missing, stale, and disabled cases. For a version mismatch it states the constraint to satisfy rather than naming a command, because `specify extension update` only moves forward to the catalog release and cannot satisfy an upper bound, a pin, or a downgrade.\n+- A recorded version that cannot be parsed is treated as uncomparable rather than as a mismatch, so an extension whose registry version reads `unknown` is not reported as failing a constraint it was never evaluated against.\n+- An extension present on disk but absent from the registry counts as satisfied. Resolution admits unregistered directories, so the preset works and warning about it would be a false alarm — though with no recorded version, a `version` constraint cannot be checked against it.\n+- `required: false` documents an enhancing-but-optional extension and is never warned about.\n+- Declare it in `preset.yml`, not only in your catalog entry. The catalog is not consulted for `--dev` and `--from <url>` installs, so the manifest is the only copy present on every install path.\n+\n ### 3. Test Locally\n \n ```bash\n\ndiff --git a/pyproject.toml b/pyproject.toml\nindex 52eed45..9adede0 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -1,6 +1,6 @@\n [project]\n name = \"specify-cli\"\n-version = \"1.0.3\"\n+version = \"1.0.4\"\n description = \"Specify CLI, part of GitHub Spec Kit. A tool to bootstrap your projects for Spec-Driven Development (SDD).\"\n readme = \"README.md\"\n requires-python = \">=3.11\"\n\ndiff --git a/scripts/bash/common.sh b/scripts/bash/common.sh\nindex 33f90b8..9efcfad 100644\n--- a/scripts/bash/common.sh\n+++ b/scripts/bash/common.sh\n@@ -902,12 +902,20 @@ except Exception as exc:\n                     *'{CORE_TEMPLATE}'*) ;;\n                     *) echo \"Error: wrap strategy missing {CORE_TEMPLATE} placeholder\" >&2; return 2 ;;\n                 esac\n-                while [[ \"$layer_content\" == *'{CORE_TEMPLATE}'* ]]; do\n-                    local before=\"${layer_content%%\\{CORE_TEMPLATE\\}*}\"\n-                    local after=\"${layer_content#*\\{CORE_TEMPLATE\\}}\"\n-                    layer_content=\"${before}${content}${after}\"\n+                # Consume the wrapper left to right instead of rewriting it in\n+                # place. Rewriting re-scanned the string just modified, so base\n+                # content holding a literal {CORE_TEMPLATE} reintroduced the\n+                # token every pass and the loop never terminated. Advancing over\n+                # ``rest`` bounds the work by the tokens in the original wrapper\n+                # and leaves inserted content untouched, matching the single-pass\n+                # semantics of .Replace()/.replace() in the PowerShell and Python\n+                # ports.\n+                local wrapped=\"\" rest=\"$layer_content\"\n+                while [[ \"$rest\" == *'{CORE_TEMPLATE}'* ]]; do\n+                    wrapped=\"${wrapped}${rest%%\\{CORE_TEMPLATE\\}*}${content}\"\n+                    rest=\"${rest#*\\{CORE_TEMPLATE\\}}\"\n                 done\n-                content=\"$layer_content\"\n+                content=\"${wrapped}${rest}\"\n                 ;;\n             *) echo \"Error: unknown strategy '$strat'\" >&2; return 2 ;;\n         esac\n\ndiff --git a/scripts/powershell/create-new-feature.ps1 b/scripts/powershell/create-new-feature.ps1\nindex e7a68c4..216cca5 100644\n--- a/scripts/powershell/create-new-feature.ps1\n+++ b/scripts/powershell/create-new-feature.ps1\n@@ -162,7 +162,14 @@ function Get-BranchName {\n     } else {\n         # Fallback to original logic if no meaningful words found\n         $result = ConvertTo-CleanBranchName -Name $Description\n-        $fallbackWords = ($result -split '-') | Where-Object { $_ } | Select-Object -First 3\n+        # @() keeps this an array. ConvertTo-CleanBranchName blanks every\n+        # non-[a-z0-9] character, so a description written in a non-Latin script\n+        # (or made only of punctuation) leaves nothing for the pipeline to\n+        # emit -- it yields $null, and [string]::Join on $null throws\n+        # ArgumentNullException. With $ErrorActionPreference = 'Stop' that is\n+        # terminating, so the script died with a .NET stack trace and exit 1\n+        # where the bash and Python twins both return an empty suffix.\n+        $fallbackWords = @(($result -split '-') | Where-Object { $_ } | Select-Object -First 3)\n         return [string]::Join('-', $fallbackWords)\n     }\n }\n",
+  "structured_diff": {
+    ".github/ISSUE_TEMPLATE/agent_request.yml": {
+      "hunks": [
+        {
+          "hunk": "@@ -8,7 +8,7 @@",
+          "snippet": " body:\n       value: |\n         Thanks for requesting a new agent! Before submitting, please check if the agent is already supported.\n \n-        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Docker Agent, Factory Droid, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed\n+        **Currently supported agents**: Alquimia AI, Amp, Antigravity, Auggie CLI, Claude Code, Cline, CodeBuddy, Codex CLI, Command Code, Cursor, Devin for Terminal, Docker Agent, Factory Droid, DeepSeek Harness, Firebender, Forge, Gemini CLI, GitHub Copilot, Goose, Grok Build, Hermes Agent, IBM Bob, Junie, Kilo Code, Kimi Code, Kiro CLI, Lingma, Mistral Vibe, Oh My Pi, opencode, Pi Coding Agent, Qoder CLI, Qwen Code, RovoDev ACLI, SHAI, Tabnine CLI, Trae, ZCode, Zed\n \n   - type: input\n     id: agent-name\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": ".github/ISSUE_TEMPLATE/agent_request.yml::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.yml": {
+      "hunks": [
+        {
+          "hunk": "@@ -75,6 +75,7 @@",
+          "snippet": " body:\n         - Devin for Terminal\n         - Docker Agent\n         - Factory Droid\n+        - DeepSeek Harness\n         - Firebender\n         - Forge\n         - Gemini CLI\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": ".github/ISSUE_TEMPLATE/bug_report.yml::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.yml": {
+      "hunks": [
+        {
+          "hunk": "@@ -69,6 +69,7 @@",
+          "snippet": " body:\n         - Devin for Terminal\n         - Docker Agent\n         - Factory Droid\n+        - DeepSeek Harness\n         - Firebender\n         - Forge\n         - Gemini CLI\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": ".github/ISSUE_TEMPLATE/feature_request.yml::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "AGENTS.md": {
+      "hunks": [
+        {
+          "hunk": "@@ -506,7 +506,7 @@",
+          "snippet": " Disclosure is **continuous**, not a one-time event. A single AI-disclosure parag\n ### Opening pull requests\n \n - Before opening a pull request, check whether the account that will file it already has three open pull requests in this repository.\n-- If so, alert the user that additional submissions may receive lower review priority and ask for explicit permission to proceed. Do not assume consent.\n+- If so, alert the user that additional submissions may receive lower review priority and ask for explicit permission to proceed. Do not assume consent. If the user is unavailable to provide that permission, including during autonomous or non-interactive operation, do not open the pull request. Preserve the work on a branch and report that confirmation is required.\n \n ### Commits\n \n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "AGENTS.md::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "CHANGELOG.md": {
+      "hunks": [
+        {
+          "hunk": "@@ -2,6 +2,31 @@",
+          "snippet": " \n <!-- insert new changelog below this comment -->\n \n+## [1.0.4] - 2026-09-02\n+\n+### Changed\n+\n+- fix(scripts): stop wrap composition looping on a token in core content (#4396)\n+- [extension] Update Charter extension to v0.6.1 (#4409)\n+- fix(workflows): keep non-ASCII text readable in written overlay files (#4148)\n+- fix(workflows): report overlay operation keys in declaration order (#4146)\n+- fix: skip corrupted state.json in list_runs() instead of aborting (#3904)\n+- fix(rovodev): guard non-string prompt names when merging prompts.yml (#4145)\n+- fix: narrow bare except Exception in preset command reconciliation (#3842)\n+- fix(workflows): refuse a filter mixed with a comparison operator instead of silently mis-binding it (#3894)\n+- fix: escape Rich markup in workflow error output (#3837)\n+- fix: add JSON error handling to auth config loader (#3836)\n+- fix: use missing_ok=True in extension ZIP cleanup (#3870)\n+- feat(presets): let a preset declare a required extension (#4250)\n+- fix(bundler): reject unsupported catalog payload versions (#4090)\n+- fix(extensions): install bundled extension updates from the local package (#4351)\n+- docs: clarify autonomous PR handling (#4392)\n+- fix(workflows): reject malformed step config on add (#4087)\n+- fix(powershell): stop create-new-feature crashing on a non-Latin description (#4138)\n+- fix(bundler): treat an explicit-null records field as missing, not \"None\" (#4136)\n+- Add DeepSeek Harness (DSH) integration (#4336)\n+- chore: release 1.0.3, begin 1.0.4.dev0 development (#4391)\n+\n ## [1.0.3] - 2026-09-01\n \n ### Changed\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "CHANGELOG.md::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "extensions/catalog.community.json": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-09-01T00:00:00Z\",\n+  \"updated_at\": \"2026-09-02T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json\",\n   \"extensions\": {\n     \"adrkit\": {",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -1039,13 +1039,13 @@",
+          "snippet": "     \"charter\": {\n       \"name\": \"Charter\",\n       \"id\": \"charter\",\n-      \"description\": \"Compose modular project constitutions from shared fragment registries. Centralize governance rules, select per-project fragments, track upstream changes, and keep multi-project setups consistent.\",\n+      \"description\": \"Compose project constitutions from shared fragment registries\",\n       \"author\": \"Fyloss\",\n-      \"version\": \"0.5.1\",\n-      \"download_url\": \"https://github.com/Fyloss/spec-kit-charter/archive/refs/tags/v0.5.1.zip\",\n+      \"version\": \"0.6.1\",\n+      \"download_url\": \"https://github.com/Fyloss/spec-kit-charter/archive/refs/tags/v0.6.1.zip\",\n       \"repository\": \"https://github.com/Fyloss/spec-kit-charter\",\n       \"homepage\": \"https://github.com/Fyloss/spec-kit-charter\",\n-      \"documentation\": \"https://github.com/Fyloss/spec-kit-charter/tree/master/docs\",\n+      \"documentation\": \"https://github.com/Fyloss/spec-kit-charter/blob/master/README.md\",\n       \"changelog\": \"https://github.com/Fyloss/spec-kit-charter/blob/master/CHANGELOG.md\",\n       \"license\": \"MIT\",\n       \"category\": \"process\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -1066,15 +1066,15 @@",
+          "snippet": "       \"tags\": [\n         \"constitution\",\n         \"governance\",\n-        \"modular\",\n-        \"fragments\",\n-        \"registry\"\n+        \"multi-repo\",\n+        \"composition\",\n+        \"fragments\"\n       ],\n       \"verified\": false,\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-07-06T00:00:00Z\",\n-      \"updated_at\": \"2026-08-04T00:00:00Z\"\n+      \"updated_at\": \"2026-09-02T00:00:00Z\"\n     },\n     \"ci-guard\": {\n       \"name\": \"CI Guard\",\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "integrations/catalog.json": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-26T00:00:00Z\",\n+  \"updated_at\": \"2026-08-31T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/integrations/catalog.json\",\n   \"integrations\": {\n     \"alquimia\": {",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "integrations/catalog.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -66,6 +66,15 @@",
+          "snippet": "       \"repository\": \"https://github.com/github/spec-kit\",\n       \"tags\": [\"cli\", \"skills\", \"factory\"]\n     },\n+    \"dsh\": {\n+      \"id\": \"dsh\",\n+      \"name\": \"DeepSeek Harness\",\n+      \"version\": \"1.0.0\",\n+      \"description\": \"DeepSeek Harness (DSH) CLI skills-based integration\",\n+      \"author\": \"spec-kit-core\",\n+      \"repository\": \"https://github.com/github/spec-kit\",\n+      \"tags\": [\"cli\", \"skills\"]\n+    },\n     \"amp\": {\n       \"id\": \"amp\",\n       \"name\": \"Amp\",\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "integrations/catalog.json::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "presets/PUBLISHING.md": {
+      "hunks": [
+        {
+          "hunk": "@@ -68,6 +68,8 @@",
+          "snippet": " preset:\n \n requires:\n   speckit_version: \">=0.1.0\"      # Required spec-kit version\n+  extensions:                      # Optional: extensions this preset needs\n+    - \"companion-extension\"\n \n provides:\n   templates:",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/PUBLISHING.md::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -93,6 +95,41 @@",
+          "snippet": " tags:                              # 2-5 relevant tags\n - ✅ Command names use dot notation (e.g. `speckit.specify`)\n - ✅ Tags are lowercase and descriptive\n \n+#### Declaring extension dependencies\n+\n+If your preset overrides commands that call into an extension, declare it in\n+`requires.extensions`. Without the extension the preset still installs and the\n+overrides fall through to the core workflow, so nothing errors — the feature\n+just silently does less than the user expects. Declaring the dependency makes\n+`specify preset add` say so, and spell out how to resolve it.\n+\n+Use a bare id, or a mapping when you need a version constraint or an optional\n+dependency:\n+\n+```yaml\n+requires:\n+  speckit_version: \">=0.9.0\"\n+  extensions:\n+    - \"companion-extension\"              # required, any version\n+    - id: \"other-extension\"\n+      version: \">=1.2.0,<2\"              # optional PEP 440 specifier\n+      required: false                    # optional, defaults to true\n+```\n+\n+`version` accepts any PEP 440 specifier, not just a lower bound — upper bounds\n+(`<2`), exact pins (`==1.2.0`), and exclusions (`!=1.3.0`) all work.\n+\n+Notes:\n+\n+- The field is optional. A preset that declares nothing behaves exactly as before.\n+- A dependency that is missing, stale, disabled, or version-unsatisfied produces a **warning, not a failure** — the install still succeeds.\n+- A disabled extension counts as unmet, and so does one whose registry entry survives after its files were removed. Resolution skips both, so the preset is just as inert as if the extension were absent.\n+- The warning names an exact command for the missing, stale, and disabled cases. For a version mismatch it states the constraint to satisfy rather than naming a command, because `specify extension update` only moves forward to the catalog release and cannot satisfy an upper bound, a pin, or a downgrade.\n+- A recorded version that cannot be parsed is treated as uncomparable rather than as a mismatch, so an extension whose registry version reads `unknown` is not reported as failing a constraint it was never evaluated against.\n+- An extension present on disk but absent from the registry counts as satisfied. Resolution admits unregistered directories, so the preset works and warning about it would be a false alarm — though with no recorded version, a `version` constraint cannot be checked against it.\n+- `required: false` documents an enhancing-but-optional extension and is never warned about.\n+- Declare it in `preset.yml`, not only in your catalog entry. The catalog is not consulted for `--dev` and `--from <url>` installs, so the manifest is the only copy present on every install path.\n+\n ### 3. Test Locally\n \n ```bash\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/PUBLISHING.md::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "pyproject.toml": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " [project]\n name = \"specify-cli\"\n-version = \"1.0.3\"\n+version = \"1.0.4\"\n description = \"Specify CLI, part of GitHub Spec Kit. A tool to bootstrap your projects for Spec-Driven Development (SDD).\"\n readme = \"README.md\"\n requires-python = \">=3.11\"\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "pyproject.toml::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "scripts/bash/common.sh": {
+      "hunks": [
+        {
+          "hunk": "@@ -902,12 +902,20 @@",
+          "snippet": " except Exception as exc:\n                     *'{CORE_TEMPLATE}'*) ;;\n                     *) echo \"Error: wrap strategy missing {CORE_TEMPLATE} placeholder\" >&2; return 2 ;;\n                 esac\n-                while [[ \"$layer_content\" == *'{CORE_TEMPLATE}'* ]]; do\n-                    local before=\"${layer_content%%\\{CORE_TEMPLATE\\}*}\"\n-                    local after=\"${layer_content#*\\{CORE_TEMPLATE\\}}\"\n-                    layer_content=\"${before}${content}${after}\"\n+                # Consume the wrapper left to right instead of rewriting it in\n+                # place. Rewriting re-scanned the string just modified, so base\n+                # content holding a literal {CORE_TEMPLATE} reintroduced the\n+                # token every pass and the loop never terminated. Advancing over\n+                # ``rest`` bounds the work by the tokens in the original wrapper\n+                # and leaves inserted content untouched, matching the single-pass\n+                # semantics of .Replace()/.replace() in the PowerShell and Python\n+                # ports.\n+                local wrapped=\"\" rest=\"$layer_content\"\n+                while [[ \"$rest\" == *'{CORE_TEMPLATE}'* ]]; do\n+                    wrapped=\"${wrapped}${rest%%\\{CORE_TEMPLATE\\}*}${content}\"\n+                    rest=\"${rest#*\\{CORE_TEMPLATE\\}}\"\n                 done\n-                content=\"$layer_content\"\n+                content=\"${wrapped}${rest}\"\n                 ;;\n             *) echo \"Error: unknown strategy '$strat'\" >&2; return 2 ;;\n         esac\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "scripts/bash/common.sh::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "scripts/powershell/create-new-feature.ps1": {
+      "hunks": [
+        {
+          "hunk": "@@ -162,7 +162,14 @@",
+          "snippet": " function Get-BranchName {\n     } else {\n         # Fallback to original logic if no meaningful words found\n         $result = ConvertTo-CleanBranchName -Name $Description\n-        $fallbackWords = ($result -split '-') | Where-Object { $_ } | Select-Object -First 3\n+        # @() keeps this an array. ConvertTo-CleanBranchName blanks every\n+        # non-[a-z0-9] character, so a description written in a non-Latin script\n+        # (or made only of punctuation) leaves nothing for the pipeline to\n+        # emit -- it yields $null, and [string]::Join on $null throws\n+        # ArgumentNullException. With $ErrorActionPreference = 'Stop' that is\n+        # terminating, so the script died with a .NET stack trace and exit 1\n+        # where the bash and Python twins both return an empty suffix.\n+        $fallbackWords = @(($result -split '-') | Where-Object { $_ } | Select-Object -First 3)\n         return [string]::Join('-', $fallbackWords)\n     }\n }",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "scripts/powershell/create-new-feature.ps1::<file>"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "task_1": [
+    {
+      "diff_header": "diff --git a/tests/test_resolve_template_python_parity.py b/tests/test_resolve_template_python_parity.py",
+      "old_path": "a/tests/test_resolve_template_python_parity.py",
+      "new_path": "b/tests/test_resolve_template_python_parity.py",
+      "hunks": [
+        "@@ -91,6 +91,40 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/tests/parity_helpers.py b/tests/parity_helpers.py",
+      "old_path": "a/tests/parity_helpers.py",
+      "new_path": "b/tests/parity_helpers.py",
+      "hunks": [
+        "@@ -83,8 +83,17 @@",
+        "@@ -92,6 +101,7 @@"
+      ]
+    }
+  ],
+  "task_2": [],
+  "task_3": [
+    {
+      "diff_header": "diff --git a/tests/workflows/test_overlay_commands.py b/tests/workflows/test_overlay_commands.py",
+      "old_path": "a/tests/workflows/test_overlay_commands.py",
+      "new_path": "b/tests/workflows/test_overlay_commands.py",
+      "hunks": [
+        "@@ -220,6 +220,115 @@"
+      ]
+    }
+  ],
+  "task_4": [
+    {
+      "diff_header": "diff --git a/tests/workflows/test_overlay_schema.py b/tests/workflows/test_overlay_schema.py",
+      "old_path": "a/tests/workflows/test_overlay_schema.py",
+      "new_path": "b/tests/workflows/test_overlay_schema.py",
+      "hunks": [
+        "@@ -124,6 +124,57 @@"
+      ]
+    }
+  ],
+  "task_5": [
+    {
+      "diff_header": "diff --git a/tests/test_workflows.py b/tests/test_workflows.py",
+      "old_path": "a/tests/test_workflows.py",
+      "new_path": "b/tests/test_workflows.py",
+      "hunks": [
+        "@@ -7714,6 +7782,71 @@"
+      ]
+    }
+  ],
+  "task_6": [
+    {
+      "diff_header": "diff --git a/tests/integrations/test_integration_rovodev.py b/tests/integrations/test_integration_rovodev.py",
+      "old_path": "a/tests/integrations/test_integration_rovodev.py",
+      "new_path": "b/tests/integrations/test_integration_rovodev.py",
+      "hunks": [
+        "@@ -155,6 +155,45 @@"
+      ]
+    }
+  ],
+  "task_7": [],
+  "task_8": [
+    {
+      "diff_header": "diff --git a/tests/test_workflows.py b/tests/test_workflows.py",
+      "old_path": "a/tests/test_workflows.py",
+      "new_path": "b/tests/test_workflows.py",
+      "hunks": [
+        "@@ -711,6 +711,74 @@"
+      ]
+    }
+  ],
+  "task_9": [],
+  "task_10": [
+    {
+      "diff_header": "diff --git a/tests/test_authentication.py b/tests/test_authentication.py",
+      "old_path": "a/tests/test_authentication.py",
+      "new_path": "b/tests/test_authentication.py",
+      "hunks": [
+        "@@ -205,7 +205,7 @@"
+      ]
+    }
+  ],
+  "task_11": [],
+  "task_12": [
+    {
+      "diff_header": "diff --git a/tests/test_presets.py b/tests/test_presets.py",
+      "old_path": "a/tests/test_presets.py",
+      "new_path": "b/tests/test_presets.py",
+      "hunks": [
+        "@@ -40,6 +40,8 @@",
+        "@@ -538,6 +540,67 @@",
+        "@@ -1126,6 +1189,534 @@"
+      ]
+    }
+  ],
+  "task_13": [
+    {
+      "diff_header": "diff --git a/tests/contract/test_catalog_schema.py b/tests/contract/test_catalog_schema.py",
+      "old_path": "a/tests/contract/test_catalog_schema.py",
+      "new_path": "b/tests/contract/test_catalog_schema.py",
+      "hunks": [
+        "@@ -309,6 +309,23 @@"
+      ]
+    }
+  ],
+  "task_14": [
+    {
+      "diff_header": "diff --git a/tests/test_extensions.py b/tests/test_extensions.py",
+      "old_path": "a/tests/test_extensions.py",
+      "new_path": "b/tests/test_extensions.py",
+      "hunks": [
+        "@@ -9190,6 +9190,212 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/tests/test_extension_content_staleness.py b/tests/test_extension_content_staleness.py",
+      "old_path": "/dev/null",
+      "new_path": "b/tests/test_extension_content_staleness.py",
+      "hunks": [
+        "@@ -0,0 +1,134 @@"
+      ]
+    }
+  ],
+  "task_15": [],
+  "task_16": [
+    {
+      "diff_header": "diff --git a/tests/test_workflows.py b/tests/test_workflows.py",
+      "old_path": "a/tests/test_workflows.py",
+      "new_path": "b/tests/test_workflows.py",
+      "hunks": [
+        "@@ -9102,6 +9235,23 @@"
+      ]
+    }
+  ],
+  "task_17": [
+    {
+      "diff_header": "diff --git a/tests/test_create_new_feature_python_parity.py b/tests/test_create_new_feature_python_parity.py",
+      "old_path": "a/tests/test_create_new_feature_python_parity.py",
+      "new_path": "b/tests/test_create_new_feature_python_parity.py",
+      "hunks": [
+        "@@ -1065,3 +1065,56 @@"
+      ]
+    }
+  ],
+  "task_18": [
+    {
+      "diff_header": "diff --git a/tests/unit/test_bundler_records.py b/tests/unit/test_bundler_records.py",
+      "old_path": "a/tests/unit/test_bundler_records.py",
+      "new_path": "b/tests/unit/test_bundler_records.py",
+      "hunks": [
+        "@@ -209,3 +209,73 @@"
+      ]
+    }
+  ],
+  "task_19": [
+    {
+      "diff_header": "diff --git a/tests/integrations/test_integration_dsh.py b/tests/integrations/test_integration_dsh.py",
+      "old_path": "/dev/null",
+      "new_path": "b/tests/integrations/test_integration_dsh.py",
+      "hunks": [
+        "@@ -0,0 +1,314 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/tests/test_agent_config_consistency.py b/tests/test_agent_config_consistency.py",
+      "old_path": "a/tests/test_agent_config_consistency.py",
+      "new_path": "b/tests/test_agent_config_consistency.py",
+      "hunks": [
+        "@@ -26,6 +26,7 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/tests/integrations/test_registry.py b/tests/integrations/test_registry.py",
+      "old_path": "a/tests/integrations/test_registry.py",
+      "new_path": "b/tests/integrations/test_registry.py",
+      "hunks": [
+        "@@ -28,7 +28,7 @@"
+      ]
+    }
+  ],
+  "task_20": [],
+  "doc": [],
+  "others": []
+}

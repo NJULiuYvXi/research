@@ -1,0 +1,755 @@
+{
+  "task_20": {
+    "task_id": "task_20",
+    "title": "Move version baseline from 1.0.3 release to 1.0.4 development",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The 1.0.3 release was cut and development of the next line, 1.0.4.dev0, was started. The release note records only this version bump, and the code diff is empty, so no functional, API, or behavioral change is evidenced. The only user-visible effect is the version identifier.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure the library's version identifier moves past the released 1.0.3 to the 1.0.4 development line without changing observable library behavior.",
+      "expectation": {
+        "grounded": "After the update, the library's version identifier should report 1.0.4.dev0, the development version that follows the 1.0.3 release. Neither the release note nor the code diff evidences any new or modified public API, return value, raised error, or warning.",
+        "conceptual": "After the update, the library should identify itself as the in-development version that comes right after 1.0.3. Nothing a user relies on should behave differently."
+      },
+      "constraints": {
+        "grounded": "No change to existing public functions, classes, return values, or error behavior. The version identifier should use the pre-release development form 1.0.4.dev0 and must not be presented as a final 1.0.4 release.",
+        "conceptual": "Users should see no behavior change beyond the version label. The version should be clearly marked as a development build rather than a final release."
+      },
+      "behavior": [
+        "The release note records the 1.0.3 release and the start of 1.0.4.dev0 development.",
+        "The code diff is empty, so no runtime code paths, public API signatures, or defaults change.",
+        "The only observable difference is the version identifier moving to 1.0.4.dev0."
+      ],
+      "acceptance_criteria": [
+        "When the library's version is read after the update, it should report 1.0.4.dev0.",
+        "When the version is compared against 1.0.3, it should be treated as a later version.",
+        "When existing library functions are called after the update, they should behave exactly as they did in 1.0.3."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_11": {
+    "task_id": "task_11",
+    "title": "Tolerate missing extension archive during ZIP cleanup",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Cleaning up the downloaded extension ZIP after an extension is installed or updated no longer fails when the archive is already gone. Previously, if the archive disappeared before cleanup ran, the operation could report a spurious error even though the install or update itself succeeded. The release note references PR #3870.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that installing or updating an extension does not fail or report a cleanup error when the downloaded ZIP archive is already missing by the time cleanup runs, including when it disappears just before cleanup. Ensure that other cleanup failures keep their current handling.",
+      "expectation": {
+        "grounded": "`extension_add` and `extension_update` should treat an already-absent downloaded extension archive as a successfully cleaned-up archive. When the archive is absent, `extension_add` should complete without raising a file-not-found error, and `extension_update` should record no cleanup error. Removing a present archive should behave as before.",
+        "conceptual": "Installing or updating an extension should finish its downloaded-archive cleanup without error when the archive is already missing, including when it vanishes just before cleanup runs. Removing an archive that is still present should work as it does today, and other cleanup problems should keep their current handling."
+      },
+      "constraints": {
+        "grounded": "Removing a present archive must still delete it. In `extension_add`, any OSError other than a missing archive during cleanup still propagates. In `extension_update`, a non-missing OSError during cleanup is still captured into `zip_cleanup_error` and must not replace an install error, abort the update, or roll back an already committed update. No other install or update behavior changes.",
+        "conceptual": "Only the missing-archive case is newly tolerated. Other cleanup failures keep their current handling, and during updates they must still not roll back a committed update or replace an earlier install error."
+      },
+      "behavior": [
+        "Deleting the downloaded archive after extension install treats an already-absent archive as a successful cleanup, including when it was removed right before cleanup ran.",
+        "When the archive is absent at install cleanup, no file-not-found error is raised and the install completes.",
+        "When deletion fails at install cleanup for a reason other than the archive being absent, the error still propagates as before.",
+        "Deleting the downloaded archive after extension update applies the same missing-tolerant behavior, so an absent archive produces no cleanup error and the update completes normally.",
+        "When update cleanup fails for a reason other than the archive being absent, the failure is still recorded as a cleanup error rather than raised, and it does not roll back a committed update or replace an install error.",
+        "When the archive is present, both install and update still remove it as part of the operation."
+      ],
+      "acceptance_criteria": [
+        "Given a successful extension install with the downloaded archive still present, when the install finishes, then the archive is removed and the install reports success.",
+        "Given the downloaded archive has already been removed when install cleanup runs, when the install finishes, then no file-not-found error is raised and the install completes.",
+        "Given another process removes the downloaded archive just before install cleanup runs, when the install finishes, then the install does not fail because of the missing file.",
+        "Given an extension update where the downloaded archive is already gone at cleanup, when the update finishes, then it reports success and no cleanup error is recorded.",
+        "Given an extension update where deleting the archive fails for a reason other than the archive being absent, when the update finishes, then the update stays committed and the cleanup failure is recorded rather than raised.",
+        "Given an extension install where deleting the archive fails for a reason other than the archive being absent, when cleanup runs, then the error still propagates to the user as it does today."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_16": {
+    "task_id": "task_16",
+    "title": "Reject non-mapping step catalog config on add",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Version 1.0.4 tightens how the step catalog loads its configuration when a catalog is added. Previously, a configuration whose parsed value was a falsy non-mapping (such as an empty list, false, 0, or an empty string) was silently replaced with an empty configuration, so malformed config could slip through the add step unnoticed. Now only an empty or null configuration is treated as empty, and any other non-mapping value is rejected with a validation error. Missing files, valid mapping configurations, and the existing error handling for unreadable or malformed YAML are unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that adding a step catalog rejects an existing catalog configuration whose content is a non-mapping value that evaluates as falsy, instead of silently replacing it with an empty configuration. Ensure that empty or null configuration content and a missing configuration file keep working as they do today.",
+      "expectation": {
+        "grounded": "During the configuration loading that StepCatalog performs when a catalog is added, a parsed YAML value of null (an empty document) is treated as a mapping with no catalogs. Any other parsed value that is not a mapping, including falsy values such as an empty list, boolean false, integer 0, or an empty string, causes StepValidationError to be raised. Malformed YAML, OS read errors, and decoding errors continue to raise StepValidationError. A missing configuration file continues to yield the default empty catalog list without error.",
+        "conceptual": "When someone adds a step catalog and the existing catalog configuration holds a value that is not a settings mapping but would look empty (for example an empty list, false, zero, or an empty string), the system should stop with a clear validation error instead of quietly treating the configuration as empty. A truly empty or null configuration, or no configuration at all, should keep behaving as an empty set of catalogs."
+      },
+      "constraints": {
+        "grounded": "Only the null (empty document) case may be normalized to an empty mapping; every other non-mapping parsed value, whether falsy or truthy, must raise StepValidationError. Parse, OS read, and decoding failures keep their current StepValidationError behavior. Valid mapping configurations keep their existing semantics, and a missing file keeps producing the default empty catalog list.",
+        "conceptual": "Existing valid configurations keep working. Empty configuration content and a missing configuration file still behave as an empty set of catalogs. Unreadable or syntactically broken configuration keeps producing the same kind of validation error. The change only tightens acceptance of non-mapping content that was previously accepted by accident."
+      },
+      "behavior": [
+        "Null or empty configuration content is treated as a configuration with no catalogs, as before.",
+        "A falsy non-mapping parsed value (empty list, boolean false, integer 0, empty string) raises StepValidationError during configuration loading when adding a catalog; previously it was replaced with an empty mapping and accepted.",
+        "A truthy non-mapping parsed value (for example a non-empty list or a non-empty string) continues to raise StepValidationError.",
+        "Malformed YAML, OS read errors, and UnicodeDecodeError continue to raise StepValidationError with the unreadable-or-malformed handling.",
+        "A missing configuration file yields the default empty catalog list without raising an error.",
+        "A valid mapping-shaped configuration loads with the same results as before."
+      ],
+      "acceptance_criteria": [
+        "When the existing configuration parses to an empty list and a user adds a step catalog, it should raise StepValidationError and the catalog should not be added.",
+        "When the existing configuration parses to false, 0, or an empty string and a user adds a step catalog, it should raise StepValidationError.",
+        "When the existing configuration is empty or contains only a null value, adding a step catalog should succeed and treat the configuration as having no catalogs.",
+        "When no configuration file exists, adding a step catalog should succeed starting from an empty catalog list.",
+        "When the existing configuration is a valid mapping, adding a step catalog should behave as it did before this change.",
+        "When the existing configuration is malformed YAML or cannot be read or decoded, adding a step catalog should raise StepValidationError as before.",
+        "When the existing configuration is a non-empty list or another truthy non-mapping value, adding a step catalog should raise StepValidationError as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_5": {
+    "task_id": "task_5",
+    "title": "Skip corrupted run state in list_runs()",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Listing workflow runs no longer fails as a whole when one run's saved state file is corrupted. Previously a single corrupted state.json caused list_runs() to abort; now that run is skipped and the remaining readable runs are still listed (release PR #3904).",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that listing workflow runs still succeeds when one run's saved state.json is corrupted. Today a single corrupted state.json aborts the entire run listing, so the user cannot see any runs, including healthy ones. Listing should skip the corrupted run and return the runs that can be read.",
+      "expectation": {
+        "grounded": "list_runs() should return every run whose state.json can be read when one or more other run state.json files are corrupted, instead of raising an error and aborting. Corrupted run entries are excluded from the returned result, and readable runs are returned as they were before.",
+        "conceptual": "Requesting the list of workflow runs should still return all runs that are readable, even if some saved run records are damaged. Damaged records are left out of the list rather than causing the request to fail, and the rest of the list is unaffected."
+      },
+      "constraints": {
+        "grounded": "Runs with a valid state.json must be returned with the same content as before this change. The change applies only to how corrupted state.json entries are handled during list_runs(); it must not alter output for healthy runs and must not introduce new failures for the caller because of corrupted state files.",
+        "conceptual": "Healthy runs must appear in the list exactly as they did before. The only difference should be that damaged run records no longer stop the listing; listing must not begin failing for new reasons."
+      },
+      "behavior": [
+        "When a run's state.json is corrupted, list_runs() no longer raises and aborts the whole listing.",
+        "list_runs() continues past the corrupted run and includes all other readable runs in its result.",
+        "A run with a corrupted state.json is omitted from the list returned by list_runs().",
+        "If every run's state.json is corrupted, list_runs() returns an empty list instead of raising.",
+        "Runs with valid state.json files produce the same list entries as before this change."
+      ],
+      "acceptance_criteria": [
+        "Given a project with one corrupted run state file and one valid run, when list_runs() is called, then the valid run is returned and no error is raised.",
+        "Given several runs where only one state.json is corrupted, when list_runs() is called, then every other run is returned and the corrupted run is absent from the result.",
+        "Given only corrupted run state files exist, when list_runs() is called, then an empty list is returned and no error is raised.",
+        "Given only valid run state files exist, when list_runs() is called, then the result matches the output produced before this change."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "medium",
+    "difficulty": "easy"
+  },
+  "task_8": {
+    "task_id": "task_8",
+    "title": "Reject filters mixed with comparison operators in expressions",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Workflow expressions that place a filter on the right-hand operand of a comparison or boolean operator were evaluated in the wrong order. The filter was applied to the boolean result of the operator instead of to the operand, so the expression silently returned a value computed against the unfiltered operand. The evaluator now refuses these ambiguous expressions with an error and asks the author to filter the operand in its own expression. A leading unary not followed by a filter is refused in the same way.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a workflow expression which mixes a filter with a comparison, a membership test, an and/or connective, or a leading not is reported as ambiguous instead of silently returning a result computed against the unfiltered operand. Ensure that filters applied to plain operands keep evaluating as before.",
+      "expectation": {
+        "grounded": "Expression evaluation raises ValueError when a pipe-style filter follows an expression whose top-level part contains a comparison operator (==, !=, <, <=, >, >=), a membership operator (in, not in), a boolean connective (and, or), or begins with a unary not followed by a space. The error identifies ambiguous filter precedence, names the filter and the leading expression, and advises filtering the operand in its own expression. Previously such expressions returned a value computed against the unfiltered operand with no signal.",
+        "conceptual": "When a filter is attached to one side of a comparison, membership test, and/or expression, or to an expression beginning with not, the evaluator stops with a clear error saying the filter precedence is ambiguous. It does not return a true or false value that reflects the unfiltered operand. The error tells the author to apply the filter to the operand in a separate expression. Expressions without this ambiguity produce the same results as before."
+      },
+      "constraints": {
+        "grounded": "Expressions without a pipe are unaffected, including plain comparisons and unary not without a filter. Filters applied to a plain operand with no top-level operator, and chains of several filters, continue to evaluate left to right as before. Only top-level operators count; operators nested inside grouping are not considered. The existing refusal for a filter placed before a comparison operator remains in effect, and both cases are refused the same way.",
+        "conceptual": "Expressions that do not mix a filter with an operator behave exactly as before. Refusal happens only for genuinely ambiguous cases. Filters on plain values and chains of filters still apply in order. Operators without a filter still evaluate normally. The existing refusal for a filter placed before an operator stays as it is."
+      },
+      "behavior": [
+        "When a pipe filter follows an expression whose top-level part contains a comparison operator, the evaluator raises ValueError instead of returning a boolean.",
+        "When a pipe filter follows an expression containing a top-level membership operator or and/or connective, the evaluator raises ValueError in the same way.",
+        "When a pipe filter follows an expression beginning with a unary not, the evaluator raises ValueError, even when no and/or precedes the not.",
+        "The refusal message identifies ambiguous filter precedence, names the filter and the leading expression, and recommends filtering the operand in its own expression.",
+        "Previously, the filter was applied to the boolean result and the comparison was computed against the unfiltered operand without any signal; that silent result no longer occurs.",
+        "A filter applied to a plain operand with no top-level operator is evaluated as before.",
+        "Expressions with an operator but no pipe, including unary not, are evaluated as before."
+      ],
+      "acceptance_criteria": [
+        "Given a template where a filter is attached to the right-hand operand of a comparison, when it is evaluated, then a ValueError is raised rather than a boolean being returned.",
+        "Given a template where a membership test, an and connective, or an or connective appears to the left of a filter, when it is evaluated, then a ValueError is raised.",
+        "Given a template beginning with not followed by a filter, when it is evaluated, then a ValueError is raised.",
+        "Given a refused expression, when the error is inspected, then it indicates ambiguous filter precedence and suggests filtering the operand in its own expression.",
+        "Given a template that applies a filter to a plain operand with no comparison, membership test, boolean connective, or leading not, when it is evaluated, then the filtered value is returned as before.",
+        "Given a template with a comparison or a unary not and no pipe, when it is evaluated, then the boolean result is returned as before.",
+        "Given a template with a filter followed by a comparison, when it is evaluated, then it is still refused as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "medium"
+  },
+  "task_12": {
+    "task_id": "task_12",
+    "title": "Declare extension dependencies in preset manifests",
+    "type": "FEATURE",
+    "runtime_impact": true,
+    "description": "Presets can now declare which extensions their command overrides rely on, optionally with a version range, through an optional extensions list under the manifest requires section. Malformed declarations are rejected when the manifest is validated. After a preset installs, any unmet dependency is reported as a warning that names the extension, explains the reason, and suggests a remedy, but the install itself still succeeds. Previously a preset whose overrides depended on a missing extension quietly did less than the user expected, with no indication of why.",
+    "synthesized_requirement": {
+      "problem_statement": "Preset authors have no way to state which extensions a preset depends on, so a preset whose command overrides need an extension that is missing, disabled, broken, or at an unsuitable version installs silently and falls back to the core workflow. Ensure that a preset can declare extension dependencies with optional version constraints, that malformed declarations are rejected during manifest validation, and that installing a preset reports each unmet dependency as a warning with a suggested remedy without failing the installation.",
+      "expectation": {
+        "grounded": "Manifest validation accepts an optional extensions list under the requires section. Each entry is either a bare extension id string or a mapping with an id, an optional version (a PEP 440 specifier string), and an optional required boolean that defaults to true. Malformed entries raise PresetValidationError. PresetManifest.requires_extensions returns normalized dictionaries with id, version (None when unconstrained), and required, and returns an empty list when nothing is declared. PresetManager.find_unmet_extension_dependencies(manifest) returns one dictionary per unmet dependency with id, version, installed (None when absent or unusable), and reason, one of missing, corrupt, stale, disabled, or version. preset_add runs this check after a successful install on the --dev, --from, and catalog paths and prints warnings without changing the command's success outcome.",
+        "conceptual": "Preset authors can state which extensions their preset relies on, optionally with a version range, and can mark any entry as optional. Installing a preset whose declared extensions are unavailable still completes, but the user sees a clear warning for each unmet dependency that explains the problem and what to do about it. Presets that declare no dependencies install and behave exactly as they did before."
+      },
+      "constraints": {
+        "grounded": "Presets without a requires extensions entry must validate and install unchanged and produce no dependency output. Unmet dependencies never abort, roll back, or change the outcome of an installation. Entries with required set to false are never reported. The dependency check is read-only, performs no network access, and does not raise when the extension registry is unreadable. A registry version that cannot be parsed is never reported as a version mismatch. An extension directory that exists on disk without a registry entry is treated as satisfied and is not version-checked when the registry is readable.",
+        "conceptual": "Presets that declare no dependencies behave exactly as before. An unmet dependency never blocks or fails an installation. Optional dependencies produce no output. Checking dependencies needs no network access and does not modify anything. Unknown or unreadable installed-version data is never reported as a version conflict."
+      },
+      "behavior": [
+        "The requires section of a preset manifest may include an optional extensions list. When the key is absent, the preset declares no extension dependencies.",
+        "Each entry may be a bare extension id string or a mapping with id, optional version, and optional required keys.",
+        "An entry id must be a string containing only lowercase letters, digits, and hyphens, matched against the whole value so that a trailing newline is rejected.",
+        "A version, when present, must be a non-empty string that parses as a valid PEP 440 specifier; otherwise PresetValidationError is raised.",
+        "A required value, when present, must be a boolean. It defaults to true, and an entry with required set to false is skipped by the dependency check.",
+        "A non-list extensions value, an entry that is neither a string nor a mapping, a mapping without an id, or a non-string id each raise PresetValidationError that identifies the offending entry.",
+        "PresetManifest.requires_extensions normalizes entries to dictionaries with id, version (None when unconstrained), and required (default true), and silently skips malformed entries.",
+        "Exact duplicate declarations (same id and version) are reported at most once. Two declarations for the same id with different version constraints are both evaluated.",
+        "An id that is registered but whose registry entry is corrupted yields reason corrupt with installed set to None.",
+        "An id that is not registered yields reason missing, unless an extension directory with that safe id exists and the registry is readable, in which case the dependency is treated as satisfied.",
+        "A registered extension whose directory no longer exists yields reason stale; its installed field holds the recorded version when it is a usable string.",
+        "A registered extension that is disabled yields reason disabled. This is checked before any version constraint, so a disabled extension is never reported as a version mismatch.",
+        "A registered, enabled extension with a version constraint yields reason version only when its recorded version is a string that parses and does not satisfy the constraint. The installed field then holds that recorded version.",
+        "An unreadable registry (OS-level read failure) makes find_unmet_extension_dependencies return an empty list instead of raising.",
+        "After a successful preset install on any path, the CLI prints a dependency notice listing each unmet dependency and its suggested remedy. The install still completes normally.",
+        "Remedies by reason: missing suggests the plain extension add command; corrupt and stale suggest the extension add command with force; disabled suggests the extension enable command; version states that a release of the extension satisfying the specifier is needed and does not promise that updating will resolve it.",
+        "When any unavailable reason (missing, corrupt, stale, disabled) appears, the notice says features relying on that extension do nothing until it is resolved. When a version reason appears, it says the extension is still used and may not behave as the preset expects.",
+        "When a suggested install-by-id command would be refused because the extension is listed only in a discovery-only catalog, the notice says so and points to the archive URL form instead."
+      ],
+      "acceptance_criteria": [
+        "Given a preset manifest whose requires section has no extensions entry, when it is validated and installed, then validation succeeds and no dependency notice is printed.",
+        "Given a manifest whose extensions value is not a list, when it is validated, then PresetValidationError is raised and the message identifies the extensions field.",
+        "Given an extension id containing uppercase letters, spaces, or a trailing newline, when the manifest is validated, then PresetValidationError is raised.",
+        "Given a version value that is an empty string, a non-string, or not a valid PEP 440 specifier, when the manifest is validated, then PresetValidationError is raised.",
+        "Given a bare string entry and a mapping entry with only an id, when requires_extensions is read, then both come back as dictionaries with version None and required true.",
+        "Given a dependency marked required false that is not installed, when find_unmet_extension_dependencies runs, then that dependency is absent from the result.",
+        "Given the same dependency listed twice with identical constraints, when find_unmet_extension_dependencies runs, then it appears once in the result.",
+        "Given an extension that is not registered and has no directory, when find_unmet_extension_dependencies runs, then it is reported with reason missing and installed None.",
+        "Given an extension whose registry entry is corrupted, when find_unmet_extension_dependencies runs, then it is reported with reason corrupt.",
+        "Given a registered extension whose directory has been removed, when find_unmet_extension_dependencies runs, then it is reported with reason stale.",
+        "Given a registered extension that is disabled and whose version does not satisfy the constraint, when find_unmet_extension_dependencies runs, then it is reported with reason disabled and not version.",
+        "Given an enabled registered extension at version 1.0.0 and a constraint requiring 2.0.0 or later, when find_unmet_extension_dependencies runs, then it is reported with reason version and installed 1.0.0.",
+        "Given an enabled registered extension whose recorded version is an unparseable string, when find_unmet_extension_dependencies runs with a constraint, then it is not reported.",
+        "Given an extension directory present on disk with no registry entry and a readable registry, when find_unmet_extension_dependencies runs, then it is not reported.",
+        "Given an unreadable extension registry, when find_unmet_extension_dependencies runs, then it returns an empty list without raising.",
+        "Given a preset with unmet dependencies, when it is installed through the dev, from-URL, or catalog path, then the install completes successfully and the dependency notice lists each unmet dependency with its remedy.",
+        "Given a preset whose only unmet dependency is a version mismatch, when it is installed, then the notice states that the extension is still used and may not behave as the preset expects."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "hard"
+  },
+  "task_18": {
+    "task_id": "task_18",
+    "title": "Treat explicit-null bundle record fields as missing",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Installed-bundle records that contain an explicit null for a field were converted into the text 'None' instead of being treated as absent. Because that text is non-empty, corrupt records passed required-field validation and could register phantom bundles or components named 'None'. Null values are now normalized to empty values using the same rule the bundle manifest already applies, so both sources agree on what a null means.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that when an installed-bundle records file holds a null value for a field, the entry is interpreted as if that field were left out, so corrupt entries are rejected and no bundle or component is recorded under the placeholder name 'None'.",
+      "expectation": {
+        "grounded": "Parsing installed-bundle records into InstalledBundleRecord objects should treat an explicit null for bundle_id, version, installed_at, or a contributed component's kind or id exactly as it treats an omitted key. Required fields left empty by a null should raise BundlerError during parsing, while a null installed_at should yield an empty installed_at value and the record should still load.",
+        "conceptual": "When a records file marks a field as null, the tool should read that field as blank rather than as the word None. Blank required fields such as the bundle name or version should be reported as errors, a blank optional installation timestamp should be accepted, and a blank component kind or id should be rejected rather than registered."
+      },
+      "constraints": {
+        "grounded": "Only explicit-null handling changes. Omitted keys keep their current results, non-null values keep their current behavior, errors for corrupt records remain BundlerError, and the records schema version and records filename remain unchanged. Null normalization must match the bundle manifest's existing treatment of null.",
+        "conceptual": "The fix should only alter how null values are read. Records that omit fields or hold real values should behave as before, the error types for corrupt records stay the same, and the records file format and version do not change."
+      },
+      "behavior": [
+        "A null bundle_id is normalized to an empty identifier and causes the existing BundlerError for a missing bundle identifier during parsing.",
+        "A null version is normalized to empty and fails the same required-field check that an omitted version fails.",
+        "A null installed_at is normalized to an empty string and the record is still accepted.",
+        "A null component kind is normalized to empty and fails the existing BundlerError for an invalid component kind.",
+        "A null component id is normalized to empty and fails the component id requirement, so no component named 'None' is created.",
+        "Null and omitted keys produce identical results for every record and component field.",
+        "Explicit-null normalization matches the bundle manifest's handling of null values, so both sources agree."
+      ],
+      "acceptance_criteria": [
+        "When a records entry has a null bundle_id, loading the records should raise BundlerError instead of producing a bundle named 'None'.",
+        "When a records entry has a null version, loading the records should raise BundlerError, the same way it does when the version is omitted.",
+        "When a records entry has a null installed_at, loading the records should succeed and that record's installed_at should be an empty string.",
+        "When a contributed component has a null kind, loading the records should raise BundlerError reporting an invalid component kind.",
+        "When a contributed component has a null id, loading the records should raise BundlerError and no component with id 'None' should be recorded.",
+        "When a field is omitted entirely, loading the records should produce the same result as when that field is set to null.",
+        "When all fields hold non-null values, loading the records should behave as it did before this change."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_4": {
+    "task_id": "task_4",
+    "title": "Report overlay operation keys in declaration order",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Overlay validation named conflicting shorthand operation keys in an order that could change between runs for the same overlay file, which made error output non-deterministic. Validation now reports these keys in the order the user wrote them within the edit, so error text is stable and matches the file. Accept and reject outcomes are unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that overlay validation errors about shorthand operation keys list those keys in the order the user declared them, and that the same overlay file produces the same error text on every run.",
+      "expectation": {
+        "grounded": "When the overlay schema validator parses an edit that contains more than one shorthand operation key, or that combines a shorthand operation key with an explicit operation field, the error it reports names the offending shorthand keys in the order they appear in that edit's mapping. The ordering must be identical across separate process runs for the same input. Error categories and the accept or reject result stay as before.",
+        "conceptual": "When an overlay edit uses conflicting operation specifications, the validation error lists the conflicting keys in the same order the user wrote them in that edit. Validating the same overlay twice, including in separate program runs, gives the same error text. Whether the overlay is accepted or rejected does not change."
+      },
+      "constraints": {
+        "grounded": "Only the ordering of shorthand key names in error output changes. Validation verdicts, error categories, and the set of keys recognized as shorthand operation keys must stay the same. Ordering must not depend on per-process string-hash randomization. No new validation rules and no newly accepted inputs.",
+        "conceptual": "Validation outcomes and the kinds of errors reported stay the same; only the order in which conflicting keys are named changes. Output must not vary between runs for identical input. Overlay files that were valid before remain valid, and invalid ones remain invalid."
+      },
+      "behavior": [
+        "Shorthand operation keys in an overlay edit are reported in the order they appear in that edit.",
+        "An edit with multiple shorthand operation keys produces an error that names them in declaration order.",
+        "An edit that mixes a shorthand operation key with an explicit operation field produces an error that names the shorthand key or keys in declaration order.",
+        "Repeated validation of the same overlay file yields identical error text across separate runs; previously the order could change between runs.",
+        "Keys that are not shorthand operation keys are not named in these errors.",
+        "Accept or reject decisions for overlay edits are unchanged."
+      ],
+      "acceptance_criteria": [
+        "Given an overlay edit containing two shorthand operation keys written in a specific order, when validation rejects it for having multiple operation keys, then the error names the keys in that written order.",
+        "Given the same two keys written in the reverse order, when validation rejects the edit, then the error names them in the reverse order.",
+        "Given the same overlay file validated in several separate process runs, when errors are reported, then the error text is identical in every run.",
+        "Given an edit that mixes a shorthand operation key with an explicit operation field, when validation rejects it, then the error names the shorthand key or keys in the order the user declared them.",
+        "Given an edit with a single shorthand operation key and no conflicting keys, when it is validated, then it is accepted as before.",
+        "Given an edit containing a non-operation key alongside conflicting shorthand keys, when the error is reported, then the non-operation key is not named."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_13": {
+    "task_id": "task_13",
+    "title": "Reject unsupported catalog schema versions",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Catalog loading previously accepted payloads regardless of their declared schema version, so a catalog written for an incompatible generation could be parsed under wrong assumptions. Catalog loading now reads the declared schema version and fails fast with a bundler error when its major version is not the one this Spec Kit supports. Payloads with no declared version, or with a compatible 1.x version, continue to load as before.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that bundle catalog payloads declaring an unsupported major schema version are rejected with a clear error instead of being parsed under incompatible assumptions. Ensure that catalog payloads with no schema version, or with a compatible 1.x schema version, still load without change.",
+      "expectation": {
+        "grounded": "Calling load_catalog_payload with a JSON object whose schema_version key is present and not null compares only the major component of that value against major version 1. The value is converted to text and surrounding whitespace is ignored; the major component is the text before the first dot. When the major component differs, load_catalog_payload raises BundlerError with a message that includes the trimmed offending version and the supported version 1.0. Values such as 1, 1.0, and 1.9 pass the check, while values such as 2, 2.0, 0.9, and an empty string are rejected. A missing key or a JSON null skips the check and proceeds to the existing bundles validation.",
+        "conceptual": "When a bundle catalog declares a schema version from a different major generation than this Spec Kit release supports, loading it fails immediately with a bundler error that names both the declared version and the version this release understands. Catalogs that declare a compatible major version, or declare no version at all, load as they did before."
+      },
+      "constraints": {
+        "grounded": "Payloads without a schema_version key, or with it set to null, must keep loading exactly as before. Differences confined to the minor part of version 1 must never cause rejection. Non-object payloads must still raise BundlerError, and the version check must not introduce any new exception type. Bundles validation and catalog entry parsing for payloads that pass the version check remain unchanged.",
+        "conceptual": "Catalogs with no version information, or with a version from the supported major generation, must keep loading unchanged. Compatibility depends only on the major version, so minor-version differences are never a reason to reject a catalog. Rejection uses the same error category the loader already uses for invalid catalogs, and no new error kind is introduced."
+      },
+      "behavior": [
+        "A payload that is not a JSON object still raises BundlerError before any version check runs.",
+        "A payload whose schema_version is absent or null skips the version check and proceeds to bundles validation.",
+        "A schema_version whose major component is 1, such as 1, 1.0, 1.9, or a whitespace-padded value like ' 1.2 ', is accepted.",
+        "A schema_version whose major component is not 1, such as 2, 2.0, 0.9, or an empty string, raises BundlerError.",
+        "Non-string schema_version values are converted to text before comparison, so integer 2 is rejected and float 1.0 is accepted.",
+        "The rejection message reports the trimmed offending version and states that version 1.0 is the supported version.",
+        "The version check runs before the bundles object check, so an incompatible version is reported even when bundles is also missing.",
+        "Payloads that previously loaded despite a non-1 major schema version now fail at load time."
+      ],
+      "acceptance_criteria": [
+        "When a catalog payload declares schema_version 2.0, load_catalog_payload should raise BundlerError, and the message should include 2.0 and the supported version 1.0.",
+        "When a catalog payload declares schema_version 1.3, load_catalog_payload should return the parsed bundle mapping as it does today.",
+        "When a catalog payload omits schema_version or sets it to null, load_catalog_payload should not reject it on version grounds and should continue to bundles validation.",
+        "When a catalog payload declares schema_version as the integer 2, load_catalog_payload should raise BundlerError.",
+        "When a catalog payload declares schema_version as an empty string, load_catalog_payload should raise BundlerError.",
+        "When a catalog payload declares schema_version ' 2 ' with surrounding spaces, the error message should show the trimmed value 2.",
+        "When a catalog payload declares an incompatible schema_version and also lacks a bundles object, the error should concern the version rather than the missing bundles object.",
+        "When the payload is not a JSON object, load_catalog_payload should raise BundlerError as it does today."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_14": {
+    "task_id": "task_14",
+    "title": "Install bundled extension updates from the local package",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Updating an extension that ships with spec-kit failed because bundled extensions have no download location, yet the update always tried to download them. The update now takes the copy shipped with the running spec-kit release. If that copy is missing, unreadable, or older than the version the catalog advertises, the update is blocked with a notice to upgrade spec-kit first, so the project is never left behind the catalog while reporting success. Extensions with a download location keep the existing download-based update.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that `specify extension update` can update bundled extensions, which have no download location, without failing at the download step. Ensure that when the copy shipped with spec-kit cannot provide the version the catalog advertises, the user is told to upgrade spec-kit instead of being offered an update that cannot complete or that leaves the installed extension behind the catalog.",
+      "expectation": {
+        "grounded": "For `specify extension update <extension-id>`, when the installed extension's catalog entry is flagged bundled and has no download URL, the new version is taken from the local copy shipped with the running spec-kit release, and the catalog download is never called. The local copy's version is read from its extension manifest and compared with the catalog version using standard version ordering. A local copy is treated as absent when no copy is located for the id, the manifest fails validation, the version string is not a valid version, or reading the files raises an OS error. When the local copy is absent or its version is lower than the catalog version, the extension is excluded from the update selection and a warning is printed instead of an update being offered; no exception is raised for this case. When the local copy is at or above the catalog version, the reported available version is the local copy's version. Installation then runs through the same archive validation, backup, and rollback path used for downloaded updates. When every candidate update is blocked, the command exits with status 0.",
+        "conceptual": "Extensions that ship with spec-kit should be updatable from the copy included in the spec-kit version being run, without any download. If that bundled copy is missing, unreadable, or older than the version the catalog lists, the update should not be offered. Instead, the user should see a clear warning that the newer version requires upgrading spec-kit and then rerunning the update, and the installed extension should stay exactly as it was. A user should never see an update reported as successful while the installed version still trails the catalog. When the bundled copy is usable and at least as new as the catalog version, the update should install it through the same safe process used for downloaded updates."
+      },
+      "constraints": {
+        "grounded": "Extensions without a bundled flag, and bundled extensions that do expose a download URL, must keep the existing download-based update path unchanged. A blocked bundled update must not modify the installed extension files or its recorded installed version. The local-copy archive must pass through the same extraction, validation, backup, and rollback steps as a downloaded archive. The temporary archive must be removed after the update, as with downloaded archives, and a failure while packaging the local copy must remove the partial temporary archive before the error propagates. Symbolic links in the local copy must neither be followed nor included; only regular files are packaged. Extensions already at the catalog version keep the existing up-to-date line, and the all-up-to-date message is still shown when nothing is blocked and nothing is available.",
+        "conceptual": "Extensions that can be downloaded keep updating exactly as before. A blocked update leaves the installed extension untouched. Updates from the bundled copy receive the same safety checks (validation, backup, and rollback) as downloaded updates. Symbolic links in a bundled extension must not pull outside content into the installed extension. Temporary files created for the update are cleaned up regardless of outcome. Existing messages for extensions that are already up to date and the normal confirmation flow for available updates remain unchanged."
+      },
+      "behavior": [
+        "Bundled entries with no download URL take the shipped local-copy route; all other entries keep the download route.",
+        "The local copy is located by extension id, and its version is read from its extension manifest.",
+        "The local copy counts as absent when it cannot be located, its manifest fails validation, its version string is invalid, or reading it raises an OS error.",
+        "When the local copy is absent or older than the catalog version, the extension is not offered for update and a warning names the catalog version and either the shipped version or the lack of a local copy, advising an upgrade of spec-kit and a rerun.",
+        "Blocked extensions are reported individually with a warning, while other eligible updates in the same run continue normally.",
+        "When every candidate update is blocked, a summary warning states that updates exist but require a newer spec-kit release, replacing the all-up-to-date message, and the command exits with status 0.",
+        "When the local copy is at or above the catalog version, the update's available version is the local copy's version, which may be newer than the catalog's advertised version.",
+        "The local copy is packaged into a temporary ZIP archive containing only regular files under relative POSIX paths; symbolic links are skipped and never followed.",
+        "If packaging fails, the partial temporary archive is deleted and the original error is re-raised.",
+        "The temporary archive is passed to the same validation, backup, installation, and rollback steps used for downloaded archives, and it is removed after the update.",
+        "Extensions that are already at the catalog version still print the up-to-date line for the installed version."
+      ],
+      "acceptance_criteria": [
+        "Given a bundled extension with no download URL whose shipped copy matches the catalog version and is newer than the installed version, when the user runs `specify extension update <extension-id>` and confirms, then the update installs from the shipped copy without any download attempt and the installed version becomes the new version.",
+        "Given a bundled extension whose shipped copy is older than the catalog version, when the user runs the update, then the extension is not offered, a warning tells the user to upgrade spec-kit and rerun the update, the installed version is unchanged, and the command exits with status 0.",
+        "Given a bundled extension for which no shipped local copy can be found, when the user runs the update, then the extension is not offered, a warning states that this spec-kit release does not ship a local copy, and the command exits with status 0.",
+        "Given a bundled extension whose shipped copy has an invalid manifest or an invalid version string, when the user runs the update, then the copy is treated as absent and the update is blocked with the same upgrade warning.",
+        "Given only blocked bundled extensions remain, when the user runs the update, then a summary warning says updates exist but require a newer spec-kit release, the all-up-to-date message is not shown, and the command exits with status 0.",
+        "Given one blocked bundled extension and one downloadable extension with an available update, when the user runs the update, then the downloadable extension is offered and updated while the blocked extension only receives a warning.",
+        "Given a bundled extension whose shipped copy is newer than both the installed version and the catalog version, when the user runs the update, then the shipped copy's version is the one offered and installed.",
+        "Given a bundled extension whose shipped files contain a symbolic link pointing outside the extension, when the user runs the update, then the linked outside content does not appear in the installed extension.",
+        "Given a bundled update that fails during validation or installation, when the failure occurs, then the previous installation is restored, the same as for a failed downloaded update.",
+        "Given an extension with a download URL, when the user runs the update, then the extension is downloaded and updated through the existing download path as before.",
+        "Given an extension that is already at the catalog version, when the user runs the update, then it still shows the up-to-date line for its installed version."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "medium"
+  },
+  "task_7": {
+    "task_id": "task_7",
+    "title": "Narrow fallback exception handling in preset reconciliation",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The 1.0.3 to 1.0.4 update changes how preset command reconciliation handles failures while registering a preset's extension. Previously, any exception from that registration attempt was suppressed and the code silently fell back to generic path-based registration. Now only import, missing-file, and OS-level failures trigger that fallback, so unexpected errors are no longer hidden. The release note references #3842.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that preset command reconciliation falls back to path-based registration only for expected import, missing-file, and OS-level failures during extension registration, so that unexpected errors are not silently hidden.",
+      "expectation": {
+        "grounded": "During preset command reconciliation, when the extension registration attempt raises ImportError, FileNotFoundError, or OSError, the existing fallback to generic path-based registration still runs and reconciliation continues. Any other exception raised by that attempt is no longer caught by this fallback and propagates outward. Because FileNotFoundError is a subclass of OSError, missing-file failures fall under the OSError case.",
+        "conceptual": "When a preset is reconciled and registering its extension hits an expected problem, such as a missing module, a missing file, or an operating-system I/O failure, the tool should quietly fall back to the simpler path-based registration and carry on. When registration fails for any other reason, this fallback must not hide the failure."
+      },
+      "constraints": {
+        "grounded": "Successful extension registration must behave exactly as before. Failures of type ImportError, FileNotFoundError, or OSError must keep the existing path-based fallback and must not newly raise. The fallback must not be broadened to cover additional exception types, and no other public commands, return values, or registration outcomes change.",
+        "conceptual": "Successful preset registration works as it did before. Expected import, missing-file, and OS-level failures still recover through the fallback without surfacing an error. The change must not make the fallback cover more kinds of failure, and nothing else about preset behavior should change."
+      },
+      "behavior": [
+        "When extension registration during preset reconciliation raises ImportError, FileNotFoundError, or OSError, the generic path-based registration fallback runs as before.",
+        "When extension registration raises any exception outside those three types, the exception is no longer suppressed by this fallback; it propagates outward and the path-based fallback does not run for it.",
+        "Because FileNotFoundError is a subclass of OSError, missing-file failures are handled under the OSError case.",
+        "When extension registration succeeds, reconciliation proceeds without invoking the fallback, and its outcome is unchanged."
+      ],
+      "acceptance_criteria": [
+        "When extension registration raises ImportError during preset reconciliation, the tool falls back to path-based registration as before.",
+        "When extension registration raises FileNotFoundError or OSError during preset reconciliation, the tool falls back to path-based registration as before.",
+        "When extension registration raises an exception outside ImportError, FileNotFoundError, and OSError (for example ValueError), the tool does not fall back silently and the exception propagates outward.",
+        "When extension registration succeeds during preset reconciliation, no fallback occurs and the result is unchanged."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_6": {
+    "task_id": "task_6",
+    "title": "Keep non-string prompt names intact in Rovodev merge",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Rovodev setup aborted with an unhandled type error when a user-edited prompts manifest contained an entry whose name was not a plain string, such as a list or a mapping. That error stopped every specify init and integration install run for the project and left the manifest unwritten. Such entries are now kept as the user wrote them, and setup completes and writes the generated prompt entries.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that setting up the Rovodev integration does not abort when the user-editable prompts manifest contains an entry whose name is not a string. Ensure that such user entries are preserved unchanged and that the generated prompt entries are still written.",
+      "expectation": {
+        "grounded": "Calling setup() on the Rovodev integration with a prompts.yml whose entry name is a YAML sequence or mapping must complete without raising a TypeError. The malformed entry must appear unchanged in the merged prompts.yml, the generated prompt entries must still be written, and string-named entries that match a generated prompt must still be replaced by the generated entry. The result is observable through the completion of setup() and the resulting prompts.yml, as reached through specify init and integration install.",
+        "conceptual": "When a user has hand-edited the Rovodev prompt manifest and one entry has an unusual, non-text name, setting up Rovodev should finish normally instead of failing. The odd entry should be kept exactly as the user wrote it, and the standard prompts should still be generated into the manifest."
+      },
+      "constraints": {
+        "grounded": "Entries with string names must keep their existing match-and-replace behavior. No user entry may be dropped or rewritten because of the type of its name. A malformed entry must not prevent the manifest from being written. Behavior for well-formed manifests and for all other integrations must remain unchanged.",
+        "conceptual": "Valid prompt entries must keep behaving as before. A single odd entry must never cause the whole setup to fail or leave the manifest unwritten. Nothing about other agent integrations should change as a result of this fix."
+      },
+      "behavior": [
+        "Setup for the Rovodev integration no longer raises a raw TypeError when an existing manifest entry's name is a YAML list or mapping.",
+        "An entry whose name is not a string is appended to the merged output unchanged, in the same way as any other unmatched entry.",
+        "A non-string name can never match a generated prompt entry, so such an entry is always preserved rather than replaced.",
+        "Generated prompt entries are still merged and written to the manifest when a malformed entry is present.",
+        "String-named entries that match a generated prompt name are still replaced by the generated entry."
+      ],
+      "acceptance_criteria": [
+        "When a Rovodev project's prompts manifest has an entry whose name is a list, running specify init or integration install for Rovodev should complete without a TypeError and write the manifest.",
+        "When a Rovodev project's prompts manifest has an entry whose name is a mapping, running specify init or integration install for Rovodev should complete without a TypeError and write the manifest.",
+        "When the manifest contains an entry with a non-string name, the resulting prompts manifest should still contain that entry exactly as the user wrote it.",
+        "When the manifest contains a string-named entry that matches a generated prompt, the resulting manifest should contain the generated entry in its place.",
+        "When the manifest is well-formed, the output should be the same as before this fix."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_3": {
+    "task_id": "task_3",
+    "title": "Preserve Unicode text when saving workflow overlays",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Workflow overlay files written by the CLI were serialized so that every non-ASCII character became an escape sequence. A hand-authored overlay became hard to read as soon as the tool rewrote it, for example when adding the overlay or changing one of its fields. The save paths now keep non-ASCII characters as literal text, which matches the other YAML writers in the project. Stored values and the overall file structure are unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that saving a workflow overlay, whether it is newly added or has one of its fields updated, keeps non-ASCII text (for example accented letters or CJK characters) readable in the saved YAML file instead of converting it into escape sequences, so that hand-written overlays remain legible and keep the same meaning after the tool writes them.",
+      "expectation": {
+        "grounded": "When the workflow overlay add command and the internal overlay field-update helper write an overlay YAML file, serialization should go through yaml.safe_dump in Unicode-preserving mode (the allow_unicode option enabled) instead of the default escaped mode. The file should be written as UTF-8 bytes so non-ASCII characters appear literally, and re-parsing the saved file with yaml.safe_load should yield the same data that was written. No new error types or return signals are introduced.",
+        "conceptual": "When a user adds an overlay or updates one of its fields, the saved overlay file should show any non-ASCII text exactly as the user wrote it rather than as escape codes, and reading that file back should give the same values the user provided. Nothing else about the saved file or the outcome of the command should change."
+      },
+      "constraints": {
+        "grounded": "Only the textual representation of non-ASCII characters in the written overlay YAML changes. Key order must remain as written (no key sorting), files must remain UTF-8 encoded, and ASCII-only content must serialize as it did before. Control and other non-printable characters must still be escaped. The staged write, commit, backup, and discard-on-failure flow for overlay writes must behave as it does today. Other YAML writers in the project are not modified.",
+        "conceptual": "Only how non-ASCII characters look inside saved overlay files changes. The meaning of every stored value, the order of fields, the file encoding, and the existing safe-save and failure-recovery behavior must stay the same. Overlays that contain only plain ASCII text must be saved as they were before."
+      },
+      "behavior": [
+        "Adding a workflow overlay writes non-ASCII characters into the overlay YAML as literal characters instead of escape sequences.",
+        "Updating an existing overlay's fields through the field-update path writes non-ASCII characters literally in the same way.",
+        "Both write paths use Unicode-preserving YAML serialization and encode the output as UTF-8.",
+        "Re-parsing a saved overlay yields the same non-ASCII values that were written.",
+        "Field order and plain ASCII content serialize as before, and staged-write, backup, and discard-on-failure handling is unchanged."
+      ],
+      "acceptance_criteria": [
+        "When a user adds an overlay whose text contains non-ASCII characters, the saved overlay file should contain those characters as-is and not as escape sequences.",
+        "When a user updates an existing overlay's fields, the rewritten file should keep its non-ASCII text readable and unchanged in meaning.",
+        "When the saved overlay is parsed as YAML, its non-ASCII string values should match exactly what the user provided.",
+        "When an overlay contains only ASCII text, the saved file should look the same as it did before this change.",
+        "When an overlay is saved, its top-level fields should appear in the same order in which they were written.",
+        "When writing an overlay fails partway through, the existing discard and failure handling should still apply."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_1": {
+    "task_id": "task_1",
+    "title": "Stop wrap composition looping on a core placeholder token",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Fixes an endless loop in the shell implementation of the wrap template strategy (release note #4396). The shell composer kept re-scanning text it had already inserted, so a literal core placeholder token inside the core content was expanded again on every pass and composition never finished. Composition now substitutes in a single pass, so inserted content is kept as literal text and the shell result matches the Python and PowerShell variants.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that wrap-strategy template composition completes when the composed core content itself contains the `{CORE_TEMPLATE}` placeholder token, and that such a token is preserved as literal text in the output instead of causing the composition to loop forever.",
+      "expectation": {
+        "grounded": "The shell wrap-strategy composition must replace each `{CORE_TEMPLATE}` placeholder in the wrapper with the composed core content using single-pass substitution over the wrapper, so inserted text is never rescanned. When the core content contains a literal `{CORE_TEMPLATE}`, composition completes normally and that token appears verbatim in the result, identical to the output of the Python and PowerShell wrap composition for the same inputs.",
+        "conceptual": "When a template is built with the wrap strategy, the core content fills every placeholder slot in the wrapper in one pass. If that core content happens to contain the placeholder text, the text is treated as ordinary content: it appears unchanged in the final output, and the build finishes promptly instead of hanging. All script variants produce the same final text."
+      },
+      "constraints": {
+        "grounded": "Compositions whose core content does not contain the placeholder token must produce the same output as the prior release. A wrapper without any `{CORE_TEMPLATE}` placeholder must still fail with the existing missing-placeholder error and return status 2. Unknown strategy names must still fail with their existing error and status 2. Termination must be bounded by the number of placeholders in the original wrapper, not by the content inserted into it.",
+        "conceptual": "Templates that composed correctly before must keep producing the same output. Wrappers with no placeholder keep failing with the same error, and unknown strategies keep failing as before. Composition must always finish regardless of what the core content contains, and inserted text must never trigger further substitution."
+      },
+      "behavior": [
+        "Wrap composition replaces each `{CORE_TEMPLATE}` occurrence in the wrapper with the composed core content in a single left-to-right pass over the original wrapper.",
+        "Core content inserted by composition is not scanned again, so a literal `{CORE_TEMPLATE}` inside it is emitted unchanged.",
+        "The number of substitutions equals the number of placeholders present in the original wrapper, so composition terminates for any core content.",
+        "Wrapper text that follows the last placeholder is kept exactly as written.",
+        "The shell variant's output for such inputs matches the Python and PowerShell variants.",
+        "A wrapper with no placeholder still reports the missing-placeholder error and returns status 2, and an unknown strategy still reports an error and returns status 2."
+      ],
+      "acceptance_criteria": [
+        "Given a wrapper with one `{CORE_TEMPLATE}` placeholder and core content that contains a literal `{CORE_TEMPLATE}`, when the shell composition runs, it should finish and produce the wrapper with the core content inserted verbatim, including the literal token.",
+        "Given a wrapper with several placeholders and core content containing the token, when the shell composition runs, each placeholder should be filled exactly once and no inserted text should be substituted again.",
+        "Given core content that contains no placeholder token, when the shell composition runs, its output should be identical to the output produced by the prior release.",
+        "Given a wrapper with no `{CORE_TEMPLATE}` placeholder, when the shell composition runs, it should report the missing-placeholder error and return status 2.",
+        "Given the same wrapper and core content containing the token, when composed by the shell, Python, and PowerShell variants, all three should produce identical final text."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_15": {
+    "task_id": "task_15",
+    "title": "Clarify autonomous PR handling documentation",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records a documentation-only change that clarifies how autonomous pull request handling is described (referenced as #4392). The code diff for this update is empty, so no runtime behavior change can be identified from the provided inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the documentation for autonomous pull request handling explains the behavior clearly, so that users can understand it without ambiguity when upgrading to version 1.0.4.",
+      "expectation": {
+        "grounded": "The documentation covering autonomous pull request handling is reworded for clarity. No public API, return value, or raised error is identified as changing in this update, and the release note cites change #4392 as its source.",
+        "conceptual": "Readers of the documentation can tell how autonomous pull request handling works from the text alone. The library's observable behavior is expected to stay the same; only the explanation is improved."
+      },
+      "constraints": {
+        "grounded": "No public API signatures, return values, raised errors, or runtime outputs should change as a result of this update. The scope is limited to the wording of autonomous pull request handling documentation.",
+        "conceptual": "Existing behavior must stay the same. Only the explanation of autonomous pull request handling should be clarified."
+      },
+      "behavior": [
+        "The documentation for autonomous pull request handling is clarified in this update (release note reference #4392).",
+        "No runtime behavior change is identified because the code diff for this update is empty.",
+        "The release note does not give the exact reworded text, so the specific clarifications cannot be verified from the provided inputs."
+      ],
+      "acceptance_criteria": [
+        "When a reader consults the autonomous pull request handling documentation for version 1.0.4, the described behavior should match what the library actually does.",
+        "Given the library at version 1.0.4, when autonomous pull request handling is used, then its behavior should be the same as before this update."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_10": {
+    "task_id": "task_10",
+    "title": "Report malformed auth config JSON as ValueError with file path",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "In the 1.0.3 to 1.0.4 update, malformed auth configuration files surfaced the generic JSON decoder error, which did not say which file was broken. Malformed auth config files now raise a ValueError that names the offending file and describes the parse failure, with the original decoder error kept as the cause. Code that caught the decoder error type specifically must catch ValueError instead, because the decoder error is no longer what gets raised.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that loading an auth configuration file containing malformed JSON reports a clear error that identifies the broken file and explains the parse failure, instead of a bare decoder error. Ensure that handling of other auth configuration problems keeps working as before.",
+      "expectation": {
+        "grounded": "load_auth_config raises ValueError when the auth configuration file content cannot be decoded as JSON. The ValueError message includes the path of the config file and the underlying decoding detail, and the original json.JSONDecodeError is preserved as the exception cause via exception chaining. The raised object is a plain ValueError rather than a JSONDecodeError instance, so handlers targeting JSONDecodeError no longer match it while handlers targeting ValueError still do.",
+        "conceptual": "When a user's auth configuration file holds text that is not valid JSON, loading it fails with a value error rather than a raw JSON decoding error. The error text names the file that is broken and explains what went wrong during parsing, and the underlying parse error remains available for inspection as the cause."
+      },
+      "constraints": {
+        "grounded": "Valid JSON whose top-level value is not an object still raises ValueError through the existing non-object check. File read failures (OSError) are not converted and keep their current behavior. Valid object-shaped configuration files load and return the same content as before, and the public function signature is unchanged.",
+        "conceptual": "Only the reporting of malformed JSON changes. Valid configurations load exactly as before, non-object JSON is still rejected with a value error, and file access problems are reported as before. Callers that depend on the specific decoder error type must broaden their handling to the value error category."
+      },
+      "behavior": [
+        "Malformed JSON content in an auth config file causes load_auth_config to raise ValueError.",
+        "The raised ValueError message includes the config file path and the parser's failure detail.",
+        "The original json.JSONDecodeError is attached as the __cause__ of the raised ValueError.",
+        "The raised error is not a JSONDecodeError instance, so handlers that target only the decoder error type no longer intercept it, while handlers that target ValueError still do.",
+        "Valid JSON whose top-level value is not an object still raises ValueError as before.",
+        "Valid JSON object files load and return the same parsed data as before.",
+        "File read failures keep their existing behavior and are not wrapped as ValueError."
+      ],
+      "acceptance_criteria": [
+        "Given an auth config file whose content is not valid JSON, when load_auth_config is called, it should raise a ValueError.",
+        "Given the same malformed file, when the ValueError is displayed, its text should include the config file path and the reason the JSON could not be parsed.",
+        "Given the same malformed file, when the raised error's cause is inspected, it should be the underlying JSON decoding error.",
+        "Given the same malformed file, when a handler catches only the JSON decoding error type, that handler should not intercept the raised error.",
+        "Given an auth config file containing valid JSON that is not an object, when load_auth_config is called, it should raise a ValueError.",
+        "Given an auth config file containing a valid JSON object, when load_auth_config is called, it should return the parsed configuration without raising an error."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_2": {
+    "task_id": "task_2",
+    "title": "Requirement not synthesized: inputs do not match the 1.0.3 to 1.0.4 update",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note describes a Charter extension update to v0.6.1 (#4409), while the task concerns a library update from 1.0.3 to 1.0.4. The code diff file is empty, so no behavioral change can be verified. No requirement was synthesized because it would have to be invented.",
+    "synthesized_requirement": {
+      "problem_statement": "Not determinable from the provided inputs: the release note covers a different component and version than the stated 1.0.3 to 1.0.4 library update, and the code diff contains no changes.",
+      "expectation": {
+        "grounded": "No grounded expectation can be derived because the code diff is empty.",
+        "conceptual": "No user-facing behavior contract can be derived from the provided inputs."
+      },
+      "constraints": {
+        "grounded": "No constraints can be established from the provided inputs.",
+        "conceptual": "No constraints can be established from the provided inputs."
+      },
+      "behavior": [
+        "No behavioral changes can be derived because the code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "Not applicable until a non-empty code diff and a matching release note for the 1.0.3 to 1.0.4 library update are provided."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_9": {
+    "task_id": "task_9",
+    "title": "Escape Rich markup in workflow run error output",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Error text printed by the workflow run command was interpreted as Rich markup, so square-bracketed content inside an error message could be hidden or restyled instead of shown as written. The command now displays the underlying error text literally on its invalid-workflow, execution ValueError, and unexpected-exception error lines, while error labels, exit status, and the workflow-not-found message stay unchanged.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that when workflow run fails, the error text shown to the user appears exactly as the underlying error describes it, even when that text contains square brackets or strings that resemble terminal formatting tags.",
+      "expectation": {
+        "grounded": "When the workflow run command raises ValueError while loading a workflow, it prints the invalid-workflow error line with the exception text displayed literally. When it raises ValueError during execution, it prints the error line with the exception text displayed literally. When any other Exception occurs during execution, it prints the workflow-failed line with the exception text displayed literally. In all three cases the exception text is treated as plain text rather than Rich markup, and the command exits through typer.Exit with code 1. The red styling of the label portions is preserved.",
+        "conceptual": "When a workflow run fails, every error line should show the actual problem text exactly as written, including square brackets or words that look like formatting tags, rather than having those parts hidden, recolored, or reinterpreted. The leading labels keep their existing appearance, and the command still signals failure with exit status 1. Error text without such characters should read the same as before."
+      },
+      "constraints": {
+        "grounded": "Exit status remains 1 on every failing path. The workflow-not-found branch is out of scope and keeps its existing display behavior. Exception categories and their handling order, with ValueError branches before the generic Exception branch, are unchanged. Successful run output is not altered. Label styling is preserved.",
+        "conceptual": "Failure reporting keeps the same exit status and the same categories of error handling. Only the display of error text changes; the workflow-not-found message and successful runs look exactly as they did before. Labels and their colors do not change."
+      },
+      "behavior": [
+        "Invalid-workflow ValueError during loading: the error line prints the string form of the exception with Rich markup escaped.",
+        "ValueError during execution: the error line prints the string form of the exception with Rich markup escaped.",
+        "Any other Exception during execution: the workflow-failed line prints the string form of the exception with Rich markup escaped.",
+        "Bracketed sequences in those messages, such as style-like tags, appear literally instead of being consumed as formatting.",
+        "Only the interpolated exception text is escaped; the label markup such as red styling is unchanged.",
+        "Exit status is 1 on all three escaped error paths and on the workflow-not-found path.",
+        "The workflow-not-found message is not part of this change and keeps its prior output."
+      ],
+      "acceptance_criteria": [
+        "When a workflow fails to load with a ValueError whose message contains square-bracketed text, when I run workflow run, then the invalid-workflow error line shows that text literally and the command exits with code 1.",
+        "When execution raises a ValueError whose message contains square-bracketed text, when I run workflow run, then the error line shows that text literally and the command exits with code 1.",
+        "When execution raises an unexpected exception whose message contains square-bracketed text, when I run workflow run, then the workflow-failed line shows that text literally and the command exits with code 1.",
+        "When an error message contains no square brackets, when I run workflow run, then its wording and label styling match the previous output.",
+        "When the specified workflow source does not exist, when I run workflow run, then the not-found error is printed as before and the command exits with code 1.",
+        "When a workflow run succeeds, when I run workflow run, then no error output is added or changed."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_17": {
+    "task_id": "task_17",
+    "title": "Fix PowerShell create-new-feature crash on non-Latin descriptions",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The PowerShell variant of the create-new-feature script crashed when the feature description was written in a non-Latin script, ending the run with an unhandled error. The 1.0.4 update stops this crash so the script completes normally for such descriptions.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the PowerShell create-new-feature script completes normally when the feature description is written in a non-Latin script, instead of terminating with an unhandled error.",
+      "expectation": {
+        "grounded": "The PowerShell create-new-feature script should return its normal result for a non-Latin feature description rather than raising an unhandled exception. This corresponds to the release entry for pull request 4138.",
+        "conceptual": "When a user runs the PowerShell version of the new-feature command with a description in a script other than Latin, the command should finish and return its usual output instead of crashing."
+      },
+      "constraints": {
+        "grounded": "Descriptions that already worked before the update, including ones written in Latin script, must produce the same results as before. The command's parameters and invocation style must remain unchanged. The fix is scoped to the PowerShell variant of create-new-feature.",
+        "conceptual": "Users with ordinary descriptions should see no change in behavior, and the command should be used the same way as before."
+      },
+      "behavior": [
+        "Running the PowerShell create-new-feature script with a non-Latin description no longer terminates with an unhandled error.",
+        "The script with a non-Latin description exits successfully and produces its normal result.",
+        "Descriptions that worked before the update keep their previous results."
+      ],
+      "acceptance_criteria": [
+        "Given the PowerShell create-new-feature script, when it is run with a feature description written in a non-Latin script, then it should complete without a crash and produce its normal output.",
+        "Given the PowerShell create-new-feature script, when it is run with a Latin-script feature description, then the result should match the behavior before the update."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "low",
+    "difficulty": "medium"
+  },
+  "task_19": {
+    "task_id": "task_19",
+    "title": "Add DeepSeek Harness (DSH) agent integration",
+    "type": "FEATURE",
+    "runtime_impact": true,
+    "description": "Adds DeepSeek Harness (DSH) as a built-in, skills-based agent option in Spec Kit. During project setup, Spec Kit installs its skills where DSH discovers them and points the user to DSH's web interface. Spec Kit can also run DSH non-interactively for one-shot tasks. Skills for DSH are always shown in the slash-command form. The change is additive, so existing agents keep their current setup and invocation behavior. It lets teams working in DeepSeek Harness use the Spec Kit skills workflow.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that teams using the DeepSeek Harness (DSH) agent can use the Spec Kit skills workflow. Selecting DSH during setup should install the skills where DSH finds them, the setup summary should explain how to start DSH, and Spec Kit should be able to run DSH headlessly for a single task.",
+      "expectation": {
+        "grounded": "Adds a built-in skills-based integration with key dsh and display name DeepSeek Harness, implemented as DshIntegration and registered with the built-in integrations. Skills are installed into DSH's native project skills root as markdown, one directory per skill containing a SKILL.md file with name and description frontmatter. The integration declares the DSH dot-folder as its config folder, a skills subdirectory, and a requirement for its CLI. build_exec_args(prompt, model, output_json) returns the DSH executable with the headless profile, any extra arguments from the integration's extra-args environment variable, and the prompt as the final element; model and output_json have no effect. Init treats dsh as a skills-mode agent, and its next-step guidance names the DSH web command and the skills location. The dsh key is always rendered in slash-command form (/speckit-*) regardless of the ai_skills setting.",
+        "conceptual": "Users can choose DeepSeek Harness as their agent during project setup. Spec Kit installs its skill set so DSH can discover and offer those skills, and the setup summary tells the user how to launch DSH's web interface from the project folder. In DSH, a Spec Kit skill is invoked by typing a slash, the skill name, and the feature text, which loads the skill's instructions into that turn. Spec Kit can also run DSH for a single task without an interactive session, and a slash-command prompt loads the skill the same way an interactive session would. Options DSH cannot honor, such as a model choice or structured JSON output, are ignored rather than causing a failure. DSH requires its own command-line tool to be installed."
+      },
+      "constraints": {
+        "grounded": "Existing built-in integrations must keep their current key, folder, skills layout, and invocation style; the only invocation-set change is adding dsh. DSH is declared safe to co-install with other agents, so setting it up must not overwrite or relocate other agents' skill roots. The integration must not generate or manage a project guidance file, because DSH loads AGENTS.md at the repository root automatically. Non-interactive runs must not gain JSON-output or model flags that DSH does not support.",
+        "conceptual": "Adding DeepSeek Harness must not change how existing agents are set up, named, or invoked. DSH must be able to share a project with other agents without overwriting their skills. Spec Kit should not create or edit project guidance files for DSH, since DSH reads them itself. Non-interactive DSH runs must not pretend to support options the CLI does not have."
+      },
+      "behavior": [
+        "DSH appears as a selectable built-in agent with key dsh and display name DeepSeek Harness.",
+        "DSH skills are installed into DSH's native project skills root, which has the highest discovery rank for DSH.",
+        "DSH also discovers project skills from the shared agent skills root, one level deep, using the same SKILL.md directory-bundle layout.",
+        "Skills use markdown with name and description frontmatter and receive user text through the argument placeholder.",
+        "Typing a slash trigger such as /speckit-specify followed by a feature description sends that token and text as the user message, and DSH injects the skill content into the turn.",
+        "Skills for DSH are rendered as /speckit-* commands regardless of the ai_skills setting.",
+        "After setup, the guidance step tells the user to start DSH with the dsh web command from the project directory and names the skills location.",
+        "Headless command construction produces the DSH executable, then the headless profile flag, then any extra arguments, then the prompt as the last argument.",
+        "The model and output_json inputs are ignored; no JSON-output flag or model flag is added.",
+        "In one-shot mode DSH submits the task as an ordinary user message, waits for the session to become idle, and prints the last assistant message to stdout.",
+        "Whitespace-bounded /name tokens in a headless prompt load user-invocable skills exactly as they do interactively.",
+        "AGENTS.md at the repository root is loaded automatically by DSH, so Spec Kit performs no context-file handling for DSH.",
+        "The integration is marked co-install safe and requires the DSH CLI to be present."
+      ],
+      "acceptance_criteria": [
+        "When a user selects DSH during project setup, the Spec Kit skill bundles are installed under DSH's native skills root, each with a SKILL.md file.",
+        "When setup finishes for DSH, the next-step guidance tells the user to start DSH's web interface from the project directory and says where the skills were installed.",
+        "When DSH is listed among agents, it appears alongside existing agents, and the other agents' setup and invocation behavior is unchanged.",
+        "When a DSH headless run is built for a prompt, the command starts with the DSH executable and the headless profile flag, and the prompt is the final argument.",
+        "When extra arguments are configured through the integration's environment variable, they appear after the headless profile flag and before the prompt.",
+        "When a model name or JSON-output option is supplied for a DSH run, the built command is identical to the one without it, and no error is raised.",
+        "When a prompt begins with a Spec Kit skill token in a DSH headless run, the skill is loaded for that task just as in an interactive session.",
+        "When Spec Kit skills are rendered for DSH, they use the slash-command form even when the ai_skills setting is disabled.",
+        "When DSH is installed in a project that already has other agents' skills, the other agents' skill directories are left intact."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "medium",
+    "difficulty": "medium"
+  }
+}

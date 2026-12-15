@@ -1,0 +1,645 @@
+{
+  "task_16": {
+    "task_id": "task_16",
+    "title": "Add Azure Cosmos DB extension to community catalog",
+    "type": "FEATURE",
+    "runtime_impact": false,
+    "description": "The release note records that an Azure Cosmos DB extension was added to the community catalog (pull request #4247). The provided code diff is empty, so the 1.0.0 to 1.0.1 library update named in the task cannot be verified against code changes, and no library API, runtime, or behavioral changes can be derived from the provided inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users can find an Azure Cosmos DB extension in the community catalog.",
+      "expectation": {
+        "grounded": "The community catalog includes an Azure Cosmos DB extension entry introduced by pull request #4247. No public API, function, class, or error type changes are evidenced in the provided inputs.",
+        "conceptual": "Users browsing the community catalog can find and see an Azure Cosmos DB extension listed there."
+      },
+      "constraints": {
+        "grounded": "The change is limited to the catalog entry described in the release note. No runtime behavior change is evidenced by the provided inputs.",
+        "conceptual": "The change should only add the Azure Cosmos DB extension to the catalog. Any behavior beyond what the release note states cannot be confirmed."
+      },
+      "behavior": [
+        "The community catalog gains an Azure Cosmos DB extension entry."
+      ],
+      "acceptance_criteria": [
+        "When a user browses the community catalog, an Azure Cosmos DB extension is listed."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_11": {
+    "task_id": "task_11",
+    "title": "Reject non-string members in manifest string lists",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Manifest fields declared as lists of strings used to accept any list and silently convert every entry to text, so malformed entries such as numbers, booleans, mappings, or bytes were turned into misleading strings instead of being flagged. The parser now rejects a string-list field that contains any non-string entry with a BundlerError, so manifest parsing matches the manifest's string-array contract. Well-formed string lists, missing fields, and empty lists keep their existing results.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that manifest list-of-strings fields containing any non-string entry raise a BundlerError during parsing instead of being silently coerced into text, so malformed manifests are not accepted with incorrect values.",
+      "expectation": {
+        "grounded": "When a manifest list-of-strings field contains an entry that is not a str, such as an integer, a boolean, a mapping, or bytes, manifest parsing should raise BundlerError and return no converted value. When every entry is a str, parsing should return a tuple of those strings in their original order. A missing field or an empty list should still produce an empty tuple.",
+        "conceptual": "When a manifest has a field meant to hold a list of text entries, any entry that is not text should cause the manifest to be rejected with a clear error rather than being quietly turned into text. Well-formed lists, absent fields, and empty lists continue to work as before."
+      },
+      "constraints": {
+        "grounded": "Bare string and bytes values, and any value that is neither a list nor a tuple, must continue to be rejected with BundlerError as before. Only lists or tuples whose entries are all str may be accepted, and their existing results must not change. Rejection must occur during parsing so that no partially converted tuple is produced.",
+        "conceptual": "Manifests that are already well-formed must parse exactly as before. The only newly rejected input is a list field containing non-text entries, and it must fail with the same kind of error used for other invalid list fields. A rejected manifest must not yield partially processed data."
+      },
+      "behavior": [
+        "Manifest list-of-strings fields containing any non-string entry now raise BundlerError during parsing.",
+        "Previously each entry was converted to its string form, so numbers, booleans, mappings, and bytes were accepted silently; that conversion no longer happens.",
+        "The rejection uses the same error type and message as the existing error for a list-of-strings field that is not a list at all.",
+        "Bare string and bytes values, and non-list values, are still rejected by the existing check.",
+        "Lists containing only strings return a tuple of those strings in their original order.",
+        "Missing (None) fields and empty lists still return an empty tuple."
+      ],
+      "acceptance_criteria": [
+        "When a list-of-strings manifest field contains an integer entry, manifest parsing should raise BundlerError.",
+        "When a list-of-strings manifest field contains a boolean entry, manifest parsing should raise BundlerError.",
+        "When a list-of-strings manifest field contains a mapping entry, manifest parsing should raise BundlerError.",
+        "When a list-of-strings manifest field contains a bytes entry, manifest parsing should raise BundlerError rather than producing a text version of the bytes.",
+        "When a list mixes valid strings with one non-string entry, manifest parsing should raise BundlerError and not return the valid strings.",
+        "When the field is a list containing only strings, manifest parsing should return a tuple with those strings in the same order.",
+        "When the field is absent or an empty list, manifest parsing should return an empty tuple.",
+        "When the field is a bare string or bytes value, manifest parsing should still raise BundlerError as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_20": {
+    "task_id": "task_20",
+    "title": "Begin 1.0.1 development after 1.0.0 release",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "The release note records a release-housekeeping change: version 1.0.0 is released and development of 1.0.1 begins under a 1.0.1.dev0 development version. The provided code diff is empty, so no functional, API, or behavioral change can be identified from the inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the library's version identifier reflects that 1.0.0 has shipped and 1.0.1 development has started, so the project is correctly marked as building toward 1.0.1.",
+      "expectation": {
+        "grounded": "After the change, the library's version identifier should be 1.0.1.dev0, a development pre-release for 1.0.1, while 1.0.0 remains the last released version. The release note names no public functions, classes, error types, or runtime signals, and the code diff is empty, so none are evidenced.",
+        "conceptual": "After the change, the project should identify itself as an in-progress build of the 1.0.1 release that follows 1.0.0. Users should not see new, removed, or altered library behavior as a result of this change."
+      },
+      "constraints": {
+        "grounded": "Runtime behavior, the public API surface, and error handling must remain identical to the 1.0.0 release. The only evidenced change is the version identifier value.",
+        "conceptual": "Nothing about how the library works should change as part of this version bump beyond the version label itself."
+      },
+      "behavior": [
+        "The reported version identifier changes from the released 1.0.0 to the development pre-release 1.0.1.dev0.",
+        "The version identifier marks in-progress 1.0.1 development rather than a final 1.0.1 release.",
+        "No runtime behavior, public API, or error signaling change is evidenced, because the provided code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When the library's version is queried after this change, it should report 1.0.1.dev0.",
+        "When the library is imported and its public operations are used after this change, it should behave the same as the 1.0.0 release.",
+        "When the reported version is compared with 1.0.0, it should be ordered as a later pre-release of 1.0.1."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_5": {
+    "task_id": "task_5",
+    "title": "Mark Spec Kit's first anniversary in documentation",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The 1.0.0 to 1.0.1 update is a documentation change that marks the first anniversary of Spec Kit. The release note is the only evidence available, since the supplied code diff is empty, and no runtime behavior change can be identified.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the project documentation acknowledges the first anniversary of Spec Kit, so readers can see this milestone noted in the docs.",
+      "expectation": {
+        "grounded": "The documentation should reflect the Spec Kit first-anniversary milestone referenced by the release note (pull request 4260). No public API, return value, raised error, or warning behavior is expected to change.",
+        "conceptual": "The project documentation should note that Spec Kit has reached its first anniversary. How the library runs and what it returns should stay the same."
+      },
+      "constraints": {
+        "grounded": "Existing runtime behavior and public interfaces must remain unchanged. Only documentation content is in scope for this update.",
+        "conceptual": "The update must not change how the library behaves for users; it only adds a documentation note about the anniversary."
+      },
+      "behavior": [
+        "The documentation includes a mention marking Spec Kit's first anniversary.",
+        "No runtime behavior, public API, or error signaling is changed by this update."
+      ],
+      "acceptance_criteria": [
+        "When a reader opens the project documentation, it should mention that Spec Kit has reached its first anniversary.",
+        "When the library is used as before, its behavior, return values, and raised errors should be unchanged."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_8": {
+    "task_id": "task_8",
+    "title": "Unavailable: no source material for task_8",
+    "type": "OTHER",
+    "runtime_impact": false,
+    "description": "No requirement could be synthesized. The code diff is empty (0 bytes), the test diff is empty, and the release note describes a different update (SpecAssay Check extension v0.4.12), not a library update from 1.0.0 to 1.0.1. Re-run this task with the correct inputs.",
+    "synthesized_requirement": {
+      "problem_statement": "Not available: the provided inputs contain no code changes for the 1.0.0 to 1.0.1 library update.",
+      "expectation": {
+        "grounded": "Not available: no code diff or matching release note content was provided.",
+        "conceptual": "Not available: no user-facing behavior can be determined from the provided inputs."
+      },
+      "constraints": {
+        "grounded": "Not available: no constraints can be derived from the provided inputs.",
+        "conceptual": "Not available: no constraints can be derived from the provided inputs."
+      },
+      "behavior": [],
+      "acceptance_criteria": []
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_12": {
+    "task_id": "task_12",
+    "title": "Reject non-mapping preset catalog config in catalog add and remove",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The preset catalog add and remove commands converted any falsy parsed config value, such as an empty list, into an empty mapping, and passed non-empty non-mapping config roots to later logic without a check. The commands now accept only an empty config document or a mapping as the config root and reject anything else with an error and exit code 1 before any catalog change is applied. This keeps malformed catalog configuration from being silently replaced or modified.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the preset catalog add and remove commands reject a catalog configuration whose top-level value is not a mapping, instead of silently replacing it with an empty configuration or modifying it. Ensure that an empty catalog configuration document is still accepted as an empty configuration.",
+      "expectation": {
+        "grounded": "The public CLI commands preset catalog add and preset catalog remove load the existing catalog configuration. A YAML null document is treated as an empty configuration. Any other non-mapping root, including falsy values such as an empty list, an empty string, zero, or false, causes the command to exit with code 1 after reporting that a mapping was expected, and no catalog change is written. YAML read or parse failures keep their existing error and exit code 1. When the config file does not exist, preset catalog add starts from an empty configuration.",
+        "conceptual": "Users who run preset catalog add or preset catalog remove get a clear, non-zero failure when their catalog configuration is not a key-value mapping, instead of having it silently replaced or modified. An empty catalog configuration file still works as an empty configuration. Valid configurations behave as before, and the command stops before changing anything when the configuration is invalid."
+      },
+      "constraints": {
+        "grounded": "Valid mapping-root configurations must produce the same results as before for successful add and remove operations. Empty YAML documents must still be accepted as empty configuration for both commands. Read and parse failures must keep their existing error path and exit code 1. The change is limited to validating the config root in these two commands and must not alter other preset commands.",
+        "conceptual": "Existing valid catalog configurations keep working exactly as before. Empty catalog configuration files are still treated as empty rather than rejected. Read and parse errors are reported as before. Other preset commands are unaffected."
+      },
+      "behavior": [
+        "For preset catalog add and preset catalog remove, a config document that is entirely empty (YAML null) is treated as an empty configuration and the command continues normally.",
+        "A config whose top-level value is a list, string, number, or boolean makes the command report that a mapping was expected and exit with code 1.",
+        "Falsy non-mapping roots such as an empty list, empty string, zero, or false were previously silently replaced with an empty configuration; they are now rejected.",
+        "Non-empty non-mapping roots were previously passed to later logic without a check; they are now rejected at config load time.",
+        "The rejection happens during config loading, before any catalog addition or removal is applied, so the existing config is left unchanged.",
+        "YAML read or parse failures still report the existing read-failure error and exit with code 1.",
+        "When no config file exists, preset catalog add starts from an empty configuration as before."
+      ],
+      "acceptance_criteria": [
+        "When the catalog configuration file contains a YAML list and the user runs preset catalog add, the command exits with code 1, reports that a mapping was expected, and the file content is unchanged.",
+        "When the catalog configuration file contains a YAML list and the user runs preset catalog remove, the command exits with code 1, reports that a mapping was expected, and the file content is unchanged.",
+        "When the catalog configuration file contains an empty list, both commands reject it instead of treating it as an empty configuration.",
+        "When the catalog configuration file is completely empty, preset catalog add proceeds as an empty configuration and adds the catalog.",
+        "When the catalog configuration file is completely empty, preset catalog remove does not report a mapping error and proceeds with an empty configuration.",
+        "When the catalog configuration file contains invalid YAML, both commands show the existing read-failure error and exit with code 1.",
+        "When the catalog configuration is a valid mapping, preset catalog add and preset catalog remove produce the same results as before.",
+        "When no catalog configuration file exists, preset catalog add starts from an empty configuration and adds the catalog as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_18": {
+    "task_id": "task_18",
+    "title": "Bump actions/setup-node to 7.0.0",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "Bumps the actions/setup-node GitHub Action from 6.4.0 to 7.0.0 (release note, #4242). The supplied code diff and test diff are empty, so no application or library code changes can be observed. The source material does not describe a 1.0.0 to 1.0.1 library update.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the project's CI workflows use actions/setup-node at version 7.0.0 instead of 6.4.0.",
+      "expectation": {
+        "grounded": "Workflows that reference actions/setup-node resolve to version 7.0.0 after the bump. The release note is the only evidence; the code diff is empty, so no other behavioral or API changes can be stated.",
+        "conceptual": "The project's automated pipelines run the newer release of the Node.js setup action, and no change in the project's own product behavior is expected."
+      },
+      "constraints": {
+        "grounded": "Only the action version reference for actions/setup-node is evidenced as changing. No application or library source changes are evidenced.",
+        "conceptual": "The change should affect only the version of the pipeline's Node.js setup step. No user-facing behavior is evidenced as changing."
+      },
+      "behavior": [
+        "The actions/setup-node version referenced by CI changes from 6.4.0 to 7.0.0.",
+        "No application or library code changes are present in the supplied code diff."
+      ],
+      "acceptance_criteria": [
+        "When CI runs after the bump, it should use actions/setup-node 7.0.0 in each step that previously used 6.4.0.",
+        "When the code diff is reviewed, it should show no changes to application or library behavior."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_4": {
+    "task_id": "task_4",
+    "title": "Add project history documentation page",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The 1.0.0 to 1.0.1 update adds a project history page to the documentation, as recorded in the release note for pull request 4262. The supplied code diff is empty, so this is treated as a documentation-only change with no runtime behavior change identified.",
+    "synthesized_requirement": {
+      "problem_statement": "The project documentation does not yet include a page describing the project's history. Ensure that the documentation provides a project history page that readers can find and read.",
+      "expectation": {
+        "grounded": "The documentation gains a project history page described by the release note entry for pull request 4262. No public API names, functions, classes, return values, or error types are changed in the supplied inputs.",
+        "conceptual": "Readers of the project documentation can open a page that covers the project's history. Using the library itself is unaffected by this change."
+      },
+      "constraints": {
+        "grounded": "Because the supplied code diff is empty, no runtime behavior, public API signature, return value, raised error, or warning may change as part of this update.",
+        "conceptual": "The library must keep behaving exactly as it did before this update; only documentation content is added."
+      },
+      "behavior": [
+        "The release note records one change: a project history page added to the documentation in pull request 4262.",
+        "The supplied code diff contains no changes, so no runtime behavior change is observable from the inputs.",
+        "No public API names, return values, raised errors, or warnings are reported as changed."
+      ],
+      "acceptance_criteria": [
+        "When a reader browses the 1.0.1 documentation for the project's history, a dedicated history page is available.",
+        "When the library is used as it was in 1.0.0, its behavior is unchanged by this update."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_14": {
+    "task_id": "task_14",
+    "title": "Stream manifest and descriptor checksum computation",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "The checksum helpers for preset manifests and integration descriptors used to load the entire file into memory before hashing. They now hash the file incrementally in fixed-size blocks, reducing peak memory use on large files while producing the same sha256-prefixed digest as before.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that computing the checksum of a preset manifest file and an integration descriptor file does not require holding the whole file in memory at once, while still returning exactly the same SHA-256 value for the same file contents.",
+      "expectation": {
+        "grounded": "PresetManifest.get_hash() and IntegrationDescriptor.get_hash() should return a string made of the 'sha256:' prefix followed by the hexadecimal SHA-256 digest of the entire file. The digest should be computed by reading the file in fixed-size blocks and feeding each block into a single incremental SHA-256 hasher. The output format and digest values are unchanged, and errors raised when the file cannot be opened propagate as they did before.",
+        "conceptual": "Asking a preset manifest or an integration descriptor for its checksum should give the same answer as before the change. The file should be processed piece by piece so that large files do not need to be fully held in memory."
+      },
+      "constraints": {
+        "grounded": "Returned hash strings must be identical to those produced by the previous whole-file implementation for every file, including empty files. The public method names, return type, and 'sha256:' prefix must not change. Opening a missing or unreadable file must still raise the same error as before. No other hashing, registry, or catalog behavior may change.",
+        "conceptual": "Existing checksums must not change for any file. Public interfaces stay the same. Missing or unreadable files must produce the same error as before. Nothing else about how manifests, descriptors, presets, or integrations behave should change."
+      },
+      "behavior": [
+        "PresetManifest.get_hash() reads the manifest file incrementally in fixed-size blocks instead of reading it in one call.",
+        "IntegrationDescriptor.get_hash() reads the descriptor file incrementally in fixed-size blocks instead of reading it in one call.",
+        "Both methods return 'sha256:' followed by a 64-character lowercase hexadecimal SHA-256 digest of the full file contents.",
+        "Files larger than a single block produce the same digest as a whole-file SHA-256 computation.",
+        "Empty files produce the SHA-256 digest of zero bytes.",
+        "Missing or unreadable files raise the same file-open error as before the change."
+      ],
+      "acceptance_criteria": [
+        "Given a preset manifest file larger than one read block, when get_hash() is called, then it returns 'sha256:' followed by the SHA-256 hex digest of the complete file bytes.",
+        "Given an integration descriptor file larger than one read block, when get_hash() is called, then it returns 'sha256:' followed by the SHA-256 hex digest of the complete file bytes.",
+        "Given an empty preset manifest or integration descriptor file, when get_hash() is called, then it returns 'sha256:' followed by the SHA-256 digest of empty input.",
+        "Given an unchanged file, when get_hash() is called before and after this update, then both calls return the same string.",
+        "Given a path that does not exist, when get_hash() is called on either class, then it raises the same file-not-found error as the previous version.",
+        "When the method names and call signatures are used by existing callers, they should work without any code changes."
+      ]
+    },
+    "significance": "low",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_7": {
+    "task_id": "task_7",
+    "title": "Bump setup-uv GitHub Action to 10.0.1",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "The release note records a dependency bump of the astral-sh/setup-uv GitHub Action from 9.0.0 to 10.0.1 (PR 4244). This is a CI tooling change rather than a runtime library change. The provided code diff is empty, so no further behavioral detail is available. The request referred to a 1.0.0 to 1.0.1 library update, which does not match the supplied release note.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the project's CI pipeline provisions uv through version 10.0.1 of the setup-uv action instead of version 9.0.0.",
+      "expectation": {
+        "grounded": "Workflow steps that use the astral-sh/setup-uv action run against release 10.0.1. The action version moves from 9.0.0 to 10.0.1, and the release note describes no other changes.",
+        "conceptual": "Continuous integration jobs that install uv use the newer 10.0.1 release of the setup-uv action, and the pipeline otherwise behaves as it did before."
+      },
+      "constraints": {
+        "grounded": "Only the setup-uv action version changes. Other action versions, job structure, and project runtime code remain unchanged. The provided code diff is empty, so no runtime library behavior change is evidenced.",
+        "conceptual": "Only the CI tooling version changes. The project's shipped behavior and unrelated pipeline steps stay the same."
+      },
+      "behavior": [
+        "The setup-uv GitHub Action reference moves from version 9.0.0 to version 10.0.1.",
+        "CI jobs that provision uv obtain uv through the 10.0.1 release of the action.",
+        "No runtime library behavior change is evidenced in the provided code diff."
+      ],
+      "acceptance_criteria": [
+        "When a CI job runs a step that provisions uv, it should use setup-uv version 10.0.1 rather than 9.0.0.",
+        "When the bumped pipeline runs, jobs that depend on uv should complete with the same outcomes as before the bump."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_6": {
+    "task_id": "task_6",
+    "title": "Add workflow quickstart documentation",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The 1.0.0 to 1.0.1 update adds workflow quickstart documentation, as stated in the release note that references PR 4258. The supplied code diff is empty, so no runtime, API, or error-handling change can be identified from the available evidence.",
+    "synthesized_requirement": {
+      "problem_statement": "Users need short quickstart guides that show how to run the library's common workflows end to end, so they can get started without reading the full reference documentation.",
+      "expectation": {
+        "grounded": "The project documentation should include workflow quickstart guides introduced by the change referenced as PR 4258. No public API, function signature, return value, or raised error is expected to change.",
+        "conceptual": "Users can find concise quickstart guides for the library's workflows in the documentation and follow them to get started. Library behavior seen by existing users is unaffected by this update."
+      },
+      "constraints": {
+        "grounded": "Existing public APIs and runtime behavior must remain unchanged, since the supplied evidence contains no code modifications. Only documentation content is added.",
+        "conceptual": "Running the library after the update must behave the same as before. The update should not alter how users call or use the library."
+      },
+      "behavior": [
+        "The release note labels the change as a docs commit that adds workflow quickstarts under PR 4258, indicating a documentation-only update.",
+        "The supplied code diff contains no changes, so no new or modified public API, return value, warning, or error behavior is evidenced."
+      ],
+      "acceptance_criteria": [
+        "When a user opens the project documentation after the update, it should include quickstart guides for the library's workflows.",
+        "When a user runs the library through its existing public APIs after the update, the observed behavior should match the 1.0.0 behavior."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_1": {
+    "task_id": "task_1",
+    "title": "Flatten project history navigation in docs",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records one documentation change, titled docs: flatten project history navigation (#4265). The code diff for this task is empty and the release note names no version, so the inputs show no runtime or API change. Confidence is low; re-synthesize once a non-empty code diff is supplied.",
+    "synthesized_requirement": {
+      "problem_statement": "The release note reports that project history navigation in the documentation was flattened. The inputs do not describe the previous or new layout, so the exact user-facing change cannot be confirmed.",
+      "expectation": {
+        "grounded": "No public API, module, function, class, error type, or runtime signal is identified in the inputs. The only evidenced change is the documentation commit named in the release note.",
+        "conceptual": "Readers should be able to find project history through a flatter documentation navigation. The inputs do not state where or how the navigation changes, and no runtime behavior is expected to change."
+      },
+      "constraints": {
+        "grounded": "No runtime behavior, public API, return value, or error handling is evidenced as changed. Any further constraint cannot be grounded in the provided inputs.",
+        "conceptual": "The change is limited to how documentation is organized and should not alter how the library behaves for users."
+      },
+      "behavior": [
+        "The only evidenced change is a documentation commit titled docs: flatten project history navigation (#4265).",
+        "No runtime behavior change is evidenced because the code diff is empty."
+      ],
+      "acceptance_criteria": []
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_3": {
+    "task_id": "task_3",
+    "title": "Add existing project adoption guide",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records a new guide for adopting the library in an existing project (docs change #4263). The code diff supplied for this task is empty, so no runtime, API, or behavior change is evidenced for this update.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that users who already have a project in place can find documented guidance on adopting the library into that existing project.",
+      "expectation": {
+        "grounded": "The documentation includes an adoption guide for existing projects, added by the change recorded as docs: add existing project adoption guide (#4263). No public API names, return values, raised errors, or warnings are evidenced by the inputs.",
+        "conceptual": "The documentation offers a guide explaining how to bring the library into a project that already exists. No new runtime behavior is expected from this update."
+      },
+      "constraints": {
+        "grounded": "Scope is documentation only: no runtime behavior, public API, or code path change is evidenced by the release note, and the supplied code diff contains no changes.",
+        "conceptual": "This update should not change how the library behaves when used in running code; it only adds guidance for existing projects."
+      },
+      "behavior": [
+        "The release note records a new adoption guide for existing projects (#4263).",
+        "The supplied code diff is empty, so no observable runtime behavior change is evidenced."
+      ],
+      "acceptance_criteria": [
+        "When a user looks up adoption guidance for an existing project in the documentation, they should find a guide covering that case.",
+        "When the library is used in existing code after this update, its runtime behavior should be unchanged."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_10": {
+    "task_id": "task_10",
+    "title": "Trim resolved values before switch case matching",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Workflow switch steps compared the resolved expression value against case labels exactly as produced, without removing surrounding whitespace. Captured command output commonly ends with a line break, so a case labeled approve never matched; the step silently ran its default branch while still reporting completion. The switch now ignores leading and trailing whitespace when choosing a case, which lines up with how conditions and boolean resolution already treat resolved strings. The step still exposes the unmodified value in its output.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a workflow switch step selects the case matching its resolved value even when that value carries surrounding whitespace, such as the trailing line break in captured command output, instead of silently falling through to the default branch while reporting completion.",
+      "expectation": {
+        "grounded": "SwitchStep, configured through its expression and cases mapping, converts the resolved expression value to a string and removes leading and trailing whitespace before looking up a matching case key. The default branch runs only when no case key matches the stripped value, and the step's expression_value output continues to report the raw, unstripped resolved value.",
+        "conceptual": "When a switch step chooses a branch, stray spaces, tabs, or line breaks at the start or end of its value should be ignored, so a value such as a command's captured output still selects the branch whose label names its meaningful text. The step should still show the original value in its output, and a value that matches no label should still take the fallback branch."
+      },
+      "constraints": {
+        "grounded": "Only leading and trailing whitespace is removed. Interior whitespace, letter case, and case-key text are left unchanged. A null resolved value still matches as an empty string. The default-branch fallback and the COMPLETED status semantics are unchanged. expression_value still reports the raw value. No new workflow filter or syntax is introduced.",
+        "conceptual": "Only stray whitespace at the edges of a value is ignored. Spacing inside the value, letter case, and the labels themselves are not altered. A missing value behaves as it did before. The fallback branch and success reporting work as they did, and the originally produced value remains visible in the step's output."
+      },
+      "behavior": [
+        "Switch matching converts the resolved expression value to a string, then strips leading and trailing whitespace before comparing it to case keys.",
+        "A resolved value with a trailing line break, such as captured shell output, now matches a case keyed by the same text without the line break; previously it fell through to default.",
+        "Whitespace between words inside the value is preserved and must still match the case key exactly.",
+        "Comparison remains case-sensitive; the change does not lowercase or otherwise normalize the value or the keys.",
+        "Case keys themselves are not stripped by this change.",
+        "A null resolved value is still treated as an empty string for matching.",
+        "The expression_value field in the step result still reports the unmodified resolved value, including its surrounding whitespace.",
+        "If no case matches the stripped value, the default branch runs and the step reports COMPLETED as before."
+      ],
+      "acceptance_criteria": [
+        "When a switch step resolves its expression to text ending in a line break and a case is labeled with the same text minus that line break, it should run that case instead of the default branch.",
+        "When the resolved value has leading or trailing spaces or tabs, it should match the case whose label equals the trimmed text.",
+        "When the resolved value contains spaces between words, it should match only a case whose label has the identical internal spacing.",
+        "When the resolved value differs from every case label even after trimming, it should run the default branch and report completion as before.",
+        "When the step finishes, its expression_value output should show the original value with its whitespace intact.",
+        "When the resolved value differs from a case label only by letter case, it should not match that case.",
+        "When the resolved value is null, it should be matched as empty text, as before."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_13": {
+    "task_id": "task_13",
+    "title": "Stop offering condition fixes that invert the condition",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "Workflow validation for if-then, while, and do-while steps flags a condition that is not a single complete expression block as always true, then appends a paste-ready wrapped form as the suggested fix. For some malformed conditions that suggestion evaluates to the opposite of what the author wrote, so following it inverted the condition. The fix offers the paste-ready suggestion only when wrapping the condition as written would produce the intended expression. In every other case, validation keeps the always-true warning, explains why no correction is offered, and points the author to completing the expression or using a literal true or false. This corresponds to the release note entry for PR 4230.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that when an if-then, while, or do-while step has a condition that is not a single complete expression block, the validation advice never offers a paste-ready fix that would silently invert the condition. Ensure that authors whose condition cannot be safely wrapped are told why no correction is offered and how to resolve it, while authors with valid conditions still receive the paste-ready suggestion.",
+      "expectation": {
+        "grounded": "For if-then, while, and do-while step validation, a condition that is not a single complete expression block still produces the always-true error and reports it through the existing validation error list. The advice appended to that error comes from format_condition_remediation rather than format_condition_correction. format_condition_remediation first decides whether wrapping the stripped condition text would yield the intended expression. If it would, the advice is the paste-ready wrapped form produced by format_condition_correction. If it would not, the advice states that no correction is offered, names one specific reason (an empty or whitespace-only condition, an unclosed quote, brackets that do not nest and match by type, an operator missing an operand on either side, an operand the evaluator cannot resolve, or a filter the evaluator rejects), and tells the author to complete the expression or use the literal true or false.",
+        "conceptual": "When a workflow if-then, while, or do-while step has a condition that is not a single complete expression block, validation still reports that the condition will never be evaluated and is therefore always true. The suggested fix is offered as a paste-ready wrapped expression only when wrapping the text as written produces the condition the author intended. When it would not, validation says no correction is offered, states the specific reason in plain language, and advises completing the expression or using the literal true or false. Valid conditions, including ones that use filters, membership tests with list values, or indexed item references, keep receiving the paste-ready suggestion."
+      },
+      "constraints": {
+        "grounded": "The change is limited to the advice attached to the never-evaluated condition error in the if-then, while, and do-while step validators. The always-true error, the separate malformed-block advice, and runtime evaluation of conditions stay unchanged. The wrap-safety check must agree with the evaluator's own parsing: comparison operators are split in the same order the evaluator uses, and literal, namespace-root, index, and filter-argument rules follow the evaluator rather than looser approximations. A paste-ready suggestion must never be offered for a condition whose wrapped form the evaluator would read as a different expression. format_condition_correction keeps its existing wrapping behavior.",
+        "conceptual": "Only the advice for conditions that are never evaluated changes, and only in the three condition-bearing step types. The always-true warning stays. Valid conditions that wrapping would repair keep their paste-ready suggestion. Authors must never receive a suggestion that flips the meaning of their condition. Runtime evaluation of conditions does not change."
+      },
+      "behavior": [
+        "For a non-block condition on an if-then, while, or do-while step, the always-true error is still reported, and the appended advice is paste-ready only when wrapping is safe.",
+        "Unsafe conditions receive a no-correction explanation that names exactly one reason and no wrapped suggestion.",
+        "Reasons are checked in this order: empty text, unclosed quote, brackets that do not nest and match by type, an operator missing an operand on either side (checked at every top-level occurrence, so a trailing second operator is caught), an unresolvable operand, and a filter usage the evaluator rejects.",
+        "An operand is resolvable only if it is a literal (a quoted string spanning the whole operand, true, false, none, null, or an integer or decimal number) or a dotted path rooted at inputs, steps, item, fan_in, or context. A numeric index directly on the root is accepted only for item.",
+        "Numeric literals follow the evaluator: exponent notation such as 1e3 is not a number, so a comparison against it receives no suggestion.",
+        "Filter pipelines are checked by resolving the operand before the pipe and each filter argument. Unknown filter names and registered filters used in unsupported forms are rejected.",
+        "Whitespace-only conditions receive no wrapped suggestion."
+      ],
+      "acceptance_criteria": [
+        "Given an if-then step whose condition is `inputs.tag in ['x', 'y']` without block delimiters, when validation runs, then the always-true error appears and includes a paste-ready wrapped form of the condition.",
+        "Given a while step whose condition is `steps.emit.output.stdout | from_json`, when validation runs, then the error includes a paste-ready wrapped suggestion.",
+        "Given a condition of `item[0] == 'x'`, when validation runs, then the error includes a paste-ready wrapped suggestion.",
+        "Given a do-while step whose condition is `{{ inputs.name == 'abc`, when validation runs, then no paste-ready suggestion appears, and the advice says the quote is never closed and tells the author to complete the expression or use a literal true or false.",
+        "Given a condition of `inputs.name ==`, when validation runs, then no paste-ready suggestion appears and the advice says an operator is missing an operand.",
+        "Given a condition of `inputs.a == inputs.b ==`, when validation runs, then no paste-ready suggestion appears, even though the first comparison is complete.",
+        "Given a condition of `inputs.a === inputs.b`, when validation runs, then no paste-ready suggestion appears because the right operand cannot be resolved.",
+        "Given a condition of `bogus == 'x'`, when validation runs, then no paste-ready suggestion appears because the leftmost name is not a recognized namespace root.",
+        "Given a condition of `inputs.tags | join(bogus)`, when validation runs, then no paste-ready suggestion appears because the filter argument cannot be resolved.",
+        "Given a condition of `inputs.count == 1e3`, when validation runs, then no paste-ready suggestion appears.",
+        "Given a condition containing only whitespace, when validation runs, then the never-evaluated error is reported and no wrapped suggestion appears.",
+        "When any non-block condition is reported on an if-then, while, or do-while step, the always-true error is present, and a paste-ready suggestion is never presented for a condition whose wrapped form would evaluate to the opposite result.",
+        "When a workflow with a valid condition runs, then the condition evaluates exactly as it did before this change."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "hard"
+  },
+  "task_15": {
+    "task_id": "task_15",
+    "title": "Update landing page statistics for 1.0.0 release",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note records a documentation-only change that updates the landing page statistics to reflect the 1.0.0 release (pull request 4251). The supplied code diff is empty, so no library runtime behavior change can be identified. The requested 1.0.0 to 1.0.1 version range is not supported by the supplied materials: the release note refers to 1.0.0, and no 1.0.1 tags or commits were found in the git history.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the project landing page displays statistics that correspond to the 1.0.0 release. No library runtime behavior is expected to change.",
+      "expectation": {
+        "grounded": "The landing page statistics reflect the 1.0.0 release as recorded in the release note entry for pull request 4251. The supplied code diff is empty, so no public API names, return values, raised errors, or warnings are affected.",
+        "conceptual": "Readers of the project landing page see figures that match the 1.0.0 release. The way the library is used and the results it produces stay the same."
+      },
+      "constraints": {
+        "grounded": "No change to runtime behavior, public API surface, or error handling is supported by the inputs. The change is limited to documentation content about 1.0.0 release statistics. A 1.0.0 to 1.0.1 version change cannot be verified from the supplied materials.",
+        "conceptual": "Existing users should see no change in how the library behaves. Only the published statistics content should change, and the 1.0.0 to 1.0.1 version claim is unconfirmed."
+      },
+      "behavior": [
+        "The landing page statistics are updated to reflect the 1.0.0 release.",
+        "The supplied code diff records no runtime behavior change, so no function, method, or error signal is changed."
+      ],
+      "acceptance_criteria": [
+        "When the landing page is viewed after this change, the displayed statistics should correspond to the 1.0.0 release.",
+        "When the library is used the same way as before, its results and error behavior should be unchanged.",
+        "When the landing page statistics are compared with the figures for the 1.0.0 release, they should match."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_2": {
+    "task_id": "task_2",
+    "title": "Adopt Spec Kit branding on documentation site",
+    "type": "DOCUMENTATION",
+    "runtime_impact": false,
+    "description": "The release note reports that the documentation site now uses Spec Kit branding (PR #4264). The code diff provided for this task is empty, so no library code or behavior change can be confirmed, and the release note does not explicitly reference version 1.0.1.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the documentation site presents the project with Spec Kit branding.",
+      "expectation": {
+        "grounded": "The documentation site should show Spec Kit branding as the project identity. The release note mentions no public API names, return values, raised errors, or warnings, and the code diff is empty.",
+        "conceptual": "Visitors to the documentation site should see the project presented under the Spec Kit name and branding, while the library's behavior for its users stays the same."
+      },
+      "constraints": {
+        "grounded": "Library runtime behavior, public interfaces, and error handling must remain unchanged; the only stated change is documentation branding.",
+        "conceptual": "This update should change only how the documentation presents the project and should not alter how the library works for users."
+      },
+      "behavior": [
+        "The documentation site displays Spec Kit branding.",
+        "No runtime behavior change is evidenced, since the code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When a user opens the documentation site, it should show Spec Kit branding.",
+        "When a user calls the library after this update, its observable behavior should be the same as before."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_17": {
+    "task_id": "task_17",
+    "title": "Bump actions/checkout GitHub Action to 7.0.1",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "The release note records a dependency bump of the actions/checkout GitHub Action from 6.0.3 to 7.0.1 (PR #4243). The provided code diff is empty, so no library code change is observable. The request described a 1.0.0 to 1.0.1 library update, which does not match the supplied release note, so this requirement covers only what the release note states.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the repository's continuous integration workflows use version 7.0.1 of the actions/checkout action instead of version 6.0.3.",
+      "expectation": {
+        "grounded": "The actions/checkout action reference used by CI workflows moves from version 6.0.3 to version 7.0.1, and workflow runs that check out the repository resolve to the 7.0.1 release. No public library API is involved.",
+        "conceptual": "Automated build and test runs that fetch the repository should use the newer checkout action release. The release note does not describe any change in checkout behavior, and no library-facing behavior is expected to change."
+      },
+      "constraints": {
+        "grounded": "No changes to the library's runtime code or public API. Only the version of the actions/checkout action changes; other workflow steps keep their existing behavior. The resolved version must be exactly 7.0.1.",
+        "conceptual": "The library's features and public interface stay unchanged. Only the version of the repository checkout step in automation is updated."
+      },
+      "behavior": [
+        "The CI checkout step runs version 7.0.1 of the actions/checkout action instead of version 6.0.3.",
+        "The release note identifies pull request 4243 as the source of the bump.",
+        "No library runtime behavior change is indicated, because the provided code diff is empty."
+      ],
+      "acceptance_criteria": [
+        "When a CI workflow checks out the repository, it should use actions/checkout at version 7.0.1 rather than 6.0.3.",
+        "When the library is used at runtime, its observable behavior should be unchanged by this update.",
+        "When the bump is applied, the release note's stated scope (the checkout action version) should be the only change reflected in the workflow configuration."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  },
+  "task_9": {
+    "task_id": "task_9",
+    "title": "Require cases block on switch step validation",
+    "type": "FIX",
+    "runtime_impact": true,
+    "description": "A switch step that does not declare its `cases` block passed workflow validation even though it had no branches to dispatch. Such a step validated cleanly and then finished as COMPLETED through the default path, which hid a missing or mistyped key such as `case:` in place of `cases:`. Validation now reports a missing `cases` block as an error, so this wiring mistake is caught before the workflow runs. Configurations that already declare a `cases` mapping are unaffected. Workflows that relied on the old lenient behavior will now fail validation.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that a switch step which does not declare a `cases` block is rejected by validation with a clear error, instead of passing validation and completing silently with no work dispatched.",
+      "expectation": {
+        "grounded": "Calling `validate` on a `SwitchStep` with a config that has no `cases` key must include an error in the returned list that names the step by its `id`, using a placeholder name when `id` is absent. Only the presence of the key is checked: an explicitly declared empty `cases` mapping counts as declared and produces no missing-block error. When `cases` is present but is not a mapping, the existing type error is still returned and the missing-block error is not added on top of it. Errors are collected in the returned list rather than raised.",
+        "conceptual": "When a switch step is validated without its required branch-mapping block, validation should report a clear error that identifies that step, so a misconfigured workflow is caught before it runs instead of quietly finishing with nothing done. An explicitly empty mapping is still a valid declaration, and validation results for other problems stay the same."
+      },
+      "constraints": {
+        "grounded": "The change is limited to the validation path of `SwitchStep`. Validation of other step types, the existing check on the `expression` field, and the existing type check on `cases` must keep their current behavior. Switch configs that already include a `cases` mapping must not gain new errors, and validation must not raise exceptions for malformed configs as a result of this change. Switch steps that omit `cases` are intentionally newly rejected, so previously accepted configs of that shape will now fail validation.",
+        "conceptual": "Only switch step validation becomes stricter. Other step types, the existing checks for the expression and for the shape of the branch mapping, and configs that already declare a mapping must behave as before. The one intended change is that configs lacking the mapping entirely are now rejected, which may affect workflows that previously passed validation without it."
+      },
+      "behavior": [
+        "Validating a switch step whose config has no `cases` key returns an error that names the step's `id`.",
+        "A switch step with no `id` receives a placeholder name in that missing-block error.",
+        "A switch step that uses a singular `case` key in place of `cases` triggers the same missing-block error.",
+        "A switch step with `cases` set to an empty mapping produces no missing-block error.",
+        "A switch step with `cases` set to a non-mapping value keeps the existing type error and does not gain the missing-block error.",
+        "Switch steps that previously validated clean without a `cases` block are now reported as invalid, preventing a silent COMPLETED result with a default match and no dispatched steps."
+      ],
+      "acceptance_criteria": [
+        "When a switch step definition omits the `cases` block entirely, validation reports an error that identifies that step by its id.",
+        "When a switch step definition uses `case` where `cases` was intended, validation reports the missing-block error rather than passing clean.",
+        "When a switch step definition declares `cases` as an empty mapping, validation does not report a missing-block error.",
+        "When a switch step definition declares `cases` as a non-mapping value, validation reports the type error and does not also report a missing-block error.",
+        "When a switch step definition has no `id`, the missing-block error still appears and refers to the step with a placeholder name.",
+        "When a switch step definition declares a `cases` mapping, the missing-block check adds no error to its validation result.",
+        "Given a workflow with a switch step that lacks `cases`, when it is validated, then it is rejected before it can finish as a silent no-op."
+      ]
+    },
+    "significance": "medium",
+    "confidence": "high",
+    "difficulty": "easy"
+  },
+  "task_19": {
+    "task_id": "task_19",
+    "title": "Bump codeql-action dependency group",
+    "type": "DEPENDENCY",
+    "runtime_impact": false,
+    "description": "The release note records a grouped dependency update of the codeql-action group with 2 updates (PR #4241). codeql-action is the GitHub Action that runs CodeQL code scanning, so the bump is expected to affect the scanning pipeline rather than shipped library code. The task brief describes a library update from 1.0.0 to 1.0.1, but the release note does not state those versions. The code diff supplied for this task is empty, and no matching commit or codeql-action reference exists in the local repository, so target versions and any behavioral changes could not be verified.",
+    "synthesized_requirement": {
+      "problem_statement": "Ensure that the codeql-action dependencies in the bumped group are updated so that the project's code-scanning checks run on the newer action versions.",
+      "expectation": {
+        "grounded": "A grouped update of the codeql-action dependency group containing 2 updates, referenced as PR #4241. The available inputs do not state target versions, API changes, or error conditions.",
+        "conceptual": "The project's automated code-scanning checks should run on the newer CodeQL action versions included in this grouped update, without changing the project's runtime behavior."
+      },
+      "constraints": {
+        "grounded": "Only the codeql-action dependency group should change. Other dependency groups and runtime library behavior must not be altered by this update. Target versions are not specified in the available inputs and cannot be confirmed.",
+        "conceptual": "Only the code-scanning tooling dependency should be affected. The library's runtime behavior should stay the same after the update."
+      },
+      "behavior": [
+        "The codeql-action dependency group is updated with 2 changes in total.",
+        "The update is recorded as a chore(deps) change tied to PR #4241.",
+        "No code diff content is available, so no runtime behavior changes can be derived from it."
+      ],
+      "acceptance_criteria": [
+        "When the code-scanning workflow runs after this update, it should use the newer codeql-action versions from the group.",
+        "When the library is built and used after this update, its runtime behavior should be unchanged.",
+        "When the dependency changes are reviewed, only the codeql-action group entries should differ."
+      ]
+    },
+    "significance": "low",
+    "confidence": "low",
+    "difficulty": "easy"
+  }
+}

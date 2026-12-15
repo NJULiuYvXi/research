@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "task_1",
+    "content": "fix(scripts): stop wrap composition looping on a token in core content (#4396)"
+  },
+  {
+    "task_id": "task_2",
+    "content": "[extension] Update Charter extension to v0.6.1 (#4409)"
+  },
+  {
+    "task_id": "task_3",
+    "content": "fix(workflows): keep non-ASCII text readable in written overlay files (#4148)"
+  },
+  {
+    "task_id": "task_4",
+    "content": "fix(workflows): report overlay operation keys in declaration order (#4146)"
+  },
+  {
+    "task_id": "task_5",
+    "content": "fix: skip corrupted state.json in list_runs() instead of aborting (#3904)"
+  },
+  {
+    "task_id": "task_6",
+    "content": "fix(rovodev): guard non-string prompt names when merging prompts.yml (#4145)"
+  },
+  {
+    "task_id": "task_7",
+    "content": "fix: narrow bare except Exception in preset command reconciliation (#3842)"
+  },
+  {
+    "task_id": "task_8",
+    "content": "fix(workflows): refuse a filter mixed with a comparison operator instead of silently mis-binding it (#3894)"
+  },
+  {
+    "task_id": "task_9",
+    "content": "fix: escape Rich markup in workflow error output (#3837)"
+  },
+  {
+    "task_id": "task_10",
+    "content": "fix: add JSON error handling to auth config loader (#3836)"
+  },
+  {
+    "task_id": "task_11",
+    "content": "fix: use missing_ok=True in extension ZIP cleanup (#3870)"
+  },
+  {
+    "task_id": "task_12",
+    "content": "feat(presets): let a preset declare a required extension (#4250)"
+  },
+  {
+    "task_id": "task_13",
+    "content": "fix(bundler): reject unsupported catalog payload versions (#4090)"
+  },
+  {
+    "task_id": "task_14",
+    "content": "fix(extensions): install bundled extension updates from the local package (#4351)"
+  },
+  {
+    "task_id": "task_15",
+    "content": "docs: clarify autonomous PR handling (#4392)"
+  },
+  {
+    "task_id": "task_16",
+    "content": "fix(workflows): reject malformed step config on add (#4087)"
+  },
+  {
+    "task_id": "task_17",
+    "content": "fix(powershell): stop create-new-feature crashing on a non-Latin description (#4138)"
+  },
+  {
+    "task_id": "task_18",
+    "content": "fix(bundler): treat an explicit-null records field as missing, not \"None\" (#4136)"
+  },
+  {
+    "task_id": "task_19",
+    "content": "Add DeepSeek Harness (DSH) integration (#4336)"
+  },
+  {
+    "task_id": "task_20",
+    "content": "chore: release 1.0.3, begin 1.0.4.dev0 development (#4391)"
+  }
+]

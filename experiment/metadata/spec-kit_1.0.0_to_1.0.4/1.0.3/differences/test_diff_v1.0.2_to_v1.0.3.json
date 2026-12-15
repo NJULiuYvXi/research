@@ -1,0 +1,502 @@
+{
+  "old_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.2",
+  "new_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.3",
+  "extracted_at": "2026-12-14T10:59:46.811993",
+  "diff_file": "/Users/s/SWE-Chain/metadata/spec-kit_1.0.0_to_1.0.4/1.0.3/differences/test_diff_v1.0.2_to_v1.0.3.diff",
+  "diff_content": "diff --git a/tests/contract/test_bundle_cli.py b/tests/contract/test_bundle_cli.py\nindex 9d6024a..6db4dab 100644\n--- a/tests/contract/test_bundle_cli.py\n+++ b/tests/contract/test_bundle_cli.py\n@@ -340,7 +340,10 @@ def test_build_escapes_markup_in_output_path(project: Path):\n \n     assert result.exit_code == 0, repr(result.exception)\n     assert list(out_dir.glob(\"*.zip\")), \"the artifact should still be built\"\n-    assert \"dist[bold]out\" in strip_ansi(result.output), (\n+    # Join across Rich's wrap points: the success line prints an absolute path,\n+    # so the console folds it mid-token whenever the temp directory is long\n+    # enough, which is a property of the runner's path, not of the escaping.\n+    assert \"dist[bold]out\" in \"\".join(strip_ansi(result.output).split()), (\n         \"the reported path must match the directory actually written\"\n     )\n \n\ndiff --git a/tests/integrations/test_events.py b/tests/integrations/test_events.py\nindex ba6deb1..f5159c1 100644\n--- a/tests/integrations/test_events.py\n+++ b/tests/integrations/test_events.py\n@@ -188,6 +188,22 @@ class TestCollectExtensionEvents:\n \n         assert collect_extension_events(tmp_path) == {}\n \n+    def test_unreadable_manifest_skipped(self, tmp_path, monkeypatch):\n+        ext_dir = tmp_path / \".specify\" / \"extensions\" / \"my-ext\"\n+        ext_dir.mkdir(parents=True)\n+        manifest = ext_dir / \"extension.yml\"\n+        manifest.write_text(\"events: {}\\n\", encoding=\"utf-8\")\n+        real_read_text = Path.read_text\n+\n+        def unreadable(path, *args, **kwargs):\n+            if path == manifest:\n+                raise OSError(\"simulated read failure\")\n+            return real_read_text(path, *args, **kwargs)\n+\n+        monkeypatch.setattr(Path, \"read_text\", unreadable)\n+\n+        assert collect_extension_events(tmp_path) == {}\n+\n     def test_event_command_ref_canonicalized_via_manifest(self, tmp_path):\n         \"\"\"R1: events are read from a validated ExtensionManifest, so an\n         obsolete command ref (e.g. my-ext.boot) is canonicalized\n\ndiff --git a/tests/integrations/test_integration_docker_agent.py b/tests/integrations/test_integration_docker_agent.py\nnew file mode 100644\nindex 0000000..d962ba9\n--- /dev/null\n+++ b/tests/integrations/test_integration_docker_agent.py\n@@ -0,0 +1,133 @@\n+\"\"\"Tests for the Docker Agent integration.\"\"\"\n+\n+import pytest\n+\n+from specify_cli.integrations.docker_agent import DockerAgentIntegration\n+\n+from .test_integration_base_skills import SkillsIntegrationTests\n+\n+\n+class TestDockerAgentIntegration(SkillsIntegrationTests):\n+    KEY = \"docker-agent\"\n+    FOLDER = \".agents/\"\n+    COMMANDS_SUBDIR = \"skills\"\n+    REGISTRAR_DIR = \".agents/skills\"\n+\n+    def test_multi_install_is_opt_in(self):\n+        assert DockerAgentIntegration().multi_install_safe is False\n+\n+\n+def test_extra_args_are_applied_to_build_exec_args(monkeypatch):\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\",\n+        \"./agent.yaml --agent root --model openai/gpt-5\",\n+    )\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker\" if name == \"docker\" else None,\n+    )\n+    monkeypatch.setattr(\"subprocess.run\", lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})())\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\n+        \"docker\",\n+        \"agent\",\n+        \"run\",\n+        \"--exec\",\n+        \"./agent.yaml\",\n+        \"--agent\",\n+        \"root\",\n+        \"--model\",\n+        \"openai/gpt-5\",\n+        \"--\",\n+        \"prompt\",\n+    ]\n+\n+\n+def test_prompt_is_passed_after_agent_config(monkeypatch):\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\"\n+    )\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker\" if name == \"docker\" else None,\n+    )\n+    monkeypatch.setattr(\"subprocess.run\", lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})())\n+\n+    args = DockerAgentIntegration().build_exec_args(\n+        \"/speckit-specify prompt\", output_json=False\n+    )\n+\n+    assert args == [\n+        \"docker\",\n+        \"agent\",\n+        \"run\",\n+        \"--exec\",\n+        \"./agent.yaml\",\n+        \"--\",\n+        \"/speckit-specify prompt\",\n+    ]\n+\n+\n+def test_prompt_starting_with_flag_is_delimited(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\"shutil.which\", lambda name: None)\n+\n+    args = DockerAgentIntegration().build_exec_args(\"--help\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"--help\"]\n+\n+\n+def test_requires_agent_config(monkeypatch):\n+    monkeypatch.delenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", raising=False)\n+    with pytest.raises(ValueError, match=\"requires an agent configuration reference\"):\n+        DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+\n+def test_uses_standalone_executable(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker-agent\" if name == \"docker-agent\" else None,\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_standalone_executable_has_priority(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\"shutil.which\", lambda name: \"/usr/bin/docker-agent\")\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_executable_override(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXECUTABLE\", \"/opt/docker-agent\"\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"/opt/docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_docker_executable_override_uses_agent_subcommand(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXECUTABLE\", \"/opt/docker\"\n+    )\n+\n+    monkeypatch.setattr(\n+        \"subprocess.run\",\n+        lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})(),\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"/opt/docker\", \"agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n\ndiff --git a/tests/test_agent_config_consistency.py b/tests/test_agent_config_consistency.py\nindex 0cebe7b..abb5b76 100644\n--- a/tests/test_agent_config_consistency.py\n+++ b/tests/test_agent_config_consistency.py\n@@ -24,6 +24,7 @@ ISSUE_TEMPLATE_AGENT_KEYS = [\n     \"command-code\",\n     \"cursor-agent\",\n     \"devin\",\n+    \"docker-agent\",\n     \"droid\",\n     \"firebender\",\n     \"forge\",\n\ndiff --git a/tests/test_check_prerequisites_python_parity.py b/tests/test_check_prerequisites_python_parity.py\nindex b0e7421..69372d3 100644\n--- a/tests/test_check_prerequisites_python_parity.py\n+++ b/tests/test_check_prerequisites_python_parity.py\n@@ -247,6 +247,78 @@ def test_python_json_output_matches_bash(prereq_repo: Path, args: tuple[str, ...\n     assert _json_stdout(py) == _json_stdout(bash)\n \n \n+@requires_bash\n+def test_python_require_spec_matches_bash(prereq_repo: Path) -> None:\n+    feat = prereq_repo / \"specs\" / \"001-my-feature\"\n+    feat.mkdir(parents=True)\n+    (feat / \"plan.md\").write_text(\"# plan\\n\", encoding=\"utf-8\")\n+    (feat / \"tasks.md\").write_text(\"# tasks\\n\", encoding=\"utf-8\")\n+    _write_feature_json(prereq_repo)\n+\n+    # spec.md is missing, and without the flag that stays the caller's problem\n+    bash_without = _run(_bash_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    py_without = _run(_py_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    assert py_without.returncode == bash_without.returncode == 0\n+\n+    # with the flag both variants fail the same way and name the same command\n+    bash_missing = _run(\n+        _bash_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    py_missing = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert py_missing.returncode == bash_missing.returncode == 1\n+    assert py_missing.stderr == bash_missing.stderr\n+    assert \"spec.md not found\" in bash_missing.stderr\n+\n+    # and once the spec exists the flag is satisfied\n+    (feat / \"spec.md\").write_text(\"# spec\\n\", encoding=\"utf-8\")\n+    bash_present = _run(\n+        _bash_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    py_present = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert py_present.returncode == bash_present.returncode == 0\n+    assert _json_stdout(py_present) == _json_stdout(bash_present)\n+\n+\n+@pytest.mark.skipif(not (HAS_PWSH or _WINDOWS_POWERSHELL), reason=\"no PowerShell available\")\n+def test_powershell_require_spec_matches_python(prereq_repo: Path) -> None:\n+    feat = prereq_repo / \"specs\" / \"001-my-feature\"\n+    feat.mkdir(parents=True)\n+    (feat / \"plan.md\").write_text(\"# plan\\n\", encoding=\"utf-8\")\n+    (feat / \"tasks.md\").write_text(\"# tasks\\n\", encoding=\"utf-8\")\n+    _write_feature_json(prereq_repo)\n+\n+    # spec.md is missing, and without the flag that stays the caller's problem\n+    ps_without = _run(_ps_cmd(prereq_repo, \"-Json\", \"-RequireTasks\"), prereq_repo)\n+    py_without = _run(_py_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    assert ps_without.returncode == py_without.returncode == 0\n+\n+    # with the flag both variants fail the same way and name the same file\n+    ps_missing = _run(\n+        _ps_cmd(prereq_repo, \"-Json\", \"-RequireSpec\", \"-RequireTasks\"), prereq_repo\n+    )\n+    py_missing = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert ps_missing.returncode == py_missing.returncode == 1\n+    assert \"spec.md not found\" in ps_missing.stderr\n+    assert \"spec.md not found\" in py_missing.stderr\n+\n+    # and once the spec exists the flag is satisfied and the payloads agree\n+    (feat / \"spec.md\").write_text(\"# spec\\n\", encoding=\"utf-8\")\n+    ps_present = _run(\n+        _ps_cmd(prereq_repo, \"-Json\", \"-RequireSpec\", \"-RequireTasks\"), prereq_repo\n+    )\n+    py_present = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert ps_present.returncode == py_present.returncode == 0\n+    assert _json_stdout(ps_present) == _json_stdout(py_present)\n+\n+\n @requires_bash\n def test_python_text_output_matches_bash(prereq_repo: Path) -> None:\n     feat = prereq_repo / \"specs\" / \"001-my-feature\"\n\ndiff --git a/tests/test_check_tool.py b/tests/test_check_tool.py\nindex 9520046..ef8a9da 100644\n--- a/tests/test_check_tool.py\n+++ b/tests/test_check_tool.py\n@@ -120,6 +120,42 @@ class TestCheckToolOther:\n         with patch(\"shutil.which\", side_effect=fake_which):\n             assert check_tool(\"rovodev\") is True\n \n+    def test_docker_agent_plugin_fallback(self):\n+        \"\"\"docker-agent should detect a working Docker CLI plugin form.\"\"\"\n+\n+        def fake_which(name):\n+            return \"/usr/bin/docker\" if name == \"docker\" else None\n+\n+        with (\n+            patch(\"shutil.which\", side_effect=fake_which),\n+            patch(\"subprocess.run\") as run,\n+        ):\n+            run.return_value.returncode = 0\n+            assert check_tool(\"docker-agent\") is True\n+            run.assert_called_once_with(\n+                [\"/usr/bin/docker\", \"agent\", \"version\"],\n+                capture_output=True,\n+                check=False,\n+                timeout=5,\n+            )\n+\n+    def test_docker_agent_missing(self):\n+        \"\"\"docker-agent should be missing when neither form is installed.\"\"\"\n+        with patch(\"shutil.which\", return_value=None):\n+            assert check_tool(\"docker-agent\") is False\n+\n+    def test_docker_agent_plugin_missing(self):\n+        \"\"\"Plain Docker CLI should not count as Docker Agent.\"\"\"\n+        def fake_which(name):\n+            return \"/usr/bin/docker\" if name == \"docker\" else None\n+\n+        with (\n+            patch(\"shutil.which\", side_effect=fake_which),\n+            patch(\"subprocess.run\") as run,\n+        ):\n+            run.return_value.returncode = 1\n+            assert check_tool(\"docker-agent\") is False\n+\n \n class TestCheckTip:\n     \"\"\"`specify check` should point users to the existing version check.\"\"\"\n\ndiff --git a/tests/test_github_http.py b/tests/test_github_http.py\nindex b31d829..fcf6ae9 100644\n--- a/tests/test_github_http.py\n+++ b/tests/test_github_http.py\n@@ -42,6 +42,16 @@ class TestBuildGitHubRequest:\n         with pytest.raises(ValueError, match=\"url must start with http\"):\n             build_github_request(\"ftp://github.com/file.zip\")\n \n+    @pytest.mark.parametrize(\n+        \"url\", [\"https://github.com:notaport/file\", \"https://github.com:65536/file\"]\n+    )\n+    def test_malformed_explicit_port_raises_before_request_construction(self, url):\n+        \"\"\"Malformed explicit ports are rejected before creating a Request.\"\"\"\n+        with patch(\"specify_cli._github_http.urllib.request.Request\") as request:\n+            with pytest.raises(ValueError):\n+                build_github_request(url)\n+        request.assert_not_called()\n+\n     # --- Valid URL Tests ---\n \n     def test_valid_https_url_returns_request(self):\n@@ -54,6 +64,14 @@ class TestBuildGitHubRequest:\n         req = build_github_request(\"http://example.com/file\")\n         assert req.full_url == \"http://example.com/file\"\n \n+    def test_valid_explicit_port_retains_url_method_and_github_auth(self):\n+        \"\"\"A valid explicit port retains normal GitHub request behavior.\"\"\"\n+        with patch.dict(os.environ, {\"GITHUB_TOKEN\": \"test-token\", \"GH_TOKEN\": \"\"}):\n+            req = build_github_request(\"https://github.com:8443/github/spec-kit\")\n+        assert req.full_url == \"https://github.com:8443/github/spec-kit\"\n+        assert req.get_method() == \"GET\"\n+        assert req.get_header(\"Authorization\") == \"Bearer test-token\"\n+\n     # --- Auth Header Tests ---\n \n     def test_github_token_added_for_github_host(self):\n\ndiff --git a/tests/test_github_workflows.py b/tests/test_github_workflows.py\nindex 952736e..7bb762e 100644\n--- a/tests/test_github_workflows.py\n+++ b/tests/test_github_workflows.py\n@@ -2,9 +2,16 @@\n \n from __future__ import annotations\n \n+import os\n import re\n+import subprocess\n+import sys\n from pathlib import Path\n \n+import yaml\n+\n+from tests.conftest import requires_bash\n+\n \n REPO_ROOT = Path(__file__).resolve().parent.parent\n WORKFLOWS_DIR = REPO_ROOT / \".github\" / \"workflows\"\n@@ -12,6 +19,11 @@ WORKFLOWS_DIR = REPO_ROOT / \".github\" / \"workflows\"\n # inline shorthand (`      - uses: x@sha`) used in catalog-assign.yml.\n USES_RE = re.compile(r\"^\\s*(?:-\\s*)?uses:\\s*(?P<ref>\\S+)\", re.MULTILINE)\n PINNED_SHA_RE = re.compile(r\"@[0-9a-f]{40}$\", re.IGNORECASE)\n+PUBLISH_WORKFLOW = WORKFLOWS_DIR / \"publish-pypi.yml\"\n+PUBLISH_VALIDATION_STEPS = (\n+    \"Verify tag format\",\n+    \"Verify tag matches package version\",\n+)\n COMMUNITY_SUBMISSION_WORKFLOWS = (\n     (\n         \"bundle\",\n@@ -37,6 +49,34 @@ COMMUNITY_SUBMISSION_WORKFLOWS = (\n )\n \n \n+def _publish_workflow_steps() -> dict[str, dict[str, object]]:\n+    workflow = yaml.safe_load(PUBLISH_WORKFLOW.read_text(encoding=\"utf-8\"))\n+    return {step[\"name\"]: step for step in workflow[\"jobs\"][\"build\"][\"steps\"]}\n+\n+\n+def _run_publish_validation_step(\n+    step_name: str, tag: str, working_directory: Path\n+) -> subprocess.CompletedProcess[str]:\n+    step = _publish_workflow_steps()[step_name]\n+    env = os.environ.copy()\n+    env[\"TAG\"] = tag\n+    env[\"PATH\"] = f\"{Path(sys.executable).parent}{os.pathsep}{env['PATH']}\"\n+    return subprocess.run(\n+        [\"bash\", \"-euo\", \"pipefail\", \"-c\", step[\"run\"]],\n+        cwd=working_directory,\n+        env=env,\n+        capture_output=True,\n+        text=True,\n+        check=False,\n+    )\n+\n+\n+def _write_project_version(working_directory: Path, version: str) -> None:\n+    (working_directory / \"pyproject.toml\").write_text(\n+        f'[project]\\nversion = \"{version}\"\\n', encoding=\"utf-8\"\n+    )\n+\n+\n def _create_pull_request_allowed_files(source_text: str) -> list[str]:\n     create_pr_match = re.search(\n         r\"(?m)^  create-pull-request:\\n(?P<body>(?:^    [^\\n]*\\n?)+)\",\n@@ -78,6 +118,52 @@ def test_github_actions_are_pinned_to_full_commit_shas():\n     assert unpinned_refs == []\n \n \n+def test_publish_tag_validation_uses_environment_variable():\n+    steps = _publish_workflow_steps()\n+\n+    for step_name in PUBLISH_VALIDATION_STEPS:\n+        step = steps[step_name]\n+        assert step[\"env\"][\"TAG\"] == \"${{ inputs.tag }}\"\n+        assert \"${{ inputs.tag }}\" not in step[\"run\"]\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_accepts_valid_tag(tmp_path):\n+    _write_project_version(tmp_path, \"1.2.3\")\n+\n+    for step_name in PUBLISH_VALIDATION_STEPS:\n+        result = _run_publish_validation_step(step_name, \"v1.2.3\", tmp_path)\n+        assert result.returncode == 0, result.stderr\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_rejects_invalid_tag(tmp_path):\n+    for invalid_tag in (\"1.2.3\", \"v1.2\", \"v1.2.3-rc1\"):\n+        result = _run_publish_validation_step(\n+            \"Verify tag format\", invalid_tag, tmp_path\n+        )\n+        assert result.returncode != 0\n+        assert \"is not a valid release tag\" in result.stdout\n+\n+    injected_file = tmp_path / \"interpolated\"\n+    injected_tag = f'v1.2.3\"; touch \"{injected_file}\"; #'\n+    result = _run_publish_validation_step(\"Verify tag format\", injected_tag, tmp_path)\n+    assert result.returncode != 0\n+    assert not injected_file.exists()\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_rejects_version_mismatch(tmp_path):\n+    _write_project_version(tmp_path, \"1.2.3\")\n+\n+    result = _run_publish_validation_step(\n+        \"Verify tag matches package version\", \"v1.2.4\", tmp_path\n+    )\n+\n+    assert result.returncode != 0\n+    assert \"does not match pyproject.toml version\" in result.stdout\n+\n+\n def test_pinned_action_ref_accepts_uppercase_hex_sha():\n     assert PINNED_SHA_RE.search(\n         \"actions/example@0123456789ABCDEF0123456789ABCDEF01234567\"\n\ndiff --git a/tests/test_presets.py b/tests/test_presets.py\nindex 8f9a2e3..19add00 100644\n--- a/tests/test_presets.py\n+++ b/tests/test_presets.py\n@@ -822,6 +822,30 @@ class TestPresetRegistry:\n # ===== PresetManager Tests =====\n \n \n+def test_unreadable_constitution_provenance_fails_closed(\n+    project_dir, monkeypatch\n+):\n+    from specify_cli.presets import _constitution_provenance_matches_preset\n+\n+    memory = project_dir / \".specify\" / \"memory\" / \"constitution.md\"\n+    memory.parent.mkdir(parents=True, exist_ok=True)\n+    memory.write_text(\"# Constitution\\n\", encoding=\"utf-8\")\n+    provenance = memory.parent / \".constitution-template.json\"\n+    provenance.write_text(\"{}\", encoding=\"utf-8\")\n+    real_read_text = Path.read_text\n+\n+    def unreadable(path, *args, **kwargs):\n+        if path == provenance:\n+            raise OSError(\"simulated read failure\")\n+        return real_read_text(path, *args, **kwargs)\n+\n+    monkeypatch.setattr(Path, \"read_text\", unreadable)\n+\n+    assert not _constitution_provenance_matches_preset(\n+        project_dir, memory, \"example\", \"1.0.0\"\n+    )\n+\n+\n class TestPresetManager:\n     \"\"\"Test PresetManager installation and removal.\"\"\"\n \n@@ -3413,6 +3437,17 @@ class TestPresetCatalogMultiCatalog:\n         result = catalog._load_catalog_config(config_path)\n         assert result is None\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_load_catalog_config_rejects_falsy_non_mapping_root(\n+        self, project_dir, bad\n+    ):\n+        config_path = project_dir / \".specify\" / \"preset-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        catalog = PresetCatalog(project_dir)\n+        with pytest.raises(PresetValidationError, match=\"expected a mapping\"):\n+            catalog._load_catalog_config(config_path)\n+\n     def test_load_catalog_config_invalid_yaml(self, project_dir):\n         \"\"\"Test loading invalid YAML raises error.\"\"\"\n         config_path = project_dir / \".specify\" / \"preset-catalogs.yml\"\n\ndiff --git a/tests/test_setup_plan_python_parity.py b/tests/test_setup_plan_python_parity.py\nindex e837212..d66c708 100644\n--- a/tests/test_setup_plan_python_parity.py\n+++ b/tests/test_setup_plan_python_parity.py\n@@ -132,7 +132,7 @@ def test_python_existing_plan_matches_bash(repo: Path, args: tuple[str, ...]) ->\n \n @requires_bash\n @pytest.mark.skipif(not HAS_POWERSHELL, reason=\"no PowerShell available\")\n-def test_all_variants_ignore_extra_arguments(tmp_path: Path) -> None:\n+def test_all_variants_reject_unknown_options(tmp_path: Path) -> None:\n     repos = [\n         _setup_repo(tmp_path, \"bash\"),\n         _setup_repo(tmp_path, \"powershell\"),\n@@ -143,13 +143,15 @@ def test_all_variants_ignore_extra_arguments(tmp_path: Path) -> None:\n     ps = run(ps_cmd(repos[1], SCRIPT, \"-Json\", \"--bogus\"), repos[1])\n     py = run(py_cmd(repos[2], SCRIPT, \"--json\", \"--bogus\"), repos[2])\n \n-    assert bash.returncode == ps.returncode == py.returncode == 0\n-    assert normalize_repo_paths(bash.stdout, repos[0]) == normalize_repo_paths(\n-        ps.stdout, repos[1]\n-    ) == normalize_repo_paths(py.stdout, repos[2])\n-    assert normalize_repo_paths(bash.stderr, repos[0]) == normalize_repo_paths(\n-        ps.stderr, repos[1]\n-    ) == normalize_repo_paths(py.stderr, repos[2])\n+    assert bash.returncode == ps.returncode == py.returncode == 1\n+    assert bash.stdout == ps.stdout == py.stdout == \"\"\n+    assert bash.stderr == ps.stderr == py.stderr == (\n+        \"ERROR: Unknown option '--bogus'\\n\"\n+    )\n+    assert all(\n+        not (current / \"specs\" / \"001-my-feature\" / \"plan.md\").exists()\n+        for current in repos\n+    )\n \n \n @requires_bash\n\ndiff --git a/tests/test_workflows.py b/tests/test_workflows.py\nindex d599f3c..6862986 100644\n--- a/tests/test_workflows.py\n+++ b/tests/test_workflows.py\n@@ -8409,6 +8409,18 @@ class TestWorkflowCatalog:\n         with pytest.raises(WorkflowValidationError, match=\"out of range\"):\n             catalog.remove_catalog(5)\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_remove_catalog_rejects_falsy_non_mapping_config(\n+        self, project_dir, bad\n+    ):\n+        from specify_cli.workflows.catalog import WorkflowCatalog, WorkflowValidationError\n+\n+        config_path = project_dir / \".specify\" / \"workflow-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        with pytest.raises(WorkflowValidationError, match=\"expected a mapping\"):\n+            WorkflowCatalog(project_dir).remove_catalog(0)\n+\n     def test_get_catalog_configs(self, project_dir):\n         from specify_cli.workflows.catalog import WorkflowCatalog\n \n@@ -9122,6 +9134,18 @@ class TestStepCatalog:\n         with pytest.raises(StepValidationError, match=\"out of range\"):\n             catalog.remove_catalog(5)\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_remove_catalog_rejects_falsy_non_mapping_config(\n+        self, project_dir, bad\n+    ):\n+        from specify_cli.workflows.catalog import StepCatalog, StepValidationError\n+\n+        config_path = project_dir / \".specify\" / \"step-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        with pytest.raises(StepValidationError, match=\"expected a mapping\"):\n+            StepCatalog(project_dir).remove_catalog(0)\n+\n     def test_remove_catalog_no_config(self, project_dir):\n         from specify_cli.workflows.catalog import StepCatalog, StepValidationError\n \n\ndiff --git a/tests/unit/test_bundler_primitives.py b/tests/unit/test_bundler_primitives.py\nindex dc39106..bbbac11 100644\n--- a/tests/unit/test_bundler_primitives.py\n+++ b/tests/unit/test_bundler_primitives.py\n@@ -7,6 +7,7 @@ offline-first).\n from __future__ import annotations\n \n from pathlib import Path\n+from types import SimpleNamespace\n \n import pytest\n \n@@ -77,13 +78,17 @@ def test_offline_workflow_allows_bundled(tmp_path: Path, monkeypatch):\n     monkeypatch.setattr(\n         assets, \"_locate_bundled_workflow\", lambda wid: tmp_path / \"wf\"\n     )\n-    calls: list[str] = []\n-    monkeypatch.setattr(specify_cli, \"workflow_add\", lambda wid: calls.append(wid))\n+    calls: list[tuple] = []\n+    monkeypatch.setattr(\n+        specify_cli,\n+        \"workflow_add\",\n+        lambda wid, dev=object(), from_url=object(): calls.append((wid, dev, from_url)),\n+    )\n \n     manager = primitive_manager(\"workflows\", tmp_path, allow_network=False)\n     manager.install(_component(\"workflows\", \"bundled-wf\"))\n \n-    assert calls == [\"bundled-wf\"]\n+    assert calls == [(\"bundled-wf\", False, None)]\n \n \n def test_assert_pinned_version_matches_passes():\n@@ -169,10 +174,12 @@ def test_bundled_extension_pin_match_installs(tmp_path: Path, monkeypatch):\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     called: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: called.append(a),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        called.append(a)\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     manager = primitive_manager(\"extensions\", tmp_path, allow_network=False)\n     # matching pin, and unpinned, both install cleanly\n@@ -181,6 +188,93 @@ def test_bundled_extension_pin_match_installs(tmp_path: Path, monkeypatch):\n     assert len(called) == 2\n \n \n+def _write_extension_with_config(ext_dir: Path) -> None:\n+    \"\"\"A minimal, real (unmocked) extension source with a provides.config entry.\"\"\"\n+    import yaml\n+\n+    ext_dir.mkdir(parents=True, exist_ok=True)\n+    manifest = {\n+        \"schema_version\": \"1.0\",\n+        \"extension\": {\n+            \"id\": \"my-ext\",\n+            \"name\": \"My Extension\",\n+            \"version\": \"1.0.0\",\n+            \"description\": \"Test extension\",\n+        },\n+        \"requires\": {\"speckit_version\": \">=0.1.0\"},\n+        \"provides\": {\n+            \"commands\": [\n+                {\"name\": \"speckit.my-ext.hello\", \"file\": \"commands/hello.md\"},\n+            ],\n+            \"config\": [\n+                {\"name\": \"my-ext-config.yml\", \"template\": \"config-template.yml\"},\n+            ],\n+        },\n+    }\n+    (ext_dir / \"extension.yml\").write_text(yaml.dump(manifest), encoding=\"utf-8\")\n+    (ext_dir / \"config-template.yml\").write_text(\"setting: default\\n\", encoding=\"utf-8\")\n+    (ext_dir / \"commands\").mkdir(exist_ok=True)\n+    (ext_dir / \"commands\" / \"hello.md\").write_text(\"---\\ndescription: Test\\n---\\n\\nhi\\n\", encoding=\"utf-8\")\n+\n+\n+def test_bundled_extension_install_scaffolds_config(tmp_path: Path, monkeypatch):\n+    \"\"\"A bundle-installed extension must have its provides.config templates\n+    scaffolded, exactly like `specify extension add` does (issue: bundle\n+    install skipped ExtensionManager.scaffold_config).\"\"\"\n+    import specify_cli._assets as assets\n+\n+    project = tmp_path / \"project\"\n+    ext_source = tmp_path / \"ext-source\"\n+    _write_extension_with_config(ext_source)\n+    monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: ext_source)\n+\n+    manager = primitive_manager(\"extensions\", project, allow_network=False)\n+    manager.install(ComponentRef(kind=\"extensions\", id=\"my-ext\"))\n+\n+    scaffolded = project / \".specify\" / \"extensions\" / \"my-ext\" / \"my-ext-config.yml\"\n+    assert scaffolded.exists()\n+    assert scaffolded.read_text(encoding=\"utf-8\") == \"setting: default\\n\"\n+\n+\n+def test_catalog_extension_install_scaffolds_config(tmp_path: Path, monkeypatch):\n+    \"\"\"A catalog-resolved (downloaded ZIP) extension install must also\n+    scaffold its provides.config templates, matching the bundled-directory\n+    coverage above. Exercises the reported reproduction, which installed an\n+    extension resolved from the catalog rather than one shipped with Spec Kit.\"\"\"\n+    import zipfile\n+\n+    import specify_cli._assets as assets\n+    from specify_cli.extensions import ExtensionCatalog\n+\n+    project = tmp_path / \"project\"\n+    ext_source = tmp_path / \"ext-source\"\n+    _write_extension_with_config(ext_source)\n+\n+    zip_path = tmp_path / \"my-ext.zip\"\n+    with zipfile.ZipFile(zip_path, \"w\") as zf:\n+        for f in ext_source.rglob(\"*\"):\n+            if f.is_file():\n+                zf.write(f, f.relative_to(ext_source))\n+\n+    # No bundled asset located: forces the catalog/ZIP branch (install_from_zip).\n+    monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: None)\n+    monkeypatch.setattr(\n+        ExtensionCatalog,\n+        \"get_extension_info\",\n+        lambda self, eid: {\"id\": eid, \"_install_allowed\": True},\n+    )\n+    monkeypatch.setattr(\n+        ExtensionCatalog, \"download_extension\", lambda self, eid: zip_path\n+    )\n+\n+    manager = primitive_manager(\"extensions\", project, allow_network=True)\n+    manager.install(ComponentRef(kind=\"extensions\", id=\"my-ext\"))\n+\n+    scaffolded = project / \".specify\" / \"extensions\" / \"my-ext\" / \"my-ext-config.yml\"\n+    assert scaffolded.exists()\n+    assert scaffolded.read_text(encoding=\"utf-8\") == \"setting: default\\n\"\n+\n+\n def test_bundled_preset_pin_mismatch_refuses(tmp_path: Path, monkeypatch):\n     import specify_cli._assets as assets\n     from specify_cli.presets import PresetManager\n@@ -227,10 +321,12 @@ def test_extension_refresh_calls_install_with_force(tmp_path: Path, monkeypatch)\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     force_values: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: force_values.append(k.get(\"force\", False)),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        force_values.append(k.get(\"force\", False))\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     manager = primitive_manager(\"extensions\", tmp_path, allow_network=False)\n     manager.refresh(ComponentRef(kind=\"extensions\", id=\"my-ext\"))\n@@ -265,10 +361,12 @@ def test_default_installer_refresh_dispatches_to_kind_manager(tmp_path: Path, mo\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     force_values: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: force_values.append(k.get(\"force\", False)),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        force_values.append(k.get(\"force\", False))\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     installer = DefaultPrimitiveInstaller(allow_network=False)\n     installer.refresh(tmp_path, _component(\"extensions\", \"my-ext\"))\n@@ -290,6 +388,7 @@ def test_refresh_succeeds_and_passes_force_true(tmp_path: Path, monkeypatch):\n     def _fake_install_from_directory(self, *a, **k):\n         force_seen.append(k.get(\"force\", False))\n         self.registry.add(\"my-ext\", {\"version\": \"1.0.0\"})\n+        return SimpleNamespace(id=\"my-ext\")\n \n     monkeypatch.setattr(\n         ExtensionManager, \"install_from_directory\", _fake_install_from_directory\n\ndiff --git a/tests/unit/test_condition_expression_block.py b/tests/unit/test_condition_expression_block.py\nindex e2503f2..0739a2b 100644\n--- a/tests/unit/test_condition_expression_block.py\n+++ b/tests/unit/test_condition_expression_block.py\n@@ -6,8 +6,10 @@ import yaml\n from specify_cli.workflows.base import StepContext\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     evaluate_condition,\n+    evaluate_expression,\n     format_condition_correction,\n     _has_unbalanced_quote,\n     _has_unbalanced_bracket,\n@@ -141,6 +143,75 @@ def test_a_malformed_block_can_raise_rather_than_be_true():\n         evaluate_condition(\"{{ inputs.missing | default('oops }}\", ctx)\n \n \n+# A third fault. The braces are present and they close, but they do not cover the\n+# whole condition, so `evaluate_expression` leaves its typed fast path: each block is\n+# substituted into the surrounding text and the result is a *string*, which\n+# `evaluate_condition` then coerces. Every one of these reads as a real expression and\n+# is always true. The validators already told authors the condition must be \"a single\n+# complete '{{ }}' block\" -- nothing checked it.\n+INTERPOLATED_TO_TEXT = [\n+    \"{{ inputs.ready }} and {{ inputs.count > 100 }}\",   # two blocks joined by an operator\n+    \"{{ inputs.ready }} or {{ inputs.ready }}\",\n+    \"not {{ inputs.ready }}\",                            # operator outside the block\n+    \"{{ inputs.count }} > 100\",                          # comparison outside the block\n+    \"ready: {{ inputs.ready }}\",                         # prose around one block\n+    \"{{ inputs.ready }}x\",                               # a single trailing character\n+]\n+\n+\n+@pytest.mark.parametrize(\"condition\", INTERPOLATED_TO_TEXT)\n+def test_a_condition_spliced_into_text_is_silently_true_and_is_flagged(condition):\n+    # Ground truth first: the interpolated form really is a string, and really is true\n+    # for a set of inputs where the expression the author wrote would be false.\n+    ctx = StepContext(inputs={\"ready\": False, \"count\": 0})\n+    rendered = evaluate_expression(condition, ctx)\n+    assert isinstance(rendered, str)\n+    assert evaluate_condition(condition, ctx) is True\n+\n+    assert condition_is_interpolated_to_text(condition) is True\n+\n+\n+@pytest.mark.parametrize(\"condition\", INTERPOLATED_TO_TEXT)\n+@pytest.mark.parametrize(\"step_cls\", STEP_CLASSES)\n+def test_every_condition_step_rejects_a_spliced_condition(step_cls, condition):\n+    config = {\"id\": \"s1\", \"condition\": condition, \"then\": [], \"steps\": []}\n+    errors = [e for e in step_cls().validate(config) if \"'condition'\" in e]\n+\n+    assert len(errors) == 1\n+    assert \"single '{{ }}' block\" in errors[0]\n+    # No paste-ready correction: there is no single right rewrite of `{{ a }} and {{ b }}`.\n+    assert \"Wrap the expression\" not in errors[0]\n+\n+\n+VALID_SINGLE_BLOCKS = [\n+    \"{{ inputs.ready }}\",\n+    \"{{ inputs.ready and inputs.count > 100 }}\",\n+    \"{{ not inputs.ready }}\",\n+    \"{{ inputs.tags | join(', ') == 'a, b' }}\",\n+    # A '}}' inside a quoted argument does not end the block, so this is still one\n+    # expression and must stay on the fast path.\n+    \"{{ inputs.text | contains('}}') }}\",\n+    # `evaluate_expression` strips before testing the fast path, so surrounding\n+    # whitespace is not \"text around the block\" and must stay accepted.\n+    \"  {{ inputs.ready }}  \",\n+]\n+\n+\n+@pytest.mark.parametrize(\"condition\", VALID_SINGLE_BLOCKS)\n+@pytest.mark.parametrize(\"step_cls\", STEP_CLASSES)\n+def test_a_single_complete_block_is_still_accepted(step_cls, condition):\n+    \"\"\"The narrowing must not widen: one block, however complex, is the supported form.\"\"\"\n+    assert condition_is_interpolated_to_text(condition) is False\n+    config = {\"id\": \"s1\", \"condition\": condition, \"then\": [], \"steps\": []}\n+    assert [e for e in step_cls().validate(config) if \"'condition'\" in e] == []\n+\n+\n+@pytest.mark.parametrize(\"condition\", NEVER_EVALUATED + MALFORMED_BLOCKS)\n+def test_the_older_two_faults_keep_their_own_message(condition):\n+    \"\"\"The new check yields to both, so each fault keeps the advice written for it.\"\"\"\n+    assert condition_is_interpolated_to_text(condition) is False\n+\n+\n @pytest.mark.parametrize(\"condition\", NEVER_EVALUATED + MALFORMED_BLOCKS)\n def test_the_two_faults_are_mutually_exclusive(condition):\n     assert condition_is_never_evaluated(condition) != condition_has_malformed_expression_block(condition)\n",
+  "structured_diff": {
+    "tests/contract/test_bundle_cli.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -340,7 +340,10 @@",
+          "snippet": " def test_build_escapes_markup_in_output_path(project: Path):\n \n     assert result.exit_code == 0, repr(result.exception)\n     assert list(out_dir.glob(\"*.zip\")), \"the artifact should still be built\"\n-    assert \"dist[bold]out\" in strip_ansi(result.output), (\n+    # Join across Rich's wrap points: the success line prints an absolute path,\n+    # so the console folds it mid-token whenever the temp directory is long\n+    # enough, which is a property of the runner's path, not of the escaping.\n+    assert \"dist[bold]out\" in \"\".join(strip_ansi(result.output).split()), (\n         \"the reported path must match the directory actually written\"\n     )\n \n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/contract/test_bundle_cli.py::test_build_escapes_markup_in_output_path"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/integrations/test_events.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -188,6 +188,22 @@",
+          "snippet": " class TestCollectExtensionEvents:\n \n         assert collect_extension_events(tmp_path) == {}\n \n+    def test_unreadable_manifest_skipped(self, tmp_path, monkeypatch):\n+        ext_dir = tmp_path / \".specify\" / \"extensions\" / \"my-ext\"\n+        ext_dir.mkdir(parents=True)\n+        manifest = ext_dir / \"extension.yml\"\n+        manifest.write_text(\"events: {}\\n\", encoding=\"utf-8\")\n+        real_read_text = Path.read_text\n+\n+        def unreadable(path, *args, **kwargs):\n+            if path == manifest:\n+                raise OSError(\"simulated read failure\")\n+            return real_read_text(path, *args, **kwargs)\n+\n+        monkeypatch.setattr(Path, \"read_text\", unreadable)\n+\n+        assert collect_extension_events(tmp_path) == {}\n+\n     def test_event_command_ref_canonicalized_via_manifest(self, tmp_path):\n         \"\"\"R1: events are read from a validated ExtensionManifest, so an\n         obsolete command ref (e.g. my-ext.boot) is canonicalized\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "tests/integrations/test_events.py::TestCollectExtensionEvents::test_unreadable_manifest_skipped"
+            },
+            {
+              "kind": "method",
+              "node": "tests/integrations/test_events.py::TestCollectExtensionEvents::unreadable"
+            },
+            {
+              "kind": "class",
+              "node": "tests/integrations/test_events.py::TestCollectExtensionEvents"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/integrations/test_integration_docker_agent.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -0,0 +1,133 @@",
+          "snippet": "+\"\"\"Tests for the Docker Agent integration.\"\"\"\n+\n+import pytest\n+\n+from specify_cli.integrations.docker_agent import DockerAgentIntegration\n+\n+from .test_integration_base_skills import SkillsIntegrationTests\n+\n+\n+class TestDockerAgentIntegration(SkillsIntegrationTests):\n+    KEY = \"docker-agent\"\n+    FOLDER = \".agents/\"\n+    COMMANDS_SUBDIR = \"skills\"\n+    REGISTRAR_DIR = \".agents/skills\"\n+\n+    def test_multi_install_is_opt_in(self):\n+        assert DockerAgentIntegration().multi_install_safe is False\n+\n+\n+def test_extra_args_are_applied_to_build_exec_args(monkeypatch):\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\",\n+        \"./agent.yaml --agent root --model openai/gpt-5\",\n+    )\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker\" if name == \"docker\" else None,\n+    )\n+    monkeypatch.setattr(\"subprocess.run\", lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})())\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\n+        \"docker\",\n+        \"agent\",\n+        \"run\",\n+        \"--exec\",\n+        \"./agent.yaml\",\n+        \"--agent\",\n+        \"root\",\n+        \"--model\",\n+        \"openai/gpt-5\",\n+        \"--\",\n+        \"prompt\",\n+    ]\n+\n+\n+def test_prompt_is_passed_after_agent_config(monkeypatch):\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\"\n+    )\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker\" if name == \"docker\" else None,\n+    )\n+    monkeypatch.setattr(\"subprocess.run\", lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})())\n+\n+    args = DockerAgentIntegration().build_exec_args(\n+        \"/speckit-specify prompt\", output_json=False\n+    )\n+\n+    assert args == [\n+        \"docker\",\n+        \"agent\",\n+        \"run\",\n+        \"--exec\",\n+        \"./agent.yaml\",\n+        \"--\",\n+        \"/speckit-specify prompt\",\n+    ]\n+\n+\n+def test_prompt_starting_with_flag_is_delimited(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\"shutil.which\", lambda name: None)\n+\n+    args = DockerAgentIntegration().build_exec_args(\"--help\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"--help\"]\n+\n+\n+def test_requires_agent_config(monkeypatch):\n+    monkeypatch.delenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", raising=False)\n+    with pytest.raises(ValueError, match=\"requires an agent configuration reference\"):\n+        DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+\n+def test_uses_standalone_executable(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\n+        \"shutil.which\",\n+        lambda name: \"/usr/bin/docker-agent\" if name == \"docker-agent\" else None,\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_standalone_executable_has_priority(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setattr(\"shutil.which\", lambda name: \"/usr/bin/docker-agent\")\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_executable_override(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXECUTABLE\", \"/opt/docker-agent\"\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"/opt/docker-agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n+\n+\n+def test_docker_executable_override_uses_agent_subcommand(monkeypatch):\n+    monkeypatch.setenv(\"SPECKIT_INTEGRATION_DOCKER_AGENT_EXTRA_ARGS\", \"./agent.yaml\")\n+    monkeypatch.setenv(\n+        \"SPECKIT_INTEGRATION_DOCKER_AGENT_EXECUTABLE\", \"/opt/docker\"\n+    )\n+\n+    monkeypatch.setattr(\n+        \"subprocess.run\",\n+        lambda *args, **kwargs: type(\"Result\", (), {\"returncode\": 0})(),\n+    )\n+\n+    args = DockerAgentIntegration().build_exec_args(\"prompt\", output_json=False)\n+\n+    assert args == [\"/opt/docker\", \"agent\", \"run\", \"--exec\", \"./agent.yaml\", \"--\", \"prompt\"]\n",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration"
+            },
+            {
+              "kind": "attribute",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration::KEY"
+            },
+            {
+              "kind": "attribute",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration::FOLDER"
+            },
+            {
+              "kind": "attribute",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration::COMMANDS_SUBDIR"
+            },
+            {
+              "kind": "attribute",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration::REGISTRAR_DIR"
+            },
+            {
+              "kind": "method",
+              "node": "tests/integrations/test_integration_docker_agent.py::TestDockerAgentIntegration::test_multi_install_is_opt_in"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_extra_args_are_applied_to_build_exec_args"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_prompt_is_passed_after_agent_config"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_prompt_starting_with_flag_is_delimited"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_requires_agent_config"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_uses_standalone_executable"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_standalone_executable_has_priority"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_executable_override"
+            },
+            {
+              "kind": "function",
+              "node": "tests/integrations/test_integration_docker_agent.py::test_docker_executable_override_uses_agent_subcommand"
+            }
+          ]
+        }
+      ],
+      "messages": [
+        "new file mode 100644"
+      ]
+    },
+    "tests/test_agent_config_consistency.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -24,6 +24,7 @@",
+          "snippet": " ISSUE_TEMPLATE_AGENT_KEYS = [\n     \"command-code\",\n     \"cursor-agent\",\n     \"devin\",\n+    \"docker-agent\",\n     \"droid\",\n     \"firebender\",\n     \"forge\",\n",
+          "affect": [
+            {
+              "kind": "variable",
+              "node": "tests/test_agent_config_consistency.py::ISSUE_TEMPLATE_AGENT_KEYS"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_check_prerequisites_python_parity.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -247,6 +247,78 @@",
+          "snippet": " def test_python_json_output_matches_bash(prereq_repo: Path, args: tuple[str, ...\n     assert _json_stdout(py) == _json_stdout(bash)\n \n \n+@requires_bash\n+def test_python_require_spec_matches_bash(prereq_repo: Path) -> None:\n+    feat = prereq_repo / \"specs\" / \"001-my-feature\"\n+    feat.mkdir(parents=True)\n+    (feat / \"plan.md\").write_text(\"# plan\\n\", encoding=\"utf-8\")\n+    (feat / \"tasks.md\").write_text(\"# tasks\\n\", encoding=\"utf-8\")\n+    _write_feature_json(prereq_repo)\n+\n+    # spec.md is missing, and without the flag that stays the caller's problem\n+    bash_without = _run(_bash_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    py_without = _run(_py_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    assert py_without.returncode == bash_without.returncode == 0\n+\n+    # with the flag both variants fail the same way and name the same command\n+    bash_missing = _run(\n+        _bash_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    py_missing = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert py_missing.returncode == bash_missing.returncode == 1\n+    assert py_missing.stderr == bash_missing.stderr\n+    assert \"spec.md not found\" in bash_missing.stderr\n+\n+    # and once the spec exists the flag is satisfied\n+    (feat / \"spec.md\").write_text(\"# spec\\n\", encoding=\"utf-8\")\n+    bash_present = _run(\n+        _bash_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    py_present = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert py_present.returncode == bash_present.returncode == 0\n+    assert _json_stdout(py_present) == _json_stdout(bash_present)\n+\n+\n+@pytest.mark.skipif(not (HAS_PWSH or _WINDOWS_POWERSHELL), reason=\"no PowerShell available\")\n+def test_powershell_require_spec_matches_python(prereq_repo: Path) -> None:\n+    feat = prereq_repo / \"specs\" / \"001-my-feature\"\n+    feat.mkdir(parents=True)\n+    (feat / \"plan.md\").write_text(\"# plan\\n\", encoding=\"utf-8\")\n+    (feat / \"tasks.md\").write_text(\"# tasks\\n\", encoding=\"utf-8\")\n+    _write_feature_json(prereq_repo)\n+\n+    # spec.md is missing, and without the flag that stays the caller's problem\n+    ps_without = _run(_ps_cmd(prereq_repo, \"-Json\", \"-RequireTasks\"), prereq_repo)\n+    py_without = _run(_py_cmd(prereq_repo, \"--json\", \"--require-tasks\"), prereq_repo)\n+    assert ps_without.returncode == py_without.returncode == 0\n+\n+    # with the flag both variants fail the same way and name the same file\n+    ps_missing = _run(\n+        _ps_cmd(prereq_repo, \"-Json\", \"-RequireSpec\", \"-RequireTasks\"), prereq_repo\n+    )\n+    py_missing = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert ps_missing.returncode == py_missing.returncode == 1\n+    assert \"spec.md not found\" in ps_missing.stderr\n+    assert \"spec.md not found\" in py_missing.stderr\n+\n+    # and once the spec exists the flag is satisfied and the payloads agree\n+    (feat / \"spec.md\").write_text(\"# spec\\n\", encoding=\"utf-8\")\n+    ps_present = _run(\n+        _ps_cmd(prereq_repo, \"-Json\", \"-RequireSpec\", \"-RequireTasks\"), prereq_repo\n+    )\n+    py_present = _run(\n+        _py_cmd(prereq_repo, \"--json\", \"--require-spec\", \"--require-tasks\"), prereq_repo\n+    )\n+    assert ps_present.returncode == py_present.returncode == 0\n+    assert _json_stdout(ps_present) == _json_stdout(py_present)\n+\n+\n @requires_bash\n def test_python_text_output_matches_bash(prereq_repo: Path) -> None:\n     feat = prereq_repo / \"specs\" / \"001-my-feature\"\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_check_prerequisites_python_parity.py::test_python_require_spec_matches_bash"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_check_prerequisites_python_parity.py::test_powershell_require_spec_matches_python"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_check_tool.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -120,6 +120,42 @@",
+          "snippet": " class TestCheckToolOther:\n         with patch(\"shutil.which\", side_effect=fake_which):\n             assert check_tool(\"rovodev\") is True\n \n+    def test_docker_agent_plugin_fallback(self):\n+        \"\"\"docker-agent should detect a working Docker CLI plugin form.\"\"\"\n+\n+        def fake_which(name):\n+            return \"/usr/bin/docker\" if name == \"docker\" else None\n+\n+        with (\n+            patch(\"shutil.which\", side_effect=fake_which),\n+            patch(\"subprocess.run\") as run,\n+        ):\n+            run.return_value.returncode = 0\n+            assert check_tool(\"docker-agent\") is True\n+            run.assert_called_once_with(\n+                [\"/usr/bin/docker\", \"agent\", \"version\"],\n+                capture_output=True,\n+                check=False,\n+                timeout=5,\n+            )\n+\n+    def test_docker_agent_missing(self):\n+        \"\"\"docker-agent should be missing when neither form is installed.\"\"\"\n+        with patch(\"shutil.which\", return_value=None):\n+            assert check_tool(\"docker-agent\") is False\n+\n+    def test_docker_agent_plugin_missing(self):\n+        \"\"\"Plain Docker CLI should not count as Docker Agent.\"\"\"\n+        def fake_which(name):\n+            return \"/usr/bin/docker\" if name == \"docker\" else None\n+\n+        with (\n+            patch(\"shutil.which\", side_effect=fake_which),\n+            patch(\"subprocess.run\") as run,\n+        ):\n+            run.return_value.returncode = 1\n+            assert check_tool(\"docker-agent\") is False\n+\n \n class TestCheckTip:\n     \"\"\"`specify check` should point users to the existing version check.\"\"\"\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "tests/test_check_tool.py::TestCheckToolOther::test_docker_agent_plugin_fallback"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_check_tool.py::TestCheckToolOther::fake_which"
+            },
+            {
+              "kind": "class",
+              "node": "tests/test_check_tool.py::TestCheckToolOther"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_check_tool.py::TestCheckToolOther::test_docker_agent_missing"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_check_tool.py::TestCheckToolOther::test_docker_agent_plugin_missing"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_github_http.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -42,6 +42,16 @@",
+          "snippet": " class TestBuildGitHubRequest:\n         with pytest.raises(ValueError, match=\"url must start with http\"):\n             build_github_request(\"ftp://github.com/file.zip\")\n \n+    @pytest.mark.parametrize(\n+        \"url\", [\"https://github.com:notaport/file\", \"https://github.com:65536/file\"]\n+    )\n+    def test_malformed_explicit_port_raises_before_request_construction(self, url):\n+        \"\"\"Malformed explicit ports are rejected before creating a Request.\"\"\"\n+        with patch(\"specify_cli._github_http.urllib.request.Request\") as request:\n+            with pytest.raises(ValueError):\n+                build_github_request(url)\n+        request.assert_not_called()\n+\n     # --- Valid URL Tests ---\n \n     def test_valid_https_url_returns_request(self):",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "tests/test_github_http.py::TestBuildGitHubRequest"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_github_http.py::TestBuildGitHubRequest::test_malformed_explicit_port_raises_before_request_construction"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -54,6 +64,14 @@",
+          "snippet": " class TestBuildGitHubRequest:\n         req = build_github_request(\"http://example.com/file\")\n         assert req.full_url == \"http://example.com/file\"\n \n+    def test_valid_explicit_port_retains_url_method_and_github_auth(self):\n+        \"\"\"A valid explicit port retains normal GitHub request behavior.\"\"\"\n+        with patch.dict(os.environ, {\"GITHUB_TOKEN\": \"test-token\", \"GH_TOKEN\": \"\"}):\n+            req = build_github_request(\"https://github.com:8443/github/spec-kit\")\n+        assert req.full_url == \"https://github.com:8443/github/spec-kit\"\n+        assert req.get_method() == \"GET\"\n+        assert req.get_header(\"Authorization\") == \"Bearer test-token\"\n+\n     # --- Auth Header Tests ---\n \n     def test_github_token_added_for_github_host(self):\n",
+          "affect": [
+            {
+              "kind": "method",
+              "node": "tests/test_github_http.py::TestBuildGitHubRequest::test_valid_explicit_port_retains_url_method_and_github_auth"
+            },
+            {
+              "kind": "class",
+              "node": "tests/test_github_http.py::TestBuildGitHubRequest"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_github_workflows.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -2,9 +2,16 @@",
+          "snippet": " \n from __future__ import annotations\n \n+import os\n import re\n+import subprocess\n+import sys\n from pathlib import Path\n \n+import yaml\n+\n+from tests.conftest import requires_bash\n+\n \n REPO_ROOT = Path(__file__).resolve().parent.parent\n WORKFLOWS_DIR = REPO_ROOT / \".github\" / \"workflows\"",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "tests/test_github_workflows.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -12,6 +19,11 @@",
+          "snippet": " WORKFLOWS_DIR = REPO_ROOT / \".github\" / \"workflows\"\n # inline shorthand (`      - uses: x@sha`) used in catalog-assign.yml.\n USES_RE = re.compile(r\"^\\s*(?:-\\s*)?uses:\\s*(?P<ref>\\S+)\", re.MULTILINE)\n PINNED_SHA_RE = re.compile(r\"@[0-9a-f]{40}$\", re.IGNORECASE)\n+PUBLISH_WORKFLOW = WORKFLOWS_DIR / \"publish-pypi.yml\"\n+PUBLISH_VALIDATION_STEPS = (\n+    \"Verify tag format\",\n+    \"Verify tag matches package version\",\n+)\n COMMUNITY_SUBMISSION_WORKFLOWS = (\n     (\n         \"bundle\",",
+          "affect": [
+            {
+              "kind": "variable",
+              "node": "tests/test_github_workflows.py::PUBLISH_WORKFLOW"
+            },
+            {
+              "kind": "variable",
+              "node": "tests/test_github_workflows.py::PUBLISH_VALIDATION_STEPS"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -37,6 +49,34 @@",
+          "snippet": " COMMUNITY_SUBMISSION_WORKFLOWS = (\n )\n \n \n+def _publish_workflow_steps() -> dict[str, dict[str, object]]:\n+    workflow = yaml.safe_load(PUBLISH_WORKFLOW.read_text(encoding=\"utf-8\"))\n+    return {step[\"name\"]: step for step in workflow[\"jobs\"][\"build\"][\"steps\"]}\n+\n+\n+def _run_publish_validation_step(\n+    step_name: str, tag: str, working_directory: Path\n+) -> subprocess.CompletedProcess[str]:\n+    step = _publish_workflow_steps()[step_name]\n+    env = os.environ.copy()\n+    env[\"TAG\"] = tag\n+    env[\"PATH\"] = f\"{Path(sys.executable).parent}{os.pathsep}{env['PATH']}\"\n+    return subprocess.run(\n+        [\"bash\", \"-euo\", \"pipefail\", \"-c\", step[\"run\"]],\n+        cwd=working_directory,\n+        env=env,\n+        capture_output=True,\n+        text=True,\n+        check=False,\n+    )\n+\n+\n+def _write_project_version(working_directory: Path, version: str) -> None:\n+    (working_directory / \"pyproject.toml\").write_text(\n+        f'[project]\\nversion = \"{version}\"\\n', encoding=\"utf-8\"\n+    )\n+\n+\n def _create_pull_request_allowed_files(source_text: str) -> list[str]:\n     create_pr_match = re.search(\n         r\"(?m)^  create-pull-request:\\n(?P<body>(?:^    [^\\n]*\\n?)+)\",",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::_publish_workflow_steps"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::_run_publish_validation_step"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::_write_project_version"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -78,6 +118,52 @@",
+          "snippet": " def test_github_actions_are_pinned_to_full_commit_shas():\n     assert unpinned_refs == []\n \n \n+def test_publish_tag_validation_uses_environment_variable():\n+    steps = _publish_workflow_steps()\n+\n+    for step_name in PUBLISH_VALIDATION_STEPS:\n+        step = steps[step_name]\n+        assert step[\"env\"][\"TAG\"] == \"${{ inputs.tag }}\"\n+        assert \"${{ inputs.tag }}\" not in step[\"run\"]\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_accepts_valid_tag(tmp_path):\n+    _write_project_version(tmp_path, \"1.2.3\")\n+\n+    for step_name in PUBLISH_VALIDATION_STEPS:\n+        result = _run_publish_validation_step(step_name, \"v1.2.3\", tmp_path)\n+        assert result.returncode == 0, result.stderr\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_rejects_invalid_tag(tmp_path):\n+    for invalid_tag in (\"1.2.3\", \"v1.2\", \"v1.2.3-rc1\"):\n+        result = _run_publish_validation_step(\n+            \"Verify tag format\", invalid_tag, tmp_path\n+        )\n+        assert result.returncode != 0\n+        assert \"is not a valid release tag\" in result.stdout\n+\n+    injected_file = tmp_path / \"interpolated\"\n+    injected_tag = f'v1.2.3\"; touch \"{injected_file}\"; #'\n+    result = _run_publish_validation_step(\"Verify tag format\", injected_tag, tmp_path)\n+    assert result.returncode != 0\n+    assert not injected_file.exists()\n+\n+\n+@requires_bash\n+def test_publish_tag_validation_rejects_version_mismatch(tmp_path):\n+    _write_project_version(tmp_path, \"1.2.3\")\n+\n+    result = _run_publish_validation_step(\n+        \"Verify tag matches package version\", \"v1.2.4\", tmp_path\n+    )\n+\n+    assert result.returncode != 0\n+    assert \"does not match pyproject.toml version\" in result.stdout\n+\n+\n def test_pinned_action_ref_accepts_uppercase_hex_sha():\n     assert PINNED_SHA_RE.search(\n         \"actions/example@0123456789ABCDEF0123456789ABCDEF01234567\"\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::test_publish_tag_validation_uses_environment_variable"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::test_publish_tag_validation_accepts_valid_tag"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::test_publish_tag_validation_rejects_invalid_tag"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_github_workflows.py::test_publish_tag_validation_rejects_version_mismatch"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_presets.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -822,6 +822,30 @@",
+          "snippet": " class TestPresetRegistry:\n # ===== PresetManager Tests =====\n \n \n+def test_unreadable_constitution_provenance_fails_closed(\n+    project_dir, monkeypatch\n+):\n+    from specify_cli.presets import _constitution_provenance_matches_preset\n+\n+    memory = project_dir / \".specify\" / \"memory\" / \"constitution.md\"\n+    memory.parent.mkdir(parents=True, exist_ok=True)\n+    memory.write_text(\"# Constitution\\n\", encoding=\"utf-8\")\n+    provenance = memory.parent / \".constitution-template.json\"\n+    provenance.write_text(\"{}\", encoding=\"utf-8\")\n+    real_read_text = Path.read_text\n+\n+    def unreadable(path, *args, **kwargs):\n+        if path == provenance:\n+            raise OSError(\"simulated read failure\")\n+        return real_read_text(path, *args, **kwargs)\n+\n+    monkeypatch.setattr(Path, \"read_text\", unreadable)\n+\n+    assert not _constitution_provenance_matches_preset(\n+        project_dir, memory, \"example\", \"1.0.0\"\n+    )\n+\n+\n class TestPresetManager:\n     \"\"\"Test PresetManager installation and removal.\"\"\"\n ",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_presets.py::test_unreadable_constitution_provenance_fails_closed"
+            },
+            {
+              "kind": "function",
+              "node": "tests/test_presets.py::unreadable"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -3413,6 +3437,17 @@",
+          "snippet": " class TestPresetCatalogMultiCatalog:\n         result = catalog._load_catalog_config(config_path)\n         assert result is None\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_load_catalog_config_rejects_falsy_non_mapping_root(\n+        self, project_dir, bad\n+    ):\n+        config_path = project_dir / \".specify\" / \"preset-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        catalog = PresetCatalog(project_dir)\n+        with pytest.raises(PresetValidationError, match=\"expected a mapping\"):\n+            catalog._load_catalog_config(config_path)\n+\n     def test_load_catalog_config_invalid_yaml(self, project_dir):\n         \"\"\"Test loading invalid YAML raises error.\"\"\"\n         config_path = project_dir / \".specify\" / \"preset-catalogs.yml\"\n",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "tests/test_presets.py::TestPresetCatalogMultiCatalog"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_presets.py::TestPresetCatalogMultiCatalog::test_load_catalog_config_rejects_falsy_non_mapping_root"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_setup_plan_python_parity.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -132,7 +132,7 @@",
+          "snippet": " def test_python_existing_plan_matches_bash(repo: Path, args: tuple[str, ...]) ->\n \n @requires_bash\n @pytest.mark.skipif(not HAS_POWERSHELL, reason=\"no PowerShell available\")\n-def test_all_variants_ignore_extra_arguments(tmp_path: Path) -> None:\n+def test_all_variants_reject_unknown_options(tmp_path: Path) -> None:\n     repos = [\n         _setup_repo(tmp_path, \"bash\"),\n         _setup_repo(tmp_path, \"powershell\"),",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_setup_plan_python_parity.py::test_all_variants_reject_unknown_options"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -143,13 +143,15 @@",
+          "snippet": " def test_all_variants_ignore_extra_arguments(tmp_path: Path) -> None:\n     ps = run(ps_cmd(repos[1], SCRIPT, \"-Json\", \"--bogus\"), repos[1])\n     py = run(py_cmd(repos[2], SCRIPT, \"--json\", \"--bogus\"), repos[2])\n \n-    assert bash.returncode == ps.returncode == py.returncode == 0\n-    assert normalize_repo_paths(bash.stdout, repos[0]) == normalize_repo_paths(\n-        ps.stdout, repos[1]\n-    ) == normalize_repo_paths(py.stdout, repos[2])\n-    assert normalize_repo_paths(bash.stderr, repos[0]) == normalize_repo_paths(\n-        ps.stderr, repos[1]\n-    ) == normalize_repo_paths(py.stderr, repos[2])\n+    assert bash.returncode == ps.returncode == py.returncode == 1\n+    assert bash.stdout == ps.stdout == py.stdout == \"\"\n+    assert bash.stderr == ps.stderr == py.stderr == (\n+        \"ERROR: Unknown option '--bogus'\\n\"\n+    )\n+    assert all(\n+        not (current / \"specs\" / \"001-my-feature\" / \"plan.md\").exists()\n+        for current in repos\n+    )\n \n \n @requires_bash\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/test_setup_plan_python_parity.py::test_all_variants_reject_unknown_options"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/test_workflows.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -8409,6 +8409,18 @@",
+          "snippet": " class TestWorkflowCatalog:\n         with pytest.raises(WorkflowValidationError, match=\"out of range\"):\n             catalog.remove_catalog(5)\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_remove_catalog_rejects_falsy_non_mapping_config(\n+        self, project_dir, bad\n+    ):\n+        from specify_cli.workflows.catalog import WorkflowCatalog, WorkflowValidationError\n+\n+        config_path = project_dir / \".specify\" / \"workflow-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        with pytest.raises(WorkflowValidationError, match=\"expected a mapping\"):\n+            WorkflowCatalog(project_dir).remove_catalog(0)\n+\n     def test_get_catalog_configs(self, project_dir):\n         from specify_cli.workflows.catalog import WorkflowCatalog\n ",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "tests/test_workflows.py::TestWorkflowCatalog"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_workflows.py::TestWorkflowCatalog::test_remove_catalog_rejects_falsy_non_mapping_config"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -9122,6 +9134,18 @@",
+          "snippet": " class TestStepCatalog:\n         with pytest.raises(StepValidationError, match=\"out of range\"):\n             catalog.remove_catalog(5)\n \n+    @pytest.mark.parametrize(\"bad\", [[], False, 0, \"\"])\n+    def test_remove_catalog_rejects_falsy_non_mapping_config(\n+        self, project_dir, bad\n+    ):\n+        from specify_cli.workflows.catalog import StepCatalog, StepValidationError\n+\n+        config_path = project_dir / \".specify\" / \"step-catalogs.yml\"\n+        config_path.write_text(yaml.safe_dump(bad), encoding=\"utf-8\")\n+\n+        with pytest.raises(StepValidationError, match=\"expected a mapping\"):\n+            StepCatalog(project_dir).remove_catalog(0)\n+\n     def test_remove_catalog_no_config(self, project_dir):\n         from specify_cli.workflows.catalog import StepCatalog, StepValidationError\n \n",
+          "affect": [
+            {
+              "kind": "class",
+              "node": "tests/test_workflows.py::TestStepCatalog"
+            },
+            {
+              "kind": "method",
+              "node": "tests/test_workflows.py::TestStepCatalog::test_remove_catalog_rejects_falsy_non_mapping_config"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/unit/test_bundler_primitives.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -7,6 +7,7 @@",
+          "snippet": " offline-first).\n from __future__ import annotations\n \n from pathlib import Path\n+from types import SimpleNamespace\n \n import pytest\n ",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "tests/unit/test_bundler_primitives.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -77,13 +78,17 @@",
+          "snippet": " def test_offline_workflow_allows_bundled(tmp_path: Path, monkeypatch):\n     monkeypatch.setattr(\n         assets, \"_locate_bundled_workflow\", lambda wid: tmp_path / \"wf\"\n     )\n-    calls: list[str] = []\n-    monkeypatch.setattr(specify_cli, \"workflow_add\", lambda wid: calls.append(wid))\n+    calls: list[tuple] = []\n+    monkeypatch.setattr(\n+        specify_cli,\n+        \"workflow_add\",\n+        lambda wid, dev=object(), from_url=object(): calls.append((wid, dev, from_url)),\n+    )\n \n     manager = primitive_manager(\"workflows\", tmp_path, allow_network=False)\n     manager.install(_component(\"workflows\", \"bundled-wf\"))\n \n-    assert calls == [\"bundled-wf\"]\n+    assert calls == [(\"bundled-wf\", False, None)]\n \n \n def test_assert_pinned_version_matches_passes():",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_offline_workflow_allows_bundled"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -169,10 +174,12 @@",
+          "snippet": " def test_bundled_extension_pin_match_installs(tmp_path: Path, monkeypatch):\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     called: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: called.append(a),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        called.append(a)\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     manager = primitive_manager(\"extensions\", tmp_path, allow_network=False)\n     # matching pin, and unpinned, both install cleanly",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_bundled_extension_pin_match_installs"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::_fake_install"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -181,6 +188,93 @@",
+          "snippet": " def test_bundled_extension_pin_match_installs(tmp_path: Path, monkeypatch):\n     assert len(called) == 2\n \n \n+def _write_extension_with_config(ext_dir: Path) -> None:\n+    \"\"\"A minimal, real (unmocked) extension source with a provides.config entry.\"\"\"\n+    import yaml\n+\n+    ext_dir.mkdir(parents=True, exist_ok=True)\n+    manifest = {\n+        \"schema_version\": \"1.0\",\n+        \"extension\": {\n+            \"id\": \"my-ext\",\n+            \"name\": \"My Extension\",\n+            \"version\": \"1.0.0\",\n+            \"description\": \"Test extension\",\n+        },\n+        \"requires\": {\"speckit_version\": \">=0.1.0\"},\n+        \"provides\": {\n+            \"commands\": [\n+                {\"name\": \"speckit.my-ext.hello\", \"file\": \"commands/hello.md\"},\n+            ],\n+            \"config\": [\n+                {\"name\": \"my-ext-config.yml\", \"template\": \"config-template.yml\"},\n+            ],\n+        },\n+    }\n+    (ext_dir / \"extension.yml\").write_text(yaml.dump(manifest), encoding=\"utf-8\")\n+    (ext_dir / \"config-template.yml\").write_text(\"setting: default\\n\", encoding=\"utf-8\")\n+    (ext_dir / \"commands\").mkdir(exist_ok=True)\n+    (ext_dir / \"commands\" / \"hello.md\").write_text(\"---\\ndescription: Test\\n---\\n\\nhi\\n\", encoding=\"utf-8\")\n+\n+\n+def test_bundled_extension_install_scaffolds_config(tmp_path: Path, monkeypatch):\n+    \"\"\"A bundle-installed extension must have its provides.config templates\n+    scaffolded, exactly like `specify extension add` does (issue: bundle\n+    install skipped ExtensionManager.scaffold_config).\"\"\"\n+    import specify_cli._assets as assets\n+\n+    project = tmp_path / \"project\"\n+    ext_source = tmp_path / \"ext-source\"\n+    _write_extension_with_config(ext_source)\n+    monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: ext_source)\n+\n+    manager = primitive_manager(\"extensions\", project, allow_network=False)\n+    manager.install(ComponentRef(kind=\"extensions\", id=\"my-ext\"))\n+\n+    scaffolded = project / \".specify\" / \"extensions\" / \"my-ext\" / \"my-ext-config.yml\"\n+    assert scaffolded.exists()\n+    assert scaffolded.read_text(encoding=\"utf-8\") == \"setting: default\\n\"\n+\n+\n+def test_catalog_extension_install_scaffolds_config(tmp_path: Path, monkeypatch):\n+    \"\"\"A catalog-resolved (downloaded ZIP) extension install must also\n+    scaffold its provides.config templates, matching the bundled-directory\n+    coverage above. Exercises the reported reproduction, which installed an\n+    extension resolved from the catalog rather than one shipped with Spec Kit.\"\"\"\n+    import zipfile\n+\n+    import specify_cli._assets as assets\n+    from specify_cli.extensions import ExtensionCatalog\n+\n+    project = tmp_path / \"project\"\n+    ext_source = tmp_path / \"ext-source\"\n+    _write_extension_with_config(ext_source)\n+\n+    zip_path = tmp_path / \"my-ext.zip\"\n+    with zipfile.ZipFile(zip_path, \"w\") as zf:\n+        for f in ext_source.rglob(\"*\"):\n+            if f.is_file():\n+                zf.write(f, f.relative_to(ext_source))\n+\n+    # No bundled asset located: forces the catalog/ZIP branch (install_from_zip).\n+    monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: None)\n+    monkeypatch.setattr(\n+        ExtensionCatalog,\n+        \"get_extension_info\",\n+        lambda self, eid: {\"id\": eid, \"_install_allowed\": True},\n+    )\n+    monkeypatch.setattr(\n+        ExtensionCatalog, \"download_extension\", lambda self, eid: zip_path\n+    )\n+\n+    manager = primitive_manager(\"extensions\", project, allow_network=True)\n+    manager.install(ComponentRef(kind=\"extensions\", id=\"my-ext\"))\n+\n+    scaffolded = project / \".specify\" / \"extensions\" / \"my-ext\" / \"my-ext-config.yml\"\n+    assert scaffolded.exists()\n+    assert scaffolded.read_text(encoding=\"utf-8\") == \"setting: default\\n\"\n+\n+\n def test_bundled_preset_pin_mismatch_refuses(tmp_path: Path, monkeypatch):\n     import specify_cli._assets as assets\n     from specify_cli.presets import PresetManager",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::_write_extension_with_config"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_bundled_extension_install_scaffolds_config"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_catalog_extension_install_scaffolds_config"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -227,10 +321,12 @@",
+          "snippet": " def test_extension_refresh_calls_install_with_force(tmp_path: Path, monkeypatch)\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     force_values: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: force_values.append(k.get(\"force\", False)),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        force_values.append(k.get(\"force\", False))\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     manager = primitive_manager(\"extensions\", tmp_path, allow_network=False)\n     manager.refresh(ComponentRef(kind=\"extensions\", id=\"my-ext\"))",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_extension_refresh_calls_install_with_force"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::_fake_install"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -265,10 +361,12 @@",
+          "snippet": " def test_default_installer_refresh_dispatches_to_kind_manager(tmp_path: Path, mo\n     bundled = _write_manifest(tmp_path / \"ext\", \"extension\", \"1.0.0\")\n     monkeypatch.setattr(assets, \"_locate_bundled_extension\", lambda cid: bundled)\n     force_values: list = []\n-    monkeypatch.setattr(\n-        ExtensionManager, \"install_from_directory\",\n-        lambda self, *a, **k: force_values.append(k.get(\"force\", False)),\n-    )\n+\n+    def _fake_install(self, *a, **k):\n+        force_values.append(k.get(\"force\", False))\n+        return SimpleNamespace(id=\"my-ext\")\n+\n+    monkeypatch.setattr(ExtensionManager, \"install_from_directory\", _fake_install)\n \n     installer = DefaultPrimitiveInstaller(allow_network=False)\n     installer.refresh(tmp_path, _component(\"extensions\", \"my-ext\"))",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::test_default_installer_refresh_dispatches_to_kind_manager"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::_fake_install"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -290,6 +388,7 @@",
+          "snippet": " def test_refresh_succeeds_and_passes_force_true(tmp_path: Path, monkeypatch):\n     def _fake_install_from_directory(self, *a, **k):\n         force_seen.append(k.get(\"force\", False))\n         self.registry.add(\"my-ext\", {\"version\": \"1.0.0\"})\n+        return SimpleNamespace(id=\"my-ext\")\n \n     monkeypatch.setattr(\n         ExtensionManager, \"install_from_directory\", _fake_install_from_directory\n",
+          "affect": [
+            {
+              "kind": "function",
+              "node": "tests/unit/test_bundler_primitives.py::_fake_install_from_directory"
+            }
+          ]
+        }
+      ]
+    },
+    "tests/unit/test_condition_expression_block.py": {
+      "hunks": [
+        {
+          "hunk": "@@ -6,8 +6,10 @@",
+          "snippet": " import yaml\n from specify_cli.workflows.base import StepContext\n from specify_cli.workflows.expressions import (\n     condition_has_malformed_expression_block,\n+    condition_is_interpolated_to_text,\n     condition_is_never_evaluated,\n     evaluate_condition,\n+    evaluate_expression,\n     format_condition_correction,\n     _has_unbalanced_quote,\n     _has_unbalanced_bracket,",
+          "affect": [
+            {
+              "kind": "module",
+              "node": "tests/unit/test_condition_expression_block.py::<module>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -141,6 +143,75 @@",
+          "snippet": " def test_a_malformed_block_can_raise_rather_than_be_true():\n         evaluate_condition(\"{{ inputs.missing | default('oops }}\", ctx)\n \n \n+# A third fault. The braces are present and they close, but they do not cover the\n+# whole condition, so `evaluate_expression` leaves its typed fast path: each block is\n+# substituted into the surrounding text and the result is a *string*, which\n+# `evaluate_condition` then coerces. Every one of these reads as a real expression and\n+# is always true. The validators already told authors the condition must be \"a single\n+# complete '{{ }}' block\" -- nothing checked it.\n+INTERPOLATED_TO_TEXT = [\n+    \"{{ inputs.ready }} and {{ inputs.count > 100 }}\",   # two blocks joined by an operator\n+    \"{{ inputs.ready }} or {{ inputs.ready }}\",\n+    \"not {{ inputs.ready }}\",                            # operator outside the block\n+    \"{{ inputs.count }} > 100\",                          # comparison outside the block\n+    \"ready: {{ inputs.ready }}\",                         # prose around one block\n+    \"{{ inputs.ready }}x\",                               # a single trailing character\n+]\n+\n+\n+@pytest.mark.parametrize(\"condition\", INTERPOLATED_TO_TEXT)\n+def test_a_condition_spliced_into_text_is_silently_true_and_is_flagged(condition):\n+    # Ground truth first: the interpolated form really is a string, and really is true\n+    # for a set of inputs where the expression the author wrote would be false.\n+    ctx = StepContext(inputs={\"ready\": False, \"count\": 0})\n+    rendered = evaluate_expression(condition, ctx)\n+    assert isinstance(rendered, str)\n+    assert evaluate_condition(condition, ctx) is True\n+\n+    assert condition_is_interpolated_to_text(condition) is True\n+\n+\n+@pytest.mark.parametrize(\"condition\", INTERPOLATED_TO_TEXT)\n+@pytest.mark.parametrize(\"step_cls\", STEP_CLASSES)\n+def test_every_condition_step_rejects_a_spliced_condition(step_cls, condition):\n+    config = {\"id\": \"s1\", \"condition\": condition, \"then\": [], \"steps\": []}\n+    errors = [e for e in step_cls().validate(config) if \"'condition'\" in e]\n+\n+    assert len(errors) == 1\n+    assert \"single '{{ }}' block\" in errors[0]\n+    # No paste-ready correction: there is no single right rewrite of `{{ a }} and {{ b }}`.\n+    assert \"Wrap the expression\" not in errors[0]\n+\n+\n+VALID_SINGLE_BLOCKS = [\n+    \"{{ inputs.ready }}\",\n+    \"{{ inputs.ready and inputs.count > 100 }}\",\n+    \"{{ not inputs.ready }}\",\n+    \"{{ inputs.tags | join(', ') == 'a, b' }}\",\n+    # A '}}' inside a quoted argument does not end the block, so this is still one\n+    # expression and must stay on the fast path.\n+    \"{{ inputs.text | contains('}}') }}\",\n+    # `evaluate_expression` strips before testing the fast path, so surrounding\n+    # whitespace is not \"text around the block\" and must stay accepted.\n+    \"  {{ inputs.ready }}  \",\n+]\n+\n+\n+@pytest.mark.parametrize(\"condition\", VALID_SINGLE_BLOCKS)\n+@pytest.mark.parametrize(\"step_cls\", STEP_CLASSES)\n+def test_a_single_complete_block_is_still_accepted(step_cls, condition):\n+    \"\"\"The narrowing must not widen: one block, however complex, is the supported form.\"\"\"\n+    assert condition_is_interpolated_to_text(condition) is False\n+    config = {\"id\": \"s1\", \"condition\": condition, \"then\": [], \"steps\": []}\n+    assert [e for e in step_cls().validate(config) if \"'condition'\" in e] == []\n+\n+\n+@pytest.mark.parametrize(\"condition\", NEVER_EVALUATED + MALFORMED_BLOCKS)\n+def test_the_older_two_faults_keep_their_own_message(condition):\n+    \"\"\"The new check yields to both, so each fault keeps the advice written for it.\"\"\"\n+    assert condition_is_interpolated_to_text(condition) is False\n+\n+\n @pytest.mark.parametrize(\"condition\", NEVER_EVALUATED + MALFORMED_BLOCKS)\n def test_the_two_faults_are_mutually_exclusive(condition):\n     assert condition_is_never_evaluated(condition) != condition_has_malformed_expression_block(condition)",
+          "affect": [
+            {
+              "kind": "variable",
+              "node": "tests/unit/test_condition_expression_block.py::INTERPOLATED_TO_TEXT"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_condition_expression_block.py::test_a_condition_spliced_into_text_is_silently_true_and_is_flagged"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_condition_expression_block.py::test_every_condition_step_rejects_a_spliced_condition"
+            },
+            {
+              "kind": "variable",
+              "node": "tests/unit/test_condition_expression_block.py::VALID_SINGLE_BLOCKS"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_condition_expression_block.py::test_a_single_complete_block_is_still_accepted"
+            },
+            {
+              "kind": "function",
+              "node": "tests/unit/test_condition_expression_block.py::test_the_older_two_faults_keep_their_own_message"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "old_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.1",
+  "new_dir": "/Users/s/SWE-Chain/.packages/spec-kit/1.0.2",
+  "extracted_at": "2026-12-14T10:59:45.698199",
+  "diff_file": "/Users/s/SWE-Chain/metadata/spec-kit_1.0.0_to_1.0.4/1.0.2/differences/others_diff_v1.0.1_to_v1.0.2.diff",
+  "diff_content": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex ca3dde8..d3e0fa5 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,6 +2,31 @@\n \n <!-- insert new changelog below this comment -->\n \n+## [1.0.2] - 2026-08-31\n+\n+### Changed\n+\n+- [extension] Add Jira Mirror extension to community catalog (#4376)\n+- [extension] Add AgentDocx SpecKit V2 extension to community catalog (#4369)\n+- fix(bundler): reject non-string catalog entry tag members (#4318)\n+- fix(auth): reject malformed URL ports before credential matching (#4362)\n+- fix: decode feature.json as UTF-8 in Windows PowerShell (#4359)\n+- fix(events): stop falling back to a fake \"pwsh\" argv when no launcher exists (#4340)\n+- Add Pre-Spec Cards extension to community catalog (#4365)\n+- docs(workflows): document Python init script support (#4331)\n+- fix(presets): validate catalog URL port, not just hostname (#4341)\n+- Add Verified Codebase Context preset to community catalog (#4344)\n+- fix(events): stop `event run` crashing on every piped stdin payload (#4326)\n+- Add Taco Review extension to community catalog (#4322)\n+- Update SpecKit Grill Me extension to v1.0.1 (#4317)\n+- [extension] Update BDD extension to v1.0.3 (#4299)\n+- Update Parallel Autonomous Run Governance preset to v0.2.6 (#4304)\n+- Update SpecAssay bundle to v0.4.12 (#4257)\n+- Update SpecAssay preset to v0.4.12 (#4256)\n+- Update Archive Extension to v1.3.0 (#4298)\n+- Update Reconcile extension to v1.2.1 (#4297)\n+- chore: release 1.0.1, begin 1.0.2.dev0 development (#4266)\n+\n ## [1.0.1] - 2026-08-21\n \n ### Changed\n\ndiff --git a/bundles/catalog.community.json b/bundles/catalog.community.json\nindex ed6b97d..070a113 100644\n--- a/bundles/catalog.community.json\n+++ b/bundles/catalog.community.json\n@@ -1,6 +1,6 @@\n {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-14T00:00:00Z\",\n+  \"updated_at\": \"2026-08-21T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/bundles/catalog.community.json\",\n   \"bundles\": {\n     \"sicario-spec\": {\n@@ -34,12 +34,12 @@\n     \"specassay\": {\n       \"name\": \"SpecAssay\",\n       \"id\": \"specassay\",\n-      \"version\": \"0.3.4\",\n+      \"version\": \"0.4.12\",\n       \"role\": \"developer\",\n       \"description\": \"Durable-ID promotion for stock Spec Kit: templates, Gate 2 refusal, and trace-manifest emission.\",\n       \"author\": \"Rik Dryfoos\",\n       \"license\": \"MIT\",\n-      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.3.4/specassay-0.3.4.zip\",\n+      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.4.12/specassay-0.4.12.zip\",\n       \"repository\": \"https://github.com/rdryfoos/specassay\",\n       \"requires\": {\n         \"speckit_version\": \">=0.14.0\"\n\ndiff --git a/extensions/catalog.community.json b/extensions/catalog.community.json\nindex a4fa835..6ea476a 100644\n--- a/extensions/catalog.community.json\n+++ b/extensions/catalog.community.json\n@@ -1,6 +1,6 @@\n {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-21T00:00:00Z\",\n+  \"updated_at\": \"2026-08-31T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json\",\n   \"extensions\": {\n     \"adrkit\": {\n@@ -221,6 +221,57 @@\n       \"created_at\": \"2026-08-18T00:00:00Z\",\n       \"updated_at\": \"2026-08-18T00:00:00Z\"\n     },\n+    \"agentdocx-speckitv2\": {\n+      \"name\": \"AgentDocx SpecKit V2\",\n+      \"id\": \"agentdocx-speckitv2\",\n+      \"description\": \"AgentDocx evolved: same pipeline + far more autonomous Ticket Manager (5 CLI, per-project Kanban, bulk sync, auto-switch, Auditor).\",\n+      \"author\": \"ahmed200346\",\n+      \"version\": \"0.0.7\",\n+      \"download_url\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/archive/refs/tags/v0.0.7.zip\",\n+      \"repository\": \"https://github.com/ahmed200346/Extension_GithubSpecKit\",\n+      \"homepage\": \"https://github.com/ahmed200346/Extension_GithubSpecKit\",\n+      \"documentation\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/blob/main/README.md\",\n+      \"changelog\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/blob/main/agentdocx-speckit/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.1.0\",\n+        \"tools\": [\n+          {\n+            \"name\": \"python\",\n+            \"version\": \">=3.10\",\n+            \"required\": true\n+          },\n+          {\n+            \"name\": \"node\",\n+            \"version\": \">=18\",\n+            \"required\": true\n+          },\n+          {\n+            \"name\": \"postgresql\",\n+            \"version\": \">=12\",\n+            \"required\": true\n+          }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 0,\n+        \"hooks\": 0\n+      },\n+      \"tags\": [\n+        \"integration\",\n+        \"kanban\",\n+        \"ticket-management\",\n+        \"vscode-extension\",\n+        \"multi-agent\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-28T00:00:00Z\",\n+      \"updated_at\": \"2026-08-28T00:00:00Z\"\n+    },\n     \"analytics\": {\n       \"name\": \"Analytics\",\n       \"id\": \"analytics\",\n@@ -456,8 +507,8 @@\n       \"id\": \"archive\",\n       \"description\": \"Archive merged features into main project memory, resolving gaps and conflicts.\",\n       \"author\": \"Stanislav Deviatov\",\n-      \"version\": \"1.2.2\",\n-      \"download_url\": \"https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.2.2.zip\",\n+      \"version\": \"1.3.0\",\n+      \"download_url\": \"https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.3.0.zip\",\n       \"repository\": \"https://github.com/stn1slv/spec-kit-archive\",\n       \"homepage\": \"https://github.com/stn1slv/spec-kit-archive\",\n       \"documentation\": \"https://github.com/stn1slv/spec-kit-archive/blob/main/README.md\",\n@@ -466,7 +517,7 @@\n       \"category\": \"docs\",\n       \"effect\": \"read-write\",\n       \"requires\": {\n-        \"speckit_version\": \">=0.1.0\"\n+        \"speckit_version\": \">=0.14.0\"\n       },\n       \"provides\": {\n         \"commands\": 1,\n@@ -482,7 +533,7 @@\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-03-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-11T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"ascii-diagram\": {\n       \"name\": \"ASCII Diagram Renderer\",\n@@ -605,15 +656,15 @@\n       \"updated_at\": \"2026-03-03T00:00:00Z\"\n     },\n     \"bdd\": {\n-      \"name\": \"Spec-Kit BDD\",\n+      \"name\": \"BDD\",\n       \"id\": \"bdd\",\n-      \"description\": \"ATDD/BDD extension: convert specs to Gherkin scenarios, scaffold step definitions, and verify acceptance test coverage.\",\n+      \"description\": \"Convert specs to Gherkin scenarios, scaffold step definitions, and verify acceptance test coverage.\",\n       \"author\": \"RSginer\",\n-      \"version\": \"1.0.2\",\n-      \"download_url\": \"https://github.com/RSginer/spec-kit-bdd/archive/refs/tags/v1.0.2.zip\",\n+      \"version\": \"1.0.3\",\n+      \"download_url\": \"https://github.com/RSginer/spec-kit-bdd/archive/refs/tags/v1.0.3.zip\",\n       \"repository\": \"https://github.com/RSginer/spec-kit-bdd\",\n-      \"homepage\": \"https://github.com/RSginer/spec-kit-bdd\",\n-      \"documentation\": \"https://github.com/RSginer/spec-kit-bdd/blob/main/docs/usage.md\",\n+      \"homepage\": \"https://rsginer.github.io/spec-kit-bdd/\",\n+      \"documentation\": \"https://rsginer.github.io/spec-kit-bdd/\",\n       \"changelog\": \"https://github.com/RSginer/spec-kit-bdd/releases\",\n       \"license\": \"MIT\",\n       \"category\": \"process\",\n@@ -662,7 +713,7 @@\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-07-15T00:00:00Z\",\n-      \"updated_at\": \"2026-07-15T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"blueprint\": {\n       \"name\": \"Blueprint\",\n@@ -2099,10 +2150,10 @@\n     \"grill\": {\n       \"name\": \"SpecKit Grill Me\",\n       \"id\": \"grill\",\n-      \"description\": \"Exhaustively resolve specification ambiguities and decisions before planning.\",\n+      \"description\": \"Exhaustively clarify specifications and optionally sync canonical domain knowledge.\",\n       \"author\": \"yoshi1220\",\n-      \"version\": \"1.0.0\",\n-      \"download_url\": \"https://github.com/yoshi1220/speckit-grill-me/releases/download/v1.0.0/speckit-grill-me-extension-v1.0.0.zip\",\n+      \"version\": \"1.0.1\",\n+      \"download_url\": \"https://github.com/yoshi1220/speckit-grill-me/releases/download/v1.0.1/speckit-grill-me-extension-v1.0.1.zip\",\n       \"repository\": \"https://github.com/yoshi1220/speckit-grill-me\",\n       \"homepage\": \"https://github.com/yoshi1220/speckit-grill-me/tree/main/spec-kit-extension\",\n       \"documentation\": \"https://github.com/yoshi1220/speckit-grill-me/blob/main/spec-kit-extension/README.md\",\n@@ -2120,7 +2171,7 @@\n         ]\n       },\n       \"provides\": {\n-        \"commands\": 1,\n+        \"commands\": 2,\n         \"hooks\": 0\n       },\n       \"tags\": [\n@@ -2134,7 +2185,7 @@\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-08-11T00:00:00Z\",\n-      \"updated_at\": \"2026-08-11T00:00:00Z\"\n+      \"updated_at\": \"2026-08-25T00:00:00Z\"\n     },\n     \"harness\": {\n       \"name\": \"Research Harness\",\n@@ -2386,6 +2437,46 @@\n       \"created_at\": \"2026-03-05T00:00:00Z\",\n       \"updated_at\": \"2026-03-05T00:00:00Z\"\n     },\n+    \"jira-mirror\": {\n+      \"name\": \"Jira Mirror\",\n+      \"id\": \"jira-mirror\",\n+      \"description\": \"Spec Kit ↔ Jira bridge for team-managed and company-managed projects: configurable workflows & hierarchies (Scrum/SAFe), multi-project, idempotent and fail-closed. macOS/Linux/Windows.\",\n+      \"author\": \"Fyloss\",\n+      \"version\": \"0.24.0\",\n+      \"download_url\": \"https://github.com/Fyloss/spec-kit-jira-mirror/releases/download/v0.24.0/spec-kit-jira-mirror-0.24.0.zip\",\n+      \"sha256\": \"c3fe2f81fc3f47010cf92cdb8c49b612416b4c6aedf91beb579eba871fe1df16\",\n+      \"repository\": \"https://github.com/Fyloss/spec-kit-jira-mirror\",\n+      \"homepage\": \"https://github.com/Fyloss/spec-kit-jira-mirror\",\n+      \"documentation\": \"https://github.com/Fyloss/spec-kit-jira-mirror/tree/main/docs\",\n+      \"changelog\": \"https://github.com/Fyloss/spec-kit-jira-mirror/blob/main/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.13.0\",\n+        \"tools\": [\n+          { \"name\": \"bash\", \"version\": \">=4\", \"required\": false },\n+          { \"name\": \"pwsh\", \"version\": \">=7\", \"required\": false },\n+          { \"name\": \"curl\", \"required\": false },\n+          { \"name\": \"jq\", \"required\": false },\n+          { \"name\": \"git\", \"required\": true }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 4,\n+        \"hooks\": 7\n+      },\n+      \"tags\": [\n+        \"jira\",\n+        \"integration\",\n+        \"sync\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-31T00:00:00Z\",\n+      \"updated_at\": \"2026-08-31T00:00:00Z\"\n+    },\n     \"jira-sync\": {\n       \"name\": \"Jira Integration (Sync Engine)\",\n       \"id\": \"jira-sync\",\n@@ -3590,6 +3681,40 @@\n       \"created_at\": \"2026-03-18T00:00:00Z\",\n       \"updated_at\": \"2026-03-18T00:00:00Z\"\n     },\n+    \"prespec\": {\n+      \"name\": \"Pre-Spec Cards\",\n+      \"id\": \"prespec\",\n+      \"description\": \"Card-based pre-spec thinking: paste an idea, get your card plus the paths you'd miss, then play each through — story, snags, trade-offs, difficulty vs payoff — before /speckit.specify.\",\n+      \"author\": \"bendlikeabamboo\",\n+      \"version\": \"0.3.0\",\n+      \"download_url\": \"https://github.com/bendlikeabamboo/pre-spec/archive/refs/tags/v0.3.0.zip\",\n+      \"repository\": \"https://github.com/bendlikeabamboo/pre-spec\",\n+      \"homepage\": \"https://github.com/bendlikeabamboo/pre-spec\",\n+      \"documentation\": \"https://github.com/bendlikeabamboo/pre-spec#readme\",\n+      \"changelog\": \"https://github.com/bendlikeabamboo/pre-spec/releases\",\n+      \"license\": \"MIT\",\n+      \"category\": \"process\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.9.0\"\n+      },\n+      \"provides\": {\n+        \"commands\": 2,\n+        \"hooks\": 0\n+      },\n+      \"tags\": [\n+        \"discovery\",\n+        \"ideation\",\n+        \"decision-cards\",\n+        \"product\",\n+        \"workflow\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-28T00:00:00Z\",\n+      \"updated_at\": \"2026-08-28T00:00:00Z\"\n+    },\n     \"preview\": {\n       \"name\": \"Spec Kit Preview\",\n       \"id\": \"preview\",\n@@ -3826,8 +3951,8 @@\n       \"id\": \"reconcile\",\n       \"description\": \"Reconcile implementation drift by surgically updating the feature's own spec, plan, and tasks.\",\n       \"author\": \"Stanislav Deviatov\",\n-      \"version\": \"1.1.0\",\n-      \"download_url\": \"https://github.com/stn1slv/spec-kit-reconcile/archive/refs/tags/v1.1.0.zip\",\n+      \"version\": \"1.2.1\",\n+      \"download_url\": \"https://github.com/stn1slv/spec-kit-reconcile/archive/refs/tags/v1.2.1.zip\",\n       \"repository\": \"https://github.com/stn1slv/spec-kit-reconcile\",\n       \"homepage\": \"https://github.com/stn1slv/spec-kit-reconcile\",\n       \"documentation\": \"https://github.com/stn1slv/spec-kit-reconcile/blob/main/README.md\",\n@@ -3836,11 +3961,11 @@\n       \"category\": \"docs\",\n       \"effect\": \"read-write\",\n       \"requires\": {\n-        \"speckit_version\": \">=0.1.0\"\n+        \"speckit_version\": \">=0.16.2\"\n       },\n       \"provides\": {\n         \"commands\": 1,\n-        \"hooks\": 0\n+        \"hooks\": 2\n       },\n       \"tags\": [\n         \"reconcile\",\n@@ -3852,7 +3977,7 @@\n       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-03-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-10T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"red-team\": {\n       \"name\": \"Red Team\",\n@@ -4995,6 +5120,46 @@\n       \"created_at\": \"2026-03-02T00:00:00Z\",\n       \"updated_at\": \"2026-03-02T00:00:00Z\"\n     },\n+    \"taco\": {\n+      \"name\": \"Taco Review\",\n+      \"id\": \"taco\",\n+      \"description\": \"Packages Spec Kit features for human review and syncs edits and comments back.\",\n+      \"author\": \"Arcadia822\",\n+      \"version\": \"0.3.1\",\n+      \"download_url\": \"https://github.com/Arcadia822/taco/archive/refs/tags/v0.3.1.zip\",\n+      \"repository\": \"https://github.com/Arcadia822/taco\",\n+      \"homepage\": \"https://github.com/Arcadia822/taco\",\n+      \"documentation\": \"https://github.com/Arcadia822/taco/blob/main/extensions/taco/README.md\",\n+      \"changelog\": \"https://github.com/Arcadia822/taco/blob/v0.3.1/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.16.0,<2.0.0\",\n+        \"tools\": [\n+          {\n+            \"name\": \"node\",\n+            \"version\": \">=22\",\n+            \"required\": true\n+          }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 2,\n+        \"hooks\": 8\n+      },\n+      \"tags\": [\n+        \"documentation\",\n+        \"review\",\n+        \"spec-kit\",\n+        \"human-in-the-loop\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-25T00:00:00Z\",\n+      \"updated_at\": \"2026-08-25T00:00:00Z\"\n+    },\n     \"tasks-to-project\": {\n       \"name\": \"Tasks to GitHub Project\",\n       \"id\": \"tasks-to-project\",\n\ndiff --git a/presets/catalog.community.json b/presets/catalog.community.json\nindex baa342c..3f60837 100644\n--- a/presets/catalog.community.json\n+++ b/presets/catalog.community.json\n@@ -1,6 +1,6 @@\n {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-20T00:00:00Z\",\n+  \"updated_at\": \"2026-08-26T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/presets/catalog.community.json\",\n   \"presets\": {\n     \"a11y-governance\": {\n@@ -224,6 +224,33 @@\n       \"created_at\": \"2026-08-19T00:00:00Z\",\n       \"updated_at\": \"2026-08-19T00:00:00Z\"\n     },\n+    \"codebase-memory-context\": {\n+      \"name\": \"Verified Codebase Context\",\n+      \"id\": \"codebase-memory-context\",\n+      \"version\": \"1.0.1\",\n+      \"description\": \"Generates evidence-qualified repository context with codebase-memory-mcp and applies it across planning, tasks, analysis, and implementation.\",\n+      \"author\": \"Xu Yin (philo-x)\",\n+      \"repository\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context\",\n+      \"download_url\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context/archive/refs/tags/v1.0.1.zip\",\n+      \"homepage\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context\",\n+      \"documentation\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context/blob/v1.0.1/README.md\",\n+      \"license\": \"MIT\",\n+      \"requires\": {\n+        \"speckit_version\": \">=1.0.1\"\n+      },\n+      \"provides\": {\n+        \"templates\": 1,\n+        \"commands\": 5\n+      },\n+      \"tags\": [\n+        \"code-intelligence\",\n+        \"codebase-memory\",\n+        \"architecture\",\n+        \"workflow\"\n+      ],\n+      \"created_at\": \"2026-08-26T00:00:00Z\",\n+      \"updated_at\": \"2026-08-26T00:00:00Z\"\n+    },\n     \"command-density\": {\n       \"name\": \"Command Density\",\n       \"id\": \"command-density\",\n@@ -635,19 +662,19 @@\n     \"parallel-autonomous-run-governance\": {\n       \"name\": \"Parallel Autonomous Run Governance\",\n       \"id\": \"parallel-autonomous-run-governance\",\n-      \"version\": \"0.2.4\",\n-      \"description\": \"Coordinates permission-bounded autonomous campaigns while preserving the project's learner and accessibility contract across workers and consolidation.\",\n+      \"version\": \"0.2.6\",\n+      \"description\": \"Coordinates isolated autonomous campaigns and optionally gates worker scheduling on a current campaign intake review.\",\n       \"author\": \"Thorsten Hindermann\",\n       \"repository\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance\",\n-      \"download_url\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.4.zip\",\n+      \"download_url\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.6.zip\",\n       \"homepage\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance\",\n-      \"documentation\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/v0.2.4/README.md\",\n+      \"documentation\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/v0.2.6/README.md\",\n       \"license\": \"MIT\",\n       \"requires\": {\n         \"speckit_version\": \">=0.8.3\"\n       },\n       \"provides\": {\n-        \"templates\": 9,\n+        \"templates\": 10,\n         \"commands\": 5,\n         \"scripts\": 2\n       },\n@@ -655,11 +682,11 @@\n         \"parallel\",\n         \"autonomous\",\n         \"governance\",\n-        \"accessibility\",\n-        \"orchestration\"\n+        \"orchestration\",\n+        \"model-routing\"\n       ],\n       \"created_at\": \"2026-07-22T00:00:00Z\",\n-      \"updated_at\": \"2026-07-28T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"pirate\": {\n       \"name\": \"Pirate Speak (Full)\",\n@@ -809,11 +836,11 @@\n     \"specassay\": {\n       \"name\": \"SpecAssay\",\n       \"id\": \"specassay\",\n-      \"version\": \"0.3.4\",\n+      \"version\": \"0.4.12\",\n       \"description\": \"Appends durable-ID, Carries, and SpecAssay vocabulary onto Spec Kit spec, tasks, and constitution templates.\",\n       \"author\": \"Rik Dryfoos\",\n       \"repository\": \"https://github.com/rdryfoos/specassay\",\n-      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.3.4/specassay-preset-0.3.4.zip\",\n+      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.4.12/specassay-preset-0.4.12.zip\",\n       \"homepage\": \"https://github.com/rdryfoos/specassay\",\n       \"documentation\": \"https://github.com/rdryfoos/specassay/blob/main/presets/specassay/README.md\",\n       \"license\": \"MIT\",\n@@ -831,7 +858,7 @@\n         \"sdd\"\n       ],\n       \"created_at\": \"2026-08-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-14T00:00:00Z\"\n+      \"updated_at\": \"2026-08-21T00:00:00Z\"\n     },\n     \"test-first-governance\": {\n       \"name\": \"Test-First Governance\",\n\ndiff --git a/pyproject.toml b/pyproject.toml\nindex f7235a0..134f685 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -1,6 +1,6 @@\n [project]\n name = \"specify-cli\"\n-version = \"1.0.1\"\n+version = \"1.0.2\"\n description = \"Specify CLI, part of GitHub Spec Kit. A tool to bootstrap your projects for Spec-Driven Development (SDD).\"\n readme = \"README.md\"\n requires-python = \">=3.11\"\n\ndiff --git a/scripts/powershell/common.ps1 b/scripts/powershell/common.ps1\nindex 585e884..bb61f62 100644\n--- a/scripts/powershell/common.ps1\n+++ b/scripts/powershell/common.ps1\n@@ -135,7 +135,7 @@ function Save-FeatureJson {\n     # Read current value and skip write when unchanged\n     if (Test-Path -LiteralPath $fjPath -PathType Leaf) {\n         try {\n-            $raw = Get-Content -LiteralPath $fjPath -Raw\n+            $raw = [System.IO.File]::ReadAllText($fjPath, [System.Text.Encoding]::UTF8)\n             $cfg = $raw | ConvertFrom-Json\n             if ($cfg.feature_directory -eq $FeatureDirectory) {\n                 return\n@@ -187,7 +187,7 @@ function Get-FeaturePathsEnv {\n             Save-FeatureJson -RepoRoot $repoRoot -FeatureDirectory $env:SPECIFY_FEATURE_DIRECTORY\n         }\n     } elseif (Test-Path $featureJson) {\n-        $featureJsonRaw = Get-Content -LiteralPath $featureJson -Raw\n+        $featureJsonRaw = [System.IO.File]::ReadAllText($featureJson, [System.Text.Encoding]::UTF8)\n         try {\n             $featureConfig = $featureJsonRaw | ConvertFrom-Json\n         } catch {\n\ndiff --git a/workflows/README.md b/workflows/README.md\nindex bd0b767..d556954 100644\n--- a/workflows/README.md\n+++ b/workflows/README.md\n@@ -145,7 +145,7 @@ and resolves the integration from the step config or the workflow default:\n   here: true                 # or: project: my-project\n   integration: copilot       # Optional: defaults to workflow integration\n   integration_options: \"--skills\"  # Optional: extra options for the integration\n-  script: sh                 # Optional: sh or ps\n+  script: sh                 # Optional: sh, ps, or py\n   force: true                # Optional: required when target directory already exists\n   preset: healthcare-compliance   # Optional preset ID\n ```\n",
+  "structured_diff": {
+    "CHANGELOG.md": {
+      "hunks": [
+        {
+          "hunk": "@@ -2,6 +2,31 @@",
+          "snippet": " \n <!-- insert new changelog below this comment -->\n \n+## [1.0.2] - 2026-08-31\n+\n+### Changed\n+\n+- [extension] Add Jira Mirror extension to community catalog (#4376)\n+- [extension] Add AgentDocx SpecKit V2 extension to community catalog (#4369)\n+- fix(bundler): reject non-string catalog entry tag members (#4318)\n+- fix(auth): reject malformed URL ports before credential matching (#4362)\n+- fix: decode feature.json as UTF-8 in Windows PowerShell (#4359)\n+- fix(events): stop falling back to a fake \"pwsh\" argv when no launcher exists (#4340)\n+- Add Pre-Spec Cards extension to community catalog (#4365)\n+- docs(workflows): document Python init script support (#4331)\n+- fix(presets): validate catalog URL port, not just hostname (#4341)\n+- Add Verified Codebase Context preset to community catalog (#4344)\n+- fix(events): stop `event run` crashing on every piped stdin payload (#4326)\n+- Add Taco Review extension to community catalog (#4322)\n+- Update SpecKit Grill Me extension to v1.0.1 (#4317)\n+- [extension] Update BDD extension to v1.0.3 (#4299)\n+- Update Parallel Autonomous Run Governance preset to v0.2.6 (#4304)\n+- Update SpecAssay bundle to v0.4.12 (#4257)\n+- Update SpecAssay preset to v0.4.12 (#4256)\n+- Update Archive Extension to v1.3.0 (#4298)\n+- Update Reconcile extension to v1.2.1 (#4297)\n+- chore: release 1.0.1, begin 1.0.2.dev0 development (#4266)\n+\n ## [1.0.1] - 2026-08-21\n \n ### Changed\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "CHANGELOG.md::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "bundles/catalog.community.json": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-14T00:00:00Z\",\n+  \"updated_at\": \"2026-08-21T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/bundles/catalog.community.json\",\n   \"bundles\": {\n     \"sicario-spec\": {",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "bundles/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -34,12 +34,12 @@",
+          "snippet": "     \"specassay\": {\n       \"name\": \"SpecAssay\",\n       \"id\": \"specassay\",\n-      \"version\": \"0.3.4\",\n+      \"version\": \"0.4.12\",\n       \"role\": \"developer\",\n       \"description\": \"Durable-ID promotion for stock Spec Kit: templates, Gate 2 refusal, and trace-manifest emission.\",\n       \"author\": \"Rik Dryfoos\",\n       \"license\": \"MIT\",\n-      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.3.4/specassay-0.3.4.zip\",\n+      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.4.12/specassay-0.4.12.zip\",\n       \"repository\": \"https://github.com/rdryfoos/specassay\",\n       \"requires\": {\n         \"speckit_version\": \">=0.14.0\"\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "bundles/catalog.community.json::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "extensions/catalog.community.json": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-21T00:00:00Z\",\n+  \"updated_at\": \"2026-08-31T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json\",\n   \"extensions\": {\n     \"adrkit\": {",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -221,6 +221,57 @@",
+          "snippet": "       \"created_at\": \"2026-08-18T00:00:00Z\",\n       \"updated_at\": \"2026-08-18T00:00:00Z\"\n     },\n+    \"agentdocx-speckitv2\": {\n+      \"name\": \"AgentDocx SpecKit V2\",\n+      \"id\": \"agentdocx-speckitv2\",\n+      \"description\": \"AgentDocx evolved: same pipeline + far more autonomous Ticket Manager (5 CLI, per-project Kanban, bulk sync, auto-switch, Auditor).\",\n+      \"author\": \"ahmed200346\",\n+      \"version\": \"0.0.7\",\n+      \"download_url\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/archive/refs/tags/v0.0.7.zip\",\n+      \"repository\": \"https://github.com/ahmed200346/Extension_GithubSpecKit\",\n+      \"homepage\": \"https://github.com/ahmed200346/Extension_GithubSpecKit\",\n+      \"documentation\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/blob/main/README.md\",\n+      \"changelog\": \"https://github.com/ahmed200346/Extension_GithubSpecKit/blob/main/agentdocx-speckit/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.1.0\",\n+        \"tools\": [\n+          {\n+            \"name\": \"python\",\n+            \"version\": \">=3.10\",\n+            \"required\": true\n+          },\n+          {\n+            \"name\": \"node\",\n+            \"version\": \">=18\",\n+            \"required\": true\n+          },\n+          {\n+            \"name\": \"postgresql\",\n+            \"version\": \">=12\",\n+            \"required\": true\n+          }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 0,\n+        \"hooks\": 0\n+      },\n+      \"tags\": [\n+        \"integration\",\n+        \"kanban\",\n+        \"ticket-management\",\n+        \"vscode-extension\",\n+        \"multi-agent\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-28T00:00:00Z\",\n+      \"updated_at\": \"2026-08-28T00:00:00Z\"\n+    },\n     \"analytics\": {\n       \"name\": \"Analytics\",\n       \"id\": \"analytics\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -456,8 +507,8 @@",
+          "snippet": "       \"id\": \"archive\",\n       \"description\": \"Archive merged features into main project memory, resolving gaps and conflicts.\",\n       \"author\": \"Stanislav Deviatov\",\n-      \"version\": \"1.2.2\",\n-      \"download_url\": \"https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.2.2.zip\",\n+      \"version\": \"1.3.0\",\n+      \"download_url\": \"https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.3.0.zip\",\n       \"repository\": \"https://github.com/stn1slv/spec-kit-archive\",\n       \"homepage\": \"https://github.com/stn1slv/spec-kit-archive\",\n       \"documentation\": \"https://github.com/stn1slv/spec-kit-archive/blob/main/README.md\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -466,7 +517,7 @@",
+          "snippet": "       \"category\": \"docs\",\n       \"effect\": \"read-write\",\n       \"requires\": {\n-        \"speckit_version\": \">=0.1.0\"\n+        \"speckit_version\": \">=0.14.0\"\n       },\n       \"provides\": {\n         \"commands\": 1,",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -482,7 +533,7 @@",
+          "snippet": "       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-03-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-11T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"ascii-diagram\": {\n       \"name\": \"ASCII Diagram Renderer\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -605,15 +656,15 @@",
+          "snippet": "       \"updated_at\": \"2026-03-03T00:00:00Z\"\n     },\n     \"bdd\": {\n-      \"name\": \"Spec-Kit BDD\",\n+      \"name\": \"BDD\",\n       \"id\": \"bdd\",\n-      \"description\": \"ATDD/BDD extension: convert specs to Gherkin scenarios, scaffold step definitions, and verify acceptance test coverage.\",\n+      \"description\": \"Convert specs to Gherkin scenarios, scaffold step definitions, and verify acceptance test coverage.\",\n       \"author\": \"RSginer\",\n-      \"version\": \"1.0.2\",\n-      \"download_url\": \"https://github.com/RSginer/spec-kit-bdd/archive/refs/tags/v1.0.2.zip\",\n+      \"version\": \"1.0.3\",\n+      \"download_url\": \"https://github.com/RSginer/spec-kit-bdd/archive/refs/tags/v1.0.3.zip\",\n       \"repository\": \"https://github.com/RSginer/spec-kit-bdd\",\n-      \"homepage\": \"https://github.com/RSginer/spec-kit-bdd\",\n-      \"documentation\": \"https://github.com/RSginer/spec-kit-bdd/blob/main/docs/usage.md\",\n+      \"homepage\": \"https://rsginer.github.io/spec-kit-bdd/\",\n+      \"documentation\": \"https://rsginer.github.io/spec-kit-bdd/\",\n       \"changelog\": \"https://github.com/RSginer/spec-kit-bdd/releases\",\n       \"license\": \"MIT\",\n       \"category\": \"process\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -662,7 +713,7 @@",
+          "snippet": "       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-07-15T00:00:00Z\",\n-      \"updated_at\": \"2026-07-15T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"blueprint\": {\n       \"name\": \"Blueprint\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -2099,10 +2150,10 @@",
+          "snippet": "     \"grill\": {\n       \"name\": \"SpecKit Grill Me\",\n       \"id\": \"grill\",\n-      \"description\": \"Exhaustively resolve specification ambiguities and decisions before planning.\",\n+      \"description\": \"Exhaustively clarify specifications and optionally sync canonical domain knowledge.\",\n       \"author\": \"yoshi1220\",\n-      \"version\": \"1.0.0\",\n-      \"download_url\": \"https://github.com/yoshi1220/speckit-grill-me/releases/download/v1.0.0/speckit-grill-me-extension-v1.0.0.zip\",\n+      \"version\": \"1.0.1\",\n+      \"download_url\": \"https://github.com/yoshi1220/speckit-grill-me/releases/download/v1.0.1/speckit-grill-me-extension-v1.0.1.zip\",\n       \"repository\": \"https://github.com/yoshi1220/speckit-grill-me\",\n       \"homepage\": \"https://github.com/yoshi1220/speckit-grill-me/tree/main/spec-kit-extension\",\n       \"documentation\": \"https://github.com/yoshi1220/speckit-grill-me/blob/main/spec-kit-extension/README.md\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -2120,7 +2171,7 @@",
+          "snippet": "         ]\n       },\n       \"provides\": {\n-        \"commands\": 1,\n+        \"commands\": 2,\n         \"hooks\": 0\n       },\n       \"tags\": [",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -2134,7 +2185,7 @@",
+          "snippet": "       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-08-11T00:00:00Z\",\n-      \"updated_at\": \"2026-08-11T00:00:00Z\"\n+      \"updated_at\": \"2026-08-25T00:00:00Z\"\n     },\n     \"harness\": {\n       \"name\": \"Research Harness\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -2386,6 +2437,46 @@",
+          "snippet": "       \"created_at\": \"2026-03-05T00:00:00Z\",\n       \"updated_at\": \"2026-03-05T00:00:00Z\"\n     },\n+    \"jira-mirror\": {\n+      \"name\": \"Jira Mirror\",\n+      \"id\": \"jira-mirror\",\n+      \"description\": \"Spec Kit ↔ Jira bridge for team-managed and company-managed projects: configurable workflows & hierarchies (Scrum/SAFe), multi-project, idempotent and fail-closed. macOS/Linux/Windows.\",\n+      \"author\": \"Fyloss\",\n+      \"version\": \"0.24.0\",\n+      \"download_url\": \"https://github.com/Fyloss/spec-kit-jira-mirror/releases/download/v0.24.0/spec-kit-jira-mirror-0.24.0.zip\",\n+      \"sha256\": \"c3fe2f81fc3f47010cf92cdb8c49b612416b4c6aedf91beb579eba871fe1df16\",\n+      \"repository\": \"https://github.com/Fyloss/spec-kit-jira-mirror\",\n+      \"homepage\": \"https://github.com/Fyloss/spec-kit-jira-mirror\",\n+      \"documentation\": \"https://github.com/Fyloss/spec-kit-jira-mirror/tree/main/docs\",\n+      \"changelog\": \"https://github.com/Fyloss/spec-kit-jira-mirror/blob/main/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.13.0\",\n+        \"tools\": [\n+          { \"name\": \"bash\", \"version\": \">=4\", \"required\": false },\n+          { \"name\": \"pwsh\", \"version\": \">=7\", \"required\": false },\n+          { \"name\": \"curl\", \"required\": false },\n+          { \"name\": \"jq\", \"required\": false },\n+          { \"name\": \"git\", \"required\": true }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 4,\n+        \"hooks\": 7\n+      },\n+      \"tags\": [\n+        \"jira\",\n+        \"integration\",\n+        \"sync\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-31T00:00:00Z\",\n+      \"updated_at\": \"2026-08-31T00:00:00Z\"\n+    },\n     \"jira-sync\": {\n       \"name\": \"Jira Integration (Sync Engine)\",\n       \"id\": \"jira-sync\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -3590,6 +3681,40 @@",
+          "snippet": "       \"created_at\": \"2026-03-18T00:00:00Z\",\n       \"updated_at\": \"2026-03-18T00:00:00Z\"\n     },\n+    \"prespec\": {\n+      \"name\": \"Pre-Spec Cards\",\n+      \"id\": \"prespec\",\n+      \"description\": \"Card-based pre-spec thinking: paste an idea, get your card plus the paths you'd miss, then play each through — story, snags, trade-offs, difficulty vs payoff — before /speckit.specify.\",\n+      \"author\": \"bendlikeabamboo\",\n+      \"version\": \"0.3.0\",\n+      \"download_url\": \"https://github.com/bendlikeabamboo/pre-spec/archive/refs/tags/v0.3.0.zip\",\n+      \"repository\": \"https://github.com/bendlikeabamboo/pre-spec\",\n+      \"homepage\": \"https://github.com/bendlikeabamboo/pre-spec\",\n+      \"documentation\": \"https://github.com/bendlikeabamboo/pre-spec#readme\",\n+      \"changelog\": \"https://github.com/bendlikeabamboo/pre-spec/releases\",\n+      \"license\": \"MIT\",\n+      \"category\": \"process\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.9.0\"\n+      },\n+      \"provides\": {\n+        \"commands\": 2,\n+        \"hooks\": 0\n+      },\n+      \"tags\": [\n+        \"discovery\",\n+        \"ideation\",\n+        \"decision-cards\",\n+        \"product\",\n+        \"workflow\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-28T00:00:00Z\",\n+      \"updated_at\": \"2026-08-28T00:00:00Z\"\n+    },\n     \"preview\": {\n       \"name\": \"Spec Kit Preview\",\n       \"id\": \"preview\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -3826,8 +3951,8 @@",
+          "snippet": "       \"id\": \"reconcile\",\n       \"description\": \"Reconcile implementation drift by surgically updating the feature's own spec, plan, and tasks.\",\n       \"author\": \"Stanislav Deviatov\",\n-      \"version\": \"1.1.0\",\n-      \"download_url\": \"https://github.com/stn1slv/spec-kit-reconcile/archive/refs/tags/v1.1.0.zip\",\n+      \"version\": \"1.2.1\",\n+      \"download_url\": \"https://github.com/stn1slv/spec-kit-reconcile/archive/refs/tags/v1.2.1.zip\",\n       \"repository\": \"https://github.com/stn1slv/spec-kit-reconcile\",\n       \"homepage\": \"https://github.com/stn1slv/spec-kit-reconcile\",\n       \"documentation\": \"https://github.com/stn1slv/spec-kit-reconcile/blob/main/README.md\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -3836,11 +3961,11 @@",
+          "snippet": "       \"category\": \"docs\",\n       \"effect\": \"read-write\",\n       \"requires\": {\n-        \"speckit_version\": \">=0.1.0\"\n+        \"speckit_version\": \">=0.16.2\"\n       },\n       \"provides\": {\n         \"commands\": 1,\n-        \"hooks\": 0\n+        \"hooks\": 2\n       },\n       \"tags\": [\n         \"reconcile\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -3852,7 +3977,7 @@",
+          "snippet": "       \"downloads\": 0,\n       \"stars\": 0,\n       \"created_at\": \"2026-03-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-10T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"red-team\": {\n       \"name\": \"Red Team\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -4995,6 +5120,46 @@",
+          "snippet": "       \"created_at\": \"2026-03-02T00:00:00Z\",\n       \"updated_at\": \"2026-03-02T00:00:00Z\"\n     },\n+    \"taco\": {\n+      \"name\": \"Taco Review\",\n+      \"id\": \"taco\",\n+      \"description\": \"Packages Spec Kit features for human review and syncs edits and comments back.\",\n+      \"author\": \"Arcadia822\",\n+      \"version\": \"0.3.1\",\n+      \"download_url\": \"https://github.com/Arcadia822/taco/archive/refs/tags/v0.3.1.zip\",\n+      \"repository\": \"https://github.com/Arcadia822/taco\",\n+      \"homepage\": \"https://github.com/Arcadia822/taco\",\n+      \"documentation\": \"https://github.com/Arcadia822/taco/blob/main/extensions/taco/README.md\",\n+      \"changelog\": \"https://github.com/Arcadia822/taco/blob/v0.3.1/CHANGELOG.md\",\n+      \"license\": \"MIT\",\n+      \"category\": \"integration\",\n+      \"effect\": \"read-write\",\n+      \"requires\": {\n+        \"speckit_version\": \">=0.16.0,<2.0.0\",\n+        \"tools\": [\n+          {\n+            \"name\": \"node\",\n+            \"version\": \">=22\",\n+            \"required\": true\n+          }\n+        ]\n+      },\n+      \"provides\": {\n+        \"commands\": 2,\n+        \"hooks\": 8\n+      },\n+      \"tags\": [\n+        \"documentation\",\n+        \"review\",\n+        \"spec-kit\",\n+        \"human-in-the-loop\"\n+      ],\n+      \"verified\": false,\n+      \"downloads\": 0,\n+      \"stars\": 0,\n+      \"created_at\": \"2026-08-25T00:00:00Z\",\n+      \"updated_at\": \"2026-08-25T00:00:00Z\"\n+    },\n     \"tasks-to-project\": {\n       \"name\": \"Tasks to GitHub Project\",\n       \"id\": \"tasks-to-project\",\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "extensions/catalog.community.json::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "presets/catalog.community.json": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " {\n   \"schema_version\": \"1.0\",\n-  \"updated_at\": \"2026-08-20T00:00:00Z\",\n+  \"updated_at\": \"2026-08-26T00:00:00Z\",\n   \"catalog_url\": \"https://raw.githubusercontent.com/github/spec-kit/main/presets/catalog.community.json\",\n   \"presets\": {\n     \"a11y-governance\": {",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -224,6 +224,33 @@",
+          "snippet": "       \"created_at\": \"2026-08-19T00:00:00Z\",\n       \"updated_at\": \"2026-08-19T00:00:00Z\"\n     },\n+    \"codebase-memory-context\": {\n+      \"name\": \"Verified Codebase Context\",\n+      \"id\": \"codebase-memory-context\",\n+      \"version\": \"1.0.1\",\n+      \"description\": \"Generates evidence-qualified repository context with codebase-memory-mcp and applies it across planning, tasks, analysis, and implementation.\",\n+      \"author\": \"Xu Yin (philo-x)\",\n+      \"repository\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context\",\n+      \"download_url\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context/archive/refs/tags/v1.0.1.zip\",\n+      \"homepage\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context\",\n+      \"documentation\": \"https://github.com/philo-x/spec-kit-preset-codebase-memory-context/blob/v1.0.1/README.md\",\n+      \"license\": \"MIT\",\n+      \"requires\": {\n+        \"speckit_version\": \">=1.0.1\"\n+      },\n+      \"provides\": {\n+        \"templates\": 1,\n+        \"commands\": 5\n+      },\n+      \"tags\": [\n+        \"code-intelligence\",\n+        \"codebase-memory\",\n+        \"architecture\",\n+        \"workflow\"\n+      ],\n+      \"created_at\": \"2026-08-26T00:00:00Z\",\n+      \"updated_at\": \"2026-08-26T00:00:00Z\"\n+    },\n     \"command-density\": {\n       \"name\": \"Command Density\",\n       \"id\": \"command-density\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -635,19 +662,19 @@",
+          "snippet": "     \"parallel-autonomous-run-governance\": {\n       \"name\": \"Parallel Autonomous Run Governance\",\n       \"id\": \"parallel-autonomous-run-governance\",\n-      \"version\": \"0.2.4\",\n-      \"description\": \"Coordinates permission-bounded autonomous campaigns while preserving the project's learner and accessibility contract across workers and consolidation.\",\n+      \"version\": \"0.2.6\",\n+      \"description\": \"Coordinates isolated autonomous campaigns and optionally gates worker scheduling on a current campaign intake review.\",\n       \"author\": \"Thorsten Hindermann\",\n       \"repository\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance\",\n-      \"download_url\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.4.zip\",\n+      \"download_url\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.6.zip\",\n       \"homepage\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance\",\n-      \"documentation\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/v0.2.4/README.md\",\n+      \"documentation\": \"https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/v0.2.6/README.md\",\n       \"license\": \"MIT\",\n       \"requires\": {\n         \"speckit_version\": \">=0.8.3\"\n       },\n       \"provides\": {\n-        \"templates\": 9,\n+        \"templates\": 10,\n         \"commands\": 5,\n         \"scripts\": 2\n       },",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -655,11 +682,11 @@",
+          "snippet": "         \"parallel\",\n         \"autonomous\",\n         \"governance\",\n-        \"accessibility\",\n-        \"orchestration\"\n+        \"orchestration\",\n+        \"model-routing\"\n       ],\n       \"created_at\": \"2026-07-22T00:00:00Z\",\n-      \"updated_at\": \"2026-07-28T00:00:00Z\"\n+      \"updated_at\": \"2026-08-24T00:00:00Z\"\n     },\n     \"pirate\": {\n       \"name\": \"Pirate Speak (Full)\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -809,11 +836,11 @@",
+          "snippet": "     \"specassay\": {\n       \"name\": \"SpecAssay\",\n       \"id\": \"specassay\",\n-      \"version\": \"0.3.4\",\n+      \"version\": \"0.4.12\",\n       \"description\": \"Appends durable-ID, Carries, and SpecAssay vocabulary onto Spec Kit spec, tasks, and constitution templates.\",\n       \"author\": \"Rik Dryfoos\",\n       \"repository\": \"https://github.com/rdryfoos/specassay\",\n-      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.3.4/specassay-preset-0.3.4.zip\",\n+      \"download_url\": \"https://github.com/rdryfoos/specassay/releases/download/v0.4.12/specassay-preset-0.4.12.zip\",\n       \"homepage\": \"https://github.com/rdryfoos/specassay\",\n       \"documentation\": \"https://github.com/rdryfoos/specassay/blob/main/presets/specassay/README.md\",\n       \"license\": \"MIT\",",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -831,7 +858,7 @@",
+          "snippet": "         \"sdd\"\n       ],\n       \"created_at\": \"2026-08-14T00:00:00Z\",\n-      \"updated_at\": \"2026-08-14T00:00:00Z\"\n+      \"updated_at\": \"2026-08-21T00:00:00Z\"\n     },\n     \"test-first-governance\": {\n       \"name\": \"Test-First Governance\",\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "presets/catalog.community.json::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "pyproject.toml": {
+      "hunks": [
+        {
+          "hunk": "@@ -1,6 +1,6 @@",
+          "snippet": " [project]\n name = \"specify-cli\"\n-version = \"1.0.1\"\n+version = \"1.0.2\"\n description = \"Specify CLI, part of GitHub Spec Kit. A tool to bootstrap your projects for Spec-Driven Development (SDD).\"\n readme = \"README.md\"\n requires-python = \">=3.11\"\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "pyproject.toml::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "scripts/powershell/common.ps1": {
+      "hunks": [
+        {
+          "hunk": "@@ -135,7 +135,7 @@",
+          "snippet": " function Save-FeatureJson {\n     # Read current value and skip write when unchanged\n     if (Test-Path -LiteralPath $fjPath -PathType Leaf) {\n         try {\n-            $raw = Get-Content -LiteralPath $fjPath -Raw\n+            $raw = [System.IO.File]::ReadAllText($fjPath, [System.Text.Encoding]::UTF8)\n             $cfg = $raw | ConvertFrom-Json\n             if ($cfg.feature_directory -eq $FeatureDirectory) {\n                 return",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "scripts/powershell/common.ps1::<file>"
+            }
+          ]
+        },
+        {
+          "hunk": "@@ -187,7 +187,7 @@",
+          "snippet": " function Get-FeaturePathsEnv {\n             Save-FeatureJson -RepoRoot $repoRoot -FeatureDirectory $env:SPECIFY_FEATURE_DIRECTORY\n         }\n     } elseif (Test-Path $featureJson) {\n-        $featureJsonRaw = Get-Content -LiteralPath $featureJson -Raw\n+        $featureJsonRaw = [System.IO.File]::ReadAllText($featureJson, [System.Text.Encoding]::UTF8)\n         try {\n             $featureConfig = $featureJsonRaw | ConvertFrom-Json\n         } catch {\n",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "scripts/powershell/common.ps1::<file>"
+            }
+          ]
+        }
+      ]
+    },
+    "workflows/README.md": {
+      "hunks": [
+        {
+          "hunk": "@@ -145,7 +145,7 @@",
+          "snippet": " and resolves the integration from the step config or the workflow default:\n   here: true                 # or: project: my-project\n   integration: copilot       # Optional: defaults to workflow integration\n   integration_options: \"--skills\"  # Optional: extra options for the integration\n-  script: sh                 # Optional: sh or ps\n+  script: sh                 # Optional: sh, ps, or py\n   force: true                # Optional: required when target directory already exists\n   preset: healthcare-compliance   # Optional preset ID\n ```",
+          "affect": [
+            {
+              "kind": "file",
+              "node": "workflows/README.md::<file>"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "task_1": [],
+  "task_2": [],
+  "task_3": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/overlays/_commands.py b/src/specify_cli/workflows/overlays/_commands.py",
+      "old_path": "a/src/specify_cli/workflows/overlays/_commands.py",
+      "new_path": "b/src/specify_cli/workflows/overlays/_commands.py",
+      "hunks": [
+        "@@ -214,7 +214,15 @@",
+        "@@ -267,7 +275,15 @@"
+      ]
+    }
+  ],
+  "task_4": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/overlays/schema.py b/src/specify_cli/workflows/overlays/schema.py",
+      "old_path": "a/src/specify_cli/workflows/overlays/schema.py",
+      "new_path": "b/src/specify_cli/workflows/overlays/schema.py",
+      "hunks": [
+        "@@ -60,7 +60,13 @@"
+      ]
+    }
+  ],
+  "task_5": [],
+  "task_6": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/rovodev/__init__.py b/src/specify_cli/integrations/rovodev/__init__.py",
+      "old_path": "a/src/specify_cli/integrations/rovodev/__init__.py",
+      "new_path": "b/src/specify_cli/integrations/rovodev/__init__.py",
+      "hunks": [
+        "@@ -179,6 +179,17 @@"
+      ]
+    }
+  ],
+  "task_7": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -1818,7 +2097,7 @@"
+      ]
+    }
+  ],
+  "task_8": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py",
+      "old_path": "a/src/specify_cli/workflows/expressions.py",
+      "new_path": "b/src/specify_cli/workflows/expressions.py",
+      "hunks": [
+        "@@ -511,7 +511,40 @@"
+      ]
+    }
+  ],
+  "task_9": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/_commands.py b/src/specify_cli/workflows/_commands.py",
+      "old_path": "a/src/specify_cli/workflows/_commands.py",
+      "new_path": "b/src/specify_cli/workflows/_commands.py",
+      "hunks": [
+        "@@ -1383,7 +1383,7 @@",
+        "@@ -1424,10 +1424,10 @@"
+      ]
+    }
+  ],
+  "task_10": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/authentication/config.py b/src/specify_cli/authentication/config.py",
+      "old_path": "a/src/specify_cli/authentication/config.py",
+      "new_path": "b/src/specify_cli/authentication/config.py",
+      "hunks": [
+        "@@ -112,7 +112,10 @@"
+      ]
+    }
+  ],
+  "task_11": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/extensions/_commands.py b/src/specify_cli/extensions/_commands.py",
+      "old_path": "a/src/specify_cli/extensions/_commands.py",
+      "new_path": "b/src/specify_cli/extensions/_commands.py",
+      "hunks": [
+        "@@ -1089,8 +1144,7 @@",
+        "@@ -2312,11 +2409,10 @@"
+      ]
+    }
+  ],
+  "task_12": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -63,6 +63,20 @@",
+        "@@ -381,6 +395,14 @@",
+        "@@ -524,11 +546,121 @@",
+        "@@ -841,6 +973,153 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/_commands.py b/src/specify_cli/presets/_commands.py",
+      "old_path": "a/src/specify_cli/presets/_commands.py",
+      "new_path": "b/src/specify_cli/presets/_commands.py",
+      "hunks": [
+        "@@ -40,6 +40,112 @@",
+        "@@ -283,6 +389,12 @@"
+      ]
+    }
+  ],
+  "task_13": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/models/catalog.py b/src/specify_cli/bundler/models/catalog.py",
+      "old_path": "a/src/specify_cli/bundler/models/catalog.py",
+      "new_path": "b/src/specify_cli/bundler/models/catalog.py",
+      "hunks": [
+        "@@ -20,6 +20,7 @@",
+        "@@ -220,6 +221,16 @@"
+      ]
+    }
+  ],
+  "task_14": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/extensions/_commands.py b/src/specify_cli/extensions/_commands.py",
+      "old_path": "a/src/specify_cli/extensions/_commands.py",
+      "new_path": "b/src/specify_cli/extensions/_commands.py",
+      "hunks": [
+        "@@ -106,6 +109,58 @@",
+        "@@ -1622,6 +1676,7 @@",
+        "@@ -1658,20 +1713,55 @@",
+        "@@ -1968,8 +2058,15 @@"
+      ]
+    }
+  ],
+  "task_15": [],
+  "task_16": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/catalog.py b/src/specify_cli/workflows/catalog.py",
+      "old_path": "a/src/specify_cli/workflows/catalog.py",
+      "new_path": "b/src/specify_cli/workflows/catalog.py",
+      "hunks": [
+        "@@ -1396,12 +1396,14 @@"
+      ]
+    }
+  ],
+  "task_17": [],
+  "task_18": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/models/records.py b/src/specify_cli/bundler/models/records.py",
+      "old_path": "a/src/specify_cli/bundler/models/records.py",
+      "new_path": "b/src/specify_cli/bundler/models/records.py",
+      "hunks": [
+        "@@ -13,7 +13,7 @@",
+        "@@ -65,8 +65,14 @@",
+        "@@ -80,7 +86,7 @@",
+        "@@ -201,8 +207,8 @@"
+      ]
+    }
+  ],
+  "task_19": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/dsh/__init__.py b/src/specify_cli/integrations/dsh/__init__.py",
+      "old_path": "/dev/null",
+      "new_path": "b/src/specify_cli/integrations/dsh/__init__.py",
+      "hunks": [
+        "@@ -0,0 +1,64 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/commands/init.py b/src/specify_cli/commands/init.py",
+      "old_path": "a/src/specify_cli/commands/init.py",
+      "new_path": "b/src/specify_cli/commands/init.py",
+      "hunks": [
+        "@@ -1013,6 +1013,7 @@",
+        "@@ -1028,6 +1029,7 @@",
+        "@@ -1066,6 +1068,11 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/__init__.py b/src/specify_cli/integrations/__init__.py",
+      "old_path": "a/src/specify_cli/integrations/__init__.py",
+      "new_path": "b/src/specify_cli/integrations/__init__.py",
+      "hunks": [
+        "@@ -62,6 +62,7 @@",
+        "@@ -103,6 +104,7 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/_invocation_style.py b/src/specify_cli/_invocation_style.py",
+      "old_path": "a/src/specify_cli/_invocation_style.py",
+      "new_path": "b/src/specify_cli/_invocation_style.py",
+      "hunks": [
+        "@@ -13,7 +13,7 @@"
+      ]
+    }
+  ],
+  "task_20": [],
+  "doc": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/extensions/_commands.py b/src/specify_cli/extensions/_commands.py",
+      "old_path": "a/src/specify_cli/extensions/_commands.py",
+      "new_path": "b/src/specify_cli/extensions/_commands.py",
+      "hunks": [
+        "@@ -15,9 +15,12 @@"
+      ]
+    }
+  ],
+  "others": []
+}

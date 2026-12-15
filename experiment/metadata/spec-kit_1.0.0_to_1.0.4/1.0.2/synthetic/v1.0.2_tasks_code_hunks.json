@@ -1,0 +1,78 @@
+{
+  "task_1": [],
+  "task_2": [],
+  "task_3": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/models/catalog.py b/src/specify_cli/bundler/models/catalog.py",
+      "old_path": "a/src/specify_cli/bundler/models/catalog.py",
+      "new_path": "b/src/specify_cli/bundler/models/catalog.py",
+      "hunks": [
+        "@@ -117,7 +118,11 @@"
+      ]
+    }
+  ],
+  "task_4": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/authentication/config.py b/src/specify_cli/authentication/config.py",
+      "old_path": "a/src/specify_cli/authentication/config.py",
+      "new_path": "b/src/specify_cli/authentication/config.py",
+      "hunks": [
+        "@@ -221,12 +221,14 @@"
+      ]
+    }
+  ],
+  "task_5": [],
+  "task_6": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/events.py b/src/specify_cli/events.py",
+      "old_path": "a/src/specify_cli/events.py",
+      "new_path": "b/src/specify_cli/events.py",
+      "hunks": [
+        "@@ -677,7 +677,16 @@"
+      ]
+    }
+  ],
+  "task_7": [],
+  "task_8": [],
+  "task_9": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -4165,6 +4165,13 @@"
+      ]
+    }
+  ],
+  "task_10": [],
+  "task_11": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/commands/event.py b/src/specify_cli/commands/event.py",
+      "old_path": "a/src/specify_cli/commands/event.py",
+      "new_path": "b/src/specify_cli/commands/event.py",
+      "hunks": [
+        "@@ -27,14 +27,25 @@"
+      ]
+    }
+  ],
+  "task_12": [],
+  "task_13": [],
+  "task_14": [],
+  "task_15": [],
+  "task_16": [],
+  "task_17": [],
+  "task_18": [],
+  "task_19": [],
+  "task_20": [],
+  "doc": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/models/catalog.py b/src/specify_cli/bundler/models/catalog.py",
+      "old_path": "a/src/specify_cli/bundler/models/catalog.py",
+      "new_path": "b/src/specify_cli/bundler/models/catalog.py",
+      "hunks": [
+        "@@ -106,10 +106,11 @@"
+      ]
+    }
+  ],
+  "others": []
+}

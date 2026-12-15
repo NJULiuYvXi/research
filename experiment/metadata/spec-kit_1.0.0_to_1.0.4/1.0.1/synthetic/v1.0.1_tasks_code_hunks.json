@@ -1,0 +1,125 @@
+{
+  "task_1": [],
+  "task_2": [],
+  "task_3": [],
+  "task_4": [],
+  "task_5": [],
+  "task_6": [],
+  "task_7": [],
+  "task_8": [],
+  "task_9": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/switch/__init__.py b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/switch/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "hunks": [
+        "@@ -96,6 +107,19 @@"
+      ]
+    }
+  ],
+  "task_10": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/switch/__init__.py b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/switch/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "hunks": [
+        "@@ -22,8 +23,18 @@"
+      ]
+    }
+  ],
+  "task_11": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/bundler/models/manifest.py b/src/specify_cli/bundler/models/manifest.py",
+      "old_path": "a/src/specify_cli/bundler/models/manifest.py",
+      "new_path": "b/src/specify_cli/bundler/models/manifest.py",
+      "hunks": [
+        "@@ -237,17 +237,19 @@"
+      ]
+    }
+  ],
+  "task_12": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/_commands.py b/src/specify_cli/presets/_commands.py",
+      "old_path": "a/src/specify_cli/presets/_commands.py",
+      "new_path": "b/src/specify_cli/presets/_commands.py",
+      "hunks": [
+        "@@ -767,11 +767,16 @@",
+        "@@ -827,10 +832,15 @@"
+      ]
+    }
+  ],
+  "task_13": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/expressions.py b/src/specify_cli/workflows/expressions.py",
+      "old_path": "a/src/specify_cli/workflows/expressions.py",
+      "new_path": "b/src/specify_cli/workflows/expressions.py",
+      "hunks": [
+        "@@ -474,6 +474,12 @@",
+        "@@ -533,7 +539,7 @@",
+        "@@ -879,3 +885,329 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/do_while/__init__.py b/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/do_while/__init__.py",
+      "hunks": [
+        "@@ -8,7 +8,7 @@",
+        "@@ -104,8 +104,8 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/if_then/__init__.py b/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/if_then/__init__.py",
+      "hunks": [
+        "@@ -8,7 +8,7 @@",
+        "@@ -95,8 +95,8 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/while_loop/__init__.py b/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/while_loop/__init__.py",
+      "hunks": [
+        "@@ -8,7 +8,7 @@",
+        "@@ -113,8 +113,8 @@"
+      ]
+    }
+  ],
+  "task_14": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/presets/__init__.py b/src/specify_cli/presets/__init__.py",
+      "old_path": "a/src/specify_cli/presets/__init__.py",
+      "new_path": "b/src/specify_cli/presets/__init__.py",
+      "hunks": [
+        "@@ -541,8 +541,11 @@"
+      ]
+    },
+    {
+      "diff_header": "diff --git a/src/specify_cli/integrations/catalog.py b/src/specify_cli/integrations/catalog.py",
+      "old_path": "a/src/specify_cli/integrations/catalog.py",
+      "new_path": "b/src/specify_cli/integrations/catalog.py",
+      "hunks": [
+        "@@ -871,5 +871,8 @@"
+      ]
+    }
+  ],
+  "task_15": [],
+  "task_16": [],
+  "task_17": [],
+  "task_18": [],
+  "task_19": [],
+  "task_20": [],
+  "doc": [
+    {
+      "diff_header": "diff --git a/src/specify_cli/workflows/steps/switch/__init__.py b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "old_path": "a/src/specify_cli/workflows/steps/switch/__init__.py",
+      "new_path": "b/src/specify_cli/workflows/steps/switch/__init__.py",
+      "hunks": [
+        "@@ -12,7 +12,8 @@"
+      ]
+    }
+  ],
+  "others": []
+}
