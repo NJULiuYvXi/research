@@ -1,0 +1,46 @@
+{
+  "package": "flask",
+  "model": "anthropic/claude-opus-5.5",
+  "provider": "openrouter",
+  "agent": "opencode",
+  "overall": {
+    "build": {
+      "recall": 0.0,
+      "precision": null,
+      "f1": null
+    },
+    "build+fix": {
+      "recall": 0.0,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "chain": [
+    {
+      "prev_version": "2.1.2",
+      "next_version": "2.1.3",
+      "phase": "build",
+      "success": true,
+      "evaluated": 480,
+      "curr_results": {
+        "passed": 474,
+        "failed": 6,
+        "error": 0,
+        "total": 480
+      },
+      "classification": {
+        "tp": 0,
+        "fn": 6,
+        "fp": 0,
+        "tn": 474,
+        "recovered": 0,
+        "unrecovered": 0
+      },
+      "metrics": {
+        "resolving": 0.0,
+        "precision": null,
+        "f1": 0.0
+      }
+    }
+  ]
+}

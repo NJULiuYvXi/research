@@ -1,0 +1,46 @@
+{
+  "package": "urllib3",
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "openrouter",
+  "agent": "opencode",
+  "overall": {
+    "build": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": null
+    },
+    "build+fix": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": null
+    }
+  },
+  "chain": [
+    {
+      "prev_version": "2.2.0",
+      "next_version": "2.2.1",
+      "phase": "build",
+      "success": true,
+      "evaluated": 1782,
+      "curr_results": {
+        "passed": 1761,
+        "failed": 21,
+        "error": 0,
+        "total": 1782
+      },
+      "classification": {
+        "tp": 0,
+        "fn": 2,
+        "fp": 19,
+        "tn": 1761,
+        "recovered": 0,
+        "unrecovered": 0
+      },
+      "metrics": {
+        "resolving": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      }
+    }
+  ]
+}

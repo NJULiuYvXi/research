@@ -1,0 +1,48 @@
+{
+  "package": "flask",
+  "start_version": "2.1.0",
+  "end_version": "2.1.1",
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "openrouter",
+  "agent": "opencode",
+  "chain": [
+    {
+      "prev_version": "2.1.0",
+      "next_version": "2.1.1",
+      "model": "openrouter/anthropic/claude-haiku-5.5",
+      "round": 0,
+      "elapsed_seconds": 33.5,
+      "success": true,
+      "error": null,
+      "cost": null,
+      "pass_rate": 0.9854469854469855,
+      "phases": [
+        {
+          "elapsed_seconds": 33.5,
+          "success": true,
+          "error": null,
+          "token_usage": {
+            "input": 22,
+            "output": 3833,
+            "cache_read": 188691,
+            "cache_write": 15408
+          },
+          "phase": "build",
+          "phase_diff": {
+            "diff_all": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 4d22920..f53fd25 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -1,5 +1,14 @@\n .. currentmodule:: flask\n \n+Version 2.1.1\n+-------------\n+\n+Unreleased\n+\n+-   Require a compatible version of ``importlib-metadata`` (>= 3.6.0)\n+    on Python < 3.10. Older versions raise a ``TypeError`` when the\n+    CLI loads ``flask.commands`` entry points at startup.\n+\n Version 2.1.0\n -------------\n \n\ndiff --git a/PKG-INFO b/PKG-INFO\nindex 7aeb5e3..6126c65 100644\n--- a/PKG-INFO\n+++ b/PKG-INFO\n@@ -1,6 +1,6 @@\n Metadata-Version: 2.1\n Name: Flask\n-Version: 2.1.0\n+Version: 2.1.1\n Summary: A simple framework for building complex web applications.\n Home-page: https://palletsprojects.com/p/flask\n Author: Armin Ronacher\n\ndiff --git a/setup.py b/setup.py\nindex 196f1c1..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n\ndiff --git a/src/Flask.egg-info/PKG-INFO b/src/Flask.egg-info/PKG-INFO\nindex 7aeb5e3..6126c65 100644\n--- a/src/Flask.egg-info/PKG-INFO\n+++ b/src/Flask.egg-info/PKG-INFO\n@@ -1,6 +1,6 @@\n Metadata-Version: 2.1\n Name: Flask\n-Version: 2.1.0\n+Version: 2.1.1\n Summary: A simple framework for building complex web applications.\n Home-page: https://palletsprojects.com/p/flask\n Author: Armin Ronacher\n\ndiff --git a/src/Flask.egg-info/requires.txt b/src/Flask.egg-info/requires.txt\nindex 0e0ce55..1cd4242 100644\n--- a/src/Flask.egg-info/requires.txt\n+++ b/src/Flask.egg-info/requires.txt\n@@ -4,7 +4,7 @@ itsdangerous>=2.0\n click>=8.0\n \n [:python_version < \"3.10\"]\n-importlib-metadata\n+importlib-metadata>=3.6.0\n \n [async]\n asgiref>=3.2\n\ndiff --git a/src/flask/__init__.py b/src/flask/__init__.py\nindex e721edd..75f9411 100644\n--- a/src/flask/__init__.py\n+++ b/src/flask/__init__.py\n@@ -42,4 +42,4 @@ from .signals import template_rendered as template_rendered\n from .templating import render_template as render_template\n from .templating import render_template_string as render_template_string\n \n-__version__ = \"2.1.0\"\n+__version__ = \"2.1.1\"\n",
+            "diff_py": "diff --git a/setup.py b/setup.py\nindex 196f1c1..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n\ndiff --git a/src/flask/__init__.py b/src/flask/__init__.py\nindex e721edd..75f9411 100644\n--- a/src/flask/__init__.py\n+++ b/src/flask/__init__.py\n@@ -42,4 +42,4 @@ from .signals import template_rendered as template_rendered\n from .templating import render_template as render_template\n from .templating import render_template_string as render_template_string\n \n-__version__ = \"2.1.0\"\n+__version__ = \"2.1.1\"\n"
+          },
+          "error_report": null
+        }
+      ],
+      "gold_diff": {
+        "diff_all": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 9e74061..f53fd25 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -3,11 +3,11 @@\n Version 2.1.1\n -------------\n \n-Released on 2022-03-30\n-\n--   Set the minimum required version of importlib_metadata to 3.6.0,\n-    which is required on Python < 3.10. :issue:`4502`\n+Unreleased\n \n+-   Require a compatible version of ``importlib-metadata`` (>= 3.6.0)\n+    on Python < 3.10. Older versions raise a ``TypeError`` when the\n+    CLI loads ``flask.commands`` entry points at startup.\n \n Version 2.1.0\n -------------\n\ndiff --git a/setup.py b/setup.py\nindex a28763b..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata >= 3.6.0; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n",
+        "diff_py": "diff --git a/setup.py b/setup.py\nindex a28763b..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata >= 3.6.0; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n"
+      },
+      "agent_step_diff": {
+        "diff_all": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 4d22920..f53fd25 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -1,5 +1,14 @@\n .. currentmodule:: flask\n \n+Version 2.1.1\n+-------------\n+\n+Unreleased\n+\n+-   Require a compatible version of ``importlib-metadata`` (>= 3.6.0)\n+    on Python < 3.10. Older versions raise a ``TypeError`` when the\n+    CLI loads ``flask.commands`` entry points at startup.\n+\n Version 2.1.0\n -------------\n \n\ndiff --git a/PKG-INFO b/PKG-INFO\nindex 7aeb5e3..6126c65 100644\n--- a/PKG-INFO\n+++ b/PKG-INFO\n@@ -1,6 +1,6 @@\n Metadata-Version: 2.1\n Name: Flask\n-Version: 2.1.0\n+Version: 2.1.1\n Summary: A simple framework for building complex web applications.\n Home-page: https://palletsprojects.com/p/flask\n Author: Armin Ronacher\n\ndiff --git a/setup.py b/setup.py\nindex 196f1c1..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n\ndiff --git a/src/Flask.egg-info/PKG-INFO b/src/Flask.egg-info/PKG-INFO\nindex 7aeb5e3..6126c65 100644\n--- a/src/Flask.egg-info/PKG-INFO\n+++ b/src/Flask.egg-info/PKG-INFO\n@@ -1,6 +1,6 @@\n Metadata-Version: 2.1\n Name: Flask\n-Version: 2.1.0\n+Version: 2.1.1\n Summary: A simple framework for building complex web applications.\n Home-page: https://palletsprojects.com/p/flask\n Author: Armin Ronacher\n\ndiff --git a/src/Flask.egg-info/requires.txt b/src/Flask.egg-info/requires.txt\nindex 0e0ce55..1cd4242 100644\n--- a/src/Flask.egg-info/requires.txt\n+++ b/src/Flask.egg-info/requires.txt\n@@ -4,7 +4,7 @@ itsdangerous>=2.0\n click>=8.0\n \n [:python_version < \"3.10\"]\n-importlib-metadata\n+importlib-metadata>=3.6.0\n \n [async]\n asgiref>=3.2\n\ndiff --git a/src/flask/__init__.py b/src/flask/__init__.py\nindex e721edd..75f9411 100644\n--- a/src/flask/__init__.py\n+++ b/src/flask/__init__.py\n@@ -42,4 +42,4 @@ from .signals import template_rendered as template_rendered\n from .templating import render_template as render_template\n from .templating import render_template_string as render_template_string\n \n-__version__ = \"2.1.0\"\n+__version__ = \"2.1.1\"\n",
+        "diff_py": "diff --git a/setup.py b/setup.py\nindex 196f1c1..05ddcda 100644\n--- a/setup.py\n+++ b/setup.py\n@@ -8,7 +8,7 @@ setup(\n         \"Jinja2 >= 3.0\",\n         \"itsdangerous >= 2.0\",\n         \"click >= 8.0\",\n-        \"importlib-metadata; python_version < '3.10'\",\n+        \"importlib-metadata>=3.6.0; python_version < '3.10'\",\n     ],\n     extras_require={\n         \"async\": [\"asgiref >= 3.2\"],\n\ndiff --git a/src/flask/__init__.py b/src/flask/__init__.py\nindex e721edd..75f9411 100644\n--- a/src/flask/__init__.py\n+++ b/src/flask/__init__.py\n@@ -42,4 +42,4 @@ from .signals import template_rendered as template_rendered\n from .templating import render_template as render_template\n from .templating import render_template_string as render_template_string\n \n-__version__ = \"2.1.0\"\n+__version__ = \"2.1.1\"\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "package": "jinja2",
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "openrouter",
+  "agent": "opencode",
+  "overall": {
+    "build": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "build+fix": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    }
+  },
+  "chain": [
+    {
+      "prev_version": "2.9.2",
+      "next_version": "2.9.3",
+      "phase": "build",
+      "success": true,
+      "evaluated": 439,
+      "curr_results": {
+        "passed": 439,
+        "failed": 0,
+        "error": 0,
+        "total": 439
+      },
+      "classification": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 435,
+        "recovered": 0,
+        "unrecovered": 0
+      },
+      "metrics": {
+        "resolving": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      }
+    }
+  ]
+}
